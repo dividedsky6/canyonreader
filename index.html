@@ -575,6 +575,7 @@ html.dusk footer a, html.dusk .step a { color: #E88A63; }
     { id: 'audible', label: 'On Audible', ok: b => !!b.audible },
     { id: 'spotify', label: 'On Spotify', ok: b => !!b.spotify },
     { id: 'either', label: 'Audible or Spotify', ok: b => !!(b.audible || b.spotify) },
+    { id: 'saved', label: 'In my Spotify library', ok: b => !!(b.spotify && b.spotify.saved) },
   ];
   const ERAS = [
     { id: 'classic', label: 'Before 1950', ok: y => y < 1950 },
@@ -694,10 +695,12 @@ html.dusk footer a, html.dusk .step a { color: #E88A63; }
     if (o.length) t += ' Also using your ' + o.join(' and ') + ' in this browser.';
     $('sync-note').textContent = t;
     const a = state.books.filter(b => b.audible).length, sp = state.books.filter(b => b.spotify).length;
-    $('listen-note').textContent = [
-      state.checks.audible ? `${a} of these are on Audible.` : 'Audible matches arrive after the next sync.',
-      state.checks.spotify ? `${sp} are on Spotify.` : 'Spotify checks need two repository secrets, SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET, from a free app at developer.spotify.com. Until then, cards link to a Spotify search.',
-    ].join(' ');
+    const saved = state.books.filter(b => b.spotify && b.spotify.saved).length;
+    $('listen-note').replaceChildren(
+      state.checks.audible ? `${a} of these are on Audible. ` : 'Audible matches arrive after the next sync. ',
+      state.checks.spotify ? `${sp} are on Spotify. ` : '',
+      state.checks.saved ? `${saved} come from your Spotify library. ` : '',
+      h('a', { href: 'spotify.html' }, state.checks.saved ? 'Reconnect Spotify' : 'Add the audiobooks saved in your Spotify library'), '.');
   }
 
   // ---------- filtering ----------
@@ -716,7 +719,8 @@ html.dusk footer a, html.dusk .step a { color: #E88A63; }
   function single(el, list, key, skip, okFn) {
     const base = pool(skip);
     $(el).replaceChildren(...list.map(L => {
-      const unchecked = el === 'listens' && L.id !== 'any' && !(L.id === 'audible' ? state.checks.audible : L.id === 'spotify' ? state.checks.spotify : (state.checks.audible || state.checks.spotify));
+      const ready = { audible: state.checks.audible, spotify: state.checks.spotify || state.checks.saved, either: state.checks.audible || state.checks.spotify || state.checks.saved, saved: state.checks.saved };
+      const unchecked = el === 'listens' && L.id !== 'any' && !ready[L.id];
       return chip(L.label, L.id === 'any' ? null : base.filter(b => okFn(L, b)).length, state[key] === L.id,
         () => { state[key] = L.id; store.set(key, L.id); renderAll(); },
         { disabled: unchecked, title: unchecked ? 'Fills in once the sync has checked' : null });
@@ -810,7 +814,8 @@ html.dusk footer a, html.dusk .step a { color: #E88A63; }
     if (b.audible) out.push(pill('audible yes', b.audible.url, 'Audible', b.audible.mins ? fmtMins(b.audible.mins) : null));
     else if (b.audible === false) out.push(h('span', { class: 'pill no', title: 'No match in the Audible catalog' }, 'Not on Audible'));
     else out.push(pill('audible', L.audibleSearch, 'Find on Audible'));
-    if (b.spotify) out.push(pill('spotify yes', b.spotify.url, 'Spotify'));
+    if (b.spotify && b.spotify.saved) out.push(pill('spotify yes', b.spotify.url, 'In your Spotify library'));
+    else if (b.spotify) out.push(pill('spotify yes', b.spotify.url, 'Spotify'));
     else if (b.spotify === false) out.push(h('span', { class: 'pill no', title: 'No audiobook match on Spotify' }, 'Not on Spotify'));
     else out.push(pill('spotify', L.spotifySearch, 'Find on Spotify'));
     return h('div', { class: 'listen' }, out);
@@ -822,7 +827,7 @@ html.dusk footer a, html.dusk .step a { color: #E88A63; }
     const bits = [];
     if (b.pages) bits.push(`${b.pages} pp`);
     if (b.year) bits.push(b.year < 0 ? `${-b.year} BC` : b.year);
-    if (b.added) bits.push(`on your list since ${fmtAdded(b)}`);
+    if (b.added) bits.push(`${b.on && b.on.length === 1 && b.on[0] === 'spotify' ? 'saved on Spotify' : 'on your list'} since ${fmtAdded(b)}`);
     return bits.join(' · ');
   }
   function clues(b) {

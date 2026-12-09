@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Connect Spotify · Canyon Reader</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+@font-face { font-family: "Jost"; src: url(fonts/jost.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Jost"; src: url(fonts/jost-italic.woff2) format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Jost", "Futura", sans-serif; color: #2A1E17; background: #F2EBDD; line-height: 1.5; }
+header { background: linear-gradient(180deg, #B9512F, #9A3A22); color: #FBF8F0; padding: 22px 20px; }
+header h1 { margin: 0 auto; max-width: 720px; font-weight: 600; font-size: 26px; letter-spacing: .08em; text-transform: uppercase; }
+header p { margin: 4px auto 0; max-width: 720px; color: #F8DCC8; font-size: 14px; }
+main { max-width: 720px; margin: 0 auto; padding: 22px 20px 60px; display: grid; gap: 18px; }
+section { background: #FBF8F0; border-radius: 6px; padding: 18px 20px; box-shadow: 0 10px 22px -18px rgba(60,20,5,.8); }
+h2 { margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #9A3A22; }
+ol { margin: 0; padding-left: 20px; } li { margin: 4px 0; }
+a { color: #9A3A22; }
+code, .mono { font-family: "Courier New", monospace; font-size: 13px; background: rgba(42,30,23,.07); padding: 2px 5px; border-radius: 3px; word-break: break-all; }
+label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 4px; }
+input { width: 100%; font: inherit; font-size: 15px; padding: 9px 11px; border: 1.5px solid rgba(42,30,23,.3); border-radius: 6px; background: #fff; }
+button { font: inherit; font-weight: 600; cursor: pointer; border-radius: 999px; padding: 9px 18px; border: 0; background: #1ED760; color: #0B2413; margin-top: 14px; }
+button.ghost { background: #fff; border: 1.5px solid #2A1E17; color: #2A1E17; padding: 5px 12px; font-size: 13px; margin: 0 0 0 6px; }
+.row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.note { font-size: 13px; color: #64544A; }
+.ok { color: #2E6B2E; font-weight: 600; }
+.err { color: #A3361F; font-weight: 600; }
+.secret { display: grid; gap: 4px; margin: 10px 0; }
+.secret b { font-size: 13px; letter-spacing: .06em; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Connect Spotify</h1>
+  <p>Bring the audiobooks saved in your Spotify library onto the Canyon Reader shelves. One-time setup, about five minutes.</p>
+</header>
+<main>
+  <section id="done" hidden>
+    <h2>Connected</h2>
+    <p id="found"></p>
+    <p>Last step: add these three as repository secrets at <a href="https://github.com/dividedsky6/canyonreader/settings/secrets/actions/new" target="_blank" rel="noopener">canyonreader → Settings → Secrets and variables → Actions → New repository secret</a>, one at a time (name on the left, value on the right):</p>
+    <div class="secret"><b>SPOTIFY_CLIENT_ID</b><div class="row"><span class="mono" id="out-id"></span><button class="ghost" data-copy="out-id">Copy</button></div></div>
+    <div class="secret"><b>SPOTIFY_CLIENT_SECRET</b><div class="row"><span class="mono" id="out-secret"></span><button class="ghost" data-copy="out-secret">Copy</button></div></div>
+    <div class="secret"><b>SPOTIFY_REFRESH_TOKEN</b><div class="row"><span class="mono" id="out-refresh"></span><button class="ghost" data-copy="out-refresh">Copy</button></div></div>
+    <p>Then open <a href="https://github.com/dividedsky6/canyonreader/actions" target="_blank" rel="noopener">Actions</a> → <b>Sync Goodreads to-read shelf</b> → <b>Run workflow</b>. Your saved audiobooks show up on the shelves a minute or two later, and every 6 hours after that.</p>
+    <p class="note">These values let the sync read your Spotify library, so don't paste them anywhere else. Nothing here is saved: close this tab when you're done. <a href="./">Back to the shelves</a></p>
+  </section>
+
+  <section id="err" hidden><h2>Something went wrong</h2><p class="err" id="err-text"></p><p class="note">Check the redirect URI in step 1 matches exactly, then try again.</p></section>
+
+  <section id="setup">
+    <h2>1 · Make a Spotify app</h2>
+    <ol>
+      <li>Go to <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com/dashboard</a>, log in with your Spotify account, and choose <b>Create app</b>. Spotify only allows this for Premium accounts.</li>
+      <li>Name it <i>Canyon Reader</i>, with any description.</li>
+      <li>Under <b>Redirect URIs</b>, paste this exactly and click Add:
+        <div class="row" style="margin-top:4px"><span class="mono" id="redirect"></span><button class="ghost" data-copy="redirect">Copy</button></div></li>
+      <li>Tick <b>Web API</b>, agree to the terms, and Save.</li>
+      <li>Open the app's <b>Settings</b> to find the <b>Client ID</b> and, under <i>View client secret</i>, the <b>Client secret</b>.</li>
+    </ol>
+  </section>
+
+  <section id="connect">
+    <h2>2 · Sign in</h2>
+    <p class="note">Your client secret only goes to Spotify. This page keeps it for the moment it takes to sign in, then forgets it.</p>
+    <label for="cid">Client ID</label>
+    <input id="cid" autocomplete="off" spellcheck="false">
+    <label for="csec">Client secret</label>
+    <input id="csec" type="password" autocomplete="off" spellcheck="false">
+    <button id="go">Connect Spotify</button>
+  </section>
+</main>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const REDIRECT = location.origin + location.pathname;
+  $('redirect').textContent = REDIRECT;
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-copy]'); if (!b) return;
+    navigator.clipboard.writeText($(b.dataset.copy).textContent).then(() => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1500); });
+  });
+  function fail(msg) { $('err').hidden = false; $('err-text').textContent = msg; }
+
+  $('go').addEventListener('click', () => {
+    const id = $('cid').value.trim(), secret = $('csec').value.trim();
+    if (!id || !secret) { fail('Paste both the Client ID and the Client secret.'); return; }
+    const st = Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, '0')).join('');
+    sessionStorage.setItem('cr_sp', JSON.stringify({ id, secret, st }));
+    location.href = 'https://accounts.spotify.com/authorize?' + new URLSearchParams({
+      client_id: id, response_type: 'code', redirect_uri: REDIRECT, scope: 'user-library-read', state: st, show_dialog: 'true',
+    });
+  });
+
+  async function finish(code, st) {
+    let saved; try { saved = JSON.parse(sessionStorage.getItem('cr_sp') || 'null'); } catch { saved = null; }
+    sessionStorage.removeItem('cr_sp');
+    history.replaceState(null, '', REDIRECT);
+    if (!saved || saved.st !== st) { fail('That sign-in did not start from this page. Try again from step 2.'); return; }
+    try {
+      const r = await fetch('https://accounts.spotify.com/api/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded', Authorization: 'Basic ' + btoa(saved.id + ':' + saved.secret) },
+        body: new URLSearchParams({ grant_type: 'authorization_code', code, redirect_uri: REDIRECT }),
+      });
+      const tok = await r.json();
+      if (!r.ok || !tok.refresh_token) throw new Error(tok.error_description || tok.error || `Spotify answered ${r.status}`);
+      let count = null, sample = [];
+      try {
+        const a = await fetch('https://api.spotify.com/v1/me/audiobooks?limit=50', { headers: { Authorization: 'Bearer ' + tok.access_token } });
+        if (a.ok) { const d = await a.json(); count = d.total; sample = (d.items || []).map(i => (i.audiobook || i).name).filter(Boolean).slice(0, 4); }
+      } catch {}
+      $('out-id').textContent = saved.id;
+      $('out-secret').textContent = saved.secret;
+      $('out-refresh').textContent = tok.refresh_token;
+      $('found').innerHTML = '';
+      $('found').append(count == null
+        ? 'Signed in. (Couldn’t peek at your library just now, but the sync will.)'
+        : `Signed in. Spotify shows ${count} saved audiobook${count === 1 ? '' : 's'}${sample.length ? ', including ' + sample.join(', ') : ''}.`);
+      $('done').hidden = false; $('setup').hidden = true; $('connect').hidden = true;
+    } catch (e) { fail(String(e.message || e)); }
+  }
+
+  const q = new URLSearchParams(location.search);
+  if (q.get('error')) { history.replaceState(null, '', REDIRECT); fail('Spotify sign-in was cancelled (' + q.get('error') + ').'); }
+  else if (q.get('code')) finish(q.get('code'), q.get('state'));
+})();
+</script>
+</body>
+</html>

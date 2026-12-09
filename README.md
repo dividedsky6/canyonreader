@@ -35,9 +35,13 @@ Goodreads retired its RSS feeds in October 2026. The sync now reads the shelf wi
 - Books you finish or start reading leave the shelf.
 - Older to-reads beyond the newest 100 come from `data/goodreads_library_export.csv`. Upload a fresh export there now and then (Add file → Upload files) to keep those in step.
 
-### Turning on the Spotify check
+### Spotify: audiobook checks and your saved library
 
-Spotify needs a free developer app. At [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard), create an app (any name; redirect URI `http://127.0.0.1:8888/callback`; tick Web API). Then add its **Client ID** and **Client secret** as repository secrets named `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` (Settings → Secrets and variables → Actions). Until then, tags link to a Spotify search instead.
+Open **[spotify.html](https://dividedsky6.github.io/canyonreader/spotify.html)** on the live site and follow it: make a free Spotify app (Premium account needed), sign in once, and add the three values it shows as repository secrets: `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_REFRESH_TOKEN`.
+
+With those, every sync:
+- checks Spotify for an audiobook of each book on the list;
+- reads the audiobooks saved in your Spotify library (`data/spotify-saved.json`). Ones already on your list are marked *In your Spotify library*; new ones join the shelves as to-reads; ones you've marked read on Goodreads or StoryGraph stay off. The **Listen → In my Spotify library** filter picks only those.
 
 ## Hosting
 

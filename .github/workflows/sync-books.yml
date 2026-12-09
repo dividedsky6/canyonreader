@@ -39,11 +39,12 @@ jobs:
           GOODREADS_RSS: ${{ secrets.GOODREADS_RSS }}
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
         run: python scripts/build_tbr.py --enrich
 
       - name: Save changes
         run: |
-          for f in books.json sync-status.json data/openlibrary-cache.json data/listen-cache.json data/goodreads-first-seen.json; do [ -f "$f" ] && git add "$f"; done
+          for f in books.json sync-status.json data/openlibrary-cache.json data/listen-cache.json data/goodreads-first-seen.json data/spotify-saved.json; do [ -f "$f" ] && git add "$f"; done
           if git diff --cached --quiet; then
             echo "Nothing changed."
             exit 0

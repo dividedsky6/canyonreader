@@ -44,6 +44,7 @@ SG_CSV = os.path.join(DATA, "storygraph_export.csv")
 NOTES = os.path.join(DATA, "shelf-notes.json")
 OL_CACHE = os.path.join(DATA, "openlibrary-cache.json")
 LISTEN_CACHE = os.path.join(DATA, "listen-cache.json")
+SPOTIFY_SAVED = os.path.join(DATA, "spotify-saved.json")  # last good copy of the saved-audiobooks list
 FIRST_SEEN = os.path.join(DATA, "goodreads-first-seen.json")  # stands in for "date added" on new books
 DEFAULT_GR_USER = "150078292"
 RECHECK_DAYS = 14
@@ -391,6 +392,67 @@ class Spotify:
                 return {"url": (it.get("external_urls") or {}).get("spotify") or f"https://open.spotify.com/show/{it.get('id')}"}
         return None
 
+    # --- your own library (needs the one-time sign-in from spotify.html) ---
+    def user_token(self):
+        import base64
+        refresh = os.environ.get("SPOTIFY_REFRESH_TOKEN", "").strip()
+        basic = base64.b64encode(f"{self.id}:{self.secret}".encode()).decode()
+        body = urllib.parse.urlencode({"grant_type": "refresh_token", "refresh_token": refresh}).encode()
+        r = json.loads(fetch("https://accounts.spotify.com/api/token", "application/json",
+                             {"Authorization": f"Basic {basic}", "Content-Type": "application/x-www-form-urlencoded"}, body))
+        if r.get("refresh_token") and r["refresh_token"] != refresh:
+            print("Spotify issued a new refresh token; if the sync starts failing, sign in again on spotify.html.", file=sys.stderr)
+        return r["access_token"]
+
+    def saved_audiobooks(self):
+        token, out = self.user_token(), []
+        url = "https://api.spotify.com/v1/me/audiobooks?limit=50&offset=0"
+        while url and len(out) < 2000:
+            data = json.loads(fetch(url, "application/json", {"Authorization": f"Bearer {token}"}))
+            for item in data.get("items") or []:
+                ab = (item or {}).get("audiobook") or item or {}
+                if not ab.get("name"):
+                    continue
+                title = re.sub(r"\s*[\(\[](?:un)?abridged[\)\]]\s*", " ", ab["name"], flags=re.I).strip()
+                imgs = sorted(ab.get("images") or [], key=lambda i: -(i.get("width") or 0))
+                desc = re.sub(r"<[^>]+>", " ", html.unescape(ab.get("html_description") or ab.get("description") or ""))
+                out.append({
+                    "id": ab.get("id", ""), "title": title,
+                    "author": ", ".join(a.get("name", "") for a in ab.get("authors") or []).split(",")[0].strip(),
+                    "url": (ab.get("external_urls") or {}).get("spotify") or f"https://open.spotify.com/show/{ab.get('id')}",
+                    "cover": imgs[0]["url"] if imgs else "", "desc": re.sub(r"\s+", " ", desc).strip()[:900],
+                    "added": ymd(item.get("added_at") or "") if isinstance(item, dict) else "",
+                })
+            url = data.get("next")
+        return out
+
+
+def from_spotify_saved():
+    """Saved audiobooks as to-read entries. Returns (entries, status note or None)."""
+    saved, note = None, None
+    if os.environ.get("SPOTIFY_REFRESH_TOKEN", "").strip():
+        sp = Spotify()
+        try:
+            if not sp.on:
+                raise ValueError("SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET are needed too")
+            saved = sp.saved_audiobooks()
+            with open(SPOTIFY_SAVED, "w", encoding="utf-8") as f:
+                json.dump(saved, f, ensure_ascii=False, indent=1)
+                f.write("\n")
+            note = f"{len(saved)} saved audiobooks from your Spotify library"
+        except Exception as e:  # keep the last good copy
+            note = f"Could not read your Spotify library ({e})"
+            print(note, file=sys.stderr)
+    if saved is None and os.path.exists(SPOTIFY_SAVED):
+        with open(SPOTIFY_SAVED, encoding="utf-8") as f:
+            saved = json.load(f)
+    entries = [{
+        "src": "spotify", "status": "to-read", "title": clean_title(a["title"]), "author": clean_author(a["author"]),
+        "isbn": "", "pages": None, "year": None, "added": a.get("added") or "", "rating": None,
+        "cover": a.get("cover") or "", "desc": a.get("desc") or "", "format": "audio", "spotify_url": a["url"],
+    } for a in (saved or [])]
+    return entries, note
+
 
 def stale(rec):
     try:
@@ -486,8 +548,13 @@ def main():
             json.dump(first_seen, f, indent=1, sort_keys=True)
             f.write("\n")
 
+    spotify_entries, spotify_note = from_spotify_saved()
+    if spotify_note:
+        status["message"] += "; " + spotify_note
+        if spotify_note.startswith("Could not"):
+            status["ok"] = False
     lib = Library()
-    for e in gr_entries + from_storygraph_csv():
+    for e in gr_entries + from_storygraph_csv() + spotify_entries:
         lib.add(e)
 
     cache = {}
@@ -522,6 +589,9 @@ def main():
             "on": sorted({e["src"] for e in es}),
             "audio": any(e.get("format") == "audio" or "Audio" in (e.get("binding") or "") for e in es),
         }
+        saved_url = first(es, "spotify_url")
+        if saved_url:
+            bk["spotify"] = {"url": saved_url, "saved": True}
         cover = first(es, "cover")
         if cover:
             bk["cover"] = cover
@@ -563,7 +633,7 @@ def main():
         with open(LISTEN_CACHE, "w", encoding="utf-8") as f:
             json.dump(listen, f, ensure_ascii=False, indent=1, sort_keys=True)
             f.write("\n")
-    checks = {"audible": False, "spotify": False}
+    checks = {"audible": False, "spotify": False, "saved": bool(spotify_entries)}
     for bk in books:
         rec = listen.get(bk["key"])
         if not rec:
@@ -573,7 +643,8 @@ def main():
             bk["audible"] = rec["audible"] or False
         if "spotify" in rec:
             checks["spotify"] = True
-            bk["spotify"] = rec["spotify"] or False
+            if not (bk.get("spotify") or {}).get("saved"):
+                bk["spotify"] = rec["spotify"] or False
 
     books.sort(key=lambda x: x["added"] or "9999")
     payload = {"generated": now(), "count": len(books), "checks": checks, "books": books,
