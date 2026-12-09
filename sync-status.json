@@ -1,6 +1,6 @@
 {
   "ok": false,
-  "message": "Goodreads answered 404 for the shelf feed; used the saved exports. Add the RSS link from the bottom of your Goodreads to-read page as the GOODREADS_RSS secret.",
+  "message": "Goodreads answered 404 for the shelf feed; used the saved exports. Check that your Goodreads profile is visible to anyone, then add the RSS link (with its key=) as the GOODREADS_RSS secret.",
   "count": 132,
-  "since": "2026-12-09T06:26:06Z"
+  "since": "2026-12-09T06:38:08Z"
 }
