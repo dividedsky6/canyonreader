@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T05:38:04Z",
+ "generated": "2026-12-09T05:47:28Z",
  "count": 132,
  "books": [
   {
@@ -512,6 +512,7 @@
     "storygraph"
    ],
    "audio": false,
+   "ol": 6460991,
    "sections": [
     "Mystery & Crime",
     "Los Angeles"
@@ -613,6 +614,7 @@
     "storygraph"
    ],
    "audio": false,
+   "ol": 254393,
    "sections": [
     "History & Politics",
     "Memoir & Lives"
@@ -651,6 +653,7 @@
     "storygraph"
    ],
    "audio": false,
+   "ol": 15161980,
    "sections": [
     "History & Politics",
     "Business & Media"
@@ -749,6 +752,7 @@
     "storygraph"
    ],
    "audio": false,
+   "ol": 15130725,
    "sections": [
     "Music",
     "New York"
@@ -790,6 +794,7 @@
     "storygraph"
    ],
    "audio": false,
+   "ol": 12930945,
    "sections": [
     "Music",
     "Memoir & Lives"
@@ -829,6 +834,7 @@
     "storygraph"
    ],
    "audio": false,
+   "ol": 3946668,
    "sections": [
     "Film & TV",
     "Business & Media"
@@ -909,6 +915,7 @@
     "storygraph"
    ],
    "audio": false,
+   "ol": 6597918,
    "sections": [
     "Music",
     "Reportage & Travel"
@@ -1027,6 +1034,7 @@
     "storygraph"
    ],
    "audio": false,
+   "ol": 425281,
    "sections": [
     "History & Politics"
    ],
@@ -1084,6 +1092,7 @@
     "storygraph"
    ],
    "audio": false,
+   "ol": 8598263,
    "sections": [
     "Mystery & Crime",
     "Fiction",
@@ -1160,8 +1169,8 @@
    "author": "Anthony Quinn",
    "isbn": "9780571392254",
    "gr": "",
-   "pages": null,
-   "year": null,
+   "pages": 224,
+   "year": 2025,
    "added": "2026-01-31",
    "on": [
     "storygraph"
@@ -1265,6 +1274,7 @@
     "storygraph"
    ],
    "audio": false,
+   "ol": 5494829,
    "sections": [
     "Ireland",
     "Memoir & Lives"
@@ -1324,6 +1334,7 @@
     "storygraph"
    ],
    "audio": false,
+   "ol": 9328410,
    "sections": [
     "Fiction",
     "Ireland"
@@ -1764,6 +1775,7 @@
     "goodreads"
    ],
    "audio": false,
+   "ol": 381471,
    "sections": [
     "Mystery & Crime",
     "Los Angeles"
@@ -2036,6 +2048,7 @@
     "goodreads"
    ],
    "audio": false,
+   "ol": 14564075,
    "sections": [
     "Fiction",
     "In Translation"
@@ -2093,6 +2106,7 @@
     "goodreads"
    ],
    "audio": false,
+   "ol": 283860,
    "sections": [
     "Sci-Fi & Strange"
    ],
@@ -2264,6 +2278,7 @@
     "goodreads"
    ],
    "audio": false,
+   "ol": 998587,
    "sections": [
     "Mystery & Crime"
    ],
@@ -2318,6 +2333,7 @@
     "goodreads"
    ],
    "audio": false,
+   "ol": 12727001,
    "sections": [
     "Fiction",
     "Sci-Fi & Strange"
