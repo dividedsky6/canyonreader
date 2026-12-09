@@ -43,7 +43,7 @@ jobs:
 
       - name: Save changes
         run: |
-          for f in books.json sync-status.json data/openlibrary-cache.json data/listen-cache.json; do [ -f "$f" ] && git add "$f"; done
+          for f in books.json sync-status.json data/openlibrary-cache.json data/listen-cache.json data/goodreads-first-seen.json; do [ -f "$f" ] && git add "$f"; done
           if git diff --cached --quiet; then
             echo "Nothing changed."
             exit 0
