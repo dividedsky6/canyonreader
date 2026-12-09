@@ -45,6 +45,7 @@ OL_CACHE = os.path.join(DATA, "openlibrary-cache.json")
 LISTEN_CACHE = os.path.join(DATA, "listen-cache.json")
 DEFAULT_GR_USER = "150078292"
 RECHECK_DAYS = 14
+RSS_CAP = 100  # Goodreads shelf feeds stop at the 100 most recently added books
 OUT = os.path.join(ROOT, "books.json")
 STATUS = os.path.join(ROOT, "sync-status.json")
 UA = "CanyonReader/1.0 (+https://github.com/dividedsky6/canyonreader)"
@@ -466,12 +467,21 @@ def main():
             live = from_goodreads_rss(uid)
             if live:
                 live_ids = {e["gr"] for e in live}
-                # Goodreads RSS is the truth for anything on a shelf now; keep CSV reads it no longer lists.
-                gr_entries = live + [e for e in gr_entries if e["gr"] not in live_ids and e["status"] == "read"]
+                live_to_read = sum(1 for e in live if e["status"] == "to-read")
+                if live_to_read >= RSS_CAP:
+                    # The feed only lists the newest 100 books on a shelf, so older to-reads
+                    # from the export stay unless the feed now shows them as read or reading.
+                    keep = [e for e in gr_entries if e["gr"] not in live_ids]
+                else:
+                    # A short shelf is listed in full: the feed is the truth; keep old reads.
+                    keep = [e for e in gr_entries if e["gr"] not in live_ids and e["status"] == "read"]
+                gr_entries = live + keep
                 status = {"ok": True, "message": "Synced from Goodreads"}
         except urllib.error.HTTPError as e:
-            hint = (" Add the RSS link from the bottom of your Goodreads to-read page as the GOODREADS_RSS secret."
-                    if e.code in (401, 403, 404) and "key=" not in rss_base(uid) else "")
+            hint = (" Check that your Goodreads profile is visible to anyone, then add the RSS link"
+                    " (with its key=) as the GOODREADS_RSS secret."
+                    if e.code in (401, 403, 404) and "key=" not in rss_base(uid) else
+                    " Check that your Goodreads profile is visible to anyone." if e.code in (401, 403, 404) else "")
             status = {"ok": False, "message": f"Goodreads answered {e.code} for the shelf feed; used the saved exports.{hint}"}
         except Exception as e:  # network trouble: keep going with the CSVs
             status = {"ok": False, "message": f"Could not read Goodreads RSS ({e}); used the saved exports"}

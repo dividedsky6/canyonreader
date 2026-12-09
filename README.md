@@ -28,7 +28,13 @@ Sections and the pencilled notes live in `data/shelf-notes.json`. New books with
 
 ### Connecting the Goodreads feed
 
-Goodreads feeds need a private key. Open [your to-read shelf](https://www.goodreads.com/review/list/150078292?shelf=to-read), scroll to the bottom, and copy the **RSS** link (it looks like `https://www.goodreads.com/review/list_rss/150078292?key=…&shelf=to-read`). Add it as a repository secret named `GOODREADS_RSS` (Settings → Secrets and variables → Actions → New repository secret), then run the action once from the Actions tab. Without it, the list comes from `data/goodreads_library_export.csv`.
+Goodreads only serves a shelf feed for profiles anyone can view, and usually only with the feed's private `key`.
+
+1. Goodreads → Account settings → Settings → **Privacy** → *Who can view my profile*: **anyone**.
+2. On the desktop website, open your to-read shelf and copy the **RSS** link at the bottom of the page (it contains `key=`). Add it as a repository secret named `GOODREADS_RSS`.
+3. Run the action once from the Actions tab.
+
+The feed only lists the newest 100 books on a shelf, so older to-reads come from `data/goodreads_library_export.csv` until the feed shows them read. Until the feed works, the list comes from that export.
 
 ### Turning on the Spotify check
 
