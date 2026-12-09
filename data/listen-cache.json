@@ -1,1 +1,918 @@
-{}
+{
+ "1929": {
+  "audible": {
+   "mins": 810,
+   "narrator": "Andrew Ross Sorkin",
+   "url": "https://www.audible.com/pd/B0DXQH752D"
+  },
+  "checked": "2026-12-09T06:10:03Z"
+ },
+ "adventures-in-the-screen-trade": {
+  "audible": {
+   "mins": 819,
+   "narrator": "Kiff VandenHeuvel",
+   "url": "https://www.audible.com/pd/B09S8FDR2J"
+  },
+  "checked": "2026-12-09T06:09:48Z"
+ },
+ "all-them-dogs": {
+  "audible": {
+   "mins": 391,
+   "narrator": "Conor Dunne",
+   "url": "https://www.audible.com/pd/B0FPZ1FCDR"
+  },
+  "checked": "2026-12-09T06:09:06Z"
+ },
+ "arabists": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:50Z"
+ },
+ "ask-the-dust": {
+  "audible": {
+   "mins": 339,
+   "narrator": "Roger Wayne",
+   "url": "https://www.audible.com/pd/B0FSF9YTZX"
+  },
+  "checked": "2026-12-09T06:09:03Z"
+ },
+ "balkans": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:41Z"
+ },
+ "bicycle-diaries": {
+  "audible": null,
+  "checked": "2026-12-09T06:10:06Z"
+ },
+ "big-nowhere": {
+  "audible": {
+   "mins": 1155,
+   "narrator": "Craig Wasson",
+   "url": "https://www.audible.com/pd/B0F8R5LN5K"
+  },
+  "checked": "2026-12-09T06:09:33Z"
+ },
+ "born-standing-up": {
+  "audible": {
+   "mins": 242,
+   "narrator": "Steve Martin",
+   "url": "https://www.audible.com/pd/B002V8HDCW"
+  },
+  "checked": "2026-12-09T06:09:15Z"
+ },
+ "bright-lights-big-city": {
+  "audible": {
+   "mins": 311,
+   "narrator": "Daniel Passer",
+   "url": "https://www.audible.com/pd/B002V9ZAUI"
+  },
+  "checked": "2026-12-09T06:09:34Z"
+ },
+ "burning-down-the-house": {
+  "audible": {
+   "mins": 1064,
+   "narrator": "Jason Culp",
+   "url": "https://www.audible.com/pd/B0DG13FLC4"
+  },
+  "checked": "2026-12-09T06:10:05Z"
+ },
+ "business-of-television": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:44Z"
+ },
+ "by-night-in-chile": {
+  "audible": {
+   "mins": 309,
+   "narrator": "Nicole Krauss",
+   "url": "https://www.audible.com/pd/B0FKHP3Y9X"
+  },
+  "checked": "2026-12-09T06:09:28Z"
+ },
+ "cash-out": {
+  "audible": {
+   "mins": 540,
+   "url": "https://www.audible.com/pd/B0HJ76LTB7"
+  },
+  "checked": "2026-12-09T06:09:05Z"
+ },
+ "catcher-in-the-rye": {
+  "audible": {
+   "url": "https://www.audible.com/pd/B0HKPY9W2T"
+  },
+  "checked": "2026-12-09T06:09:39Z"
+ },
+ "city-of-nets": {
+  "audible": {
+   "mins": 1557,
+   "narrator": "P.J. Ochlan",
+   "url": "https://www.audible.com/pd/B09P21RLCX"
+  },
+  "checked": "2026-12-09T06:09:44Z"
+ },
+ "city-of-quartz": {
+  "audible": {
+   "mins": 939,
+   "narrator": "Tim Campbell",
+   "url": "https://www.audible.com/pd/B07BNQZK4X"
+  },
+  "checked": "2026-12-09T06:09:56Z"
+ },
+ "city-of-thieves": {
+  "audible": {
+   "mins": 508,
+   "narrator": "Ron Perlman",
+   "url": "https://www.audible.com/pd/B002V8KN0G"
+  },
+  "checked": "2026-12-09T06:09:19Z"
+ },
+ "code-of-the-woosters": {
+  "audible": {
+   "mins": 424,
+   "narrator": "Jonathan Cecil",
+   "url": "https://www.audible.com/pd/B002V0KRGO"
+  },
+  "checked": "2026-12-09T06:09:59Z"
+ },
+ "cold-cold-ground": {
+  "audible": {
+   "mins": 604,
+   "narrator": "Gerard Doyle",
+   "url": "https://www.audible.com/pd/B006VY36EQ"
+  },
+  "checked": "2026-12-09T06:09:35Z"
+ },
+ "columnist": {
+  "audible": {
+   "mins": 115,
+   "narrator": "Tara Lynne Barr",
+   "url": "https://www.audible.com/pd/B00ISAEZTG"
+  },
+  "checked": "2026-12-09T06:09:02Z"
+ },
+ "creation-stories": {
+  "audible": {
+   "mins": 444,
+   "narrator": "Phil McKee",
+   "url": "https://www.audible.com/pd/B082QWNNF7"
+  },
+  "checked": "2026-12-09T06:10:07Z"
+ },
+ "electric-koolaid-acid-test": {
+  "audible": {
+   "mins": 817,
+   "narrator": "Luke Daniels",
+   "url": "https://www.audible.com/pd/B07N944QPK"
+  },
+  "checked": "2026-12-09T06:09:54Z"
+ },
+ "emperor": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:17Z"
+ },
+ "end-of-everything": {
+  "audible": {
+   "mins": 230,
+   "narrator": "Russ Bain",
+   "url": "https://www.audible.com/pd/B0HDH4ZFV1"
+  },
+  "checked": "2026-12-09T06:09:01Z"
+ },
+ "enigma-challenge": {
+  "audible": {
+   "mins": 615,
+   "narrator": "Larissa Thompson",
+   "url": "https://www.audible.com/pd/B0G1XQXK8F"
+  },
+  "checked": "2026-12-09T06:09:11Z"
+ },
+ "enshittification": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:29Z"
+ },
+ "everything-is-tuberculosis": {
+  "audible": {
+   "mins": 335,
+   "narrator": "John Green",
+   "url": "https://www.audible.com/pd/B0DK2DQZ7P"
+  },
+  "checked": "2026-12-09T06:09:46Z"
+ },
+ "everything-now": {
+  "audible": {
+   "mins": 460,
+   "narrator": "Rosecrans Baldwin",
+   "url": "https://www.audible.com/pd/1666102644"
+  },
+  "checked": "2026-12-09T06:10:02Z"
+ },
+ "exit-party": {
+  "audible": {
+   "mins": 749,
+   "narrator": "Kirsten Potter",
+   "url": "https://www.audible.com/pd/B0G79HNG5Q"
+  },
+  "checked": "2026-12-09T06:09:26Z"
+ },
+ "factotum": {
+  "audible": {
+   "mins": 308,
+   "narrator": "Christian Baskous",
+   "url": "https://www.audible.com/pd/B00E63UCQO"
+  },
+  "checked": "2026-12-09T06:09:04Z"
+ },
+ "farewell-my-lovely": {
+  "audible": {
+   "mins": 522,
+   "narrator": "Scott Brick",
+   "url": "https://www.audible.com/pd/0593216091"
+  },
+  "checked": "2026-12-09T06:09:51Z"
+ },
+ "feast-of-snakes": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:01Z"
+ },
+ "fever-pitch": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:25Z"
+ },
+ "five-decembers": {
+  "audible": {
+   "mins": 630,
+   "narrator": "Edoardo Ballerini",
+   "url": "https://www.audible.com/pd/B0B1LK5HZS"
+  },
+  "checked": "2026-12-09T06:09:26Z"
+ },
+ "football": {
+  "audible": {
+   "mins": 582,
+   "narrator": "Chuck Klosterman",
+   "url": "https://www.audible.com/pd/B0FLKFR81B"
+  },
+  "checked": "2026-12-09T06:09:20Z"
+ },
+ "four-shots-in-the-night": {
+  "audible": {
+   "mins": 544,
+   "narrator": "Jamie Parker",
+   "url": "https://www.audible.com/pd/B0CFCDHS2L"
+  },
+  "checked": "2026-12-09T06:09:34Z"
+ },
+ "general-in-his-labyrinth": {
+  "audible": {
+   "mins": 479,
+   "narrator": "Michael Manuel",
+   "url": "https://www.audible.com/pd/1665039019"
+  },
+  "checked": "2026-12-09T06:09:11Z"
+ },
+ "gomorrah": {
+  "audible": {
+   "mins": 680,
+   "narrator": "Michael Kramer",
+   "url": "https://www.audible.com/pd/B002V1BMU8"
+  },
+  "checked": "2026-12-09T06:09:45Z"
+ },
+ "good-to-great": {
+  "audible": {
+   "mins": 601,
+   "narrator": "Jim Collins",
+   "url": "https://www.audible.com/pd/B003UDDK7O"
+  },
+  "checked": "2026-12-09T06:09:10Z"
+ },
+ "ham-on-rye": {
+  "audible": {
+   "mins": 458,
+   "narrator": "Christian Baskous",
+   "url": "https://www.audible.com/pd/B00E65HTJA"
+  },
+  "checked": "2026-12-09T06:09:53Z"
+ },
+ "here-beside-the-rising-tide": {
+  "audible": {
+   "mins": 936,
+   "narrator": "Jim Newton",
+   "url": "https://www.audible.com/pd/B0DWC87VSV"
+  },
+  "checked": "2026-12-09T06:09:13Z"
+ },
+ "hero-with-a-thousand-faces": {
+  "audible": {
+   "mins": 877,
+   "narrator": "Arthur Morey",
+   "url": "https://www.audible.com/pd/B01BFBXYA0"
+  },
+  "checked": "2026-12-09T06:09:43Z"
+ },
+ "hollywood-ending": {
+  "audible": {
+   "mins": 521,
+   "narrator": "Zachary Chastain",
+   "url": "https://www.audible.com/pd/B0GSTGFNLM"
+  },
+  "checked": "2026-12-09T06:09:27Z"
+ },
+ "hopper": {
+  "audible": null,
+  "checked": "2026-12-09T06:10:03Z"
+ },
+ "huey-long": {
+  "audible": {
+   "mins": 1908,
+   "narrator": "Tom Weiner",
+   "url": "https://www.audible.com/pd/B002V1CHCA"
+  },
+  "checked": "2026-12-09T06:10:07Z"
+ },
+ "illusion-of-choice": {
+  "audible": {
+   "mins": 278,
+   "narrator": "Simon Cole",
+   "url": "https://www.audible.com/pd/B0GQD1NDSJ"
+  },
+  "checked": "2026-12-09T06:09:30Z"
+ },
+ "inventing-paradise": {
+  "audible": {
+   "mins": 685,
+   "narrator": "Paul Haddad",
+   "url": "https://www.audible.com/pd/B0D79J8VMQ"
+  },
+  "checked": "2026-12-09T06:09:56Z"
+ },
+ "keegan": {
+  "audible": null,
+  "checked": "2026-12-09T06:10:06Z"
+ },
+ "la-confidential": {
+  "audible": {
+   "mins": 1055,
+   "narrator": "Craig Wasson",
+   "url": "https://www.audible.com/pd/B00ZAUMFR6"
+  },
+  "checked": "2026-12-09T06:09:23Z"
+ },
+ "late-shift": {
+  "audible": {
+   "mins": 823,
+   "narrator": "Michael Butler Murray",
+   "url": "https://www.audible.com/pd/1705217664"
+  },
+  "checked": "2026-12-09T06:10:05Z"
+ },
+ "lenins-tomb": {
+  "audible": {
+   "mins": 1746,
+   "narrator": "Michael Prichard",
+   "url": "https://www.audible.com/pd/B017RU7VK2"
+  },
+  "checked": "2026-12-09T06:09:55Z"
+ },
+ "lincoln-in-the-bardo": {
+  "audible": {
+   "mins": 445,
+   "narrator": "George Saunders",
+   "url": "https://www.audible.com/pd/B01MYV9WSI"
+  },
+  "checked": "2026-12-09T06:09:32Z"
+ },
+ "live-at-mccabes-guitar-shop": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:31Z"
+ },
+ "live-from-new-york": {
+  "audible": {
+   "mins": 1698,
+   "narrator": "Christina Delaine",
+   "url": "https://www.audible.com/pd/B0735H7MRX"
+  },
+  "checked": "2026-12-09T06:09:55Z"
+ },
+ "london-falling": {
+  "audible": {
+   "mins": 779,
+   "narrator": "Patrick Radden Keefe",
+   "url": "https://www.audible.com/pd/B0FKVQTQJK"
+  },
+  "checked": "2026-12-09T06:09:27Z"
+ },
+ "lonely-city": {
+  "audible": {
+   "mins": 577,
+   "narrator": "Tilda Swinton",
+   "url": "https://www.audible.com/pd/B0FML5YSMF"
+  },
+  "checked": "2026-12-09T06:09:30Z"
+ },
+ "lonesome-dove": {
+  "audible": {
+   "mins": 2149,
+   "narrator": "Will Patton",
+   "url": "https://www.audible.com/pd/B0FL8719VQ"
+  },
+  "checked": "2026-12-09T06:09:07Z"
+ },
+ "long-goodbye": {
+  "audible": {
+   "mins": 805,
+   "narrator": "Scott Brick",
+   "url": "https://www.audible.com/pd/0593215842"
+  },
+  "checked": "2026-12-09T06:09:50Z"
+ },
+ "long-strange-trip": {
+  "audible": {
+   "mins": 1765,
+   "narrator": "Sean Runnette",
+   "url": "https://www.audible.com/pd/B077JDS3C8"
+  },
+  "checked": "2026-12-09T06:09:57Z"
+ },
+ "lorne": {
+  "audible": {
+   "mins": 1370,
+   "narrator": "Kristen DiMercurio",
+   "url": "https://www.audible.com/pd/B09HSVVTTR"
+  },
+  "checked": "2026-12-09T06:09:49Z"
+ },
+ "lost-soldiers": {
+  "audible": {
+   "mins": 637,
+   "narrator": "Daniel Henning",
+   "url": "https://www.audible.com/pd/B0FP5SLTZT"
+  },
+  "checked": "2026-12-09T06:09:23Z"
+ },
+ "making-movies": {
+  "audible": {
+   "mins": 443,
+   "narrator": "Richard M. Davidson",
+   "url": "https://www.audible.com/pd/B077XN66F8"
+  },
+  "checked": "2026-12-09T06:10:02Z"
+ },
+ "making-sense-of-the-troubles": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:36Z"
+ },
+ "maltese-falcon": {
+  "audible": {
+   "mins": 471,
+   "narrator": "Robertson Dean",
+   "url": "https://www.audible.com/pd/1982525428"
+  },
+  "checked": "2026-12-09T06:09:09Z"
+ },
+ "meet-me-in-the-bathroom": {
+  "audible": {
+   "mins": 1182,
+   "narrator": "Charlie Thurston",
+   "url": "https://www.audible.com/pd/B06XYTQ668"
+  },
+  "checked": "2026-12-09T06:10:01Z"
+ },
+ "memo-from-david-o-selznick": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:03Z"
+ },
+ "miss-lambert-steps-aboard-danger": {
+  "audible": {
+   "mins": 420,
+   "url": "https://www.audible.com/pd/B0H4PRSFSR"
+  },
+  "checked": "2026-12-09T06:09:19Z"
+ },
+ "motorcycle-diaries": {
+  "audible": {
+   "mins": 328,
+   "narrator": "Jason Manuel Olazabal",
+   "url": "https://www.audible.com/pd/B09R51RG9P"
+  },
+  "checked": "2026-12-09T06:09:09Z"
+ },
+ "moveable-feast": {
+  "audible": {
+   "mins": 262,
+   "narrator": "James Naughton",
+   "url": "https://www.audible.com/pd/B002V5GXIK"
+  },
+  "checked": "2026-12-09T06:09:57Z"
+ },
+ "murder-of-roger-ackroyd": {
+  "audible": {
+   "mins": 414,
+   "narrator": "Hugh Fraser",
+   "url": "https://www.audible.com/pd/B008DF9K32"
+  },
+  "checked": "2026-12-09T06:09:40Z"
+ },
+ "music-never-stops": {
+  "audible": {
+   "mins": 686,
+   "narrator": "Andrew Eiden",
+   "url": "https://www.audible.com/pd/B0B2CGGYJW"
+  },
+  "checked": "2026-12-09T06:09:54Z"
+ },
+ "name-of-the-rose": {
+  "audible": {
+   "mins": 1265,
+   "narrator": "Sean Barrett",
+   "url": "https://www.audible.com/pd/B00HCQCGJ8"
+  },
+  "checked": "2026-12-09T06:10:08Z"
+ },
+ "neuromancer": {
+  "audible": {
+   "mins": 631,
+   "narrator": "Robertson Dean",
+   "url": "https://www.audible.com/pd/B0057HR4E6"
+  },
+  "checked": "2026-12-09T06:09:14Z"
+ },
+ "news-of-a-kidnapping": {
+  "audible": {
+   "mins": 682,
+   "narrator": "Christopher Salazar",
+   "url": "https://www.audible.com/pd/1665039418"
+  },
+  "checked": "2026-12-09T06:09:17Z"
+ },
+ "night-people": {
+  "audible": {
+   "mins": 417,
+   "narrator": "Mark Ronson",
+   "url": "https://www.audible.com/pd/B0DTRQPXCF"
+  },
+  "checked": "2026-12-09T06:09:42Z"
+ },
+ "nothing-feels-good": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:51Z"
+ },
+ "oh-mary": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:35Z"
+ },
+ "on-the-hippie-trail": {
+  "audible": {
+   "mins": 256,
+   "narrator": "Rick Steves",
+   "url": "https://www.audible.com/pd/B0D7NHWCG8"
+  },
+  "checked": "2026-12-09T06:09:33Z"
+ },
+ "painted-word": {
+  "audible": {
+   "mins": 126,
+   "narrator": "Harold N. Cropp",
+   "url": "https://www.audible.com/pd/B0096PAIN4"
+  },
+  "checked": "2026-12-09T06:09:31Z"
+ },
+ "parade": {
+  "audible": {
+   "mins": 340,
+   "narrator": "Genevieve Gaunt",
+   "url": "https://www.audible.com/pd/B0CKLZBNZ9"
+  },
+  "checked": "2026-12-09T06:09:24Z"
+ },
+ "perfection": {
+  "audible": {
+   "mins": 194,
+   "narrator": "Sophie Roberts",
+   "url": "https://www.audible.com/pd/B0FC8PBBJD"
+  },
+  "checked": "2026-12-09T06:09:38Z"
+ },
+ "personal-mba": {
+  "audible": {
+   "mins": 925,
+   "narrator": "Josh Kaufman",
+   "url": "https://www.audible.com/pd/B008XM83T2"
+  },
+  "checked": "2026-12-09T06:09:37Z"
+ },
+ "play-it-as-it-lays": {
+  "audible": {
+   "mins": 231,
+   "narrator": "Lauren Fortgang",
+   "url": "https://www.audible.com/pd/B0D4W4H3NQ"
+  },
+  "checked": "2026-12-09T06:10:01Z"
+ },
+ "points-and-lines": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:21Z"
+ },
+ "portrait-of-the-artist-as-a-young-man": {
+  "audible": {
+   "mins": 497,
+   "narrator": "Colin Farrell",
+   "url": "https://www.audible.com/pd/B07JPFY29K"
+  },
+  "checked": "2026-12-09T06:10:04Z"
+ },
+ "power-broker": {
+  "audible": {
+   "mins": 3967,
+   "narrator": "Robertson Dean",
+   "url": "https://www.audible.com/pd/B0051JH67K"
+  },
+  "checked": "2026-12-09T06:09:58Z"
+ },
+ "queen-and-country": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:48Z"
+ },
+ "red-harvest": {
+  "audible": {
+   "mins": 387,
+   "narrator": "Richard Ferrone",
+   "url": "https://www.audible.com/pd/B005CB1SMG"
+  },
+  "checked": "2026-12-09T06:09:13Z"
+ },
+ "riddle-of-the-sands": {
+  "audible": {
+   "mins": 609,
+   "narrator": "Anton Lesser",
+   "url": "https://www.audible.com/pd/B002V0KPYI"
+  },
+  "checked": "2026-12-09T06:09:12Z"
+ },
+ "roone": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:49Z"
+ },
+ "rubicon": {
+  "audible": {
+   "mins": 869,
+   "narrator": "Tom Holland",
+   "url": "https://www.audible.com/pd/B0D4MPZLCL"
+  },
+  "checked": "2026-12-09T06:09:14Z"
+ },
+ "sahara-unveiled": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:16Z"
+ },
+ "searcher": {
+  "audible": {
+   "mins": 872,
+   "narrator": "Roger Clark",
+   "url": "https://www.audible.com/pd/1984838032"
+  },
+  "checked": "2026-12-09T06:09:12Z"
+ },
+ "season-ticket": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:39Z"
+ },
+ "shadow-of-the-sun": {
+  "audible": {
+   "mins": 732,
+   "narrator": "Donald Corren",
+   "url": "https://www.audible.com/pd/B0GD2JRL9G"
+  },
+  "checked": "2026-12-09T06:09:18Z"
+ },
+ "slaughterhousefive": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:07Z"
+ },
+ "sleeping-beauties": {
+  "audible": {
+   "mins": 762,
+   "narrator": "David Byrne",
+   "url": "https://www.audible.com/pd/B0GXCXZ5PB"
+  },
+  "checked": "2026-12-09T06:09:08Z"
+ },
+ "slouching-towards-bethlehem": {
+  "audible": {
+   "mins": 383,
+   "narrator": "Maya Hawke",
+   "url": "https://www.audible.com/pd/B0D5K7KTDV"
+  },
+  "checked": "2026-12-09T06:09:53Z"
+ },
+ "slow-days-fast-company": {
+  "audible": {
+   "mins": 332,
+   "narrator": "Mia Barron",
+   "url": "https://www.audible.com/pd/B01JK3V9P2"
+  },
+  "checked": "2026-12-09T06:09:36Z"
+ },
+ "soccer-in-sun-and-shadow": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:25Z"
+ },
+ "soccer-war": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:21Z"
+ },
+ "society-of-the-crossed-keys": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:52Z"
+ },
+ "spy": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:47Z"
+ },
+ "station-eleven": {
+  "audible": {
+   "mins": 640,
+   "narrator": "Kirsten Potter",
+   "url": "https://www.audible.com/pd/B00M27L7TC"
+  },
+  "checked": "2026-12-09T06:09:29Z"
+ },
+ "studio": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:45Z"
+ },
+ "such-great-heights": {
+  "audible": {
+   "mins": 556,
+   "narrator": "Chris DeVille",
+   "url": "https://www.audible.com/pd/B0F4RQYZHY"
+  },
+  "checked": "2026-12-09T06:09:42Z"
+ },
+ "tell-them-of-battles-kings-and-elephants": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:20Z"
+ },
+ "terracotta-dog": {
+  "audible": {
+   "mins": 447,
+   "narrator": "Grover Gardner",
+   "url": "https://www.audible.com/pd/B002V8H156"
+  },
+  "checked": "2026-12-09T06:09:22Z"
+ },
+ "thief-and-the-dogs": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:16Z"
+ },
+ "things": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:06Z"
+ },
+ "third-policeman": {
+  "audible": {
+   "mins": 403,
+   "narrator": "Jim Norton",
+   "url": "https://www.audible.com/pd/B002V1BJE2"
+  },
+  "checked": "2026-12-09T06:09:38Z"
+ },
+ "those-guys-have-all-the-fun": {
+  "audible": {
+   "mins": 1676,
+   "narrator": "James Andrew Miller",
+   "url": "https://www.audible.com/pd/B0051QYEL4"
+  },
+  "checked": "2026-12-09T06:09:59Z"
+ },
+ "three-musketeers": {
+  "audible": {
+   "mins": 382,
+   "narrator": "Christopher Chung",
+   "url": "https://www.audible.com/pd/B0HGRN5GS9"
+  },
+  "checked": "2026-12-09T06:09:15Z"
+ },
+ "tokyo-vice": {
+  "audible": {
+   "mins": 635,
+   "narrator": "Jake Adelstein",
+   "url": "https://www.audible.com/pd/B002V0QJQ6"
+  },
+  "checked": "2026-12-09T06:10:00Z"
+ },
+ "transcendentalists-and-their-world": {
+  "audible": {
+   "mins": 1573,
+   "narrator": "Paul Brion",
+   "url": "https://www.audible.com/pd/B09XY5Y9FC"
+  },
+  "checked": "2026-12-09T06:09:05Z"
+ },
+ "travels-with-herodotus": {
+  "audible": {
+   "mins": 603,
+   "narrator": "Nicolas Coster",
+   "url": "https://www.audible.com/pd/B09WX3TLJY"
+  },
+  "checked": "2026-12-09T06:09:18Z"
+ },
+ "undaunted-courage": {
+  "audible": {
+   "mins": 1300,
+   "narrator": "Barrett Whitener",
+   "url": "https://www.audible.com/pd/B002V0QS0I"
+  },
+  "checked": "2026-12-09T06:10:08Z"
+ },
+ "venice-west": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:10Z"
+ },
+ "vigil": {
+  "audible": {
+   "mins": 332,
+   "narrator": "Judy Greer",
+   "url": "https://www.audible.com/pd/B0FHWZ6QV3"
+  },
+  "checked": "2026-12-09T06:09:32Z"
+ },
+ "violent-masterpiece": {
+  "audible": {
+   "mins": 758,
+   "narrator": "Peter Giles",
+   "url": "https://www.audible.com/pd/B0FMKPB1YN"
+  },
+  "checked": "2026-12-09T06:09:24Z"
+ },
+ "voices-from-the-grave": {
+  "audible": {
+   "mins": 1054,
+   "narrator": "Connor Donne",
+   "url": "https://www.audible.com/pd/B0GS6NKZZ3"
+  },
+  "checked": "2026-12-09T06:09:40Z"
+ },
+ "wager": {
+  "audible": {
+   "mins": 508,
+   "narrator": "Dion Graham",
+   "url": "https://www.audible.com/pd/B0B9T9GJ5H"
+  },
+  "checked": "2026-12-09T06:09:41Z"
+ },
+ "watching-the-door": {
+  "audible": null,
+  "checked": "2026-12-09T06:10:04Z"
+ },
+ "welcome-to-the-age-of-feudal-media": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:04Z"
+ },
+ "were-live": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:02Z"
+ },
+ "what-it-takes": {
+  "audible": {
+   "mins": 3275,
+   "narrator": "Keith Sellon-Wright",
+   "url": "https://www.audible.com/pd/1541438922"
+  },
+  "checked": "2026-12-09T06:09:58Z"
+ },
+ "what-moves-the-dead": {
+  "audible": {
+   "mins": 325,
+   "narrator": "Avi Roque",
+   "url": "https://www.audible.com/pd/B09VVRD3RN"
+  },
+  "checked": "2026-12-09T06:09:22Z"
+ },
+ "when-the-going-was-good": {
+  "audible": {
+   "mins": 750,
+   "narrator": "Graydon Carter",
+   "url": "https://www.audible.com/pd/B0DGQWFG9G"
+  },
+  "checked": "2026-12-09T06:09:46Z"
+ },
+ "where-are-your-boys-tonight": {
+  "audible": {
+   "mins": 834,
+   "narrator": "Graham Halstead",
+   "url": "https://www.audible.com/pd/B09SGLPDBP"
+  },
+  "checked": "2026-12-09T06:09:47Z"
+ },
+ "world-of-yesterday": {
+  "audible": {
+   "mins": 1070,
+   "narrator": "David Horovitch",
+   "url": "https://www.audible.com/pd/B0722WG6Y8"
+  },
+  "checked": "2026-12-09T06:09:52Z"
+ },
+ "youll-never-eat-lunch-in-this-town-again": {
+  "audible": null,
+  "checked": "2026-12-09T06:09:43Z"
+ }
+}

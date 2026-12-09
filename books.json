@@ -1,6 +1,10 @@
 {
- "generated": "2026-12-09T05:47:28Z",
+ "generated": "2026-12-09T06:10:08Z",
  "count": 132,
+ "checks": {
+  "audible": true,
+  "spotify": false
+ },
  "books": [
   {
    "key": "hopper",
@@ -19,7 +23,8 @@
    "sections": [
     "Art & Ideas"
    ],
-   "note": "Ninety-six pages of Nighthawks energy. A gallery visit you can finish over one coffee."
+   "note": "Ninety-six pages of Nighthawks energy. A gallery visit you can finish over one coffee.",
+   "audible": false
   },
   {
    "key": "everything-now",
@@ -39,7 +44,12 @@
     "Los Angeles",
     "Reportage & Travel"
    ],
-   "note": "An East Coast transplant tries to explain L.A. as its own city-state. Sprawling, smart, affectionate."
+   "note": "An East Coast transplant tries to explain L.A. as its own city-state. Sprawling, smart, affectionate.",
+   "audible": {
+    "url": "https://www.audible.com/pd/1666102644",
+    "mins": 460,
+    "narrator": "Rosecrans Baldwin"
+   }
   },
   {
    "key": "making-movies",
@@ -59,7 +69,12 @@
     "Film & TV",
     "Memoir & Lives"
    ],
-   "note": "Lumet walks you through how a film actually gets made, step by step. Unpretentious and full of shop talk."
+   "note": "Lumet walks you through how a film actually gets made, step by step. Unpretentious and full of shop talk.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B077XN66F8",
+    "mins": 443,
+    "narrator": "Richard M. Davidson"
+   }
   },
   {
    "key": "play-it-as-it-lays",
@@ -79,7 +94,12 @@
     "Fiction",
     "Los Angeles"
    ],
-   "note": "Didion's cool, bone-dry Hollywood novel. Short chapters, long freeway drives, zero wasted words."
+   "note": "Didion's cool, bone-dry Hollywood novel. Short chapters, long freeway drives, zero wasted words.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0D4W4H3NQ",
+    "mins": 231,
+    "narrator": "Lauren Fortgang"
+   }
   },
   {
    "key": "meet-me-in-the-bathroom",
@@ -99,7 +119,12 @@
     "Music",
     "New York"
    ],
-   "note": "The Strokes-era New York oral history. Read it with the playlist going."
+   "note": "The Strokes-era New York oral history. Read it with the playlist going.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B06XYTQ668",
+    "mins": 1182,
+    "narrator": "Charlie Thurston"
+   }
   },
   {
    "key": "business-of-television",
@@ -119,7 +144,8 @@
     "Business & Media",
     "Film & TV"
    ],
-   "note": "The industry textbook on how TV deals actually work. Homework, but the useful kind."
+   "note": "The industry textbook on how TV deals actually work. Homework, but the useful kind.",
+   "audible": false
   },
   {
    "key": "slouching-towards-bethlehem",
@@ -139,7 +165,12 @@
     "Reportage & Travel",
     "Los Angeles"
    ],
-   "note": "Didion's essays on the '60s coming apart. The title piece on Haight-Ashbury is the one everyone quotes."
+   "note": "Didion's essays on the '60s coming apart. The title piece on Haight-Ashbury is the one everyone quotes.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0D5K7KTDV",
+    "mins": 383,
+    "narrator": "Maya Hawke"
+   }
   },
   {
    "key": "music-never-stops",
@@ -159,7 +190,12 @@
     "Music",
     "Memoir & Lives"
    ],
-   "note": "The guy behind Brooklyn Bowl and the reopened Capitol Theatre on putting on shows. Phish-adjacent in all the right ways."
+   "note": "The guy behind Brooklyn Bowl and the reopened Capitol Theatre on putting on shows. Phish-adjacent in all the right ways.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0B2CGGYJW",
+    "mins": 686,
+    "narrator": "Andrew Eiden"
+   }
   },
   {
    "key": "electric-koolaid-acid-test",
@@ -179,7 +215,12 @@
     "Reportage & Travel",
     "Music"
    ],
-   "note": "Wolfe rides along with Kesey and the Merry Pranksters. Proto-Dead, full-volume New Journalism."
+   "note": "Wolfe rides along with Kesey and the Merry Pranksters. Proto-Dead, full-volume New Journalism.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B07N944QPK",
+    "mins": 817,
+    "narrator": "Luke Daniels"
+   }
   },
   {
    "key": "live-from-new-york",
@@ -199,7 +240,12 @@
     "Film & TV",
     "New York"
    ],
-   "note": "The SNL oral history. Pick it up after Lorne or before it, but pick it up."
+   "note": "The SNL oral history. Pick it up after Lorne or before it, but pick it up.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0735H7MRX",
+    "mins": 1698,
+    "narrator": "Christina Delaine"
+   }
   },
   {
    "key": "lenins-tomb",
@@ -219,7 +265,12 @@
     "History & Politics",
     "Reportage & Travel"
    ],
-   "note": "Remnick's Pulitzer winner on the Soviet collapse, reported from inside Moscow as it happened."
+   "note": "Remnick's Pulitzer winner on the Soviet collapse, reported from inside Moscow as it happened.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B017RU7VK2",
+    "mins": 1746,
+    "narrator": "Michael Prichard"
+   }
   },
   {
    "key": "inventing-paradise",
@@ -239,7 +290,12 @@
     "Los Angeles",
     "History & Politics"
    ],
-   "note": "The water barons and boosters who sold Los Angeles before it was built. Mulholland and company."
+   "note": "The water barons and boosters who sold Los Angeles before it was built. Mulholland and company.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0D79J8VMQ",
+    "mins": 685,
+    "narrator": "Paul Haddad"
+   }
   },
   {
    "key": "city-of-quartz",
@@ -259,7 +315,12 @@
     "Los Angeles",
     "History & Politics"
    ],
-   "note": "Mike Davis's dark, essential take on L.A. power and sprawl. The reason everyone calls him a prophet."
+   "note": "Mike Davis's dark, essential take on L.A. power and sprawl. The reason everyone calls him a prophet.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B07BNQZK4X",
+    "mins": 939,
+    "narrator": "Tim Campbell"
+   }
   },
   {
    "key": "moveable-feast",
@@ -278,7 +339,12 @@
    "sections": [
     "Memoir & Lives"
    ],
-   "note": "Hemingway's Paris memoir: cafés, Fitzgerald, being broke and young. You liked The Old Man and the Sea; this is warmer."
+   "note": "Hemingway's Paris memoir: cafés, Fitzgerald, being broke and young. You liked The Old Man and the Sea; this is warmer.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B002V5GXIK",
+    "mins": 262,
+    "narrator": "James Naughton"
+   }
   },
   {
    "key": "long-strange-trip",
@@ -297,7 +363,12 @@
    "sections": [
     "Music"
    ],
-   "note": "The Dead's own publicist wrote the definitive band history. Long, like a second-set jam."
+   "note": "The Dead's own publicist wrote the definitive band history. Long, like a second-set jam.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B077JDS3C8",
+    "mins": 1765,
+    "narrator": "Sean Runnette"
+   }
   },
   {
    "key": "power-broker",
@@ -317,7 +388,12 @@
     "History & Politics",
     "New York"
    ],
-   "note": "Caro's 1,200-page doorstop on Robert Moses. Everyone says it's worth it; everyone is right."
+   "note": "Caro's 1,200-page doorstop on Robert Moses. Everyone says it's worth it; everyone is right.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0051JH67K",
+    "mins": 3967,
+    "narrator": "Robertson Dean"
+   }
   },
   {
    "key": "what-it-takes",
@@ -336,7 +412,12 @@
    "sections": [
     "History & Politics"
    ],
-   "note": "The 1988 presidential race, written up like a novel. Huge, funny, and weirdly tender."
+   "note": "The 1988 presidential race, written up like a novel. Huge, funny, and weirdly tender.",
+   "audible": {
+    "url": "https://www.audible.com/pd/1541438922",
+    "mins": 3275,
+    "narrator": "Keith Sellon-Wright"
+   }
   },
   {
    "key": "code-of-the-woosters",
@@ -355,7 +436,12 @@
    "sections": [
     "Fiction"
    ],
-   "note": "Peak Jeeves and Wooster: a cow-creamer, a notebook and a lot of bad decisions. Pure joy."
+   "note": "Peak Jeeves and Wooster: a cow-creamer, a notebook and a lot of bad decisions. Pure joy.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B002V0KRGO",
+    "mins": 424,
+    "narrator": "Jonathan Cecil"
+   }
   },
   {
    "key": "those-guys-have-all-the-fun",
@@ -375,7 +461,12 @@
     "Sports",
     "Business & Media"
    ],
-   "note": "The ESPN oral history from the Powerhouse guy. You gave Powerhouse five stars; same chatty format."
+   "note": "The ESPN oral history from the Powerhouse guy. You gave Powerhouse five stars; same chatty format.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0051QYEL4",
+    "mins": 1676,
+    "narrator": "James Andrew Miller"
+   }
   },
   {
    "key": "tokyo-vice",
@@ -395,7 +486,12 @@
     "Reportage & Travel",
     "Mystery & Crime"
    ],
-   "note": "An American crime reporter in the yakuza beat. Wild, if you squint at a few of the stories."
+   "note": "An American crime reporter in the yakuza beat. Wild, if you squint at a few of the stories.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B002V0QJQ6",
+    "mins": 635,
+    "narrator": "Jake Adelstein"
+   }
   },
   {
    "key": "adventures-in-the-screen-trade",
@@ -415,7 +511,12 @@
     "Film & TV",
     "Memoir & Lives"
    ],
-   "note": "Goldman's classic: \"Nobody knows anything.\" Required reading on Hollywood."
+   "note": "Goldman's classic: \"Nobody knows anything.\" Required reading on Hollywood.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B09S8FDR2J",
+    "mins": 819,
+    "narrator": "Kiff VandenHeuvel"
+   }
   },
   {
    "key": "roone",
@@ -436,7 +537,8 @@
     "Business & Media",
     "Memoir & Lives"
    ],
-   "note": "The man who invented modern TV sports, from Monday Night Football to ABC News."
+   "note": "The man who invented modern TV sports, from Monday Night Football to ABC News.",
+   "audible": false
   },
   {
    "key": "lorne",
@@ -456,7 +558,12 @@
     "Film & TV",
     "Memoir & Lives"
    ],
-   "note": "The New Yorker editor's big biography of Lorne Michaels. The SNL backstory from his side."
+   "note": "The New Yorker editor's big biography of Lorne Michaels. The SNL backstory from his side.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B09HSVVTTR",
+    "mins": 1370,
+    "narrator": "Kristen DiMercurio"
+   }
   },
   {
    "key": "arabists",
@@ -476,7 +583,8 @@
     "History & Politics",
     "Reportage & Travel"
    ],
-   "note": "Kaplan on the American diplomats who fell for the Middle East. Old-school foreign-affairs writing."
+   "note": "Kaplan on the American diplomats who fell for the Middle East. Old-school foreign-affairs writing.",
+   "audible": false
   },
   {
    "key": "long-goodbye",
@@ -496,7 +604,12 @@
     "Mystery & Crime",
     "Los Angeles"
    ],
-   "note": "Marlowe's best case, many say. You loved The Big Sleep; this is the sadder, richer one."
+   "note": "Marlowe's best case, many say. You loved The Big Sleep; this is the sadder, richer one.",
+   "audible": {
+    "url": "https://www.audible.com/pd/0593215842",
+    "mins": 805,
+    "narrator": "Scott Brick"
+   }
   },
   {
    "key": "farewell-my-lovely",
@@ -517,7 +630,12 @@
     "Mystery & Crime",
     "Los Angeles"
    ],
-   "note": "Marlowe #2: Moose Malloy and a missing Velma. More of that old L.A. vibe you loved."
+   "note": "Marlowe #2: Moose Malloy and a missing Velma. More of that old L.A. vibe you loved.",
+   "audible": {
+    "url": "https://www.audible.com/pd/0593216091",
+    "mins": 522,
+    "narrator": "Scott Brick"
+   }
   },
   {
    "key": "nothing-feels-good",
@@ -536,7 +654,8 @@
    "sections": [
     "Music"
    ],
-   "note": "Early-2000s emo, written while it was happening. Pair it with Where Are Your Boys Tonight?"
+   "note": "Early-2000s emo, written while it was happening. Pair it with Where Are Your Boys Tonight?",
+   "audible": false
   },
   {
    "key": "world-of-yesterday",
@@ -558,7 +677,12 @@
     "In Translation"
    ],
    "note": "Zweig's memoir of Vienna before the wars. Gorgeous and heartbreaking.",
-   "translated": true
+   "translated": true,
+   "audible": {
+    "url": "https://www.audible.com/pd/B0722WG6Y8",
+    "mins": 1070,
+    "narrator": "David Horovitch"
+   }
   },
   {
    "key": "society-of-the-crossed-keys",
@@ -579,7 +703,8 @@
     "In Translation"
    ],
    "note": "The Zweig pieces that inspired Wes Anderson's Grand Budapest Hotel. A sampler.",
-   "translated": true
+   "translated": true,
+   "audible": false
   },
   {
    "key": "ham-on-rye",
@@ -599,7 +724,12 @@
     "Fiction",
     "Los Angeles"
    ],
-   "note": "Bukowski's L.A. childhood, thinly disguised. Rough, funny, and surprisingly moving."
+   "note": "Bukowski's L.A. childhood, thinly disguised. Rough, funny, and surprisingly moving.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B00E65HTJA",
+    "mins": 458,
+    "narrator": "Christian Baskous"
+   }
   },
   {
    "key": "huey-long",
@@ -619,7 +749,12 @@
     "History & Politics",
     "Memoir & Lives"
    ],
-   "note": "The Pulitzer-winning bio of Louisiana's Kingfish. Old-fashioned, massive, gripping."
+   "note": "The Pulitzer-winning bio of Louisiana's Kingfish. Old-fashioned, massive, gripping.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B002V1CHCA",
+    "mins": 1908,
+    "narrator": "Tom Weiner"
+   }
   },
   {
    "key": "queen-and-country",
@@ -638,7 +773,8 @@
     "Fiction",
     "Mystery & Crime"
    ],
-   "note": "A British spy novel from a former MI6 man. Quiet, procedural, Le Carré weather."
+   "note": "A British spy novel from a former MI6 man. Quiet, procedural, Le Carré weather.",
+   "audible": false
   },
   {
    "key": "1929",
@@ -658,7 +794,12 @@
     "History & Politics",
     "Business & Media"
    ],
-   "note": "Sorkin's account of the great crash, the bankers and the panic. Reads like a thriller."
+   "note": "Sorkin's account of the great crash, the bankers and the panic. Reads like a thriller.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0DXQH752D",
+    "mins": 810,
+    "narrator": "Andrew Ross Sorkin"
+   }
   },
   {
    "key": "where-are-your-boys-tonight",
@@ -677,7 +818,12 @@
    "sections": [
     "Music"
    ],
-   "note": "The emo oral history: Fall Out Boy, MCR, Taking Back Sunday. Nostalgia in book form."
+   "note": "The emo oral history: Fall Out Boy, MCR, Taking Back Sunday. Nostalgia in book form.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B09SGLPDBP",
+    "mins": 834,
+    "narrator": "Graham Halstead"
+   }
   },
   {
    "key": "when-the-going-was-good",
@@ -698,7 +844,12 @@
     "Memoir & Lives",
     "New York"
    ],
-   "note": "Graydon Carter on the fat years of Vanity Fair. Gossip, lunches, expense accounts."
+   "note": "Graydon Carter on the fat years of Vanity Fair. Gossip, lunches, expense accounts.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0DGQWFG9G",
+    "mins": 750,
+    "narrator": "Graydon Carter"
+   }
   },
   {
    "key": "spy",
@@ -718,7 +869,8 @@
     "Business & Media",
     "New York"
    ],
-   "note": "The '80s magazine that roasted Manhattan, in all its snarky glory. Great to flip through."
+   "note": "The '80s magazine that roasted Manhattan, in all its snarky glory. Great to flip through.",
+   "audible": false
   },
   {
    "key": "everything-is-tuberculosis",
@@ -737,7 +889,12 @@
    "sections": [
     "History & Politics"
    ],
-   "note": "John Green, of Looking for Alaska, on the world's deadliest disease. Curious and humane."
+   "note": "John Green, of Looking for Alaska, on the world's deadliest disease. Curious and humane.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0DK2DQZ7P",
+    "mins": 335,
+    "narrator": "John Green"
+   }
   },
   {
    "key": "burning-down-the-house",
@@ -757,7 +914,12 @@
     "Music",
     "New York"
    ],
-   "note": "Talking Heads and the CBGB-era New York scene. Byrne fans, start here."
+   "note": "Talking Heads and the CBGB-era New York scene. Byrne fans, start here.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0DG13FLC4",
+    "mins": 1064,
+    "narrator": "Jason Culp"
+   }
   },
   {
    "key": "gomorrah",
@@ -779,7 +941,12 @@
     "In Translation"
    ],
    "note": "Saviano's exposé of the Camorra, Naples' mafia. He's been under police protection since.",
-   "translated": true
+   "translated": true,
+   "audible": {
+    "url": "https://www.audible.com/pd/B002V1BMU8",
+    "mins": 680,
+    "narrator": "Michael Kramer"
+   }
   },
   {
    "key": "creation-stories",
@@ -799,7 +966,12 @@
     "Music",
     "Memoir & Lives"
    ],
-   "note": "Alan McGee on discovering Oasis and running Creation Records. Britpop chaos, like Kill Your Friends but true."
+   "note": "Alan McGee on discovering Oasis and running Creation Records. Britpop chaos, like Kill Your Friends but true.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B082QWNNF7",
+    "mins": 444,
+    "narrator": "Phil McKee"
+   }
   },
   {
    "key": "studio",
@@ -819,7 +991,8 @@
     "Film & TV",
     "Reportage & Travel"
    ],
-   "note": "Dunne spent a year inside 20th Century Fox. The original fly-on-the-wall Hollywood book."
+   "note": "Dunne spent a year inside 20th Century Fox. The original fly-on-the-wall Hollywood book.",
+   "audible": false
   },
   {
    "key": "late-shift",
@@ -839,7 +1012,12 @@
     "Film & TV",
     "Business & Media"
    ],
-   "note": "Letterman vs. Leno for The Tonight Show. Network backstabbing at its finest."
+   "note": "Letterman vs. Leno for The Tonight Show. Network backstabbing at its finest.",
+   "audible": {
+    "url": "https://www.audible.com/pd/1705217664",
+    "mins": 823,
+    "narrator": "Michael Butler Murray"
+   }
   },
   {
    "key": "hero-with-a-thousand-faces",
@@ -858,7 +1036,12 @@
    "sections": [
     "Art & Ideas"
    ],
-   "note": "Campbell's monomyth: the hero's journey every screenwriter steals from."
+   "note": "Campbell's monomyth: the hero's journey every screenwriter steals from.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B01BFBXYA0",
+    "mins": 877,
+    "narrator": "Arthur Morey"
+   }
   },
   {
    "key": "youll-never-eat-lunch-in-this-town-again",
@@ -879,7 +1062,8 @@
     "Memoir & Lives",
     "Los Angeles"
    ],
-   "note": "The infamous tell-all from the producer of The Sting. Hollywood excess with no filter."
+   "note": "The infamous tell-all from the producer of The Sting. Hollywood excess with no filter.",
+   "audible": false
   },
   {
    "key": "city-of-nets",
@@ -900,7 +1084,12 @@
     "Los Angeles",
     "History & Politics"
    ],
-   "note": "Hollywood in the 1940s: émigrés, studio moguls, noir, and war. A great companion to Chandler."
+   "note": "Hollywood in the 1940s: émigrés, studio moguls, noir, and war. A great companion to Chandler.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B09P21RLCX",
+    "mins": 1557,
+    "narrator": "P.J. Ochlan"
+   }
   },
   {
    "key": "bicycle-diaries",
@@ -920,7 +1109,8 @@
     "Music",
     "Reportage & Travel"
    ],
-   "note": "David Byrne pedals around the world's cities with a folding bike. Thoughtful and very Byrne."
+   "note": "David Byrne pedals around the world's cities with a folding bike. Thoughtful and very Byrne.",
+   "audible": false
   },
   {
    "key": "such-great-heights",
@@ -939,7 +1129,12 @@
    "sections": [
     "Music"
    ],
-   "note": "The full cultural history of the indie rock boom. Meet Me in the Bathroom's bigger cousin."
+   "note": "The full cultural history of the indie rock boom. Meet Me in the Bathroom's bigger cousin.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0F4RQYZHY",
+    "mins": 556,
+    "narrator": "Chris DeVille"
+   }
   },
   {
    "key": "night-people",
@@ -960,7 +1155,12 @@
     "New York",
     "Memoir & Lives"
    ],
-   "note": "Mark Ronson DJing '90s downtown New York. Breezy, name-droppy, fun."
+   "note": "Mark Ronson DJing '90s downtown New York. Breezy, name-droppy, fun.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0DTRQPXCF",
+    "mins": 417,
+    "narrator": "Mark Ronson"
+   }
   },
   {
    "key": "wager",
@@ -980,7 +1180,12 @@
     "History & Politics",
     "Reportage & Travel"
    ],
-   "note": "Grann's shipwreck-and-mutiny story. Each castaway tells a different truth. Page-turner nonfiction."
+   "note": "Grann's shipwreck-and-mutiny story. Each castaway tells a different truth. Page-turner nonfiction.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0B9T9GJ5H",
+    "mins": 508,
+    "narrator": "Dion Graham"
+   }
   },
   {
    "key": "voices-from-the-grave",
@@ -1000,7 +1205,12 @@
     "Ireland",
     "History & Politics"
    ],
-   "note": "The Boston College tapes that Say Nothing grew out of. You gave Say Nothing five stars; this is the source."
+   "note": "The Boston College tapes that Say Nothing grew out of. You gave Say Nothing five stars; this is the source.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0GS6NKZZ3",
+    "mins": 1054,
+    "narrator": "Connor Donne"
+   }
   },
   {
    "key": "balkans",
@@ -1019,7 +1229,8 @@
    "sections": [
     "History & Politics"
    ],
-   "note": "Glenny's big history of the region, from 1804 to the Kosovo war. Dense but clarifying."
+   "note": "Glenny's big history of the region, from 1804 to the Kosovo war. Dense but clarifying.",
+   "audible": false
   },
   {
    "key": "undaunted-courage",
@@ -1038,7 +1249,12 @@
    "sections": [
     "History & Politics"
    ],
-   "note": "Lewis and Clark, told as an adventure story. Ambrose at his most readable."
+   "note": "Lewis and Clark, told as an adventure story. Ambrose at his most readable.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B002V0QS0I",
+    "mins": 1300,
+    "narrator": "Barrett Whitener"
+   }
   },
   {
    "key": "murder-of-roger-ackroyd",
@@ -1057,7 +1273,12 @@
    "sections": [
     "Mystery & Crime"
    ],
-   "note": "The Christie with the twist people still argue about. Don't let anyone spoil it."
+   "note": "The Christie with the twist people still argue about. Don't let anyone spoil it.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B008DF9K32",
+    "mins": 414,
+    "narrator": "Hugh Fraser"
+   }
   },
   {
    "key": "season-ticket",
@@ -1077,7 +1298,8 @@
     "Fiction",
     "Sports"
    ],
-   "note": "Two Newcastle lads scheming to afford season tickets. Funny and bleak in equal measure."
+   "note": "Two Newcastle lads scheming to afford season tickets. Funny and bleak in equal measure.",
+   "audible": false
   },
   {
    "key": "name-of-the-rose",
@@ -1099,7 +1321,12 @@
     "In Translation"
    ],
    "note": "A murder mystery in a medieval monastery, with a monk Sherlock. Hound of the Baskervilles fans, take note.",
-   "translated": true
+   "translated": true,
+   "audible": {
+    "url": "https://www.audible.com/pd/B00HCQCGJ8",
+    "mins": 1265,
+    "narrator": "Sean Barrett"
+   }
   },
   {
    "key": "perfection",
@@ -1120,7 +1347,12 @@
     "In Translation"
    ],
    "note": "A thin, sharp novel about two digital creatives in Berlin chasing the perfect, curated life.",
-   "translated": true
+   "translated": true,
+   "audible": {
+    "url": "https://www.audible.com/pd/B0FC8PBBJD",
+    "mins": 194,
+    "narrator": "Sophie Roberts"
+   }
   },
   {
    "key": "catcher-in-the-rye",
@@ -1140,7 +1372,10 @@
     "Fiction",
     "New York"
    ],
-   "note": "Holden Caulfield's lost weekend in New York. You liked Looking for Alaska; this is its granddad."
+   "note": "Holden Caulfield's lost weekend in New York. You liked Looking for Alaska; this is its granddad.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0HKPY9W2T"
+   }
   },
   {
    "key": "third-policeman",
@@ -1161,7 +1396,12 @@
     "Ireland",
     "Sci-Fi & Strange"
    ],
-   "note": "Flann O'Brien's absurd Irish afterlife comedy. Bicycles, policemen, and philosophy. Very strange, very funny."
+   "note": "Flann O'Brien's absurd Irish afterlife comedy. Bicycles, policemen, and philosophy. Very strange, very funny.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B002V1BJE2",
+    "mins": 403,
+    "narrator": "Jim Norton"
+   }
   },
   {
    "key": "keegan",
@@ -1180,7 +1420,8 @@
     "Sports",
     "Memoir & Lives"
    ],
-   "note": "A life of Kevin Keegan. For the Men in Blazers side of you."
+   "note": "A life of Kevin Keegan. For the Men in Blazers side of you.",
+   "audible": false
   },
   {
    "key": "personal-mba",
@@ -1199,7 +1440,12 @@
    "sections": [
     "Business & Media"
    ],
-   "note": "A self-taught business school in one book. Skimmable and practical."
+   "note": "A self-taught business school in one book. Skimmable and practical.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B008XM83T2",
+    "mins": 925,
+    "narrator": "Josh Kaufman"
+   }
   },
   {
    "key": "slow-days-fast-company",
@@ -1219,7 +1465,12 @@
     "Los Angeles",
     "Memoir & Lives"
    ],
-   "note": "Eve Babitz's sunny, gossipy L.A. sketches. Joan Didion with a tan."
+   "note": "Eve Babitz's sunny, gossipy L.A. sketches. Joan Didion with a tan.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B01JK3V9P2",
+    "mins": 332,
+    "narrator": "Mia Barron"
+   }
   },
   {
    "key": "cold-cold-ground",
@@ -1239,7 +1490,12 @@
     "Mystery & Crime",
     "Ireland"
    ],
-   "note": "A Catholic cop in Protestant Belfast during the Troubles, hunting a serial killer. Tense, funny, very dark."
+   "note": "A Catholic cop in Protestant Belfast during the Troubles, hunting a serial killer. Tense, funny, very dark.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B006VY36EQ",
+    "mins": 604,
+    "narrator": "Gerard Doyle"
+   }
   },
   {
    "key": "making-sense-of-the-troubles",
@@ -1259,7 +1515,8 @@
     "Ireland",
     "History & Politics"
    ],
-   "note": "The clearest short history of the Northern Ireland conflict. A good primer after Say Nothing."
+   "note": "The clearest short history of the Northern Ireland conflict. A good primer after Say Nothing.",
+   "audible": false
   },
   {
    "key": "watching-the-door",
@@ -1279,7 +1536,8 @@
     "Ireland",
     "Memoir & Lives"
    ],
-   "note": "A reporter's memoir of 1970s Belfast: pubs, bombs, and close calls."
+   "note": "A reporter's memoir of 1970s Belfast: pubs, bombs, and close calls.",
+   "audible": false
   },
   {
    "key": "four-shots-in-the-night",
@@ -1300,7 +1558,12 @@
     "History & Politics",
     "Mystery & Crime"
    ],
-   "note": "The British Army's spy inside the IRA, and the murder that exposed him. Reads like le Carré."
+   "note": "The British Army's spy inside the IRA, and the murder that exposed him. Reads like le Carré.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0CFCDHS2L",
+    "mins": 544,
+    "narrator": "Jamie Parker"
+   }
   },
   {
    "key": "oh-mary",
@@ -1319,7 +1582,8 @@
    "sections": [
     "Drama"
    ],
-   "note": "Cole Escola's unhinged Mary Todd Lincoln comedy. Forty-nine pages, one sitting."
+   "note": "Cole Escola's unhinged Mary Todd Lincoln comedy. Forty-nine pages, one sitting.",
+   "audible": false
   },
   {
    "key": "portrait-of-the-artist-as-a-young-man",
@@ -1339,7 +1603,12 @@
     "Fiction",
     "Ireland"
    ],
-   "note": "Joyce's coming-of-age novel. The Joyce you can actually finish."
+   "note": "Joyce's coming-of-age novel. The Joyce you can actually finish.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B07JPFY29K",
+    "mins": 497,
+    "narrator": "Colin Farrell"
+   }
   },
   {
    "key": "bright-lights-big-city",
@@ -1359,7 +1628,12 @@
     "Fiction",
     "New York"
    ],
-   "note": "Second-person '80s Manhattan: nightclubs, magazine fact-checking, regret. A quick, punchy read."
+   "note": "Second-person '80s Manhattan: nightclubs, magazine fact-checking, regret. A quick, punchy read.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B002V9ZAUI",
+    "mins": 311,
+    "narrator": "Daniel Passer"
+   }
   },
   {
    "key": "big-nowhere",
@@ -1379,7 +1653,12 @@
     "Mystery & Crime",
     "Los Angeles"
    ],
-   "note": "L.A. Quartet #2: 1950, the Red Scare, and a very bad winter. Ellroy goes full jazz."
+   "note": "L.A. Quartet #2: 1950, the Red Scare, and a very bad winter. Ellroy goes full jazz.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0F8R5LN5K",
+    "mins": 1155,
+    "narrator": "Craig Wasson"
+   }
   },
   {
    "key": "enshittification",
@@ -1398,7 +1677,8 @@
     "Business & Media",
     "Art & Ideas"
    ],
-   "note": "Doctorow names what happened to the internet and how to fix it. Angry and funny."
+   "note": "Doctorow names what happened to the internet and how to fix it. Angry and funny.",
+   "audible": false
   },
   {
    "key": "on-the-hippie-trail",
@@ -1417,7 +1697,12 @@
     "Reportage & Travel",
     "Memoir & Lives"
    ],
-   "note": "Young Rick Steves overland from Istanbul to Kathmandu in 1978. Before the TV show."
+   "note": "Young Rick Steves overland from Istanbul to Kathmandu in 1978. Before the TV show.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0D7NHWCG8",
+    "mins": 256,
+    "narrator": "Rick Steves"
+   }
   },
   {
    "key": "painted-word",
@@ -1435,7 +1720,12 @@
    "sections": [
     "Art & Ideas"
    ],
-   "note": "Wolfe's 112-page takedown of the modern art world. Mean and very funny."
+   "note": "Wolfe's 112-page takedown of the modern art world. Mean and very funny.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0096PAIN4",
+    "mins": 126,
+    "narrator": "Harold N. Cropp"
+   }
   },
   {
    "key": "lincoln-in-the-bardo",
@@ -1454,7 +1744,12 @@
     "Fiction",
     "Sci-Fi & Strange"
    ],
-   "note": "Willie Lincoln's ghost and a chorus of the dead. Strange, moving, and great on audio."
+   "note": "Willie Lincoln's ghost and a chorus of the dead. Strange, moving, and great on audio.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B01MYV9WSI",
+    "mins": 445,
+    "narrator": "George Saunders"
+   }
   },
   {
    "key": "vigil",
@@ -1472,7 +1767,12 @@
    "sections": [
     "Fiction"
    ],
-   "note": "A short new George Saunders novel. Pair it with Lincoln in the Bardo."
+   "note": "A short new George Saunders novel. Pair it with Lincoln in the Bardo.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0FHWZ6QV3",
+    "mins": 332,
+    "narrator": "Judy Greer"
+   }
   },
   {
    "key": "live-at-mccabes-guitar-shop",
@@ -1491,7 +1791,8 @@
     "Music",
     "Los Angeles"
    ],
-   "note": "The Santa Monica folk venue's history. Pairs nicely with Dylan Goes Electric."
+   "note": "The Santa Monica folk venue's history. Pairs nicely with Dylan Goes Electric.",
+   "audible": false
   },
   {
    "key": "illusion-of-choice",
@@ -1509,7 +1810,12 @@
    "sections": [
     "Business & Media"
    ],
-   "note": "Short chapters on the biases behind what we buy. A quick, useful marketing read."
+   "note": "Short chapters on the biases behind what we buy. A quick, useful marketing read.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0GQD1NDSJ",
+    "mins": 278,
+    "narrator": "Simon Cole"
+   }
   },
   {
    "key": "lonely-city",
@@ -1529,7 +1835,12 @@
     "New York",
     "Memoir & Lives"
    ],
-   "note": "Olivia Laing on loneliness in New York, through Hopper, Warhol and others. Pair it with the Hopper book."
+   "note": "Olivia Laing on loneliness in New York, through Hopper, Warhol and others. Pair it with the Hopper book.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0FML5YSMF",
+    "mins": 577,
+    "narrator": "Tilda Swinton"
+   }
   },
   {
    "key": "station-eleven",
@@ -1548,7 +1859,12 @@
     "Fiction",
     "Sci-Fi & Strange"
    ],
-   "note": "A traveling Shakespeare troupe after a pandemic. Hopeful, haunting, and beautifully built."
+   "note": "A traveling Shakespeare troupe after a pandemic. Hopeful, haunting, and beautifully built.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B00M27L7TC",
+    "mins": 640,
+    "narrator": "Kirsten Potter"
+   }
   },
   {
    "key": "soccer-war",
@@ -1570,7 +1886,8 @@
     "Sports"
    ],
    "note": "Kapuściński's dispatches from the developing world, starting with the 1969 Honduras–El Salvador war.",
-   "translated": true
+   "translated": true,
+   "audible": false
   },
   {
    "key": "by-night-in-chile",
@@ -1590,7 +1907,12 @@
     "In Translation"
    ],
    "note": "One long breathless paragraph from a dying priest. Short Bolaño, the perfect way in.",
-   "translated": true
+   "translated": true,
+   "audible": {
+    "url": "https://www.audible.com/pd/B0FKHP3Y9X",
+    "mins": 309,
+    "narrator": "Nicole Krauss"
+   }
   },
   {
    "key": "london-falling",
@@ -1609,7 +1931,12 @@
     "Mystery & Crime",
     "Reportage & Travel"
    ],
-   "note": "New Patrick Radden Keefe. You gave Say Nothing five stars; that's all the convincing needed."
+   "note": "New Patrick Radden Keefe. You gave Say Nothing five stars; that's all the convincing needed.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0FKVQTQJK",
+    "mins": 779,
+    "narrator": "Patrick Radden Keefe"
+   }
   },
   {
    "key": "exit-party",
@@ -1627,7 +1954,12 @@
    "sections": [
     "Fiction"
    ],
-   "note": "The new Emily St. John Mandel. Line it up after Station Eleven."
+   "note": "The new Emily St. John Mandel. Line it up after Station Eleven.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0G79HNG5Q",
+    "mins": 749,
+    "narrator": "Kirsten Potter"
+   }
   },
   {
    "key": "hollywood-ending",
@@ -1646,7 +1978,12 @@
     "Fiction",
     "Film & TV"
    ],
-   "note": "New John Green. Looking for Alaska got five stars and a nostalgia trip from you."
+   "note": "New John Green. Looking for Alaska got five stars and a nostalgia trip from you.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0GSTGFNLM",
+    "mins": 521,
+    "narrator": "Zachary Chastain"
+   }
   },
   {
    "key": "fever-pitch",
@@ -1665,7 +2002,8 @@
     "Sports",
     "Memoir & Lives"
    ],
-   "note": "Hornby on his life with Arsenal. You gave High Fidelity five stars; this is the sports version."
+   "note": "Hornby on his life with Arsenal. You gave High Fidelity five stars; this is the sports version.",
+   "audible": false
   },
   {
    "key": "five-decembers",
@@ -1684,7 +2022,12 @@
     "Mystery & Crime",
     "History & Politics"
    ],
-   "note": "A Honolulu cop's manhunt into wartime Japan. Hard Case Crime at its most ambitious."
+   "note": "A Honolulu cop's manhunt into wartime Japan. Hard Case Crime at its most ambitious.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0B1LK5HZS",
+    "mins": 630,
+    "narrator": "Edoardo Ballerini"
+   }
   },
   {
    "key": "parade",
@@ -1702,7 +2045,12 @@
    "sections": [
     "Fiction"
    ],
-   "note": "Cusk's spare, cool novel about artists. Short but makes you think."
+   "note": "Cusk's spare, cool novel about artists. Short but makes you think.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0CKLZBNZ9",
+    "mins": 340,
+    "narrator": "Genevieve Gaunt"
+   }
   },
   {
    "key": "soccer-in-sun-and-shadow",
@@ -1721,7 +2069,8 @@
     "Sports",
     "In Translation"
    ],
-   "note": "Galeano's lyrical history of the game in tiny vignettes. Great with the World Cup book."
+   "note": "Galeano's lyrical history of the game in tiny vignettes. Great with the World Cup book.",
+   "audible": false
   },
   {
    "key": "violent-masterpiece",
@@ -1740,7 +2089,12 @@
     "Mystery & Crime",
     "Los Angeles"
    ],
-   "note": "Jordan Harper's new L.A. crime novel. He wrote Everybody Knows; same sharp edges."
+   "note": "Jordan Harper's new L.A. crime novel. He wrote Everybody Knows; same sharp edges.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0FMKPB1YN",
+    "mins": 758,
+    "narrator": "Peter Giles"
+   }
   },
   {
    "key": "lost-soldiers",
@@ -1760,7 +2114,12 @@
     "In Translation"
    ],
    "note": "Kyiv Mysteries #3: Kurkov's historical detective in 1919 Kyiv. Snack Thief fans will feel at home.",
-   "translated": true
+   "translated": true,
+   "audible": {
+    "url": "https://www.audible.com/pd/B0FP5SLTZT",
+    "mins": 637,
+    "narrator": "Daniel Henning"
+   }
   },
   {
    "key": "la-confidential",
@@ -1780,7 +2139,12 @@
     "Mystery & Crime",
     "Los Angeles"
    ],
-   "note": "L.A. Quartet #3: Bloody Christmas, Nite Owl, three cops. The one they made the movie of."
+   "note": "L.A. Quartet #3: Bloody Christmas, Nite Owl, three cops. The one they made the movie of.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B00ZAUMFR6",
+    "mins": 1055,
+    "narrator": "Craig Wasson"
+   }
   },
   {
    "key": "what-moves-the-dead",
@@ -1798,7 +2162,12 @@
    "sections": [
     "Sci-Fi & Strange"
    ],
-   "note": "A short gothic retelling of The Fall of the House of Usher, with fungus. Creepy fun."
+   "note": "A short gothic retelling of The Fall of the House of Usher, with fungus. Creepy fun.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B09VVRD3RN",
+    "mins": 325,
+    "narrator": "Avi Roque"
+   }
   },
   {
    "key": "terracotta-dog",
@@ -1818,7 +2187,12 @@
     "In Translation"
    ],
    "note": "Montalbano #2. You've enjoyed #1 and #3; this one's the missing link.",
-   "translated": true
+   "translated": true,
+   "audible": {
+    "url": "https://www.audible.com/pd/B002V8H156",
+    "mins": 447,
+    "narrator": "Grover Gardner"
+   }
   },
   {
    "key": "points-and-lines",
@@ -1838,7 +2212,8 @@
     "In Translation"
    ],
    "note": "Matsumoto's train-timetable mystery. You liked Suspicion; this is his classic.",
-   "translated": true
+   "translated": true,
+   "audible": false
   },
   {
    "key": "tell-them-of-battles-kings-and-elephants",
@@ -1858,7 +2233,8 @@
     "In Translation"
    ],
    "note": "Michelangelo goes to Constantinople to design a bridge. A 151-page jewel.",
-   "translated": true
+   "translated": true,
+   "audible": false
   },
   {
    "key": "football",
@@ -1876,7 +2252,12 @@
    "sections": [
     "Sports"
    ],
-   "note": "Klosterman on American football's place in the culture. Big ideas, easy chapters."
+   "note": "Klosterman on American football's place in the culture. Big ideas, easy chapters.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0FLKFR81B",
+    "mins": 582,
+    "narrator": "Chuck Klosterman"
+   }
   },
   {
    "key": "city-of-thieves",
@@ -1894,7 +2275,12 @@
    "sections": [
     "Fiction"
    ],
-   "note": "Two young men in besieged Leningrad hunting a dozen eggs. Funny, warm, gripping."
+   "note": "Two young men in besieged Leningrad hunting a dozen eggs. Funny, warm, gripping.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B002V8KN0G",
+    "mins": 508,
+    "narrator": "Ron Perlman"
+   }
   },
   {
    "key": "miss-lambert-steps-aboard-danger",
@@ -1912,7 +2298,11 @@
    "sections": [
     "Fiction"
    ],
-   "note": "A new Kazuo Ishiguro. That's the whole pitch."
+   "note": "A new Kazuo Ishiguro. That's the whole pitch.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0H4PRSFSR",
+    "mins": 420
+   }
   },
   {
    "key": "emperor",
@@ -1933,7 +2323,8 @@
     "History & Politics"
    ],
    "note": "Haile Selassie's court, told by his former servants. Kapuściński's eeriest book.",
-   "translated": true
+   "translated": true,
+   "audible": false
   },
   {
    "key": "travels-with-herodotus",
@@ -1954,7 +2345,12 @@
     "Memoir & Lives"
    ],
    "note": "Kapuściński's first trips abroad, with Herodotus as his travel buddy.",
-   "translated": true
+   "translated": true,
+   "audible": {
+    "url": "https://www.audible.com/pd/B09WX3TLJY",
+    "mins": 603,
+    "narrator": "Nicolas Coster"
+   }
   },
   {
    "key": "shadow-of-the-sun",
@@ -1974,7 +2370,12 @@
     "In Translation"
    ],
    "note": "Kapuściński's forty years of reporting from Africa, in short, vivid pieces.",
-   "translated": true
+   "translated": true,
+   "audible": {
+    "url": "https://www.audible.com/pd/B0GD2JRL9G",
+    "mins": 732,
+    "narrator": "Donald Corren"
+   }
   },
   {
    "key": "sahara-unveiled",
@@ -1992,7 +2393,8 @@
    "sections": [
     "Reportage & Travel"
    ],
-   "note": "Langewiesche crosses the Sahara. Brainy and sun-blasted travel writing."
+   "note": "Langewiesche crosses the Sahara. Brainy and sun-blasted travel writing.",
+   "audible": false
   },
   {
    "key": "thief-and-the-dogs",
@@ -2013,7 +2415,8 @@
     "In Translation"
    ],
    "note": "A Cairo ex-con seeks revenge. Mahfouz does noir in 160 pages.",
-   "translated": true
+   "translated": true,
+   "audible": false
   },
   {
    "key": "news-of-a-kidnapping",
@@ -2033,7 +2436,12 @@
     "In Translation"
    ],
    "note": "García Márquez reports on Pablo Escobar's 1990 kidnappings. Real-life thriller.",
-   "translated": true
+   "translated": true,
+   "audible": {
+    "url": "https://www.audible.com/pd/1665039418",
+    "mins": 682,
+    "narrator": "Christopher Salazar"
+   }
   },
   {
    "key": "three-musketeers",
@@ -2054,7 +2462,12 @@
     "In Translation"
    ],
    "note": "All for one. Swordfights, intrigue, and the Pevear translation that keeps it zippy.",
-   "translated": true
+   "translated": true,
+   "audible": {
+    "url": "https://www.audible.com/pd/B0HGRN5GS9",
+    "mins": 382,
+    "narrator": "Christopher Chung"
+   }
   },
   {
    "key": "born-standing-up",
@@ -2073,7 +2486,12 @@
     "Memoir & Lives",
     "Film & TV"
    ],
-   "note": "Steve Martin on his stand-up years and why he quit. Short, wise, and very funny."
+   "note": "Steve Martin on his stand-up years and why he quit. Short, wise, and very funny.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B002V8HDCW",
+    "mins": 242,
+    "narrator": "Steve Martin"
+   }
   },
   {
    "key": "rubicon",
@@ -2091,7 +2509,12 @@
    "sections": [
     "History & Politics"
    ],
-   "note": "The fall of the Roman Republic, told like a gangster saga. Holland at his best."
+   "note": "The fall of the Roman Republic, told like a gangster saga. Holland at his best.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0D4MPZLCL",
+    "mins": 869,
+    "narrator": "Tom Holland"
+   }
   },
   {
    "key": "neuromancer",
@@ -2110,7 +2533,12 @@
    "sections": [
     "Sci-Fi & Strange"
    ],
-   "note": "The cyberpunk novel that invented the vocabulary. Dense at first; then it clicks."
+   "note": "The cyberpunk novel that invented the vocabulary. Dense at first; then it clicks.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0057HR4E6",
+    "mins": 631,
+    "narrator": "Robertson Dean"
+   }
   },
   {
    "key": "here-beside-the-rising-tide",
@@ -2129,7 +2557,12 @@
     "Music",
     "History & Politics"
    ],
-   "note": "Jerry Garcia and the Dead as an American story. Read it before or after Long Strange Trip."
+   "note": "Jerry Garcia and the Dead as an American story. Read it before or after Long Strange Trip.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0DWC87VSV",
+    "mins": 936,
+    "narrator": "Jim Newton"
+   }
   },
   {
    "key": "searcher",
@@ -2148,7 +2581,12 @@
     "Mystery & Crime",
     "Ireland"
    ],
-   "note": "A retired Chicago cop moves to the west of Ireland and gets pulled into a disappearance. Slow-burn and beautiful."
+   "note": "A retired Chicago cop moves to the west of Ireland and gets pulled into a disappearance. Slow-burn and beautiful.",
+   "audible": {
+    "url": "https://www.audible.com/pd/1984838032",
+    "mins": 872,
+    "narrator": "Roger Clark"
+   }
   },
   {
    "key": "red-harvest",
@@ -2166,7 +2604,12 @@
    "sections": [
     "Mystery & Crime"
    ],
-   "note": "The Continental Op cleans up Poisonville. The hardboiled blueprint."
+   "note": "The Continental Op cleans up Poisonville. The hardboiled blueprint.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B005CB1SMG",
+    "mins": 387,
+    "narrator": "Richard Ferrone"
+   }
   },
   {
    "key": "riddle-of-the-sands",
@@ -2185,7 +2628,12 @@
     "Fiction",
     "Mystery & Crime"
    ],
-   "note": "The first great spy novel: two Englishmen, a small boat, and German sandbanks."
+   "note": "The first great spy novel: two Englishmen, a small boat, and German sandbanks.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B002V0KPYI",
+    "mins": 609,
+    "narrator": "Anton Lesser"
+   }
   },
   {
    "key": "general-in-his-labyrinth",
@@ -2205,7 +2653,12 @@
     "In Translation"
    ],
    "note": "Simón Bolívar's last river journey. García Márquez in a melancholy key.",
-   "translated": true
+   "translated": true,
+   "audible": {
+    "url": "https://www.audible.com/pd/1665039019",
+    "mins": 479,
+    "narrator": "Michael Manuel"
+   }
   },
   {
    "key": "enigma-challenge",
@@ -2223,7 +2676,12 @@
    "sections": [
     "Fiction"
    ],
-   "note": "A new novel from Sierra Godfrey, writing as S.C. Godfrey. Added on a whim; let's see."
+   "note": "A new novel from Sierra Godfrey, writing as S.C. Godfrey. Added on a whim; let's see.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0G1XQXK8F",
+    "mins": 615,
+    "narrator": "Larissa Thompson"
+   }
   },
   {
    "key": "venice-west",
@@ -2242,7 +2700,8 @@
     "Los Angeles",
     "Art & Ideas"
    ],
-   "note": "The Beats came to Venice Beach too. You read On the Road; here's the L.A. chapter."
+   "note": "The Beats came to Venice Beach too. You read On the Road; here's the L.A. chapter.",
+   "audible": false
   },
   {
    "key": "motorcycle-diaries",
@@ -2263,7 +2722,12 @@
     "Memoir & Lives"
    ],
    "note": "Young Che and a buddy ride across South America. Before the revolution.",
-   "translated": true
+   "translated": true,
+   "audible": {
+    "url": "https://www.audible.com/pd/B09R51RG9P",
+    "mins": 328,
+    "narrator": "Jason Manuel Olazabal"
+   }
   },
   {
    "key": "maltese-falcon",
@@ -2282,7 +2746,12 @@
    "sections": [
     "Mystery & Crime"
    ],
-   "note": "Sam Spade and the black bird. The noir original; pair it with Chandler."
+   "note": "Sam Spade and the black bird. The noir original; pair it with Chandler.",
+   "audible": {
+    "url": "https://www.audible.com/pd/1982525428",
+    "mins": 471,
+    "narrator": "Robertson Dean"
+   }
   },
   {
    "key": "good-to-great",
@@ -2300,7 +2769,12 @@
    "sections": [
     "Business & Media"
    ],
-   "note": "The classic business-book study of what makes companies leap ahead. Unlike Relentless, it has data."
+   "note": "The classic business-book study of what makes companies leap ahead. Unlike Relentless, it has data.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B003UDDK7O",
+    "mins": 601,
+    "narrator": "Jim Collins"
+   }
   },
   {
    "key": "sleeping-beauties",
@@ -2318,7 +2792,12 @@
    "sections": [
     "Art & Ideas"
    ],
-   "note": "David Byrne on why good ideas go dormant and then wake up."
+   "note": "David Byrne on why good ideas go dormant and then wake up.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0GXCXZ5PB",
+    "mins": 762,
+    "narrator": "David Byrne"
+   }
   },
   {
    "key": "slaughterhousefive",
@@ -2338,7 +2817,8 @@
     "Fiction",
     "Sci-Fi & Strange"
    ],
-   "note": "So it goes. Billy Pilgrim, Dresden, Tralfamadore. Short and unforgettable."
+   "note": "So it goes. Billy Pilgrim, Dresden, Tralfamadore. Short and unforgettable.",
+   "audible": false
   },
   {
    "key": "lonesome-dove",
@@ -2356,7 +2836,12 @@
    "sections": [
     "Fiction"
    ],
-   "note": "Gus and Call drive cattle to Montana. 960 pages that people swear fly by."
+   "note": "Gus and Call drive cattle to Montana. 960 pages that people swear fly by.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0FL8719VQ",
+    "mins": 2149,
+    "narrator": "Will Patton"
+   }
   },
   {
    "key": "all-them-dogs",
@@ -2374,7 +2859,12 @@
    "sections": [
     "Fiction"
    ],
-   "note": "A Riverhead novel that's been on your list since September. Time to find out."
+   "note": "A Riverhead novel that's been on your list since September. Time to find out.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0FPZ1FCDR",
+    "mins": 391,
+    "narrator": "Conor Dunne"
+   }
   },
   {
    "key": "things",
@@ -2394,7 +2884,8 @@
     "In Translation"
    ],
    "note": "Perec's two short novels about wanting stuff in '60s Paris. Perfection's direct ancestor.",
-   "translated": true
+   "translated": true,
+   "audible": false
   },
   {
    "key": "transcendentalists-and-their-world",
@@ -2413,7 +2904,12 @@
     "History & Politics",
     "Art & Ideas"
    ],
-   "note": "Emerson and Thoreau's Concord, from the ground up. A big, patient book."
+   "note": "Emerson and Thoreau's Concord, from the ground up. A big, patient book.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B09XY5Y9FC",
+    "mins": 1573,
+    "narrator": "Paul Brion"
+   }
   },
   {
    "key": "cash-out",
@@ -2431,7 +2927,11 @@
    "sections": [
     "Fiction"
    ],
-   "note": "A new Nick Hornby novel. High Fidelity got five stars from you."
+   "note": "A new Nick Hornby novel. High Fidelity got five stars from you.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0HJ76LTB7",
+    "mins": 540
+   }
   },
   {
    "key": "welcome-to-the-age-of-feudal-media",
@@ -2449,7 +2949,8 @@
    "sections": [
     "Business & Media"
    ],
-   "note": "A short read on media after the monoculture. A good quick hit after Life After Television."
+   "note": "A short read on media after the monoculture. A good quick hit after Life After Television.",
+   "audible": false
   },
   {
    "key": "factotum",
@@ -2468,7 +2969,12 @@
     "Fiction",
     "Los Angeles"
    ],
-   "note": "Bukowski's Chinaski drifts through one dead-end job after another. Read it after Ham on Rye."
+   "note": "Bukowski's Chinaski drifts through one dead-end job after another. Read it after Ham on Rye.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B00E63UCQO",
+    "mins": 308,
+    "narrator": "Christian Baskous"
+   }
   },
   {
    "key": "ask-the-dust",
@@ -2487,7 +2993,12 @@
     "Fiction",
     "Los Angeles"
    ],
-   "note": "Arturo Bandini, Bunker Hill, 1930s L.A. Bukowski's favorite novel, intro included."
+   "note": "Arturo Bandini, Bunker Hill, 1930s L.A. Bukowski's favorite novel, intro included.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0FSF9YTZX",
+    "mins": 339,
+    "narrator": "Roger Wayne"
+   }
   },
   {
    "key": "memo-from-david-o-selznick",
@@ -2506,7 +3017,8 @@
     "Film & TV",
     "Memoir & Lives"
    ],
-   "note": "The Gone with the Wind producer's legendary memos. Hollywood history straight from the source."
+   "note": "The Gone with the Wind producer's legendary memos. Hollywood history straight from the source.",
+   "audible": false
   },
   {
    "key": "were-live",
@@ -2525,7 +3037,8 @@
     "Sports",
     "Business & Media"
    ],
-   "note": "The business of sports TV from two people who did the deals. Roone's sequel, in a way."
+   "note": "The business of sports TV from two people who did the deals. Roone's sequel, in a way.",
+   "audible": false
   },
   {
    "key": "end-of-everything",
@@ -2543,7 +3056,12 @@
    "sections": [
     "Sci-Fi & Strange"
    ],
-   "note": "New M. John Harrison. Expect strange, slippery, and beautifully written."
+   "note": "New M. John Harrison. Expect strange, slippery, and beautifully written.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0HDH4ZFV1",
+    "mins": 230,
+    "narrator": "Russ Bain"
+   }
   },
   {
    "key": "columnist",
@@ -2562,7 +3080,12 @@
     "Drama",
     "History & Politics"
    ],
-   "note": "David Auburn's play about Washington columnist Joseph Alsop. A quick, sharp read."
+   "note": "David Auburn's play about Washington columnist Joseph Alsop. A quick, sharp read.",
+   "audible": {
+    "url": "https://www.audible.com/pd/B00ISAEZTG",
+    "mins": 115,
+    "narrator": "Tara Lynne Barr"
+   }
   },
   {
    "key": "feast-of-snakes",
@@ -2580,7 +3103,8 @@
    "sections": [
     "Fiction"
    ],
-   "note": "Harry Crews's Georgia Gothic: a rattlesnake roundup that goes very wrong. Brutal, wild, short."
+   "note": "Harry Crews's Georgia Gothic: a rattlesnake roundup that goes very wrong. Brutal, wild, short.",
+   "audible": false
   }
  ],
  "read": [
