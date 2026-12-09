@@ -165,13 +165,30 @@ def fetch(url, accept="*/*", headers=None, data=None):
         return r.read().decode("utf-8", "replace")
 
 
+def rss_base(user_id):
+    """GOODREADS_RSS may hold the RSS link from the bottom of the shelf page,
+    e.g. https://www.goodreads.com/review/list_rss/150078292?key=abc123&shelf=to-read.
+    Goodreads answers 404 to a feed without its key."""
+    link = os.environ.get("GOODREADS_RSS", "").strip()
+    key = ""
+    if link:
+        m = re.search(r"list_rss/(\d+)", link)
+        if m:
+            user_id = m.group(1)
+        k = re.search(r"[?&]key=([^&#\s]+)", link)
+        key = k.group(1) if k else ""
+    base = f"https://www.goodreads.com/review/list_rss/{user_id}?"
+    return base + (f"key={key}&" if key else "")
+
+
 def from_goodreads_rss(user_id):
-    """Returns (entries, complete_to_read). Raises on network trouble."""
+    """Returns the entries from the to-read, currently-reading and read shelves. Raises on network trouble."""
     out, shelves_ok = [], {}
+    base = rss_base(user_id)
     for shelf in ("to-read", "currently-reading", "read"):
         seen = set()
         for page in range(1, 41):
-            url = f"https://www.goodreads.com/review/list_rss/{user_id}?shelf={shelf}&page={page}"
+            url = f"{base}shelf={shelf}&page={page}"
             root = ET.fromstring(fetch(url, "application/rss+xml"))
             items = root.findall("./channel/item")
             fresh = 0
@@ -452,6 +469,10 @@ def main():
                 # Goodreads RSS is the truth for anything on a shelf now; keep CSV reads it no longer lists.
                 gr_entries = live + [e for e in gr_entries if e["gr"] not in live_ids and e["status"] == "read"]
                 status = {"ok": True, "message": "Synced from Goodreads"}
+        except urllib.error.HTTPError as e:
+            hint = (" Add the RSS link from the bottom of your Goodreads to-read page as the GOODREADS_RSS secret."
+                    if e.code in (401, 403, 404) and "key=" not in rss_base(uid) else "")
+            status = {"ok": False, "message": f"Goodreads answered {e.code} for the shelf feed; used the saved exports.{hint}"}
         except Exception as e:  # network trouble: keep going with the CSVs
             status = {"ok": False, "message": f"Could not read Goodreads RSS ({e}); used the saved exports"}
 

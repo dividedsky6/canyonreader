@@ -36,6 +36,7 @@ jobs:
         timeout-minutes: 30
         env:
           GOODREADS_USER_ID: ${{ vars.GOODREADS_USER_ID || '150078292' }}
+          GOODREADS_RSS: ${{ secrets.GOODREADS_RSS }}
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
         run: python scripts/build_tbr.py --enrich

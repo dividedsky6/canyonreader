@@ -19,12 +19,16 @@ Sibling of [Movie Matrix](https://github.com/dividedsky6/movie-matrix).
 
 The **Sync Goodreads to-read shelf** action runs every 6 hours, like Movie Matrix's Letterboxd sync. `scripts/build_tbr.py`:
 
-1. reads the to-read, currently-reading and read shelves of Goodreads user `150078292` from Goodreads' public RSS feed (set a repository variable `GOODREADS_USER_ID` to change it);
+1. reads the to-read, currently-reading and read shelves of Goodreads user `150078292` from Goodreads' RSS feed (see below for the feed key);
 2. adds StoryGraph to-reads from `data/storygraph_export.csv`, and drops anything read on either service;
 3. fills in covers, page counts and descriptions from Open Library (`data/openlibrary-cache.json`);
 4. checks the Audible catalog and Spotify for an audiobook of each book, re-checking every 14 days (`data/listen-cache.json`).
 
 Sections and the pencilled notes live in `data/shelf-notes.json`. New books without a note get sections guessed from Open Library subjects and show the jacket copy.
+
+### Connecting the Goodreads feed
+
+Goodreads feeds need a private key. Open [your to-read shelf](https://www.goodreads.com/review/list/150078292?shelf=to-read), scroll to the bottom, and copy the **RSS** link (it looks like `https://www.goodreads.com/review/list_rss/150078292?key=…&shelf=to-read`). Add it as a repository secret named `GOODREADS_RSS` (Settings → Secrets and variables → Actions → New repository secret), then run the action once from the Actions tab. Without it, the list comes from `data/goodreads_library_export.csv`.
 
 ### Turning on the Spotify check
 
