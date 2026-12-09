@@ -199,9 +199,14 @@ html.dusk .lights .bulb:nth-of-type(3n) { animation-delay: -1s; } html.dusk .lig
 .spine:hover, .spine:focus-visible { transform: translateY(-10px); z-index: 2; }
 .spine.faded::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(180deg, rgba(255,240,210,.26), rgba(255,240,210,0) 55%); }
 .spine.band::before { content: ""; position: absolute; left: 0; right: 0; top: 7%; height: 9%; background: var(--b); opacity: .9; }
-.spine .st { position: relative; writing-mode: vertical-rl; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: calc(100% - 38px); font-size: var(--fs, 11px); font-weight: 600; letter-spacing: .07em; text-transform: uppercase; line-height: 1; }
-.spine.serifish .st { text-transform: none; letter-spacing: .02em; font-weight: 500; font-size: calc(var(--fs, 11px) + 1px); }
-.spine .sa { position: relative; writing-mode: vertical-rl; white-space: nowrap; overflow: hidden; max-height: 34px; font-size: 8.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; opacity: .85; line-height: 1; }
+.spine .st { /* gilt rules where a title would be stamped */
+  position: relative; width: 58%; height: 9px; margin-top: 6%; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; opacity: .5;
+}
+.spine.serifish .st { height: 0; border-bottom: 0; width: 44%; }
+.spine .sa { /* little publisher's mark at the foot */
+  position: relative; width: 36%; max-width: 12px; aspect-ratio: 1; border-radius: 50%; background: currentColor; opacity: .38;
+}
+.spine.serifish .sa { border-radius: 1px; }
 .spine.lean { transform-origin: 100% 100%; transform: rotate(-7deg); margin-right: 8px; }
 .fill.l .spine.lean { transform-origin: 0 100%; transform: rotate(7deg); margin: 0 0 0 8px; }
 
@@ -864,11 +869,10 @@ html.dusk footer a, html.dusk .step a { color: #E88A63; }
     const t = light(c) ? '#2A1E17' : '#F6EEDC';
     const cls = ['spine', (r >> 3) % 3 === 0 ? 'faded' : '', (r >> 7) % 4 === 0 ? 'band' : '', (r >> 9) % 3 === 0 ? 'serifish' : ''].filter(Boolean).join(' ');
     const band = SPINE_COLORS[(r >> 11) % SPINE_COLORS.length];
-    const surname = (b.author || '').split(/\s+/).pop();
     const el = h('button', {
       type: 'button', class: cls, tabindex: '-1', title: `${b.title} — ${b.author} (tap to pull it out)`, 'aria-label': `Pull out ${b.title} by ${b.author}`,
-      style: `--c:${c};--t:${t};--b:${band};--fs:${w < 24 ? 9.5 : w > 36 ? 12.5 : 11}px;width:${w}px;height:${hgt}px`,
-    }, h('span', { class: 'st' }, splitTitle(b.title)[0]), h('span', { class: 'sa' }, surname));
+      style: `--c:${c};--t:${t};--b:${band};width:${w}px;height:${hgt}px`,
+    }, h('span', { class: 'st', 'aria-hidden': 'true' }), h('span', { class: 'sa', 'aria-hidden': 'true' }));
     el.addEventListener('click', () => pullSpine(slotIndex, b.key));
     return el;
   }
