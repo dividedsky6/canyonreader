@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4EBD6">
+<script>try{var l=JSON.parse(localStorage.getItem('cr_light')||'"auto"'),h=new Date().getHours();if(l==='evening'||(l==='auto'&&(h>=19||h<6)))document.documentElement.classList.add('evening');}catch(e){}</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Canyon Reader">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Canyon Reader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,600&family=Caveat:wght@500;700&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F4EBD6;
+  --paper-2: #EADCBD;
+  --card: #FFFCF3;
+  --ink: #2B2118;
+  --ink-soft: #5B4A3A;
+  --wood: #94603A;
+  --wood-dark: #5F3B22;
+  --wood-light: #C08B5C;
+  --leaf: #3E6B3A;
+  --leaf-dark: #243F26;
+  --sun: #F6D98E;
+  --terracotta: #C2643C;
+  --rule: #A9C4E0;
+  --margin: #E3A0A0;
+  --kraft: #B98D5C;
+  --serif: "Fraunces", "Georgia", serif;
+  --hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
+  --sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --type: "Courier Prime", "Courier New", monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { background: var(--paper); overflow-x: clip; }
+body { overflow-x: clip; }
+body {
+  color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.5;
+  min-height: 100vh;
+  padding: 0 0 calc(150px + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(60vw 40vw at 50% 0%, rgba(255, 236, 170, .75), transparent 70%),
+    linear-gradient(180deg, #FAF3E1 0%, var(--paper) 35%, var(--paper-2) 100%);
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--terracotta); outline-offset: 2px; border-radius: 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Skylight & ficus ---------- */
+.skylight {
+  position: relative; height: 128px; overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.0) 60%, rgba(244,235,214,1) 100%),
+    linear-gradient(180deg, #CFE6F2 0%, #F4F0DC 100%);
+  border-bottom: 1px solid rgba(95,59,34,.12);
+}
+.rafters { position: absolute; inset: 0; width: 100%; height: 100%; }
+.shafts {
+  position: absolute; left: 0; right: 0; top: 100px; height: 80vh; pointer-events: none; z-index: 0;
+  background:
+    linear-gradient(100deg, transparent 18%, rgba(255, 240, 190, .38) 24%, transparent 34%),
+    linear-gradient(100deg, transparent 46%, rgba(255, 240, 190, .30) 53%, transparent 62%),
+    linear-gradient(100deg, transparent 70%, rgba(255, 240, 190, .25) 76%, transparent 84%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+  animation: drift 14s ease-in-out infinite alternate;
+}
+@keyframes drift { from { transform: translateX(-2%); opacity: .85; } to { transform: translateX(2%); opacity: 1; } }
+.ficus { position: absolute; top: 0; width: min(360px, 46vw); height: auto; pointer-events: none; z-index: 0; filter: drop-shadow(0 6px 8px rgba(36,63,38,.18)); }
+.ficus.left { left: -24px; }
+.ficus.right { right: -30px; transform: scaleX(-1); }
+.ficus path { transform-box: fill-box; transform-origin: 50% 0%; animation: sway 7s ease-in-out infinite alternate; }
+.ficus path:nth-child(3n) { animation-duration: 9s; }
+.ficus path:nth-child(4n) { animation-delay: -3s; }
+@keyframes sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+
+/* ---------- Shop ---------- */
+.shop { position: relative; z-index: 1; max-width: 1120px; margin: -44px auto 0; padding: 0 clamp(12px, 3vw, 28px); }
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 28px; padding: 0 6px 18px; }
+.sign {
+  position: relative; display: inline-grid; gap: 2px; padding: 18px 28px 16px 22px;
+  background: var(--leaf-dark); color: #F7E7B8; border-radius: 6px;
+  box-shadow: inset 0 0 0 3px #1A2E1C, inset 0 0 0 5px #C9A55A, 0 14px 24px -14px rgba(36,63,38,.8);
+}
+.sign::before, .sign::after { content: ""; position: absolute; top: -40px; width: 2px; height: 40px; background: linear-gradient(#6b6b6b, #3d3d3d); }
+.sign::before { left: 22%; } .sign::after { right: 22%; }
+.sign h1 { margin: 0; font-family: var(--serif); font-weight: 800; font-size: clamp(30px, 6vw, 54px); line-height: .95; letter-spacing: -.01em; font-variation-settings: "SOFT" 100, "WONK" 1; display: flex; align-items: center; gap: .25em; }
+.sign h1 svg { width: .9em; height: .9em; flex: none; }
+.sign p { margin: 0; font-family: var(--serif); font-style: italic; font-size: 14px; color: #E6D49E; letter-spacing: .02em; }
+.chalk {
+  position: relative; min-width: 200px; padding: 12px 18px 14px; border-radius: 6px;
+  background: radial-gradient(120% 120% at 30% 20%, #3c4a40, #26302a);
+  color: #F2F0E6; font-family: var(--hand); font-size: 22px; line-height: 1.05;
+  border: 8px solid var(--wood); box-shadow: inset 0 0 18px rgba(0,0,0,.5), 0 10px 18px -10px rgba(0,0,0,.6);
+  text-shadow: 0 0 1px rgba(255,255,255,.6);
+}
+.chalk b { display: block; font-size: 30px; font-weight: 700; color: #FFE9A8; }
+.chalk small { display: block; font-size: 17px; opacity: .8; }
+
+/* ---------- Shelf with picks ---------- */
+.bay {
+  position: relative; border-radius: 10px;
+  padding: 22px clamp(10px, 2.4vw, 26px) 26px;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.18), transparent 3%, transparent 97%, rgba(0,0,0,.18)),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, #7A4D2D, #6A4126);
+  box-shadow: inset 0 0 0 10px var(--wood), inset 0 0 0 12px var(--wood-dark), 0 20px 40px -24px rgba(60,30,10,.7);
+}
+.bay::before { /* back panel shading */
+  content: ""; position: absolute; inset: 12px; border-radius: 4px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.08) 30%, rgba(0,0,0,.18));
+}
+.windows { --cols: 3; --gap: clamp(12px, 2.4vw, 26px); position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 30px var(--gap); }
+.slot { display: grid; align-content: start; min-width: 0; width: min(196px, calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols))); }
+.stand { position: relative; height: 270px; display: flex; align-items: flex-end; justify-content: center; padding: 0 8px; }
+.ledge {
+  position: relative; height: 16px; margin: 0 calc(var(--gap) / -2);
+  background: linear-gradient(180deg, var(--wood-light) 0, var(--wood) 35%, var(--wood-dark) 100%);
+  box-shadow: 0 8px 10px -6px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.book {
+  position: relative; display: block; width: 100%; max-width: 168px; aspect-ratio: 2 / 3; max-height: 260px;
+  border-radius: 2px 5px 5px 2px; overflow: hidden; background: #ddd; text-decoration: none;
+  box-shadow: inset 4px 0 6px -2px rgba(0,0,0,.35), 6px 6px 14px -4px rgba(0,0,0,.6), 1px 0 0 rgba(255,255,255,.3);
+  transform-origin: 50% 100%;
+  transition: transform .45s cubic-bezier(.3,.7,.2,1), opacity .35s;
+}
+.book:hover { transform: translateY(-6px) rotate(-1deg); }
+.book img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.book::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.22) 0, rgba(255,255,255,.18) 3%, transparent 8%, transparent 92%, rgba(0,0,0,.08)); }
+.slot.out .book, .slot.out .wrap { transform: translateY(-40px) rotate(-6deg); opacity: 0; }
+.slot.out .talker { opacity: 0; transform: rotate(0deg) translateY(-10px); }
+.slot.in .book, .slot.in .wrap { animation: slidein .55s cubic-bezier(.2,.8,.2,1) both; }
+.slot.in .talker { animation: swing .9s cubic-bezier(.3,.6,.2,1) both .15s; }
+@keyframes slidein { from { transform: translateY(-50px) rotate(5deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes swing { 0% { transform: rotate(-7deg); opacity: 0; } 35% { opacity: 1; } 60% { transform: rotate(var(--tilt, 1deg)) translateY(0); } 80% { transform: rotate(calc(var(--tilt, 1deg) * -0.5)); } 100% { transform: rotate(var(--tilt, 1deg)); } }
+
+/* generated cover when no image */
+.gen { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; padding: 12% 10% 10%; color: #FFF8E6; background: var(--c, var(--leaf)); text-align: left; }
+.gen::before { content: ""; position: absolute; inset: 6%; border: 1.5px solid rgba(255,248,230,.55); border-radius: 2px; pointer-events: none; }
+.gen .gs { font-family: var(--sans); font-size: 8.5px; letter-spacing: .2em; text-transform: uppercase; opacity: .8; }
+.gen .gt { align-self: center; font-family: var(--serif); font-weight: 600; font-size: clamp(15px, 1.8vw, 19px); line-height: 1.08; overflow-wrap: break-word; hyphens: auto; }
+.gen.long .gt { font-size: clamp(12px, 1.4vw, 15px); }
+.gen .ga { font-family: var(--serif); font-style: italic; font-size: 12px; opacity: .9; }
+/* idle spines before first pick */
+.spines { display: flex; align-items: flex-end; gap: 3px; height: 240px; }
+.spine { width: 26px; border-radius: 2px; background: var(--c); box-shadow: inset 2px 0 3px rgba(255,255,255,.25), inset -3px 0 4px rgba(0,0,0,.25), 2px 2px 4px rgba(0,0,0,.35); position: relative; }
+.spine::before, .spine::after { content: ""; position: absolute; left: 3px; right: 3px; height: 2px; background: rgba(255,230,170,.55); }
+.spine::before { top: 12%; } .spine::after { bottom: 12%; }
+.spine.lean { transform: rotate(-9deg); transform-origin: 0 100%; margin-left: 8px; }
+
+/* blind date: kraft-wrapped */
+.wrap {
+  position: relative; width: 100%; max-width: 168px; aspect-ratio: 2 / 3; max-height: 260px; border-radius: 3px;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.12) 0 1px, transparent 2px) 0 0 / 7px 9px,
+    radial-gradient(circle at 70% 60%, rgba(0,0,0,.08) 0 1px, transparent 2px) 0 0 / 11px 8px,
+    linear-gradient(160deg, #C79B68, #B48553 60%, #A3754A);
+  box-shadow: 6px 6px 14px -4px rgba(0,0,0,.6), inset 0 0 0 1px rgba(80,50,20,.25);
+  display: grid; place-items: center; padding: 18px 12px; text-align: center;
+  font-family: var(--hand); color: #3A2410; font-size: 19px; line-height: 1.05;
+}
+.wrap::before, .wrap::after { content: ""; position: absolute; background: repeating-linear-gradient(45deg, #E9DBC0 0 3px, #C7B391 3px 6px); box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.wrap::before { left: 0; right: 0; top: 62%; height: 5px; }
+.wrap::after { top: 0; bottom: 0; left: 64%; width: 5px; }
+.wrap .clues { position: relative; z-index: 1; display: grid; gap: 6px; transform: rotate(-3deg); }
+.wrap .clues span { display: block; }
+.wrap .heart { font-size: 30px; color: #A3361F; line-height: 1; }
+
+/* ---------- Shelf-talker cards ---------- */
+.talker {
+  --tilt: 1deg;
+  position: relative; margin: 14px 4px 0; padding: 18px 14px 14px 22px;
+  background:
+    linear-gradient(90deg, transparent 15px, var(--margin) 15px 16.5px, transparent 16.5px),
+    repeating-linear-gradient(180deg, transparent 0 21px, var(--rule) 21px 22px),
+    var(--card);
+  background-position: 0 0, 0 33px, 0 0;
+  box-shadow: 0 8px 16px -8px rgba(60,30,10,.55), 0 1px 0 rgba(0,0,0,.05);
+  transform: rotate(var(--tilt)); transform-origin: 50% 0;
+  transition: opacity .3s, transform .3s;
+}
+.slot:nth-child(2n) .talker { --tilt: -1.2deg; }
+.slot:nth-child(3n) .talker { --tilt: .6deg; }
+.talker::before, .talker::after { /* binder clips to the shelf */
+  content: ""; position: absolute; top: -18px; width: 16px; height: 24px; border-radius: 3px 3px 2px 2px;
+  background: linear-gradient(180deg, #4a4a4a, #222); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 2px 3px rgba(0,0,0,.4);
+}
+.talker::before { left: 22%; } .talker::after { right: 22%; }
+.stamp {
+  display: inline-block; font-family: var(--sans); font-weight: 700; font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--c, var(--leaf)); border: 1.5px solid currentColor; border-radius: 3px; padding: 1px 6px; transform: rotate(-2deg);
+  background: rgba(255,255,255,.6);
+}
+.talker h3 { margin: 8px 0 0; font-family: var(--serif); font-weight: 600; font-size: 19px; line-height: 1.1; overflow-wrap: break-word; }
+.talker .subt { margin: 2px 0 0; font-family: var(--serif); font-style: italic; font-size: 12px; line-height: 1.25; color: var(--ink-soft); }
+.talker .by { margin: 4px 0 0; font-size: 13px; font-weight: 500; }
+.talker .meta { margin: 4px 0 0; font-family: var(--type); font-size: 11px; color: var(--ink-soft); line-height: 1.4; }
+.talker .note { margin: 8px 0 0; font-family: var(--hand); font-size: 20px; line-height: 22px; color: #1F3F7A; }
+.talker .jacket { margin: 8px 0 0; font-family: var(--serif); font-style: italic; font-size: 12.5px; line-height: 1.45; color: var(--ink-soft); }
+.talker .links { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 10px 0 0; font-size: 11.5px; font-weight: 600; }
+.talker .links a { text-decoration: none; border-bottom: 1.5px solid rgba(194,100,60,.5); color: var(--terracotta); }
+.talker .links a:hover { border-bottom-color: var(--terracotta); }
+.talker .actions { display: flex; gap: 8px; margin-top: 10px; }
+.reroll {
+  position: absolute; right: 8px; top: 8px; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid rgba(43,33,24,.25); cursor: pointer;
+  display: grid; place-items: center; background: rgba(255,255,255,.8); color: var(--ink-soft);
+}
+.reroll:hover { background: #fff; color: var(--ink); transform: rotate(-30deg); transition: transform .2s; }
+.reroll svg { width: 14px; height: 14px; }
+.holdbtn { font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; border: 1.5px solid var(--leaf); background: transparent; color: var(--leaf); cursor: pointer; }
+.holdbtn[aria-pressed="true"] { background: var(--leaf); color: #FFF8E6; }
+.holdbtn:disabled { opacity: .45; cursor: default; }
+.unwrap { font-family: var(--hand); font-size: 22px; font-weight: 700; padding: 2px 16px; border-radius: 999px; border: 2px solid #A3361F; background: #FBE9E2; color: #A3361F; cursor: pointer; }
+.blindcard h3 { font-family: var(--hand); font-size: 28px; font-weight: 700; color: #A3361F; margin-top: 4px; }
+
+/* ---------- Hold shelf ---------- */
+.holds {
+  margin-top: 26px; padding: clamp(14px, 2.4vw, 24px); border-radius: 10px; position: relative;
+  background: #FFF9EA; border: 1px solid rgba(95,59,34,.18);
+  box-shadow: 0 12px 24px -20px rgba(60,30,10,.7);
+}
+.holds-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.holds h2 { margin: 0; font-family: var(--serif); font-weight: 800; font-size: 26px; letter-spacing: -.01em; }
+.holds-meta { font-family: var(--type); font-size: 12px; color: var(--ink-soft); flex: 1; }
+.lineup { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.slip {
+  position: relative; display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: start;
+  background: #FFFDF8; border: 1px dashed rgba(43,33,24,.35); border-radius: 4px; padding: 12px 12px 10px;
+  font-family: var(--type); font-size: 12px;
+}
+.slip::before { content: "HOLD FOR: DIVIDEDSKY"; position: absolute; top: -9px; left: 10px; background: #F2D7A1; color: #5F3B22; font-size: 10px; font-weight: 700; letter-spacing: .1em; padding: 1px 6px; border-radius: 2px; transform: rotate(-1.5deg); }
+.slip .thumb { position: relative; width: 52px; aspect-ratio: 2/3; border-radius: 2px; overflow: hidden; background: #ddd; box-shadow: 2px 2px 5px rgba(0,0,0,.3); }
+.slip .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slip .thumb .gen { padding: 8% 8%; } .slip .thumb .gen .gt { font-size: 8px; } .slip .thumb .gen .gs, .slip .thumb .gen .ga { display: none; }
+.slip b { display: block; font-family: var(--serif); font-size: 15px; line-height: 1.15; font-weight: 600; }
+.slip .n { position: absolute; right: 10px; bottom: 6px; font-size: 22px; font-weight: 700; color: rgba(43,33,24,.12); }
+.slip .tools { display: flex; gap: 4px; margin-top: 6px; }
+.mini { width: 28px; height: 26px; border-radius: 6px; border: 1px solid rgba(43,33,24,.25); background: #fff; cursor: pointer; font-size: 13px; line-height: 1; }
+.mini:disabled { opacity: .35; cursor: default; }
+.holds-empty { margin: 10px 0 0; font-family: var(--hand); font-size: 22px; color: var(--ink-soft); }
+
+/* ---------- Counter (controls) ---------- */
+.counter {
+  margin-top: 26px; padding: clamp(14px, 2.6vw, 26px); border-radius: 10px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 6px),
+    linear-gradient(180deg, #F0E2C4, #E8D6B1);
+  border: 1px solid rgba(95,59,34,.25);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.6), 0 12px 24px -20px rgba(60,30,10,.7);
+  display: grid; gap: 20px;
+}
+.row { display: flex; flex-wrap: wrap; gap: 18px 34px; align-items: flex-start; }
+.label { display: block; font-family: var(--serif); font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.label em { font-family: var(--sans); font-weight: 400; font-style: italic; font-size: 12.5px; color: var(--ink-soft); }
+.stepper { display: inline-flex; align-items: center; gap: 8px; }
+.stepper output { min-width: 56px; text-align: center; font-family: var(--serif); font-weight: 800; font-size: 34px; line-height: 44px; font-variant-numeric: tabular-nums; }
+.key { width: 44px; height: 44px; border-radius: 50%; font-size: 22px; font-weight: 600; cursor: pointer; border: 1.5px solid rgba(43,33,24,.35); background: var(--card); box-shadow: 0 2px 0 rgba(43,33,24,.25); }
+.key:active { transform: translateY(2px); box-shadow: none; }
+.key:disabled { opacity: .4; cursor: default; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip {
+  cursor: pointer; border-radius: 999px; padding: 6px 13px; font-size: 13px; font-weight: 500;
+  border: 1.5px solid rgba(43,33,24,.3); background: rgba(255,252,243,.85); color: var(--ink);
+  transition: background .15s, color .15s, border-color .15s;
+}
+.chip:hover { border-color: var(--ink); }
+.chip small { opacity: .55; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] { background: var(--leaf); border-color: var(--leaf); color: #FFF8E6; }
+.chip.sec[aria-pressed="true"] { background: var(--c); border-color: var(--c); }
+.chip:disabled { opacity: .4; cursor: default; }
+.btn { cursor: pointer; border-radius: 999px; padding: 7px 15px; font-size: 13px; font-weight: 600; border: 1.5px solid var(--ink); background: var(--card); color: var(--ink); text-decoration: none; display: inline-block; }
+.btn:hover { background: #fff; }
+.btn.solid { background: var(--ink); color: var(--card); }
+.btn:disabled { opacity: .4; cursor: default; }
+.blind-row { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding-bottom: 18px; border-bottom: 1px dashed rgba(43,33,24,.3); }
+.blind {
+  position: relative; cursor: pointer; border: 0; padding: 12px 26px 12px 20px; border-radius: 4px;
+  background: linear-gradient(160deg, #C79B68, #A97B4C); color: #3A2410; font-family: var(--hand); font-size: 25px; font-weight: 700;
+  box-shadow: 0 4px 0 #7B5530, 0 10px 16px -8px rgba(60,30,10,.7);
+}
+.blind::after { content: ""; position: absolute; top: 0; bottom: 0; right: 14px; width: 4px; background: repeating-linear-gradient(45deg, #E9DBC0 0 3px, #C7B391 3px 6px); }
+.blind:active { transform: translateY(3px); box-shadow: 0 1px 0 #7B5530; }
+.blind-note { font-size: 13px; color: var(--ink-soft); max-width: 46ch; }
+.foot-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding-top: 16px; border-top: 1px dashed rgba(43,33,24,.3); }
+.note-sm { font-size: 12.5px; color: var(--ink-soft); }
+
+/* ---------- Back room (setup) ---------- */
+.backroom { margin-top: 22px; border-radius: 10px; padding: 12px 18px; background: rgba(255,252,243,.6); border: 1.5px dashed rgba(43,33,24,.3); }
+.backroom summary { cursor: pointer; font-family: var(--serif); font-weight: 600; font-size: 16px; padding: 4px 0; }
+.backroom-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px 28px; margin: 14px 0 8px; }
+.step { display: grid; gap: 8px; align-content: start; }
+.step h3 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 15px; }
+.step p { margin: 0; font-size: 13px; color: var(--ink-soft); }
+.step a { color: var(--terracotta); }
+.step code { font-family: var(--type); font-size: 12px; background: rgba(43,33,24,.07); padding: 1px 4px; border-radius: 3px; }
+.drop { display: block; border: 2px dashed rgba(43,33,24,.4); border-radius: 8px; padding: 16px; text-align: center; cursor: pointer; background: rgba(255,255,255,.5); font-size: 13px; }
+.drop.over { background: rgba(62,107,58,.12); border-color: var(--leaf); }
+.done { font-size: 12.5px; color: var(--leaf); font-weight: 600; }
+.done.warn { color: #A3361F; }
+
+footer { max-width: 1120px; margin: 22px auto 0; padding: 0 20px; text-align: center; font-size: 11.5px; color: var(--ink-soft); }
+footer a { color: var(--terracotta); }
+
+/* ---------- The bell ---------- */
+.bell-wrap { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20; display: grid; justify-items: center; gap: 4px; pointer-events: none; }
+.bell { pointer-events: auto; cursor: pointer; border: 0; background: none; padding: 0; width: 132px; height: 104px; position: relative; filter: drop-shadow(0 10px 12px rgba(60,30,10,.45)); }
+.bell svg { width: 100%; height: 100%; overflow: visible; }
+.bell .dome { transform-origin: 66px 84px; }
+.bell.ding .dome { animation: ding .5s ease-out; }
+@keyframes ding { 0% { transform: rotate(0); } 20% { transform: rotate(-6deg); } 45% { transform: rotate(5deg); } 70% { transform: rotate(-3deg); } 100% { transform: rotate(0); } }
+.bell .lbl { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font-family: var(--serif); font-weight: 800; font-size: 13px; letter-spacing: .24em; color: #FFF3D0; pointer-events: none; }
+.bell:active svg { transform: translateY(3px); }
+.bell:disabled { filter: grayscale(.8); cursor: default; }
+.status { pointer-events: auto; max-width: 300px; text-align: center; font-size: 12px; font-weight: 500; color: var(--ink); background: rgba(255,252,243,.92); border-radius: 999px; padding: 2px 12px; min-height: 0; box-shadow: 0 2px 8px rgba(60,30,10,.15); }
+.status:empty { display: none; }
+.status.warn { color: #A3361F; }
+
+/* ---------- Share modal ---------- */
+body.modal-open { overflow: hidden; }
+.share-modal { position: fixed; inset: 0; z-index: 50; background: rgba(30,20,10,.55); display: grid; place-items: center; padding: 16px; }
+.share-modal[hidden] { display: none; }
+.share-box { width: min(480px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: var(--paper); border-radius: 12px; padding: 18px; display: grid; gap: 12px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); }
+.share-top { display: flex; justify-content: space-between; align-items: center; }
+.share-top h3 { margin: 0; font-family: var(--serif); font-size: 20px; }
+.share-preview { background: rgba(43,33,24,.08); border-radius: 8px; padding: 10px; display: grid; place-items: center; min-height: 200px; }
+.share-preview img { max-width: 100%; max-height: 56vh; border-radius: 4px; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+.share-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.x { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(43,33,24,.35); background: var(--card); cursor: pointer; font-size: 18px; }
+
+/* ---------- Evening ---------- */
+html.evening { --paper: #2A2118; --paper-2: #1E1812; --ink: #F3E7CF; --ink-soft: #CDBB9C; color-scheme: dark; }
+html.evening body { background: radial-gradient(60vw 40vw at 50% 0%, rgba(255, 190, 90, .18), transparent 70%), linear-gradient(180deg, #2E241A 0%, #241C14 50%, #1B1510 100%); }
+html.evening .skylight { background: linear-gradient(180deg, rgba(0,0,0,0) 60%, #2E241A 100%), linear-gradient(180deg, #0E1530 0%, #23284A 100%); }
+html.evening .rafters .glass { fill: url(#night); }
+html.evening .stars { display: block; }
+html.evening .shafts { background: radial-gradient(40vw 30vh at 50% 0%, rgba(255, 196, 110, .16), transparent 70%); animation: none; }
+html.evening .talker { --card: #FFF8E6; color: #2B2118; }
+html.evening .talker .subt, html.evening .talker .meta, html.evening .talker .jacket { color: #5B4A3A; }
+html.evening .holds { background: #33281D; border-color: rgba(255,255,255,.08); }
+html.evening .slip { background: #3B2F22; border-color: rgba(255,255,255,.25); }
+html.evening .counter { background: linear-gradient(180deg, #3A2D20, #30251A); border-color: rgba(255,255,255,.08); box-shadow: none; }
+html.evening .chip, html.evening .key, html.evening .btn, html.evening .mini { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.3); color: var(--ink); }
+html.evening .chip[aria-pressed="true"] { background: #6F9B5F; border-color: #6F9B5F; color: #10180E; }
+html.evening .chip.sec[aria-pressed="true"] { color: #fff; }
+html.evening .btn.solid { background: var(--ink); color: #2A2118; }
+html.evening .backroom { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.2); }
+html.evening .drop { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.3); }
+html.evening .status { background: rgba(42,33,24,.92); }
+html.evening .holdbtn { border-color: #3E6B3A; }
+html.evening .share-box { background: #2E241A; }
+html.evening .done { color: #9CC98C; }
+.stars { display: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  .slot { width: calc((100% - var(--gap)) / 2); }
+  .stand { height: 230px; }
+  .book, .wrap { max-height: 220px; }
+  .talker .note { font-size: 18px; }
+  .top { justify-content: center; text-align: center; }
+  .chalk { min-width: 0; }
+}
+@media (max-width: 380px) {
+  .slot { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="skylight" aria-hidden="true">
+  <svg class="rafters" viewBox="0 0 1200 128" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE0F0"/><stop offset="1" stop-color="#FFF6D6"/></linearGradient>
+      <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D1430"/><stop offset="1" stop-color="#2B2E52"/></linearGradient>
+      <pattern id="diamonds" width="60" height="40" patternUnits="userSpaceOnUse"><path d="M0 20 L30 0 L60 20 L30 40 Z" fill="none" stroke="#7A4D2D" stroke-width="3.5"/></pattern>
+    </defs>
+    <rect class="glass" x="0" y="0" width="1200" height="128" fill="url(#day)"/>
+    <g class="stars" fill="#FFF6D6"><circle cx="140" cy="26" r="1.4"/><circle cx="320" cy="58" r="1.1"/><circle cx="470" cy="20" r="1.6"/><circle cx="640" cy="44" r="1.2"/><circle cx="790" cy="16" r="1.4"/><circle cx="930" cy="62" r="1"/><circle cx="1060" cy="30" r="1.5"/><circle cx="560" cy="86" r="1"/></g>
+    <rect x="0" y="0" width="1200" height="128" fill="url(#diamonds)"/>
+    <rect x="0" y="0" width="1200" height="6" fill="#5F3B22"/>
+    <rect x="0" y="118" width="1200" height="10" fill="#5F3B22"/>
+  </svg>
+</div>
+<div class="shafts" aria-hidden="true"></div>
+<svg class="ficus left" viewBox="0 0 360 230" aria-hidden="true"><g id="branch"><path d="M0 8 C 70 20, 140 30, 230 70 C 270 88, 300 110, 320 150" fill="none" stroke="#5F3B22" stroke-width="5" stroke-linecap="round"/><path d="M60 18 c-6 14 -4 30 8 42 c8 -14 6 -30 -8 -42z" fill="#3E6B3A"/><path d="M95 24 c10 10 14 26 8 42 c-14 -6 -18 -24 -8 -42z" fill="#4F7F45"/><path d="M130 32 c-8 14 -6 32 6 44 c8 -14 6 -32 -6 -44z" fill="#2F5A30"/><path d="M168 46 c10 10 12 28 4 42 c-12 -8 -14 -26 -4 -42z" fill="#3E6B3A"/><path d="M205 60 c-10 12 -10 30 0 44 c10 -12 10 -30 0 -44z" fill="#5A8A4C"/><path d="M240 80 c8 12 8 30 -2 42 c-10 -12 -8 -30 2 -42z" fill="#2F5A30"/><path d="M272 102 c-10 10 -12 28 -4 42 c12 -8 14 -26 4 -42z" fill="#3E6B3A"/><path d="M300 126 c8 12 6 30 -4 40 c-8 -12 -6 -30 4 -40z" fill="#4F7F45"/><path d="M318 150 c-6 14 -2 30 10 40 c6 -14 2 -30 -10 -40z" fill="#2F5A30"/><path d="M30 12 c4 14 0 30 -12 40 c-4 -16 0 -30 12 -40z" fill="#4F7F45"/><path d="M150 40 c18 2 30 14 32 30 c-18 0 -30 -12 -32 -30z" fill="#5A8A4C"/><path d="M110 28 c-16 6 -26 20 -24 36 c16 -6 26 -20 24 -36z" fill="#3E6B3A"/></g></svg>
+<svg class="ficus right" viewBox="0 0 360 230" aria-hidden="true"><use href="#branch"/></svg>
+
+<main class="shop">
+  <header class="top">
+    <div class="sign">
+      <h1><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 24 L20 8 L36 24 L20 40 Z" fill="none" stroke="#C9A55A" stroke-width="3"/><circle cx="20" cy="24" r="6" fill="#F6D98E"/><g stroke="#F6D98E" stroke-width="2" stroke-linecap="round"><path d="M20 13v3M11 24h3M26 24h3M13.6 17.6l2.1 2.1M26.4 17.6l-2.1 2.1"/></g></svg>Canyon Reader</h1>
+      <p>To-be-read picker · Goodreads + StoryGraph · dividedsky</p>
+    </div>
+    <div class="chalk" aria-live="polite"><span id="chalk-head">On the shelf</span><b id="register">— books</b><small id="chalk-sub">ring the bell for a pick</small></div>
+  </header>
+
+  <section class="bay" aria-label="Your picks">
+    <div class="windows" id="windows"></div>
+  </section>
+
+  <section class="holds" aria-labelledby="holds-title">
+    <div class="holds-head">
+      <h2 id="holds-title">Hold Shelf</h2>
+      <span class="holds-meta" id="holds-meta" aria-live="polite"></span>
+      <button type="button" class="btn" id="holds-share">Share</button>
+      <button type="button" class="btn" id="holds-clear">Clear</button>
+    </div>
+    <ol class="lineup" id="lineup"></ol>
+  </section>
+
+  <section class="counter" aria-label="Controls">
+    <div class="blind-row">
+      <button type="button" class="blind" id="blind" title="One wrapped book from your whole list (shortcut: B)">Blind Date with a Book</button>
+      <span class="blind-note">One book from your whole list, wrapped in paper with a few clues. Ignores every filter.</span>
+    </div>
+    <div class="row">
+      <div>
+        <span class="label" id="count-label">How many</span>
+        <div class="stepper" role="group" aria-labelledby="count-label">
+          <button type="button" class="key" id="minus" aria-label="One fewer book">&minus;</button>
+          <output id="count">3</output>
+          <button type="button" class="key" id="plus" aria-label="One more book">+</button>
+        </div>
+      </div>
+      <div>
+        <span class="label" id="len-label">Length</span>
+        <div class="chips" role="group" aria-labelledby="len-label" id="lengths"></div>
+      </div>
+    </div>
+    <div>
+      <span class="label" id="sec-label">Section <em>(pick any; a book matches if it's shelved in one of them)</em></span>
+      <div class="chips" role="group" aria-labelledby="sec-label" id="sections"></div>
+    </div>
+    <div class="row">
+      <div>
+        <span class="label" id="era-label">Published <em>(pick any)</em></span>
+        <div class="chips" role="group" aria-labelledby="era-label" id="eras"></div>
+      </div>
+      <div>
+        <span class="label" id="wait-label">On your list</span>
+        <div class="chips" role="group" aria-labelledby="wait-label" id="waits"></div>
+      </div>
+    </div>
+    <div class="foot-row">
+      <button type="button" class="btn" id="reset-filters">Reset filters</button>
+      <span class="note-sm" id="filter-note"></span>
+      <span style="flex:1"></span>
+      <button type="button" class="chip" id="norepeat" aria-pressed="true">No repeats</button>
+      <span class="note-sm" id="seen-note"></span>
+      <button type="button" class="btn" id="seen-clear">Start fresh</button>
+    </div>
+  </section>
+
+  <details class="backroom" id="backroom">
+    <summary>Back room</summary>
+    <div class="backroom-body">
+      <div class="step">
+        <h3>Lighting</h3>
+        <p>Daylight under the skylight, or evening-event lamps. Auto switches at 7pm.</p>
+        <div class="chips" id="light" role="group" aria-label="Lighting">
+          <button type="button" class="chip" data-light="auto">Auto</button>
+          <button type="button" class="chip" data-light="day">Daylight</button>
+          <button type="button" class="chip" data-light="evening">Evening</button>
+        </div>
+      </div>
+      <div class="step">
+        <h3>Your list</h3>
+        <p id="sync-note">Loading…</p>
+        <p>Goodreads can sync on its own every 6 hours: add a repository variable named <code>GOODREADS_USER_ID</code> (the number in your Goodreads profile link). StoryGraph has no feed, so drop a fresh export below when it changes.</p>
+      </div>
+      <div class="step">
+        <h3>Update from an export</h3>
+        <p>Drop a Goodreads (<a href="https://www.goodreads.com/review/import" target="_blank" rel="noopener">My Books → Export</a>) or StoryGraph (<a href="https://app.thestorygraph.com/user-export" target="_blank" rel="noopener">Manage account → Export</a>) CSV. Finished books leave the shelf and new to-reads arrive, in this browser.</p>
+        <label class="drop" id="drop" for="file">
+          Drop a CSV here, or click to choose
+          <input type="file" id="file" accept=".csv,text/csv" hidden>
+        </label>
+        <span class="done" id="list-state"></span>
+        <div><button type="button" class="btn" id="reset">Forget everything</button></div>
+      </div>
+    </div>
+  </details>
+</main>
+
+<div class="share-modal" id="share-modal" hidden role="dialog" aria-modal="true" aria-labelledby="share-title">
+  <div class="share-box">
+    <div class="share-top">
+      <h3 id="share-title">Share your Hold Shelf</h3>
+      <button type="button" class="x" id="share-close" aria-label="Close">×</button>
+    </div>
+    <div class="chips" id="share-fmt" role="group" aria-label="Image size">
+      <button type="button" class="chip" data-fmt="post" aria-pressed="true">Post · 4:5</button>
+      <button type="button" class="chip" data-fmt="story" aria-pressed="false">Story · 9:16</button>
+    </div>
+    <div class="share-preview"><img id="share-img" alt="Preview of your Hold Shelf image"></div>
+    <div class="share-actions">
+      <button type="button" class="btn solid" id="share-go" hidden>Share…</button>
+      <a class="btn" id="share-save" download="hold-shelf.png" href="#">Save image</a>
+    </div>
+    <p class="note-sm" id="share-note"></p>
+  </div>
+</div>
+
+<div class="bell-wrap">
+  <button type="button" class="bell" id="bell" title="Ring for books (shortcut: P)" aria-label="Ring for books">
+    <svg viewBox="0 0 132 104" aria-hidden="true">
+      <defs>
+        <radialGradient id="brass" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#FFF1B8"/><stop offset=".35" stop-color="#E2B14A"/><stop offset=".8" stop-color="#9A6A1C"/><stop offset="1" stop-color="#6E4A10"/></radialGradient>
+        <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A4D2D"/><stop offset="1" stop-color="#3E2614"/></linearGradient>
+      </defs>
+      <ellipse cx="66" cy="96" rx="62" ry="7" fill="rgba(0,0,0,.25)"/>
+      <rect x="6" y="78" width="120" height="20" rx="6" fill="url(#base)"/>
+      <rect x="6" y="78" width="120" height="4" rx="2" fill="#B98455"/>
+      <g class="dome">
+        <rect x="62" y="6" width="8" height="12" rx="3" fill="#B98A2E"/>
+        <circle cx="66" cy="6" r="6" fill="url(#brass)"/>
+        <path d="M18 80 C 18 40, 40 16, 66 16 C 92 16, 114 40, 114 80 Z" fill="url(#brass)"/>
+        <path d="M34 70 C 36 46, 48 30, 62 26" stroke="rgba(255,255,255,.65)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <span class="lbl">PICK</span>
+  </button>
+  <span class="status" id="status" role="status"></span>
+</div>
+
+<footer>Covers from <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a> and Goodreads. Shop links go to <a href="https://www.skylightbooks.com" target="_blank" rel="noopener">Skylight Books</a> (1818 N. Vermont Ave, Los Feliz) and <a href="https://libro.fm" target="_blank" rel="noopener">Libro.fm</a>. A fan-made picker; not affiliated with Skylight Books. Click a cover to open the book on Goodreads.</footer>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('cr_' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem('cr_' + k, JSON.stringify(v)); } catch {} },
+    clear() { try { Object.keys(localStorage).filter(k => k.startsWith('cr_')).forEach(k => localStorage.removeItem(k)); } catch {} },
+  };
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k === 'style') el.style.cssText = v;
+      else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    for (const c of kids.flat()) if (c != null && c !== false) el.append(c.nodeType ? c : String(c));
+    return el;
+  }
+
+  const SECTION_COLORS = {
+    'Fiction': '#3E6B3A', 'Mystery & Crime': '#2E3346', 'Music': '#C2643C', 'Film & TV': '#7A2E3A',
+    'Los Angeles': '#C9822F', 'New York': '#4A4A52', 'Sports': '#2F6F8F', 'History & Politics': '#6B5136',
+    'Reportage & Travel': '#7E7330', 'Ireland': '#2E7D5B', 'Business & Media': '#45556B', 'Drama': '#8E3B6A',
+    'Sci-Fi & Strange': '#4B3F8F', 'Memoir & Lives': '#A0522D', 'In Translation': '#55707F', 'Art & Ideas': '#B5523B',
+    'Miscellany': '#77706A',
+  };
+  const SECTION_ORDER = Object.keys(SECTION_COLORS);
+  const color = s => SECTION_COLORS[s] || '#77706A';
+  const LENGTHS = [
+    { id: 'any', label: 'Any length', ok: () => true },
+    { id: 'short', label: 'Under 200 pp', ok: p => p && p < 200 },
+    { id: 'mid', label: '200–350', ok: p => p >= 200 && p < 350 },
+    { id: 'long', label: '350–500', ok: p => p >= 350 && p < 500 },
+    { id: 'door', label: 'Doorstopper 500+', ok: p => p >= 500 },
+  ];
+  const ERAS = [
+    { id: 'classic', label: 'Before 1950', ok: y => y < 1950 },
+    { id: 'mid', label: '1950–79', ok: y => y >= 1950 && y < 1980 },
+    { id: '8090', label: "'80s & '90s", ok: y => y >= 1980 && y < 2000 },
+    { id: 'aughts', label: '2000–19', ok: y => y >= 2000 && y < 2020 },
+    { id: 'new', label: '2020 & after', ok: y => y >= 2020 },
+  ];
+  const DAY = 86400000;
+  const WAITS = [
+    { id: 'any', label: 'Any time', ok: () => true },
+    { id: 'new', label: 'New arrivals (90 days)', ok: d => d != null && d < 90 },
+    { id: 'while', label: '3–12 months', ok: d => d != null && d >= 90 && d < 365 },
+    { id: 'dusty', label: 'Gathering dust (1 yr+)', ok: d => d != null && d >= 365 },
+  ];
+  const MAX_HOLDS = 6;
+
+  const state = {
+    base: [], read: [], books: [], byKey: new Map(),
+    count: store.get('count', 3),
+    length: store.get('length', 'any'),
+    sections: store.get('sections', []),
+    eras: store.get('eras', []),
+    wait: store.get('wait', 'any'),
+    norepeat: store.get('norepeat', true),
+    seen: new Set(store.get('seen', [])),
+    picks: store.get('picks', []),
+    holds: store.get('holds', []),
+    overrides: store.get('overrides', {}),
+    meta: {},
+  };
+
+  // ---------- data ----------
+  function isbn13(raw) {
+    const s = String(raw || '').replace(/[^0-9Xx]/g, '');
+    if (s.length === 13 && /^97[89]/.test(s)) return s;
+    if (s.length === 10) {
+      const core = '978' + s.slice(0, 9);
+      let t = 0; for (let i = 0; i < 12; i++) t += +core[i] * (i % 2 ? 3 : 1);
+      return core + ((10 - t % 10) % 10);
+    }
+    return '';
+  }
+  function cleanTitle(t) {
+    return String(t || '').trim().replace(/\s*\([^)]*#\s*\d+[^)]*\)\s*$/, '').replace(/\s*\((?:Vintage Departures|Landmarks)\)/, '').replace(/\s+/g, ' ').trim();
+  }
+  function titleKey(t) {
+    let s = cleanTitle(t).normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    s = s.split(/[:–—]| - /)[0].replace(/&/g, ' and ').replace(/[^a-z0-9 ]+/g, '').trim().replace(/^(the|a|an) /, '');
+    return s.trim().replace(/\s+/g, '-');
+  }
+  function splitTitle(t) {
+    const i = t.indexOf(': ');
+    return i > 0 ? [t.slice(0, i), t.slice(i + 2)] : [t, ''];
+  }
+  function daysOnList(b) {
+    if (!b.added) return null;
+    return Math.max(0, Math.floor((Date.now() - new Date(b.added + 'T12:00:00').getTime()) / DAY));
+  }
+  function fmtAdded(b) {
+    if (!b.added) return '';
+    const d = new Date(b.added + 'T12:00:00');
+    return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  }
+
+  function applyOverrides() {
+    let list = state.base.slice();
+    for (const src of ['goodreads', 'storygraph']) {
+      const o = state.overrides[src];
+      if (!o) continue;
+      const rm = new Set(o.removes || []);
+      list = list.filter(b => !rm.has(b.key));
+      for (const a of o.adds || []) if (!list.some(b => b.key === a.key || (a.isbn && b.isbn === a.isbn))) list.push(a);
+    }
+    state.books = list;
+    state.byKey = new Map(list.map(b => [b.key, b]));
+    state.picks = state.picks.filter(p => state.byKey.has(p.key));
+    state.holds = state.holds.filter(k => state.byKey.has(k));
+  }
+
+  async function getJSON(name) {
+    const tries = [name, 'https://raw.githubusercontent.com/dividedsky6/canyonreader/main/' + name];
+    for (const url of tries) {
+      try {
+        const r = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });
+        if (r.ok) return await r.json();
+      } catch {}
+    }
+    return null;
+  }
+
+  async function load() {
+    const [books, status] = await Promise.all([getJSON('books.json'), getJSON('sync-status.json')]);
+    if (books && Array.isArray(books.books)) {
+      store.set('cache', books);
+    }
+    const data = books || store.get('cache', null);
+    if (!data) {
+      setStatus('Could not load the book list. Check your connection.', true);
+      $('sync-note').textContent = 'No list loaded yet.';
+      return;
+    }
+    state.base = data.books;
+    state.read = data.read || [];
+    state.meta = { generated: data.generated, status };
+    applyOverrides();
+    renderSyncNote();
+    renderAll();
+    renderWindows(false);
+  }
+
+  function renderSyncNote() {
+    const s = state.meta.status, g = state.meta.generated;
+    const when = g ? new Date(g).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'unknown';
+    let t = `${state.base.length} books to read, ${state.read.length} already read. List built ${when}.`;
+    if (s && s.message) t += ' ' + s.message + '.';
+    const o = Object.entries(state.overrides).map(([src, v]) => `${src === 'goodreads' ? 'Goodreads' : 'StoryGraph'} file from ${new Date(v.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`);
+    if (o.length) t += ' Also using your ' + o.join(' and ') + ' in this browser.';
+    $('sync-note').textContent = t;
+  }
+
+  // ---------- filtering ----------
+  function lengthOk(b) { const L = LENGTHS.find(l => l.id === state.length) || LENGTHS[0]; return L.id === 'any' || L.ok(b.pages); }
+  function sectionOk(b) { return !state.sections.length || b.sections.some(s => state.sections.includes(s)); }
+  function eraOk(b) { return !state.eras.length || (b.year != null && ERAS.some(e => state.eras.includes(e.id) && e.ok(b.year))); }
+  function waitOk(b) { const W = WAITS.find(w => w.id === state.wait) || WAITS[0]; return W.id === 'any' || W.ok(daysOnList(b)); }
+  const pool = (skip) => state.books.filter(b => (skip === 'len' || lengthOk(b)) && (skip === 'sec' || sectionOk(b)) && (skip === 'era' || eraOk(b)) && (skip === 'wait' || waitOk(b)));
+
+  function chip(label, count, pressed, onclick, extra = {}) {
+    return h('button', { type: 'button', class: 'chip' + (extra.cls ? ' ' + extra.cls : ''), 'aria-pressed': String(pressed), style: extra.style, onclick, disabled: !pressed && count === 0 ? true : null },
+      label, count != null ? h('small', null, count) : null);
+  }
+  function renderLengths() {
+    const base = pool('len');
+    $('lengths').replaceChildren(...LENGTHS.map(L => chip(L.label, L.id === 'any' ? null : base.filter(b => L.ok(b.pages)).length, state.length === L.id, () => { state.length = L.id; store.set('length', L.id); renderAll(); })));
+  }
+  function renderSections() {
+    const base = pool('sec');
+    const present = SECTION_ORDER.filter(s => state.books.some(b => b.sections.includes(s)));
+    $('sections').replaceChildren(...present.map(s => chip(s, base.filter(b => b.sections.includes(s)).length, state.sections.includes(s), () => {
+      state.sections = state.sections.includes(s) ? state.sections.filter(x => x !== s) : [...state.sections, s];
+      store.set('sections', state.sections); renderAll();
+    }, { cls: 'sec', style: '--c:' + color(s) })));
+  }
+  function renderEras() {
+    const base = pool('era');
+    $('eras').replaceChildren(...ERAS.map(E => chip(E.label, base.filter(b => b.year != null && E.ok(b.year)).length, state.eras.includes(E.id), () => {
+      state.eras = state.eras.includes(E.id) ? state.eras.filter(x => x !== E.id) : [...state.eras, E.id];
+      store.set('eras', state.eras); renderAll();
+    })));
+  }
+  function renderWaits() {
+    const base = pool('wait');
+    $('waits').replaceChildren(...WAITS.map(W => chip(W.label, W.id === 'any' ? null : base.filter(b => W.ok(daysOnList(b))).length, state.wait === W.id, () => { state.wait = W.id; store.set('wait', W.id); renderAll(); })));
+  }
+  function activeFilters() { return (state.length !== 'any') + (state.wait !== 'any') + state.sections.length + state.eras.length; }
+  function renderRegister() {
+    const n = pool().length, all = state.books.length;
+    $('register').textContent = `${n} book${n === 1 ? '' : 's'}`;
+    $('chalk-head').textContent = activeFilters() ? 'Matching your filters' : 'On the shelf';
+    const fresh = state.norepeat ? pool().filter(b => !state.seen.has(b.key)).length : n;
+    $('chalk-sub').textContent = activeFilters() ? `of ${all} on your list` : (state.norepeat && fresh < n ? `${fresh} you haven't been shown` : 'ring the bell for a pick');
+    $('bell').disabled = n === 0;
+    const f = activeFilters();
+    $('reset-filters').disabled = !f;
+    $('filter-note').textContent = f ? `${f} filter${f === 1 ? '' : 's'} on` : '';
+  }
+  function updateSeen() {
+    const n = [...state.seen].filter(k => state.byKey.has(k)).length;
+    $('norepeat').setAttribute('aria-pressed', String(state.norepeat));
+    $('seen-note').textContent = state.norepeat ? `${n} of ${state.books.length} shown so far` : 'Repeats allowed';
+    $('seen-clear').disabled = !n;
+  }
+  function syncCount() {
+    $('count').textContent = state.count;
+    $('minus').disabled = state.count <= 1;
+    $('plus').disabled = state.count >= 5;
+  }
+  function renderAll() { renderLengths(); renderSections(); renderEras(); renderWaits(); renderRegister(); updateSeen(); syncCount(); renderHolds(); }
+
+  // ---------- covers ----------
+  function genCover(b) {
+    const s = b.sections[0] || 'Miscellany';
+    const t = splitTitle(b.title)[0];
+    const long = Math.max(...t.split(/\s+/).map(w => w.length)) > 11 || t.length > 40;
+    return h('div', { class: 'gen' + (long ? ' long' : ''), style: '--c:' + color(s) }, h('span', { class: 'gs' }, s), h('span', { class: 'gt' }, splitTitle(b.title)[0]), h('span', { class: 'ga' }, b.author));
+  }
+  function coverUrls(b, size = 'L') {
+    const u = [];
+    if (b.cover) u.push(b.cover);
+    if (b.ol) u.push(`https://covers.openlibrary.org/b/id/${b.ol}-${size}.jpg`);
+    if (b.isbn) u.push(`https://covers.openlibrary.org/b/isbn/${b.isbn}-${size}.jpg?default=false`);
+    return u;
+  }
+  function coverInto(box, b, size) {
+    const urls = coverUrls(b, size);
+    const gen = genCover(b);
+    box.append(gen);
+    let i = 0;
+    const tryNext = () => {
+      if (i >= urls.length) return;
+      const img = new Image();
+      img.alt = '';
+      img.decoding = 'async';
+      img.onload = () => {
+        if (img.naturalWidth < 20) { tryNext(); return; } // Open Library sometimes answers with a 1px blank
+        gen.remove(); box.prepend(img);
+      };
+      img.onerror = tryNext;
+      img.src = urls[i++];
+    };
+    tryNext();
+  }
+
+  // ---------- links ----------
+  function links(b) {
+    const q = encodeURIComponent(`${splitTitle(b.title)[0]} ${b.author}`);
+    return {
+      skylight: b.isbn ? `https://www.skylightbooks.com/book/${b.isbn}` : `https://www.skylightbooks.com/search/site/${q}`,
+      libro: `https://libro.fm/search?q=${q}`,
+      goodreads: b.gr ? `https://www.goodreads.com/book/show/${b.gr}` : `https://www.goodreads.com/search?q=${q}`,
+      storygraph: `https://app.thestorygraph.com/browse?search_term=${q}`,
+    };
+  }
+
+  // ---------- picks ----------
+  const REROLL_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M12.5 1.5v3h-3"/></svg>';
+
+  function metaLine(b) {
+    const bits = [];
+    if (b.pages) bits.push(`${b.pages} pp`);
+    if (b.year) bits.push(b.year < 0 ? `${-b.year} BC` : b.year);
+    if (b.added) bits.push(`on your list since ${fmtAdded(b)}`);
+    return bits.join(' · ');
+  }
+
+  function clues(b) {
+    const c = [];
+    c.push(b.sections.filter(s => s !== 'In Translation')[0] || 'Miscellany');
+    if (b.year) c.push(b.year < 1900 ? 'a classic' : `from the ${Math.floor(b.year / 10) * 10}s`);
+    if (b.pages) c.push(b.pages < 200 ? 'a quick one' : b.pages < 350 ? `about ${Math.round(b.pages / 50) * 50} pages` : b.pages < 500 ? 'a long one' : 'a doorstopper');
+    if (b.translated) c.push('in translation');
+    return c;
+  }
+
+  function buildSlot(i, n, pick, anim) {
+    const b = state.byKey.get(pick.key);
+    const slot = h('div', { class: 'slot' + (anim ? ' in' : '') });
+    if (anim) slot.style.setProperty('--d', i * 80 + 'ms');
+    const stand = h('div', { class: 'stand' });
+    const ledge = h('div', { class: 'ledge' });
+
+    if (pick.blind && !pick.open) {
+      const c = clues(b);
+      stand.append(h('div', { class: 'wrap', role: 'img', 'aria-label': 'A wrapped book. Clues: ' + c.join(', ') },
+        h('div', { class: 'clues' }, h('span', { class: 'heart' }, '♥'), c.map(x => h('span', null, x)))));
+      const card = h('div', { class: 'talker blindcard' },
+        h('span', { class: 'stamp', style: '--c:#A3361F' }, 'Blind Date'),
+        h('h3', null, 'Judge it by its wrapping'),
+        h('p', { class: 'note' }, 'Something from your list, chosen at random. Ready?'),
+        h('div', { class: 'actions' },
+          h('button', { type: 'button', class: 'unwrap', onclick: () => { pick.open = true; savePicks(); renderWindows(false, i); } }, 'Unwrap'),
+          h('button', { type: 'button', class: 'holdbtn', onclick: () => blindDate() }, 'Different date')));
+      slot.append(stand, ledge, card);
+      return slot;
+    }
+
+    const L = links(b);
+    const book = h('a', { class: 'book', href: L.goodreads, target: '_blank', rel: 'noopener', 'aria-label': `${b.title} on Goodreads` });
+    coverInto(book, b, 'L');
+    stand.append(book);
+
+    const [main, sub] = splitTitle(b.title);
+    const sec = b.sections[0] || 'Miscellany';
+    const held = state.holds.includes(b.key);
+    const card = h('div', { class: 'talker' },
+      h('span', { class: 'stamp', style: '--c:' + color(sec) }, sec),
+      h('button', { type: 'button', class: 'reroll', title: 'Swap this book', 'aria-label': `Swap ${main} for another book` }),
+      h('h3', null, main),
+      sub ? h('p', { class: 'subt' }, sub.length > 90 ? sub.slice(0, 88).replace(/\s+\S*$/, '') + '…' : sub) : null,
+      h('p', { class: 'by' }, b.author),
+      h('p', { class: 'meta' }, metaLine(b)),
+      b.note ? h('p', { class: 'note' }, b.note) : b.jacket ? h('p', { class: 'jacket' }, b.jacket) : null,
+      h('div', { class: 'links' },
+        h('a', { href: L.skylight, target: '_blank', rel: 'noopener' }, 'Skylight Books ↗'),
+        h('a', { href: L.libro, target: '_blank', rel: 'noopener' }, 'Libro.fm ↗'),
+        h('a', { href: L.storygraph, target: '_blank', rel: 'noopener' }, 'StoryGraph ↗')),
+      h('div', { class: 'actions' },
+        h('button', { type: 'button', class: 'holdbtn', 'aria-pressed': String(held), disabled: !held && state.holds.length >= MAX_HOLDS ? true : null, onclick: () => toggleHold(b.key) }, held ? '✓ On hold' : 'Put on hold')));
+    const rr = card.querySelector('.reroll');
+    rr.innerHTML = REROLL_SVG;
+    rr.addEventListener('click', () => swapSlot(i));
+    if (pick.blind) card.querySelector('.stamp').after(h('span', { class: 'stamp', style: '--c:#A3361F;margin-left:6px' }, 'Blind Date'));
+    slot.append(stand, ledge, card);
+    return slot;
+  }
+
+  function idleShelf() {
+    const palette = ['#3E6B3A', '#C2643C', '#2E3346', '#C9822F', '#7A2E3A', '#2F6F8F', '#6B5136', '#4B3F8F', '#2E7D5B', '#A0522D'];
+    const cols = Math.min(state.count, 3);
+    const slots = [];
+    for (let s = 0; s < cols; s++) {
+      const sp = h('div', { class: 'spines', 'aria-hidden': 'true' });
+      for (let i = 0; i < 6; i++) sp.append(h('span', { class: 'spine' + (i === 5 ? ' lean' : ''), style: `--c:${palette[(s * 3 + i) % palette.length]};height:${170 + ((s * 7 + i * 13) % 6) * 12}px;width:${20 + ((s + i * 5) % 4) * 5}px` }));
+      const card = s === Math.floor(cols / 2)
+        ? h('div', { class: 'talker' }, h('span', { class: 'stamp' }, 'Staff pick'), h('h3', null, 'Ring the bell'), h('p', { class: 'note' }, `${pool().length} books are waiting on your shelf. Set a few filters below, then ring for a pick.`))
+        : null;
+      slots.push(h('div', { class: 'slot' }, h('div', { class: 'stand' }, sp), h('div', { class: 'ledge' }), card));
+    }
+    return slots;
+  }
+
+  function renderWindows(animate, only) {
+    const w = $('windows');
+    const n = state.picks.length;
+    if (!n) {
+      w.style.setProperty('--cols', Math.min(state.count, 3));
+      w.replaceChildren(...idleShelf());
+      return;
+    }
+    w.style.setProperty('--cols', n);
+    if (only != null && w.children[only]) {
+      w.children[only].replaceWith(buildSlot(only, n, state.picks[only], true));
+      return;
+    }
+    w.replaceChildren(...state.picks.map((p, i) => buildSlot(i, n, p, animate)));
+  }
+
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  async function pullOut() {
+    if (reduce) return;
+    document.querySelectorAll('#windows .slot').forEach(s => s.classList.add('out'));
+    await sleep(320);
+  }
+
+  function randInt(n) {
+    if (n <= 1) return 0;
+    const a = new Uint32Array(1), lim = Math.floor(0x100000000 / n) * n;
+    do crypto.getRandomValues(a); while (a[0] >= lim);
+    return a[0] % n;
+  }
+  function draw(list, k, exclude) {
+    const ex = new Set(exclude || []);
+    let avail = list.filter(b => !ex.has(b.key));
+    let cycled = false;
+    if (state.norepeat) {
+      let fresh = avail.filter(b => !state.seen.has(b.key));
+      if (fresh.length < k && avail.length >= k) {
+        // Everything here has been shown: start this stack over.
+        list.forEach(b => state.seen.delete(b.key));
+        fresh = avail.slice(); cycled = true;
+      }
+      avail = fresh.length ? fresh : avail;
+    }
+    const out = [];
+    avail = avail.slice();
+    while (out.length < k && avail.length) out.push(avail.splice(randInt(avail.length), 1)[0]);
+    out.forEach(b => state.seen.add(b.key));
+    store.set('seen', [...state.seen]);
+    return { out, cycled };
+  }
+  function savePicks() { store.set('picks', state.picks); }
+  let statusTimer;
+  function setStatus(msg, warn) {
+    const s = $('status');
+    s.textContent = msg || ''; s.classList.toggle('warn', !!warn);
+    clearTimeout(statusTimer);
+    if (msg) statusTimer = setTimeout(() => { s.textContent = ''; }, 5000);
+  }
+  function dingBell() {
+    const b = $('bell');
+    b.classList.remove('ding'); void b.offsetWidth; b.classList.add('ding');
+    try {
+      const ctx = dingBell.ctx || (dingBell.ctx = new (window.AudioContext || window.webkitAudioContext)());
+      const t = ctx.currentTime;
+      [1318, 2637, 3951].forEach((f, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime([0.12, 0.05, 0.02][i], t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.4 - i * 0.3);
+        o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 1.5);
+      });
+    } catch {}
+  }
+
+  async function ring() {
+    const list = pool();
+    if (!list.length) { setStatus('Nothing matches those filters.', true); return; }
+    dingBell();
+    const k = Math.min(state.count, list.length);
+    const { out, cycled } = draw(list, k);
+    await pullOut();
+    state.picks = out.map(b => ({ key: b.key }));
+    savePicks();
+    renderWindows(true);
+    renderRegister(); updateSeen();
+    if (cycled) setStatus("You've seen every book here, so the stack starts over.");
+    else if (k < state.count) setStatus(`Only ${k} book${k === 1 ? '' : 's'} match${k === 1 ? 'es' : ''} those filters.`);
+    else setStatus('');
+  }
+  async function swapSlot(i) {
+    const list = pool();
+    const { out } = draw(list.length > state.picks.length ? list : state.books, 1, state.picks.map(p => p.key));
+    if (!out.length) { setStatus('No other books match.', true); return; }
+    state.picks[i] = { key: out[0].key };
+    savePicks();
+    const slot = $('windows').children[i];
+    if (slot && !reduce) { slot.classList.add('out'); await sleep(300); }
+    renderWindows(false, i);
+    renderRegister(); updateSeen();
+  }
+  async function blindDate() {
+    if (!state.books.length) return;
+    dingBell();
+    const { out } = draw(state.books, 1);
+    await pullOut();
+    state.picks = [{ key: out[0].key, blind: true, open: false }];
+    savePicks();
+    renderWindows(true);
+    renderRegister(); updateSeen();
+    $('windows').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  }
+
+  // ---------- hold shelf ----------
+  function saveHolds() { store.set('holds', state.holds); }
+  function toggleHold(key) {
+    const i = state.holds.indexOf(key);
+    if (i >= 0) state.holds.splice(i, 1);
+    else if (state.holds.length < MAX_HOLDS) state.holds.push(key);
+    saveHolds(); renderHolds();
+    document.querySelectorAll('#windows .slot').forEach((slot, idx) => {
+      const p = state.picks[idx]; if (!p) return;
+      const btn = slot.querySelector('.holdbtn[aria-pressed]');
+      if (!btn) return;
+      const held = state.holds.includes(p.key);
+      btn.setAttribute('aria-pressed', String(held));
+      btn.textContent = held ? '✓ On hold' : 'Put on hold';
+      btn.disabled = !held && state.holds.length >= MAX_HOLDS;
+    });
+  }
+  function moveHold(from, to) {
+    if (to < 0 || to >= state.holds.length) return;
+    const [k] = state.holds.splice(from, 1); state.holds.splice(to, 0, k);
+    saveHolds(); renderHolds();
+    const btn = document.querySelector(`#lineup li:nth-child(${to + 1}) .mini[data-dir="${to < from ? 'up' : 'down'}"]`);
+    (btn && !btn.disabled ? btn : document.querySelector(`#lineup li:nth-child(${to + 1}) .mini`))?.focus();
+  }
+  function renderHolds() {
+    const list = state.holds.map(k => state.byKey.get(k)).filter(Boolean);
+    const pages = list.reduce((s, b) => s + (b.pages || 0), 0);
+    $('holds-meta').textContent = list.length
+      ? `${list.length} of ${MAX_HOLDS} held${pages ? ` · ${pages.toLocaleString()} pages · about ${Math.round(pages / 40)} hours of reading` : ''}`
+      : '';
+    $('holds-share').disabled = !list.length;
+    $('holds-clear').disabled = !list.length;
+    if (!list.length) {
+      $('lineup').replaceChildren(h('li', { class: 'holds-empty' }, 'Nothing on hold yet. Tap “Put on hold” on any pick to set it aside here.'));
+      return;
+    }
+    $('lineup').replaceChildren(...list.map((b, i) => {
+      const thumb = h('a', { class: 'thumb', href: links(b).goodreads, target: '_blank', rel: 'noopener', 'aria-label': `${b.title} on Goodreads` });
+      coverInto(thumb, b, 'M');
+      return h('li', { class: 'slip' }, thumb,
+        h('div', null,
+          h('b', null, splitTitle(b.title)[0]),
+          h('span', null, b.author),
+          h('div', null, [b.pages ? `${b.pages} pp` : null, b.sections[0]].filter(Boolean).join(' · ')),
+          h('div', { class: 'tools' },
+            h('button', { type: 'button', class: 'mini', 'data-dir': 'up', 'aria-label': `Move ${b.title} up`, disabled: i === 0 ? true : null, onclick: () => moveHold(i, i - 1) }, '↑'),
+            h('button', { type: 'button', class: 'mini', 'data-dir': 'down', 'aria-label': `Move ${b.title} down`, disabled: i === list.length - 1 ? true : null, onclick: () => moveHold(i, i + 1) }, '↓'),
+            h('button', { type: 'button', class: 'mini', 'aria-label': `Take ${b.title} off hold`, onclick: () => toggleHold(b.key) }, '×'))),
+        h('span', { class: 'n', 'aria-hidden': 'true' }, String(i + 1).padStart(2, '0')));
+    }));
+  }
+
+  // ---------- share image ----------
+  function loadImg(src) {
+    return new Promise(res => {
+      const img = new Image(); img.crossOrigin = 'anonymous';
+      img.onload = () => res(img.naturalWidth > 20 ? img : null); img.onerror = () => res(null);
+      img.src = src;
+      setTimeout(() => res(null), 6000);
+    });
+  }
+  async function firstCover(b) {
+    for (const u of coverUrls(b, 'M')) { const im = await loadImg(u); if (im) return im; }
+    return null;
+  }
+  function wrapText(x, text, px, py, maxW, lineH, maxLines) {
+    const words = String(text).split(/\s+/); let line = '', lines = [];
+    for (const w of words) {
+      const t = line ? line + ' ' + w : w;
+      if (x.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t;
+    }
+    if (line) lines.push(line);
+    if (lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, '') + '…'; }
+    lines.forEach((l, i) => x.fillText(l, px, py + i * lineH));
+    return lines.length;
+  }
+  function drawGenCover(x, b, px, py, w, hgt) {
+    const s = b.sections[0] || 'Miscellany';
+    x.fillStyle = color(s); x.fillRect(px, py, w, hgt);
+    x.strokeStyle = 'rgba(255,248,230,.55)'; x.lineWidth = 2; x.strokeRect(px + w * .07, py + w * .07, w * .86, hgt - w * .14);
+    const t = splitTitle(b.title)[0];
+    let fs = Math.round(w * .13);
+    x.font = `600 ${fs}px Fraunces, Georgia, serif`;
+    const longest = t.split(/\s+/).reduce((m, wd) => Math.max(m, x.measureText(wd).width), 0);
+    if (longest > w * .72) fs = Math.floor(fs * (w * .72) / longest);
+    x.fillStyle = '#FFF8E6'; x.font = `600 ${fs}px Fraunces, Georgia, serif`;
+    wrapText(x, t, px + w * .14, py + hgt * .4, w * .72, fs * 1.15, 4);
+  }
+  async function drawShare(fmt, withCovers) {
+    await Promise.all(['800 60px Fraunces', 'italic 400 30px Fraunces', '700 40px Caveat', '400 24px "Courier Prime"', '600 24px "Libre Franklin"'].map(f => document.fonts.load(f).catch(() => {})));
+    const W = 1080, H = fmt === 'story' ? 1920 : 1350;
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d');
+    // paper
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#FAF3E1'); g.addColorStop(1, '#EADCBD');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    // skylight band
+    const sk = x.createLinearGradient(0, 0, 0, 150); sk.addColorStop(0, '#BFE0F0'); sk.addColorStop(1, '#FFF6D6');
+    x.fillStyle = sk; x.fillRect(0, 0, W, 150);
+    x.strokeStyle = '#7A4D2D'; x.lineWidth = 5;
+    for (let cx = -60; cx < W + 60; cx += 90) for (let cy = 0; cy < 180; cy += 60) { x.beginPath(); x.moveTo(cx, cy + 30); x.lineTo(cx + 45, cy); x.lineTo(cx + 90, cy + 30); x.lineTo(cx + 45, cy + 60); x.closePath(); x.stroke(); }
+    x.fillStyle = '#5F3B22'; x.fillRect(0, 140, W, 14);
+    // sign
+    const top = fmt === 'story' ? 230 : 200;
+    x.fillStyle = '#243F26'; x.fillRect(70, top, W - 140, 150);
+    x.strokeStyle = '#C9A55A'; x.lineWidth = 4; x.strokeRect(82, top + 12, W - 164, 126);
+    x.fillStyle = '#F7E7B8'; x.textAlign = 'center';
+    x.font = '800 70px Fraunces, Georgia, serif'; x.fillText('Canyon Reader', W / 2, top + 86);
+    x.font = 'italic 400 28px Fraunces, Georgia, serif'; x.fillStyle = '#E6D49E'; x.fillText('Hold shelf · dividedsky', W / 2, top + 124);
+    x.textAlign = 'left';
+    // slips
+    const list = state.holds.map(k => state.byKey.get(k)).filter(Boolean);
+    const n = list.length, availTop = top + 200, avail = H - availTop - 120;
+    const rowH = Math.min(fmt === 'story' ? 330 : 280, avail / n);
+    const y0 = availTop + Math.max(0, (avail - rowH * n) / 2);
+    const coverH = Math.min(rowH - 64, 280), coverW = coverH * 2 / 3;
+    for (let i = 0; i < n; i++) {
+      const b = list[i], y = y0 + i * rowH;
+      x.save(); x.translate(80, y);
+      x.fillStyle = '#FFFDF8'; x.fillRect(0, 0, W - 160, rowH - 22);
+      x.setLineDash([10, 8]); x.strokeStyle = 'rgba(43,33,24,.35)'; x.lineWidth = 2; x.strokeRect(0, 0, W - 160, rowH - 22); x.setLineDash([]);
+      x.fillStyle = '#F2D7A1'; x.fillRect(18, -14, 290, 30);
+      x.fillStyle = '#5F3B22'; x.font = '700 18px "Courier Prime", monospace'; x.fillText('HOLD FOR: DIVIDEDSKY', 30, 7);
+      const cy = 30 + (rowH - 22 - 30 - coverH) / 2;
+      const img = withCovers ? await firstCover(b) : null;
+      x.shadowColor = 'rgba(0,0,0,.3)'; x.shadowBlur = 10; x.shadowOffsetX = 4; x.shadowOffsetY = 4;
+      if (img) x.drawImage(img, 24, cy, coverW, coverH); else drawGenCover(x, b, 24, cy, coverW, coverH);
+      x.shadowColor = 'transparent';
+      const tx = 24 + coverW + 30, tw = W - 160 - tx - 30;
+      x.fillStyle = '#2B2118'; x.font = `600 ${Math.round(Math.min(44, rowH * .16))}px Fraunces, Georgia, serif`;
+      const tl = wrapText(x, splitTitle(b.title)[0], tx, cy + 44, tw, Math.min(48, rowH * .17), 2);
+      let ty = cy + 44 + tl * Math.min(48, rowH * .17);
+      x.font = '600 24px "Libre Franklin", Arial, sans-serif'; x.fillStyle = '#5B4A3A'; x.fillText(b.author, tx, ty); ty += 34;
+      x.font = '400 21px "Courier Prime", monospace'; x.fillText([b.pages ? b.pages + ' pp' : null, b.year > 0 ? b.year : null, b.sections[0]].filter(Boolean).join(' · '), tx, ty); ty += 40;
+      if (b.note && rowH > 200) { x.font = `700 ${fmt === 'story' ? 32 : 28}px Caveat, cursive`; x.fillStyle = '#1F3F7A'; wrapText(x, b.note, tx, ty, tw, fmt === 'story' ? 34 : 30, Math.max(1, Math.floor((rowH - 22 - (ty - 0)) / 32))); }
+      x.fillStyle = 'rgba(43,33,24,.12)'; x.font = '700 60px "Courier Prime", monospace'; x.textAlign = 'right'; x.fillText(String(i + 1).padStart(2, '0'), W - 180, rowH - 40); x.textAlign = 'left';
+      x.restore();
+    }
+    x.fillStyle = '#5B4A3A'; x.font = '400 22px "Courier Prime", monospace'; x.textAlign = 'center';
+    x.fillText(new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).toUpperCase(), W / 2, H - 58);
+    return c;
+  }
+  let shareFmt = 'post', shareBlob = null;
+  async function buildShare() {
+    $('share-note').textContent = 'Wrapping it up…';
+    let c = await drawShare(shareFmt, true), url;
+    try { url = c.toDataURL('image/png'); }
+    catch { c = await drawShare(shareFmt, false); url = c.toDataURL('image/png'); }
+    $('share-img').src = url; $('share-save').href = url;
+    shareBlob = await new Promise(r => c.toBlob(r, 'image/png'));
+    const file = shareBlob && new File([shareBlob], 'hold-shelf.png', { type: 'image/png' });
+    $('share-go').hidden = !(file && navigator.canShare && navigator.canShare({ files: [file] }));
+    $('share-note').textContent = '';
+  }
+  async function openShare() { $('share-modal').hidden = false; document.body.classList.add('modal-open'); $('share-close').focus(); await buildShare(); }
+  function closeShare() { $('share-modal').hidden = true; document.body.classList.remove('modal-open'); $('holds-share').focus(); }
+
+  // ---------- export files ----------
+  function parseCSV(text) {
+    const rows = []; let row = [], f = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (q) { if (ch === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === ',') { row.push(f); f = ''; }
+      else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+      else f += ch;
+    }
+    if (f || row.length) { row.push(f); rows.push(row); }
+    const head = (rows.shift() || []).map(s => s.replace(/^﻿/, '').trim());
+    return rows.filter(r => r.some(v => v.trim())).map(r => Object.fromEntries(head.map((k, i) => [k, r[i] || ''])));
+  }
+  function entriesFrom(rows) {
+    if (!rows.length) return null;
+    if ('Exclusive Shelf' in rows[0]) return { src: 'goodreads', list: rows.map(r => ({
+      status: r['Exclusive Shelf'], title: cleanTitle(r.Title), author: (r.Author || '').replace(/\s+/g, ' ').trim(),
+      isbn: isbn13(r.ISBN13) || isbn13(r.ISBN), gr: r['Book Id'], pages: parseInt(r['Number of Pages']) || null,
+      year: parseInt(r['Original Publication Year']) || parseInt(r['Year Published']) || null, added: (r['Date Added'] || '').replace(/\//g, '-'),
+    })) };
+    if ('Read Status' in rows[0]) return { src: 'storygraph', list: rows.map(r => ({
+      status: r['Read Status'], title: cleanTitle(r.Title), author: (r.Authors || '').split(',')[0].trim(),
+      isbn: isbn13(r['ISBN/UID']), gr: '', pages: null, year: null, added: (r['Date Added'] || '').replace(/\//g, '-'),
+    })) };
+    return null;
+  }
+  async function takeFile(file) {
+    if (!file) return;
+    const out = $('list-state'); out.classList.remove('warn');
+    let parsed;
+    try { parsed = entriesFrom(parseCSV(await file.text())); } catch { parsed = null; }
+    if (!parsed) { out.textContent = "That doesn't look like a Goodreads or StoryGraph export."; out.classList.add('warn'); return; }
+    const { src, list } = parsed;
+    const match = (b, e) => (e.isbn && b.isbn === e.isbn) || titleKey(b.title) === titleKey(e.title);
+    const toRead = list.filter(e => e.status === 'to-read');
+    const done = list.filter(e => e.status !== 'to-read');
+    const removes = state.base.filter(b =>
+      done.some(e => match(b, e)) ||
+      (b.on.length === 1 && b.on[0] === src && !toRead.some(e => match(b, e)))).map(b => b.key);
+    const adds = toRead.filter(e => !state.base.some(b => match(b, e))).map(e => ({
+      key: titleKey(e.title), title: e.title, author: e.author, isbn: e.isbn, gr: e.gr, pages: e.pages, year: e.year,
+      added: e.added, on: [src], audio: false, sections: ['Miscellany'],
+    }));
+    state.overrides[src] = { at: Date.now(), adds, removes };
+    store.set('overrides', state.overrides);
+    applyOverrides(); renderSyncNote(); renderAll(); renderWindows(false);
+    out.textContent = `Read ${list.length} books from ${src === 'goodreads' ? 'Goodreads' : 'StoryGraph'}: ${adds.length} new to-read, ${removes.length} taken off the shelf.`;
+  }
+
+  // ---------- wiring ----------
+  $('bell').addEventListener('click', ring);
+  $('blind').addEventListener('click', blindDate);
+  $('minus').addEventListener('click', () => { state.count = Math.max(1, state.count - 1); store.set('count', state.count); syncCount(); if (!state.picks.length) renderWindows(false); });
+  $('plus').addEventListener('click', () => { state.count = Math.min(5, state.count + 1); store.set('count', state.count); syncCount(); if (!state.picks.length) renderWindows(false); });
+  $('reset-filters').addEventListener('click', () => {
+    state.length = 'any'; state.wait = 'any'; state.sections = []; state.eras = [];
+    ['length', 'wait', 'sections', 'eras'].forEach(k => store.set(k, state[k])); renderAll();
+  });
+  $('norepeat').addEventListener('click', () => { state.norepeat = !state.norepeat; store.set('norepeat', state.norepeat); renderRegister(); updateSeen(); });
+  $('seen-clear').addEventListener('click', () => { state.seen.clear(); store.set('seen', []); renderRegister(); updateSeen(); setStatus('Fresh start: every book is back in the stack.'); });
+  $('holds-clear').addEventListener('click', () => { state.holds = []; saveHolds(); renderHolds(); renderWindows(false); });
+  $('holds-share').addEventListener('click', openShare);
+  $('share-close').addEventListener('click', closeShare);
+  $('share-modal').addEventListener('click', e => { if (e.target === $('share-modal')) closeShare(); });
+  $('share-fmt').addEventListener('click', e => {
+    const b = e.target.closest('[data-fmt]'); if (!b) return;
+    shareFmt = b.dataset.fmt;
+    $('share-fmt').querySelectorAll('[data-fmt]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    buildShare();
+  });
+  $('share-go').addEventListener('click', async () => {
+    try { await navigator.share({ files: [new File([shareBlob], 'hold-shelf.png', { type: 'image/png' })], title: 'My hold shelf' }); } catch {}
+  });
+  const drop = $('drop');
+  $('file').addEventListener('change', e => takeFile(e.target.files[0]));
+  drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+  drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); takeFile(e.dataTransfer.files[0]); });
+  $('reset').addEventListener('click', () => {
+    if (!confirm('Forget your picks, hold shelf, history and any dropped files in this browser?')) return;
+    store.clear(); location.reload();
+  });
+  function applyLight(l) {
+    store.set('light', l);
+    const hr = new Date().getHours();
+    document.documentElement.classList.toggle('evening', l === 'evening' || (l === 'auto' && (hr >= 19 || hr < 6)));
+    $('light').querySelectorAll('[data-light]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.light === l)));
+  }
+  $('light').addEventListener('click', e => { const b = e.target.closest('[data-light]'); if (b) applyLight(b.dataset.light); });
+  applyLight(store.get('light', 'auto'));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !$('share-modal').hidden) { closeShare(); return; }
+    if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || !$('share-modal').hidden) return;
+    if (e.key === 'p' || e.key === 'P') { e.preventDefault(); ring(); }
+    if (e.key === 'b' || e.key === 'B') { e.preventDefault(); blindDate(); }
+  });
+
+  syncCount();
+  load();
+})();
+</script>
+</body>
+</html>

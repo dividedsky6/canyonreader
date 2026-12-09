@@ -1,0 +1,56 @@
+name: Sync to-read list
+
+on:
+  schedule:
+    # every 6 hours (times are UTC)
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build_tbr.py"
+      - "data/**.csv"
+      - "data/shelf-notes.json"
+      - ".github/workflows/sync-books.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-books
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Build the list (Goodreads RSS if set, plus Open Library details)
+        id: sync
+        continue-on-error: true
+        env:
+          GOODREADS_USER_ID: ${{ vars.GOODREADS_USER_ID }}
+        run: python scripts/build_tbr.py --enrich
+
+      - name: Save changes
+        run: |
+          for f in books.json sync-status.json data/openlibrary-cache.json; do [ -f "$f" ] && git add "$f"; done
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync to-read list"
+          git push
+
+      - name: Report a failed read
+        if: steps.sync.outcome == 'failure'
+        run: |
+          cat sync-status.json || true
+          exit 1

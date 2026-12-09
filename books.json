@@ -1,0 +1,2767 @@
+{
+ "generated": "2026-12-09T05:38:04Z",
+ "count": 132,
+ "books": [
+  {
+   "key": "hopper",
+   "title": "Hopper",
+   "author": "Rolf Günter Renner",
+   "isbn": "9783822859858",
+   "gr": "402910",
+   "pages": 96,
+   "year": 1990,
+   "added": "2023-06-26",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Art & Ideas"
+   ],
+   "note": "Ninety-six pages of Nighthawks energy. A gallery visit you can finish over one coffee."
+  },
+  {
+   "key": "everything-now",
+   "title": "Everything Now: Lessons from the City-State of Los Angeles",
+   "author": "Rosecrans Baldwin",
+   "isbn": "9780374150426",
+   "gr": "54785534",
+   "pages": 272,
+   "year": 2021,
+   "added": "2023-06-29",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Los Angeles",
+    "Reportage & Travel"
+   ],
+   "note": "An East Coast transplant tries to explain L.A. as its own city-state. Sprawling, smart, affectionate."
+  },
+  {
+   "key": "making-movies",
+   "title": "Making Movies",
+   "author": "Sidney Lumet",
+   "isbn": "9780679756606",
+   "gr": "111537",
+   "pages": 218,
+   "year": 1995,
+   "added": "2023-08-22",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Film & TV",
+    "Memoir & Lives"
+   ],
+   "note": "Lumet walks you through how a film actually gets made, step by step. Unpretentious and full of shop talk."
+  },
+  {
+   "key": "play-it-as-it-lays",
+   "title": "Play It As It Lays",
+   "author": "Joan Didion",
+   "isbn": "9780374529949",
+   "gr": "428",
+   "pages": 231,
+   "year": 1970,
+   "added": "2024-11-14",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction",
+    "Los Angeles"
+   ],
+   "note": "Didion's cool, bone-dry Hollywood novel. Short chapters, long freeway drives, zero wasted words."
+  },
+  {
+   "key": "meet-me-in-the-bathroom",
+   "title": "Meet Me in the Bathroom: Rebirth and Rock and Roll in New York City 2001-2011",
+   "author": "Lizzy Goodman",
+   "isbn": "9780062233097",
+   "gr": "25816741",
+   "pages": 622,
+   "year": 2017,
+   "added": "2024-11-14",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Music",
+    "New York"
+   ],
+   "note": "The Strokes-era New York oral history. Read it with the playlist going."
+  },
+  {
+   "key": "business-of-television",
+   "title": "The Business of Television: Updated and Expanded Second Edition",
+   "author": "Ken Basin",
+   "isbn": "9781040105276",
+   "gr": "211420004",
+   "pages": 646,
+   "year": 2024,
+   "added": "2025-01-02",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Business & Media",
+    "Film & TV"
+   ],
+   "note": "The industry textbook on how TV deals actually work. Homework, but the useful kind."
+  },
+  {
+   "key": "slouching-towards-bethlehem",
+   "title": "Slouching Towards Bethlehem",
+   "author": "Joan Didion",
+   "isbn": "9781491519141",
+   "gr": "424",
+   "pages": 238,
+   "year": 1968,
+   "added": "2025-01-31",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": true,
+   "sections": [
+    "Reportage & Travel",
+    "Los Angeles"
+   ],
+   "note": "Didion's essays on the '60s coming apart. The title piece on Haight-Ashbury is the one everyone quotes."
+  },
+  {
+   "key": "music-never-stops",
+   "title": "The Music Never Stops: What Putting on 10,000 Shows Has Taught Me About Life, Liberty, and the Pursuit of Magic",
+   "author": "Peter Shapiro",
+   "isbn": "9780306845185",
+   "gr": "60099153",
+   "pages": 352,
+   "year": 2022,
+   "added": "2025-01-31",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Music",
+    "Memoir & Lives"
+   ],
+   "note": "The guy behind Brooklyn Bowl and the reopened Capitol Theatre on putting on shows. Phish-adjacent in all the right ways."
+  },
+  {
+   "key": "electric-koolaid-acid-test",
+   "title": "The Electric Kool-Aid Acid Test",
+   "author": "Tom Wolfe",
+   "isbn": "9780553380644",
+   "gr": "7442",
+   "pages": 416,
+   "year": 1968,
+   "added": "2025-01-31",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Reportage & Travel",
+    "Music"
+   ],
+   "note": "Wolfe rides along with Kesey and the Merry Pranksters. Proto-Dead, full-volume New Journalism."
+  },
+  {
+   "key": "live-from-new-york",
+   "title": "Live from New York: An Uncensored History of Saturday Night Live",
+   "author": "Tom Shales",
+   "isbn": "9780316781466",
+   "gr": "55095",
+   "pages": 608,
+   "year": 2002,
+   "added": "2025-01-31",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Film & TV",
+    "New York"
+   ],
+   "note": "The SNL oral history. Pick it up after Lorne or before it, but pick it up."
+  },
+  {
+   "key": "lenins-tomb",
+   "title": "Lenin's Tomb: The Last Days of the Soviet Empire",
+   "author": "David Remnick",
+   "isbn": "9780679751250",
+   "gr": "113206",
+   "pages": 588,
+   "year": 1994,
+   "added": "2025-01-31",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "History & Politics",
+    "Reportage & Travel"
+   ],
+   "note": "Remnick's Pulitzer winner on the Soviet collapse, reported from inside Moscow as it happened."
+  },
+  {
+   "key": "inventing-paradise",
+   "title": "Inventing Paradise: The Power Brokers Who Created the Dream of Los Angeles",
+   "author": "Paul Haddad",
+   "isbn": "9781595807588",
+   "gr": "209600968",
+   "pages": 403,
+   "year": 2024,
+   "added": "2025-01-31",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Los Angeles",
+    "History & Politics"
+   ],
+   "note": "The water barons and boosters who sold Los Angeles before it was built. Mulholland and company."
+  },
+  {
+   "key": "city-of-quartz",
+   "title": "City of Quartz: Excavating the Future in Los Angeles",
+   "author": "Mike Davis",
+   "isbn": "9780679738060",
+   "gr": "484028",
+   "pages": 462,
+   "year": 1990,
+   "added": "2025-01-31",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Los Angeles",
+    "History & Politics"
+   ],
+   "note": "Mike Davis's dark, essential take on L.A. power and sprawl. The reason everyone calls him a prophet."
+  },
+  {
+   "key": "moveable-feast",
+   "title": "A Moveable Feast",
+   "author": "Ernest Hemingway",
+   "isbn": "9780099285045",
+   "gr": "4631",
+   "pages": 192,
+   "year": 1964,
+   "added": "2025-01-31",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Memoir & Lives"
+   ],
+   "note": "Hemingway's Paris memoir: cafés, Fitzgerald, being broke and young. You liked The Old Man and the Sea; this is warmer."
+  },
+  {
+   "key": "long-strange-trip",
+   "title": "A Long Strange Trip: The Inside History of the Grateful Dead",
+   "author": "Dennis McNally",
+   "isbn": "9780767911863",
+   "gr": "7283",
+   "pages": 736,
+   "year": 2007,
+   "added": "2025-01-31",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Music"
+   ],
+   "note": "The Dead's own publicist wrote the definitive band history. Long, like a second-set jam."
+  },
+  {
+   "key": "power-broker",
+   "title": "The Power Broker: Robert Moses and the Fall of New York",
+   "author": "Robert A. Caro",
+   "isbn": "9780394720241",
+   "gr": "1111",
+   "pages": 1246,
+   "year": 1974,
+   "added": "2025-01-31",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "History & Politics",
+    "New York"
+   ],
+   "note": "Caro's 1,200-page doorstop on Robert Moses. Everyone says it's worth it; everyone is right."
+  },
+  {
+   "key": "what-it-takes",
+   "title": "What It Takes: The Way to the White House",
+   "author": "Richard Ben Cramer",
+   "isbn": "9780679746492",
+   "gr": "380057",
+   "pages": 1051,
+   "year": 1992,
+   "added": "2025-01-31",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "History & Politics"
+   ],
+   "note": "The 1988 presidential race, written up like a novel. Huge, funny, and weirdly tender."
+  },
+  {
+   "key": "code-of-the-woosters",
+   "title": "The Code of the Woosters",
+   "author": "P.G. Wodehouse",
+   "isbn": "9780393339819",
+   "gr": "9858081",
+   "pages": 272,
+   "year": 1938,
+   "added": "2025-01-31",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction"
+   ],
+   "note": "Peak Jeeves and Wooster: a cow-creamer, a notebook and a lot of bad decisions. Pure joy."
+  },
+  {
+   "key": "those-guys-have-all-the-fun",
+   "title": "Those Guys Have All the Fun: Inside the World of ESPN",
+   "author": "James Andrew Miller",
+   "isbn": "9780316043007",
+   "gr": "9476510",
+   "pages": 763,
+   "year": 2011,
+   "added": "2025-01-31",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Sports",
+    "Business & Media"
+   ],
+   "note": "The ESPN oral history from the Powerhouse guy. You gave Powerhouse five stars; same chatty format."
+  },
+  {
+   "key": "tokyo-vice",
+   "title": "Tokyo Vice: An American Reporter on the Police Beat in Japan",
+   "author": "Jake Adelstein",
+   "isbn": "9780307378798",
+   "gr": "6658129",
+   "pages": 335,
+   "year": 2009,
+   "added": "2025-01-31",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Reportage & Travel",
+    "Mystery & Crime"
+   ],
+   "note": "An American crime reporter in the yakuza beat. Wild, if you squint at a few of the stories."
+  },
+  {
+   "key": "adventures-in-the-screen-trade",
+   "title": "Adventures in the Screen Trade: A Personal View of Hollywood and Screenwriting",
+   "author": "William Goldman",
+   "isbn": "9780446391177",
+   "gr": "459744",
+   "pages": 608,
+   "year": 1983,
+   "added": "2025-02-01",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Film & TV",
+    "Memoir & Lives"
+   ],
+   "note": "Goldman's classic: \"Nobody knows anything.\" Required reading on Hollywood."
+  },
+  {
+   "key": "roone",
+   "title": "Roone: A Memoir – An Intimate Story of Fame, Power, and a Half Century at the Head of ABC Sports and News",
+   "author": "Roone Arledge",
+   "isbn": "9780060536015",
+   "gr": "2857810",
+   "pages": 432,
+   "year": 2003,
+   "added": "2025-02-01",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Sports",
+    "Business & Media",
+    "Memoir & Lives"
+   ],
+   "note": "The man who invented modern TV sports, from Monday Night Football to ABC News."
+  },
+  {
+   "key": "lorne",
+   "title": "Lorne: The Man Who Invented Saturday Night Live",
+   "author": "Susan Morrison",
+   "isbn": "9780812988871",
+   "gr": "216818681",
+   "pages": 656,
+   "year": 2025,
+   "added": "2025-02-01",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Film & TV",
+    "Memoir & Lives"
+   ],
+   "note": "The New Yorker editor's big biography of Lorne Michaels. The SNL backstory from his side."
+  },
+  {
+   "key": "arabists",
+   "title": "The Arabists: The Romance of an American Elite",
+   "author": "Robert D. Kaplan",
+   "isbn": "9780028740232",
+   "gr": "411907",
+   "pages": 346,
+   "year": 1993,
+   "added": "2025-02-01",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "History & Politics",
+    "Reportage & Travel"
+   ],
+   "note": "Kaplan on the American diplomats who fell for the Middle East. Old-school foreign-affairs writing."
+  },
+  {
+   "key": "long-goodbye",
+   "title": "The Long Goodbye",
+   "author": "Raymond Chandler",
+   "isbn": "9780394757681",
+   "gr": "2054",
+   "pages": 379,
+   "year": 1953,
+   "added": "2025-02-01",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Mystery & Crime",
+    "Los Angeles"
+   ],
+   "note": "Marlowe's best case, many say. You loved The Big Sleep; this is the sadder, richer one."
+  },
+  {
+   "key": "farewell-my-lovely",
+   "title": "Farewell, My Lovely",
+   "author": "Raymond Chandler",
+   "isbn": "",
+   "gr": "2050",
+   "pages": 292,
+   "year": 1940,
+   "added": "2025-02-01",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Mystery & Crime",
+    "Los Angeles"
+   ],
+   "note": "Marlowe #2: Moose Malloy and a missing Velma. More of that old L.A. vibe you loved."
+  },
+  {
+   "key": "nothing-feels-good",
+   "title": "Nothing Feels Good: Punk Rock, Teenagers, and EMO",
+   "author": "Andy Greenwald",
+   "isbn": "9780312308636",
+   "gr": "91068",
+   "pages": 320,
+   "year": 2003,
+   "added": "2025-02-01",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Music"
+   ],
+   "note": "Early-2000s emo, written while it was happening. Pair it with Where Are Your Boys Tonight?"
+  },
+  {
+   "key": "world-of-yesterday",
+   "title": "The World of Yesterday",
+   "author": "Stefan Zweig",
+   "isbn": "9780803252240",
+   "gr": "629429",
+   "pages": 455,
+   "year": 1942,
+   "added": "2025-02-01",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Memoir & Lives",
+    "History & Politics",
+    "In Translation"
+   ],
+   "note": "Zweig's memoir of Vienna before the wars. Gorgeous and heartbreaking.",
+   "translated": true
+  },
+  {
+   "key": "society-of-the-crossed-keys",
+   "title": "The Society of the Crossed Keys: Selections from the Writings of Stefan Zweig, Inspirations for The Grand Budapest Hotel",
+   "author": "Stefan Zweig",
+   "isbn": "9781782271079",
+   "gr": "20940011",
+   "pages": 272,
+   "year": 2014,
+   "added": "2025-02-01",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction",
+    "In Translation"
+   ],
+   "note": "The Zweig pieces that inspired Wes Anderson's Grand Budapest Hotel. A sampler.",
+   "translated": true
+  },
+  {
+   "key": "ham-on-rye",
+   "title": "Ham on Rye",
+   "author": "Charles Bukowski",
+   "isbn": "9780061177583",
+   "gr": "38501",
+   "pages": 288,
+   "year": 1982,
+   "added": "2025-02-01",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction",
+    "Los Angeles"
+   ],
+   "note": "Bukowski's L.A. childhood, thinly disguised. Rough, funny, and surprisingly moving."
+  },
+  {
+   "key": "huey-long",
+   "title": "Huey Long",
+   "author": "T. Harry Williams",
+   "isbn": "9780394747903",
+   "gr": "",
+   "pages": 884,
+   "year": 1969,
+   "added": "2025-02-01",
+   "on": [
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "History & Politics",
+    "Memoir & Lives"
+   ],
+   "note": "The Pulitzer-winning bio of Louisiana's Kingfish. Old-fashioned, massive, gripping."
+  },
+  {
+   "key": "queen-and-country",
+   "title": "Queen & Country",
+   "author": "Alan Judd",
+   "isbn": "",
+   "gr": "59443618",
+   "pages": 237,
+   "year": 2022,
+   "added": "2025-02-07",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction",
+    "Mystery & Crime"
+   ],
+   "note": "A British spy novel from a former MI6 man. Quiet, procedural, Le Carré weather."
+  },
+  {
+   "key": "1929",
+   "title": "1929: Inside the Greatest Crash in History--and How It Shattered a Nation",
+   "author": "Andrew Ross Sorkin",
+   "isbn": "9780241479421",
+   "gr": "",
+   "pages": 592,
+   "year": 2025,
+   "added": "2025-02-20",
+   "on": [
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "History & Politics",
+    "Business & Media"
+   ],
+   "note": "Sorkin's account of the great crash, the bankers and the panic. Reads like a thriller."
+  },
+  {
+   "key": "where-are-your-boys-tonight",
+   "title": "Where Are Your Boys Tonight?: The Oral History of Emo’s Mainstream Explosion 1999-2008",
+   "author": "Chris Payne",
+   "isbn": "9780063251281",
+   "gr": "60323152",
+   "pages": 496,
+   "year": 2023,
+   "added": "2025-03-07",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Music"
+   ],
+   "note": "The emo oral history: Fall Out Boy, MCR, Taking Back Sunday. Nostalgia in book form."
+  },
+  {
+   "key": "when-the-going-was-good",
+   "title": "When the Going Was Good: An Editor's Adventures During the Last Golden Age of Magazines",
+   "author": "Graydon Carter",
+   "isbn": "9780593655900",
+   "gr": "218494525",
+   "pages": 432,
+   "year": 2025,
+   "added": "2025-04-04",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Business & Media",
+    "Memoir & Lives",
+    "New York"
+   ],
+   "note": "Graydon Carter on the fat years of Vanity Fair. Gossip, lunches, expense accounts."
+  },
+  {
+   "key": "spy",
+   "title": "Spy: The Funny Years",
+   "author": "Graydon Carter",
+   "isbn": "9781401352394",
+   "gr": "304072",
+   "pages": 304,
+   "year": 2006,
+   "added": "2025-04-04",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Business & Media",
+    "New York"
+   ],
+   "note": "The '80s magazine that roasted Manhattan, in all its snarky glory. Great to flip through."
+  },
+  {
+   "key": "everything-is-tuberculosis",
+   "title": "Everything Is Tuberculosis: The History and Persistence of Our Deadliest Infection",
+   "author": "John Green",
+   "isbn": "9780525556572",
+   "gr": "220341389",
+   "pages": 198,
+   "year": 2025,
+   "added": "2025-06-06",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "History & Politics"
+   ],
+   "note": "John Green, of Looking for Alaska, on the world's deadliest disease. Curious and humane."
+  },
+  {
+   "key": "burning-down-the-house",
+   "title": "Burning Down the House: Talking Heads and the New York Scene That Transformed Rock",
+   "author": "Jonathan Gould",
+   "isbn": "9780063022980",
+   "gr": "",
+   "pages": 496,
+   "year": 2020,
+   "added": "2025-06-17",
+   "on": [
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Music",
+    "New York"
+   ],
+   "note": "Talking Heads and the CBGB-era New York scene. Byrne fans, start here."
+  },
+  {
+   "key": "gomorrah",
+   "title": "Gomorrah",
+   "author": "Roberto Saviano",
+   "isbn": "9780374165277",
+   "gr": "1105956",
+   "pages": 320,
+   "year": 2006,
+   "added": "2025-07-05",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Reportage & Travel",
+    "Mystery & Crime",
+    "In Translation"
+   ],
+   "note": "Saviano's exposé of the Camorra, Naples' mafia. He's been under police protection since.",
+   "translated": true
+  },
+  {
+   "key": "creation-stories",
+   "title": "Creation Stories: Riots, Raves and Running A Label",
+   "author": "Alan McGee",
+   "isbn": "",
+   "gr": "",
+   "pages": 384,
+   "year": 2013,
+   "added": "2025-07-08",
+   "on": [
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Music",
+    "Memoir & Lives"
+   ],
+   "note": "Alan McGee on discovering Oasis and running Creation Records. Britpop chaos, like Kill Your Friends but true."
+  },
+  {
+   "key": "studio",
+   "title": "The Studio",
+   "author": "John Gregory Dunne",
+   "isbn": "9780375700088",
+   "gr": "137365",
+   "pages": 253,
+   "year": 1969,
+   "added": "2025-07-10",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Film & TV",
+    "Reportage & Travel"
+   ],
+   "note": "Dunne spent a year inside 20th Century Fox. The original fly-on-the-wall Hollywood book."
+  },
+  {
+   "key": "late-shift",
+   "title": "The Late Shift: Letterman, Leno & the Network Battle for the Night",
+   "author": "Bill Carter",
+   "isbn": "9780786889075",
+   "gr": "",
+   "pages": 340,
+   "year": 1994,
+   "added": "2025-08-14",
+   "on": [
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Film & TV",
+    "Business & Media"
+   ],
+   "note": "Letterman vs. Leno for The Tonight Show. Network backstabbing at its finest."
+  },
+  {
+   "key": "hero-with-a-thousand-faces",
+   "title": "The Hero with a Thousand Faces",
+   "author": "Joseph Campbell",
+   "isbn": "9780691017846",
+   "gr": "588138",
+   "pages": 416,
+   "year": 1949,
+   "added": "2025-08-20",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Art & Ideas"
+   ],
+   "note": "Campbell's monomyth: the hero's journey every screenwriter steals from."
+  },
+  {
+   "key": "youll-never-eat-lunch-in-this-town-again",
+   "title": "You'll Never Eat Lunch in This Town Again",
+   "author": "Julia Phillips",
+   "isbn": "9780571216239",
+   "gr": "472032",
+   "pages": 596,
+   "year": 1991,
+   "added": "2025-08-20",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Film & TV",
+    "Memoir & Lives",
+    "Los Angeles"
+   ],
+   "note": "The infamous tell-all from the producer of The Sting. Hollywood excess with no filter."
+  },
+  {
+   "key": "city-of-nets",
+   "title": "City of Nets: A Portrait of Hollywood in the 1940s",
+   "author": "Otto Friedrich",
+   "isbn": "9780520209497",
+   "gr": "484077",
+   "pages": 495,
+   "year": 1986,
+   "added": "2025-08-20",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Film & TV",
+    "Los Angeles",
+    "History & Politics"
+   ],
+   "note": "Hollywood in the 1940s: émigrés, studio moguls, noir, and war. A great companion to Chandler."
+  },
+  {
+   "key": "bicycle-diaries",
+   "title": "Bicycle Diaries",
+   "author": "David Byrne",
+   "isbn": "9780670021147",
+   "gr": "",
+   "pages": 297,
+   "year": 2009,
+   "added": "2025-08-21",
+   "on": [
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Music",
+    "Reportage & Travel"
+   ],
+   "note": "David Byrne pedals around the world's cities with a folding bike. Thoughtful and very Byrne."
+  },
+  {
+   "key": "such-great-heights",
+   "title": "Such Great Heights: The Complete Cultural History of the Indie Rock Explosion",
+   "author": "Chris DeVille",
+   "isbn": "9781250363381",
+   "gr": "222376974",
+   "pages": 368,
+   "year": 2025,
+   "added": "2025-08-27",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Music"
+   ],
+   "note": "The full cultural history of the indie rock boom. Meet Me in the Bathroom's bigger cousin."
+  },
+  {
+   "key": "night-people",
+   "title": "Night People: How to Be a DJ in '90s New York City",
+   "author": "Mark Ronson",
+   "isbn": "9781538741115",
+   "gr": "223296217",
+   "pages": 256,
+   "year": 2025,
+   "added": "2025-09-21",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Music",
+    "New York",
+    "Memoir & Lives"
+   ],
+   "note": "Mark Ronson DJing '90s downtown New York. Breezy, name-droppy, fun."
+  },
+  {
+   "key": "wager",
+   "title": "The Wager: A Tale of Shipwreck, Mutiny and Murder",
+   "author": "David Grann",
+   "isbn": "9780307742490",
+   "gr": "222218937",
+   "pages": 432,
+   "year": 2023,
+   "added": "2025-09-29",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "History & Politics",
+    "Reportage & Travel"
+   ],
+   "note": "Grann's shipwreck-and-mutiny story. Each castaway tells a different truth. Page-turner nonfiction."
+  },
+  {
+   "key": "voices-from-the-grave",
+   "title": "Voices from the Grave: Two Men's War in Ireland",
+   "author": "Ed Moloney",
+   "isbn": "9780571251681",
+   "gr": "7059850",
+   "pages": 528,
+   "year": 2010,
+   "added": "2025-11-28",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Ireland",
+    "History & Politics"
+   ],
+   "note": "The Boston College tapes that Say Nothing grew out of. You gave Say Nothing five stars; this is the source."
+  },
+  {
+   "key": "balkans",
+   "title": "The Balkans: Nationalism, War and the Great Powers 1804 - 1999",
+   "author": "Misha Glenny",
+   "isbn": "9780140233773",
+   "gr": "87923",
+   "pages": 752,
+   "year": 1999,
+   "added": "2025-11-28",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "History & Politics"
+   ],
+   "note": "Glenny's big history of the region, from 1804 to the Kosovo war. Dense but clarifying."
+  },
+  {
+   "key": "undaunted-courage",
+   "title": "Undaunted Courage: Meriwether Lewis, Thomas Jefferson, and the Opening of the American West",
+   "author": "Stephen E. Ambrose",
+   "isbn": "9780684826974",
+   "gr": "",
+   "pages": 511,
+   "year": 1996,
+   "added": "2025-11-28",
+   "on": [
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "History & Politics"
+   ],
+   "note": "Lewis and Clark, told as an adventure story. Ambrose at his most readable."
+  },
+  {
+   "key": "murder-of-roger-ackroyd",
+   "title": "The Murder of Roger Ackroyd",
+   "author": "Agatha Christie",
+   "isbn": "9781579126278",
+   "gr": "16328",
+   "pages": 288,
+   "year": 1926,
+   "added": "2025-11-30",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Mystery & Crime"
+   ],
+   "note": "The Christie with the twist people still argue about. Don't let anyone spoil it."
+  },
+  {
+   "key": "season-ticket",
+   "title": "The Season Ticket",
+   "author": "Jonathan Tulloch",
+   "isbn": "9780224060400",
+   "gr": "2193750",
+   "pages": 241,
+   "year": 2000,
+   "added": "2025-12-29",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction",
+    "Sports"
+   ],
+   "note": "Two Newcastle lads scheming to afford season tickets. Funny and bleak in equal measure."
+  },
+  {
+   "key": "name-of-the-rose",
+   "title": "The Name of the Rose",
+   "author": "Umberto Eco",
+   "isbn": "9780156001311",
+   "gr": "",
+   "pages": 536,
+   "year": 1980,
+   "added": "2026-01-13",
+   "on": [
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Mystery & Crime",
+    "Fiction",
+    "In Translation"
+   ],
+   "note": "A murder mystery in a medieval monastery, with a monk Sherlock. Hound of the Baskervilles fans, take note.",
+   "translated": true
+  },
+  {
+   "key": "perfection",
+   "title": "Perfection",
+   "author": "Vincenzo Latronico",
+   "isbn": "9781804271056",
+   "gr": "203200544",
+   "pages": 137,
+   "year": 2022,
+   "added": "2026-01-17",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction",
+    "In Translation"
+   ],
+   "note": "A thin, sharp novel about two digital creatives in Berlin chasing the perfect, curated life.",
+   "translated": true
+  },
+  {
+   "key": "catcher-in-the-rye",
+   "title": "The Catcher in the Rye",
+   "author": "J.D. Salinger",
+   "isbn": "9780316769174",
+   "gr": "5107",
+   "pages": 277,
+   "year": 1951,
+   "added": "2026-01-17",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction",
+    "New York"
+   ],
+   "note": "Holden Caulfield's lost weekend in New York. You liked Looking for Alaska; this is its granddad."
+  },
+  {
+   "key": "third-policeman",
+   "title": "The Third Policeman",
+   "author": "Flann O'Brien",
+   "isbn": "9781564782144",
+   "gr": "27208",
+   "pages": 200,
+   "year": 1967,
+   "added": "2026-01-30",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction",
+    "Ireland",
+    "Sci-Fi & Strange"
+   ],
+   "note": "Flann O'Brien's absurd Irish afterlife comedy. Bicycles, policemen, and philosophy. Very strange, very funny."
+  },
+  {
+   "key": "keegan",
+   "title": "Keegan: The Man Who Was King",
+   "author": "Anthony Quinn",
+   "isbn": "9780571392254",
+   "gr": "",
+   "pages": null,
+   "year": null,
+   "added": "2026-01-31",
+   "on": [
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Sports",
+    "Memoir & Lives"
+   ],
+   "note": "A life of Kevin Keegan. For the Men in Blazers side of you."
+  },
+  {
+   "key": "personal-mba",
+   "title": "The Personal MBA: Master the Art of Business",
+   "author": "Josh Kaufman",
+   "isbn": "9781591843528",
+   "gr": "9512985",
+   "pages": 416,
+   "year": 2010,
+   "added": "2026-03-10",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Business & Media"
+   ],
+   "note": "A self-taught business school in one book. Skimmable and practical."
+  },
+  {
+   "key": "slow-days-fast-company",
+   "title": "Slow Days, Fast Company: The World, the Flesh, and L.A.",
+   "author": "Eve Babitz",
+   "isbn": "9780394409849",
+   "gr": "206318561",
+   "pages": 178,
+   "year": 1977,
+   "added": "2026-03-15",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Los Angeles",
+    "Memoir & Lives"
+   ],
+   "note": "Eve Babitz's sunny, gossipy L.A. sketches. Joan Didion with a tan."
+  },
+  {
+   "key": "cold-cold-ground",
+   "title": "The Cold Cold Ground",
+   "author": "Adrian McKinty",
+   "isbn": "9781441785695",
+   "gr": "13008754",
+   "pages": 339,
+   "year": 2012,
+   "added": "2026-03-17",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": true,
+   "sections": [
+    "Mystery & Crime",
+    "Ireland"
+   ],
+   "note": "A Catholic cop in Protestant Belfast during the Troubles, hunting a serial killer. Tense, funny, very dark."
+  },
+  {
+   "key": "making-sense-of-the-troubles",
+   "title": "Making Sense of the Troubles: a History of the Northern Ireland Conflict",
+   "author": "David McKittrick",
+   "isbn": "9780241962657",
+   "gr": "15926229",
+   "pages": 404,
+   "year": 2000,
+   "added": "2026-03-17",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Ireland",
+    "History & Politics"
+   ],
+   "note": "The clearest short history of the Northern Ireland conflict. A good primer after Say Nothing."
+  },
+  {
+   "key": "watching-the-door",
+   "title": "Watching the Door: Drinking Up, Getting Down, and Cheating Death in 1970s Belfast",
+   "author": "Kevin Myers",
+   "isbn": "9781593762353",
+   "gr": "",
+   "pages": 272,
+   "year": 2006,
+   "added": "2026-03-17",
+   "on": [
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Ireland",
+    "Memoir & Lives"
+   ],
+   "note": "A reporter's memoir of 1970s Belfast: pubs, bombs, and close calls."
+  },
+  {
+   "key": "four-shots-in-the-night",
+   "title": "Four Shots in the Night: A True Story of Spies, Murder, and Justice in Northern Ireland",
+   "author": "Henry Hemming",
+   "isbn": "9781541703186",
+   "gr": "195820864",
+   "pages": 368,
+   "year": 2024,
+   "added": "2026-04-02",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Ireland",
+    "History & Politics",
+    "Mystery & Crime"
+   ],
+   "note": "The British Army's spy inside the IRA, and the murder that exposed him. Reads like le Carré."
+  },
+  {
+   "key": "oh-mary",
+   "title": "Oh, Mary!",
+   "author": "Cole Escola",
+   "isbn": "9780822245469",
+   "gr": "234236267",
+   "pages": 49,
+   "year": 2025,
+   "added": "2026-04-02",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Drama"
+   ],
+   "note": "Cole Escola's unhinged Mary Todd Lincoln comedy. Forty-nine pages, one sitting."
+  },
+  {
+   "key": "portrait-of-the-artist-as-a-young-man",
+   "title": "A Portrait of the Artist as a Young Man",
+   "author": "James Joyce",
+   "isbn": "9780142437346",
+   "gr": "",
+   "pages": 299,
+   "year": 1916,
+   "added": "2026-04-02",
+   "on": [
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction",
+    "Ireland"
+   ],
+   "note": "Joyce's coming-of-age novel. The Joyce you can actually finish."
+  },
+  {
+   "key": "bright-lights-big-city",
+   "title": "Bright Lights, Big City",
+   "author": "Jay McInerney",
+   "isbn": "9780747589204",
+   "gr": "86147",
+   "pages": 208,
+   "year": 1984,
+   "added": "2026-04-11",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction",
+    "New York"
+   ],
+   "note": "Second-person '80s Manhattan: nightclubs, magazine fact-checking, regret. A quick, punchy read."
+  },
+  {
+   "key": "big-nowhere",
+   "title": "The Big Nowhere",
+   "author": "James Ellroy",
+   "isbn": "9780099366614",
+   "gr": "36058",
+   "pages": 472,
+   "year": 1988,
+   "added": "2026-04-17",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Mystery & Crime",
+    "Los Angeles"
+   ],
+   "note": "L.A. Quartet #2: 1950, the Red Scare, and a very bad winter. Ellroy goes full jazz."
+  },
+  {
+   "key": "enshittification",
+   "title": "Enshittification: Why Everything Suddenly Got Worse and What to Do About It",
+   "author": "Cory Doctorow",
+   "isbn": "9781836742227",
+   "gr": "246463819",
+   "pages": 352,
+   "year": 2025,
+   "added": "2026-04-22",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Business & Media",
+    "Art & Ideas"
+   ],
+   "note": "Doctorow names what happened to the internet and how to fix it. Angry and funny."
+  },
+  {
+   "key": "on-the-hippie-trail",
+   "title": "On the Hippie Trail: Istanbul to Kathmandu and the Making of a Travel Writer",
+   "author": "Rick Steves",
+   "isbn": "9781641716437",
+   "gr": "214175211",
+   "pages": 256,
+   "year": 2025,
+   "added": "2026-05-02",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Reportage & Travel",
+    "Memoir & Lives"
+   ],
+   "note": "Young Rick Steves overland from Istanbul to Kathmandu in 1978. Before the TV show."
+  },
+  {
+   "key": "painted-word",
+   "title": "The Painted Word",
+   "author": "Tom Wolfe",
+   "isbn": "9780553380651",
+   "gr": "2671",
+   "pages": 112,
+   "year": 1975,
+   "added": "2026-05-07",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Art & Ideas"
+   ],
+   "note": "Wolfe's 112-page takedown of the modern art world. Mean and very funny."
+  },
+  {
+   "key": "lincoln-in-the-bardo",
+   "title": "Lincoln in the Bardo",
+   "author": "George Saunders",
+   "isbn": "9780812995343",
+   "gr": "29906980",
+   "pages": 368,
+   "year": 2017,
+   "added": "2026-05-07",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction",
+    "Sci-Fi & Strange"
+   ],
+   "note": "Willie Lincoln's ghost and a chorus of the dead. Strange, moving, and great on audio."
+  },
+  {
+   "key": "vigil",
+   "title": "Vigil",
+   "author": "George Saunders",
+   "isbn": "9780525509622",
+   "gr": "238873074",
+   "pages": 174,
+   "year": 2026,
+   "added": "2026-05-07",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction"
+   ],
+   "note": "A short new George Saunders novel. Pair it with Lincoln in the Bardo."
+  },
+  {
+   "key": "live-at-mccabes-guitar-shop",
+   "title": "Live at McCabe's Guitar Shop: Santa Monica’s Legendary Music Venue",
+   "author": "Peter Alan Lesser",
+   "isbn": "9781467159272",
+   "gr": "240806016",
+   "pages": 208,
+   "year": 2026,
+   "added": "2026-05-14",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Music",
+    "Los Angeles"
+   ],
+   "note": "The Santa Monica folk venue's history. Pairs nicely with Dylan Goes Electric."
+  },
+  {
+   "key": "illusion-of-choice",
+   "title": "The Illusion of Choice: 16½ psychological biases that influence what we buy",
+   "author": "Richard Shotton",
+   "isbn": "9780857199744",
+   "gr": "60784553",
+   "pages": 216,
+   "year": 2023,
+   "added": "2026-05-17",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Business & Media"
+   ],
+   "note": "Short chapters on the biases behind what we buy. A quick, useful marketing read."
+  },
+  {
+   "key": "lonely-city",
+   "title": "The Lonely City: Adventures in the Art of Being Alone",
+   "author": "Olivia Laing",
+   "isbn": "9781250039576",
+   "gr": "25667449",
+   "pages": 336,
+   "year": 2016,
+   "added": "2026-05-21",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Art & Ideas",
+    "New York",
+    "Memoir & Lives"
+   ],
+   "note": "Olivia Laing on loneliness in New York, through Hopper, Warhol and others. Pair it with the Hopper book."
+  },
+  {
+   "key": "station-eleven",
+   "title": "Station Eleven",
+   "author": "Emily St. John Mandel",
+   "isbn": "9780804172448",
+   "gr": "23995368",
+   "pages": 336,
+   "year": 2014,
+   "added": "2026-05-25",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction",
+    "Sci-Fi & Strange"
+   ],
+   "note": "A traveling Shakespeare troupe after a pandemic. Hopeful, haunting, and beautifully built."
+  },
+  {
+   "key": "soccer-war",
+   "title": "The Soccer War",
+   "author": "Ryszard Kapuściński",
+   "isbn": "9780679738053",
+   "gr": "153774",
+   "pages": 240,
+   "year": 1969,
+   "added": "2026-05-29",
+   "on": [
+    "goodreads",
+    "storygraph"
+   ],
+   "audio": false,
+   "sections": [
+    "Reportage & Travel",
+    "In Translation",
+    "Sports"
+   ],
+   "note": "Kapuściński's dispatches from the developing world, starting with the 1969 Honduras–El Salvador war.",
+   "translated": true
+  },
+  {
+   "key": "by-night-in-chile",
+   "title": "By Night in Chile",
+   "author": "Roberto Bolaño",
+   "isbn": "9781250321749",
+   "gr": "203579062",
+   "pages": 144,
+   "year": 2000,
+   "added": "2026-05-29",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction",
+    "In Translation"
+   ],
+   "note": "One long breathless paragraph from a dying priest. Short Bolaño, the perfect way in.",
+   "translated": true
+  },
+  {
+   "key": "london-falling",
+   "title": "London Falling: A Mysterious Death in a Gilded City and a Family's Search for Truth",
+   "author": "Patrick Radden Keefe",
+   "isbn": "9780385548533",
+   "gr": "238226991",
+   "pages": 361,
+   "year": 2026,
+   "added": "2026-05-31",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Mystery & Crime",
+    "Reportage & Travel"
+   ],
+   "note": "New Patrick Radden Keefe. You gave Say Nothing five stars; that's all the convincing needed."
+  },
+  {
+   "key": "exit-party",
+   "title": "Exit Party",
+   "author": "Emily St. John Mandel",
+   "isbn": "9780593321461",
+   "gr": "245325201",
+   "pages": 320,
+   "year": 2026,
+   "added": "2026-06-05",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction"
+   ],
+   "note": "The new Emily St. John Mandel. Line it up after Station Eleven."
+  },
+  {
+   "key": "hollywood-ending",
+   "title": "Hollywood, Ending",
+   "author": "John Green",
+   "isbn": "9798217422227",
+   "gr": "250252723",
+   "pages": 416,
+   "year": 2026,
+   "added": "2026-06-05",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction",
+    "Film & TV"
+   ],
+   "note": "New John Green. Looking for Alaska got five stars and a nostalgia trip from you."
+  },
+  {
+   "key": "fever-pitch",
+   "title": "Fever Pitch",
+   "author": "Nick Hornby",
+   "isbn": "9781573226882",
+   "gr": "4264",
+   "pages": 247,
+   "year": 1992,
+   "added": "2026-06-08",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Sports",
+    "Memoir & Lives"
+   ],
+   "note": "Hornby on his life with Arsenal. You gave High Fidelity five stars; this is the sports version."
+  },
+  {
+   "key": "five-decembers",
+   "title": "Five Decembers",
+   "author": "James Kestrel",
+   "isbn": "9781789096118",
+   "gr": "57522883",
+   "pages": 429,
+   "year": 2021,
+   "added": "2026-06-08",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Mystery & Crime",
+    "History & Politics"
+   ],
+   "note": "A Honolulu cop's manhunt into wartime Japan. Hard Case Crime at its most ambitious."
+  },
+  {
+   "key": "parade",
+   "title": "Parade",
+   "author": "Rachel Cusk",
+   "isbn": "9780374610043",
+   "gr": "195790675",
+   "pages": 198,
+   "year": 2024,
+   "added": "2026-06-11",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction"
+   ],
+   "note": "Cusk's spare, cool novel about artists. Short but makes you think."
+  },
+  {
+   "key": "soccer-in-sun-and-shadow",
+   "title": "Soccer in Sun and Shadow",
+   "author": "Eduardo Galeano",
+   "isbn": "9781859844236",
+   "gr": "9554",
+   "pages": 256,
+   "year": 1995,
+   "added": "2026-06-11",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Sports",
+    "In Translation"
+   ],
+   "note": "Galeano's lyrical history of the game in tiny vignettes. Great with the World Cup book."
+  },
+  {
+   "key": "violent-masterpiece",
+   "title": "A Violent Masterpiece",
+   "author": "Jordan Harper",
+   "isbn": "9780316458405",
+   "gr": "239680410",
+   "pages": 384,
+   "year": 2026,
+   "added": "2026-06-13",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Mystery & Crime",
+    "Los Angeles"
+   ],
+   "note": "Jordan Harper's new L.A. crime novel. He wrote Everybody Knows; same sharp edges."
+  },
+  {
+   "key": "lost-soldiers",
+   "title": "The Lost Soldiers",
+   "author": "Andrey Kurkov",
+   "isbn": "9780063488670",
+   "gr": "240748553",
+   "pages": 352,
+   "year": 2026,
+   "added": "2026-06-14",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Mystery & Crime",
+    "In Translation"
+   ],
+   "note": "Kyiv Mysteries #3: Kurkov's historical detective in 1919 Kyiv. Snack Thief fans will feel at home.",
+   "translated": true
+  },
+  {
+   "key": "la-confidential",
+   "title": "L.A. Confidential",
+   "author": "James Ellroy",
+   "isbn": "",
+   "gr": "57727",
+   "pages": 496,
+   "year": 1990,
+   "added": "2026-06-14",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Mystery & Crime",
+    "Los Angeles"
+   ],
+   "note": "L.A. Quartet #3: Bloody Christmas, Nite Owl, three cops. The one they made the movie of."
+  },
+  {
+   "key": "what-moves-the-dead",
+   "title": "What Moves the Dead",
+   "author": "T. Kingfisher",
+   "isbn": "9781250830753",
+   "gr": "58724626",
+   "pages": 165,
+   "year": 2022,
+   "added": "2026-06-17",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Sci-Fi & Strange"
+   ],
+   "note": "A short gothic retelling of The Fall of the House of Usher, with fungus. Creepy fun."
+  },
+  {
+   "key": "terracotta-dog",
+   "title": "The Terra-Cotta Dog",
+   "author": "Andrea Camilleri",
+   "isbn": "9780142004722",
+   "gr": "69343",
+   "pages": 352,
+   "year": 1996,
+   "added": "2026-06-17",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Mystery & Crime",
+    "In Translation"
+   ],
+   "note": "Montalbano #2. You've enjoyed #1 and #3; this one's the missing link.",
+   "translated": true
+  },
+  {
+   "key": "points-and-lines",
+   "title": "Points and Lines",
+   "author": "Seichō Matsumoto",
+   "isbn": "9784770009371",
+   "gr": "880842",
+   "pages": 160,
+   "year": 1958,
+   "added": "2026-06-21",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Mystery & Crime",
+    "In Translation"
+   ],
+   "note": "Matsumoto's train-timetable mystery. You liked Suspicion; this is his classic.",
+   "translated": true
+  },
+  {
+   "key": "tell-them-of-battles-kings-and-elephants",
+   "title": "Tell Them of Battles, Kings, and Elephants",
+   "author": "Mathias Énard",
+   "isbn": "9781910695708",
+   "gr": "42380121",
+   "pages": 151,
+   "year": 2010,
+   "added": "2026-06-30",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction",
+    "In Translation"
+   ],
+   "note": "Michelangelo goes to Constantinople to design a bridge. A 151-page jewel.",
+   "translated": true
+  },
+  {
+   "key": "football",
+   "title": "Football",
+   "author": "Chuck Klosterman",
+   "isbn": "9780593490648",
+   "gr": "239522729",
+   "pages": 304,
+   "year": 2026,
+   "added": "2026-07-01",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Sports"
+   ],
+   "note": "Klosterman on American football's place in the culture. Big ideas, easy chapters."
+  },
+  {
+   "key": "city-of-thieves",
+   "title": "City of Thieves",
+   "author": "David Benioff",
+   "isbn": "9780670018703",
+   "gr": "1971304",
+   "pages": 258,
+   "year": 2008,
+   "added": "2026-07-02",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction"
+   ],
+   "note": "Two young men in besieged Leningrad hunting a dozen eggs. Funny, warm, gripping."
+  },
+  {
+   "key": "miss-lambert-steps-aboard-danger",
+   "title": "Miss Lambert Steps Aboard Danger",
+   "author": "Kazuo Ishiguro",
+   "isbn": "",
+   "gr": "253681178",
+   "pages": null,
+   "year": 2027,
+   "added": "2026-07-03",
+   "on": [
+    "goodreads"
+   ],
+   "audio": true,
+   "sections": [
+    "Fiction"
+   ],
+   "note": "A new Kazuo Ishiguro. That's the whole pitch."
+  },
+  {
+   "key": "emperor",
+   "title": "The Emperor: Downfall of An Autocrat",
+   "author": "Ryszard Kapuściński",
+   "isbn": "9780679722038",
+   "gr": "59660",
+   "pages": 164,
+   "year": 1978,
+   "added": "2026-07-08",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Reportage & Travel",
+    "In Translation",
+    "History & Politics"
+   ],
+   "note": "Haile Selassie's court, told by his former servants. Kapuściński's eeriest book.",
+   "translated": true
+  },
+  {
+   "key": "travels-with-herodotus",
+   "title": "Travels with Herodotus",
+   "author": "Ryszard Kapuściński",
+   "isbn": "9781400043385",
+   "gr": "59664",
+   "pages": 288,
+   "year": 2004,
+   "added": "2026-07-08",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Reportage & Travel",
+    "In Translation",
+    "Memoir & Lives"
+   ],
+   "note": "Kapuściński's first trips abroad, with Herodotus as his travel buddy.",
+   "translated": true
+  },
+  {
+   "key": "shadow-of-the-sun",
+   "title": "The Shadow of the Sun",
+   "author": "Ryszard Kapuściński",
+   "isbn": "9780679779070",
+   "gr": "9541",
+   "pages": 325,
+   "year": 1998,
+   "added": "2026-07-08",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Reportage & Travel",
+    "In Translation"
+   ],
+   "note": "Kapuściński's forty years of reporting from Africa, in short, vivid pieces.",
+   "translated": true
+  },
+  {
+   "key": "sahara-unveiled",
+   "title": "Sahara Unveiled: A Journey Across the Desert",
+   "author": "William Langewiesche",
+   "isbn": "9780679750062",
+   "gr": "35058",
+   "pages": 324,
+   "year": 1996,
+   "added": "2026-07-09",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Reportage & Travel"
+   ],
+   "note": "Langewiesche crosses the Sahara. Brainy and sun-blasted travel writing."
+  },
+  {
+   "key": "thief-and-the-dogs",
+   "title": "The Thief and the Dogs",
+   "author": "Naguib Mahfouz",
+   "isbn": "9780385264624",
+   "gr": "96562",
+   "pages": 160,
+   "year": 1961,
+   "added": "2026-07-09",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction",
+    "Mystery & Crime",
+    "In Translation"
+   ],
+   "note": "A Cairo ex-con seeks revenge. Mahfouz does noir in 160 pages.",
+   "translated": true
+  },
+  {
+   "key": "news-of-a-kidnapping",
+   "title": "News of a Kidnapping",
+   "author": "Gabriel García Márquez",
+   "isbn": "9780140267839",
+   "gr": "16251",
+   "pages": 291,
+   "year": 1996,
+   "added": "2026-07-09",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Reportage & Travel",
+    "In Translation"
+   ],
+   "note": "García Márquez reports on Pablo Escobar's 1990 kidnappings. Real-life thriller.",
+   "translated": true
+  },
+  {
+   "key": "three-musketeers",
+   "title": "The Three Musketeers",
+   "author": "Alexandre Dumas",
+   "isbn": "",
+   "gr": "3473426",
+   "pages": 704,
+   "year": 1844,
+   "added": "2026-07-12",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction",
+    "In Translation"
+   ],
+   "note": "All for one. Swordfights, intrigue, and the Pevear translation that keeps it zippy.",
+   "translated": true
+  },
+  {
+   "key": "born-standing-up",
+   "title": "Born Standing Up: A Comic's Life",
+   "author": "Steve Martin",
+   "isbn": "9781416553649",
+   "gr": "773858",
+   "pages": 207,
+   "year": 2007,
+   "added": "2026-07-16",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Memoir & Lives",
+    "Film & TV"
+   ],
+   "note": "Steve Martin on his stand-up years and why he quit. Short, wise, and very funny."
+  },
+  {
+   "key": "rubicon",
+   "title": "Rubicon: The Last Years of the Roman Republic",
+   "author": "Tom Holland",
+   "isbn": "9781400078974",
+   "gr": "91017",
+   "pages": 408,
+   "year": 2003,
+   "added": "2026-07-21",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "History & Politics"
+   ],
+   "note": "The fall of the Roman Republic, told like a gangster saga. Holland at his best."
+  },
+  {
+   "key": "neuromancer",
+   "title": "Neuromancer",
+   "author": "William Gibson",
+   "isbn": "",
+   "gr": "6088007",
+   "pages": 268,
+   "year": 1984,
+   "added": "2026-07-25",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Sci-Fi & Strange"
+   ],
+   "note": "The cyberpunk novel that invented the vocabulary. Dense at first; then it clicks."
+  },
+  {
+   "key": "here-beside-the-rising-tide",
+   "title": "Here Beside the Rising Tide: Jerry Garcia, the Grateful Dead, and an American Awakening",
+   "author": "Jim Newton",
+   "isbn": "9780593447079",
+   "gr": "223444751",
+   "pages": 517,
+   "year": 2025,
+   "added": "2026-08-02",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Music",
+    "History & Politics"
+   ],
+   "note": "Jerry Garcia and the Dead as an American story. Read it before or after Long Strange Trip."
+  },
+  {
+   "key": "searcher",
+   "title": "The Searcher",
+   "author": "Tana French",
+   "isbn": "9780735224650",
+   "gr": "52661162",
+   "pages": 451,
+   "year": 2020,
+   "added": "2026-08-07",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Mystery & Crime",
+    "Ireland"
+   ],
+   "note": "A retired Chicago cop moves to the west of Ireland and gets pulled into a disappearance. Slow-burn and beautiful."
+  },
+  {
+   "key": "red-harvest",
+   "title": "Red Harvest",
+   "author": "Dashiell Hammett",
+   "isbn": "9780752852614",
+   "gr": "30005",
+   "pages": 215,
+   "year": 1929,
+   "added": "2026-08-07",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Mystery & Crime"
+   ],
+   "note": "The Continental Op cleans up Poisonville. The hardboiled blueprint."
+  },
+  {
+   "key": "riddle-of-the-sands",
+   "title": "The Riddle of the Sands",
+   "author": "Erskine Childers",
+   "isbn": "9780812966145",
+   "gr": "406575",
+   "pages": 336,
+   "year": 1903,
+   "added": "2026-08-11",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction",
+    "Mystery & Crime"
+   ],
+   "note": "The first great spy novel: two Englishmen, a small boat, and German sandbanks."
+  },
+  {
+   "key": "general-in-his-labyrinth",
+   "title": "The General in His Labyrinth",
+   "author": "Gabriel García Márquez",
+   "isbn": "9781400043330",
+   "gr": "23884",
+   "pages": 248,
+   "year": 1989,
+   "added": "2026-08-23",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction",
+    "In Translation"
+   ],
+   "note": "Simón Bolívar's last river journey. García Márquez in a melancholy key.",
+   "translated": true
+  },
+  {
+   "key": "enigma-challenge",
+   "title": "The Enigma Challenge",
+   "author": "S.C. Godfrey",
+   "isbn": "9798217059676",
+   "gr": "243856547",
+   "pages": 336,
+   "year": 2026,
+   "added": "2026-08-27",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction"
+   ],
+   "note": "A new novel from Sierra Godfrey, writing as S.C. Godfrey. Added on a whim; let's see."
+  },
+  {
+   "key": "venice-west",
+   "title": "Venice West: The Beat Generation in Southern California",
+   "author": "John Arthur Maynard",
+   "isbn": "9780813519654",
+   "gr": "802620",
+   "pages": 242,
+   "year": 1991,
+   "added": "2026-08-30",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Los Angeles",
+    "Art & Ideas"
+   ],
+   "note": "The Beats came to Venice Beach too. You read On the Road; here's the L.A. chapter."
+  },
+  {
+   "key": "motorcycle-diaries",
+   "title": "The Motorcycle Diaries: Notes on a Latin American Journey",
+   "author": "Ernesto Che Guevara",
+   "isbn": "9781876175702",
+   "gr": "172732",
+   "pages": 175,
+   "year": 1992,
+   "added": "2026-08-31",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Reportage & Travel",
+    "In Translation",
+    "Memoir & Lives"
+   ],
+   "note": "Young Che and a buddy ride across South America. Before the revolution.",
+   "translated": true
+  },
+  {
+   "key": "maltese-falcon",
+   "title": "The Maltese Falcon",
+   "author": "Dashiell Hammett",
+   "isbn": "",
+   "gr": "29999",
+   "pages": 213,
+   "year": 1930,
+   "added": "2026-08-31",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Mystery & Crime"
+   ],
+   "note": "Sam Spade and the black bird. The noir original; pair it with Chandler."
+  },
+  {
+   "key": "good-to-great",
+   "title": "Good to Great: Why Some Companies Make the Leap... and Others Don't",
+   "author": "Jim Collins",
+   "isbn": "9780066620992",
+   "gr": "76865",
+   "pages": 300,
+   "year": 2001,
+   "added": "2026-08-31",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Business & Media"
+   ],
+   "note": "The classic business-book study of what makes companies leap ahead. Unlike Relentless, it has data."
+  },
+  {
+   "key": "sleeping-beauties",
+   "title": "Sleeping Beauties: Why Good Ideas Go Dormant and How They Wake Up",
+   "author": "David Byrne",
+   "isbn": "9780593655276",
+   "gr": "251092675",
+   "pages": 400,
+   "year": 2026,
+   "added": "2026-09-03",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Art & Ideas"
+   ],
+   "note": "David Byrne on why good ideas go dormant and then wake up."
+  },
+  {
+   "key": "slaughterhousefive",
+   "title": "Slaughterhouse-Five",
+   "author": "Kurt Vonnegut Jr.",
+   "isbn": "",
+   "gr": "4981",
+   "pages": 275,
+   "year": 1969,
+   "added": "2026-09-06",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction",
+    "Sci-Fi & Strange"
+   ],
+   "note": "So it goes. Billy Pilgrim, Dresden, Tralfamadore. Short and unforgettable."
+  },
+  {
+   "key": "lonesome-dove",
+   "title": "Lonesome Dove",
+   "author": "Larry McMurtry",
+   "isbn": "9780671683900",
+   "gr": "256008",
+   "pages": 960,
+   "year": 1985,
+   "added": "2026-09-08",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction"
+   ],
+   "note": "Gus and Call drive cattle to Montana. 960 pages that people swear fly by."
+  },
+  {
+   "key": "all-them-dogs",
+   "title": "All Them Dogs",
+   "author": "Djamel White",
+   "isbn": "9798217046676",
+   "gr": "217114261",
+   "pages": 256,
+   "year": 2026,
+   "added": "2026-09-11",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction"
+   ],
+   "note": "A Riverhead novel that's been on your list since September. Time to find out."
+  },
+  {
+   "key": "things",
+   "title": "Things: A Story of the Sixties / A Man Asleep",
+   "author": "Georges Perec",
+   "isbn": "9781567921571",
+   "gr": "28295",
+   "pages": 221,
+   "year": 1965,
+   "added": "2026-09-11",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction",
+    "In Translation"
+   ],
+   "note": "Perec's two short novels about wanting stuff in '60s Paris. Perfection's direct ancestor.",
+   "translated": true
+  },
+  {
+   "key": "transcendentalists-and-their-world",
+   "title": "The Transcendentalists and Their World",
+   "author": "Robert A. Gross",
+   "isbn": "9780395279328",
+   "gr": "31450530",
+   "pages": 836,
+   "year": 2021,
+   "added": "2026-09-25",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "History & Politics",
+    "Art & Ideas"
+   ],
+   "note": "Emerson and Thoreau's Concord, from the ground up. A big, patient book."
+  },
+  {
+   "key": "cash-out",
+   "title": "Cash Out",
+   "author": "Nick Hornby",
+   "isbn": "9798217436071",
+   "gr": "250950057",
+   "pages": 320,
+   "year": 2027,
+   "added": "2026-10-04",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction"
+   ],
+   "note": "A new Nick Hornby novel. High Fidelity got five stars from you."
+  },
+  {
+   "key": "welcome-to-the-age-of-feudal-media",
+   "title": "Welcome To The Age Of Feudal Media: What Happens Once The Monoculture Collapses",
+   "author": "Alan Wolk",
+   "isbn": "",
+   "gr": "259496616",
+   "pages": 134,
+   "year": 2026,
+   "added": "2026-10-05",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Business & Media"
+   ],
+   "note": "A short read on media after the monoculture. A good quick hit after Life After Television."
+  },
+  {
+   "key": "factotum",
+   "title": "Factotum",
+   "author": "Charles Bukowski",
+   "isbn": "9780876852637",
+   "gr": "497199",
+   "pages": 205,
+   "year": 1975,
+   "added": "2026-10-06",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction",
+    "Los Angeles"
+   ],
+   "note": "Bukowski's Chinaski drifts through one dead-end job after another. Read it after Ham on Rye."
+  },
+  {
+   "key": "ask-the-dust",
+   "title": "Ask the Dust",
+   "author": "John Fante",
+   "isbn": "9780060822552",
+   "gr": "46227",
+   "pages": 165,
+   "year": 1939,
+   "added": "2026-10-26",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction",
+    "Los Angeles"
+   ],
+   "note": "Arturo Bandini, Bunker Hill, 1930s L.A. Bukowski's favorite novel, intro included."
+  },
+  {
+   "key": "memo-from-david-o-selznick",
+   "title": "Memo from David O. Selznick",
+   "author": "David O. Selznick",
+   "isbn": "9780375755316",
+   "gr": "102605",
+   "pages": 637,
+   "year": 1972,
+   "added": "2026-10-28",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Film & TV",
+    "Memoir & Lives"
+   ],
+   "note": "The Gone with the Wind producer's legendary memos. Hollywood history straight from the source."
+  },
+  {
+   "key": "were-live",
+   "title": "We're Live!: Inside the BIG Business of Sports Media",
+   "author": "Ed Desser",
+   "isbn": "9781968164461",
+   "gr": "260131148",
+   "pages": 530,
+   "year": 2026,
+   "added": "2026-10-30",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Sports",
+    "Business & Media"
+   ],
+   "note": "The business of sports TV from two people who did the deals. Roone's sequel, in a way."
+  },
+  {
+   "key": "end-of-everything",
+   "title": "The End of Everything",
+   "author": "M. John Harrison",
+   "isbn": "9781800812963",
+   "gr": "241835818",
+   "pages": 208,
+   "year": 2026,
+   "added": "2026-11-09",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Sci-Fi & Strange"
+   ],
+   "note": "New M. John Harrison. Expect strange, slippery, and beautifully written."
+  },
+  {
+   "key": "columnist",
+   "title": "The Columnist: A Play",
+   "author": "David Auburn",
+   "isbn": "9780865478831",
+   "gr": "13166718",
+   "pages": 99,
+   "year": 2012,
+   "added": "2026-11-09",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Drama",
+    "History & Politics"
+   ],
+   "note": "David Auburn's play about Washington columnist Joseph Alsop. A quick, sharp read."
+  },
+  {
+   "key": "feast-of-snakes",
+   "title": "A Feast of Snakes",
+   "author": "Harry Crews",
+   "isbn": "9780684842486",
+   "gr": "24847",
+   "pages": 177,
+   "year": 1976,
+   "added": "2026-11-18",
+   "on": [
+    "goodreads"
+   ],
+   "audio": false,
+   "sections": [
+    "Fiction"
+   ],
+   "note": "Harry Crews's Georgia Gothic: a rattlesnake roundup that goes very wrong. Brutal, wild, short."
+  }
+ ],
+ "read": [
+  {
+   "t": "Among the Thugs",
+   "a": "Bill Buford",
+   "r": 5.0
+  },
+  {
+   "t": "Catching the Big Fish: Meditation, Consciousness, and Creativity",
+   "a": "David Lynch",
+   "r": 5.0
+  },
+  {
+   "t": "High Fidelity",
+   "a": "Nick Hornby",
+   "r": 5.0
+  },
+  {
+   "t": "Looking for Alaska",
+   "a": "John Green",
+   "r": 5.0
+  },
+  {
+   "t": "Powerhouse: The Untold Story of Hollywood's Creative Artists Agency",
+   "a": "James Andrew Miller",
+   "r": 5.0
+  },
+  {
+   "t": "Say Nothing: A True Story of Murder and Memory in Northern Ireland",
+   "a": "Patrick Radden Keefe",
+   "r": 5.0
+  },
+  {
+   "t": "The Big Sleep",
+   "a": "Raymond Chandler",
+   "r": 5.0
+  },
+  {
+   "t": "The Odyssey",
+   "a": "Homer",
+   "r": 5.0
+  },
+  {
+   "t": "We Are the World (Cup): A Personal History of the World's Greatest Sporting Event – Soccer's Triumphs, Heartbreaks, and the Passion That Unites Fans Worldwide",
+   "a": "Roger Bennett",
+   "r": 5.0
+  },
+  {
+   "t": "Inverting the Pyramid: The History of Soccer Tactics",
+   "a": "Jonathan Wilson",
+   "r": 4.5
+  },
+  {
+   "t": "Roll the Calls: A Memoir",
+   "a": "Ari Emanuel",
+   "r": 4.5
+  },
+  {
+   "t": "Project Hail Mary",
+   "a": "Andy Weir",
+   "r": 4.25
+  },
+  {
+   "t": "Suspicion",
+   "a": "Seichō Matsumoto",
+   "r": 4.25
+  },
+  {
+   "t": "Abundance",
+   "a": "Ezra Klein",
+   "r": 4.0
+  },
+  {
+   "t": "Casino Royale",
+   "a": "Ian Fleming",
+   "r": 4.0
+  },
+  {
+   "t": "Drive Your Plow Over the Bones of the Dead",
+   "a": "Olga Tokarczuk",
+   "r": 4.0
+  },
+  {
+   "t": "Dylan Goes Electric!: Newport, Seeger, Dylan, and the Night That Split the Sixties",
+   "a": "Elijah Wald",
+   "r": 4.0
+  },
+  {
+   "t": "Fans Have More Friends",
+   "a": "Ben Valenta",
+   "r": 4.0
+  },
+  {
+   "t": "Fear and Loathing in Las Vegas: A Savage Journey to the Heart of the American Dream",
+   "a": "Hunter S. Thompson",
+   "r": 4.0
+  },
+  {
+   "t": "Kill Your Friends",
+   "a": "John Niven",
+   "r": 4.0
+  },
+  {
+   "t": "On the Road",
+   "a": "Jack Kerouac",
+   "r": 4.0
+  },
+  {
+   "t": "Phish: The Biography",
+   "a": "Parke Puterbaugh",
+   "r": 4.0
+  },
+  {
+   "t": "Small Things Like These",
+   "a": "Claire Keegan",
+   "r": 4.0
+  },
+  {
+   "t": "That Will Never Work: The Birth of Netflix and the Amazing Life of an Idea",
+   "a": "Marc Randolph",
+   "r": 4.0
+  },
+  {
+   "t": "The Book of Basketball: The NBA According to The Sports Guy",
+   "a": "Bill Simmons",
+   "r": 4.0
+  },
+  {
+   "t": "The Hound of the Baskervilles",
+   "a": "Arthur Conan Doyle",
+   "r": 4.0
+  },
+  {
+   "t": "The Old Man and the Sea",
+   "a": "Ernest Hemingway",
+   "r": 4.0
+  },
+  {
+   "t": "The Ride of a Lifetime: Lessons Learned from 15 Years as CEO of the Walt Disney Company",
+   "a": "Robert Iger",
+   "r": 4.0
+  },
+  {
+   "t": "The Shape of Water",
+   "a": "Andrea Camilleri",
+   "r": 4.0
+  },
+  {
+   "t": "The Snack Thief",
+   "a": "Andrea Camilleri",
+   "r": 4.0
+  },
+  {
+   "t": "Train Dreams",
+   "a": "Denis Johnson",
+   "r": 4.0
+  },
+  {
+   "t": "Vineland",
+   "a": "Thomas Pynchon",
+   "r": 4.0
+  },
+  {
+   "t": "Waiting for Godot",
+   "a": "Samuel Beckett",
+   "r": 4.0
+  },
+  {
+   "t": "Life after Television: The Coming Transformation of Media and American Life",
+   "a": "George Gilder",
+   "r": 3.75
+  },
+  {
+   "t": "Project Maven: A Marine Colonel, His Team, and the Dawn of AI Warfare",
+   "a": "Katrina Manson",
+   "r": 3.75
+  },
+  {
+   "t": "The Wizard of the Kremlin",
+   "a": "Giuliano da Empoli",
+   "r": 3.75
+  },
+  {
+   "t": "Read Your Mind: Proven Habits for Success from the World's Greatest Mentalist",
+   "a": "Oz Pearlman",
+   "r": 3.0
+  },
+  {
+   "t": "Relentless: From Good to Great to Unstoppable (Tim Grover Winning Series)",
+   "a": "Tim S. Grover",
+   "r": 3.0
+  },
+  {
+   "t": "When I Stop Talking, You'll Know I'm Dead: Useful Stories from a Persuasive Man",
+   "a": "Jerry Weintraub",
+   "r": null
+  }
+ ]
+}

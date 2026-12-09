@@ -1,0 +1,945 @@
+{
+ "hopper": {
+  "sections": [
+   "Art & Ideas"
+  ],
+  "note": "Ninety-six pages of Nighthawks energy. A gallery visit you can finish over one coffee."
+ },
+ "everything-now": {
+  "sections": [
+   "Los Angeles",
+   "Reportage & Travel"
+  ],
+  "note": "An East Coast transplant tries to explain L.A. as its own city-state. Sprawling, smart, affectionate."
+ },
+ "making-movies": {
+  "sections": [
+   "Film & TV",
+   "Memoir & Lives"
+  ],
+  "note": "Lumet walks you through how a film actually gets made, step by step. Unpretentious and full of shop talk."
+ },
+ "play-it-as-it-lays": {
+  "sections": [
+   "Fiction",
+   "Los Angeles"
+  ],
+  "note": "Didion's cool, bone-dry Hollywood novel. Short chapters, long freeway drives, zero wasted words."
+ },
+ "meet-me-in-the-bathroom": {
+  "sections": [
+   "Music",
+   "New York"
+  ],
+  "note": "The Strokes-era New York oral history. Read it with the playlist going."
+ },
+ "business-of-television": {
+  "sections": [
+   "Business & Media",
+   "Film & TV"
+  ],
+  "note": "The industry textbook on how TV deals actually work. Homework, but the useful kind."
+ },
+ "slouching-towards-bethlehem": {
+  "sections": [
+   "Reportage & Travel",
+   "Los Angeles"
+  ],
+  "note": "Didion's essays on the '60s coming apart. The title piece on Haight-Ashbury is the one everyone quotes."
+ },
+ "music-never-stops": {
+  "sections": [
+   "Music",
+   "Memoir & Lives"
+  ],
+  "note": "The guy behind Brooklyn Bowl and the reopened Capitol Theatre on putting on shows. Phish-adjacent in all the right ways."
+ },
+ "electric-koolaid-acid-test": {
+  "sections": [
+   "Reportage & Travel",
+   "Music"
+  ],
+  "note": "Wolfe rides along with Kesey and the Merry Pranksters. Proto-Dead, full-volume New Journalism."
+ },
+ "live-from-new-york": {
+  "sections": [
+   "Film & TV",
+   "New York"
+  ],
+  "note": "The SNL oral history. Pick it up after Lorne or before it, but pick it up."
+ },
+ "lenins-tomb": {
+  "sections": [
+   "History & Politics",
+   "Reportage & Travel"
+  ],
+  "note": "Remnick's Pulitzer winner on the Soviet collapse, reported from inside Moscow as it happened."
+ },
+ "inventing-paradise": {
+  "sections": [
+   "Los Angeles",
+   "History & Politics"
+  ],
+  "note": "The water barons and boosters who sold Los Angeles before it was built. Mulholland and company."
+ },
+ "city-of-quartz": {
+  "sections": [
+   "Los Angeles",
+   "History & Politics"
+  ],
+  "note": "Mike Davis's dark, essential take on L.A. power and sprawl. The reason everyone calls him a prophet."
+ },
+ "moveable-feast": {
+  "sections": [
+   "Memoir & Lives"
+  ],
+  "note": "Hemingway's Paris memoir: cafés, Fitzgerald, being broke and young. You liked The Old Man and the Sea; this is warmer."
+ },
+ "long-strange-trip": {
+  "sections": [
+   "Music"
+  ],
+  "note": "The Dead's own publicist wrote the definitive band history. Long, like a second-set jam."
+ },
+ "power-broker": {
+  "sections": [
+   "History & Politics",
+   "New York"
+  ],
+  "note": "Caro's 1,200-page doorstop on Robert Moses. Everyone says it's worth it; everyone is right."
+ },
+ "what-it-takes": {
+  "sections": [
+   "History & Politics"
+  ],
+  "note": "The 1988 presidential race, written up like a novel. Huge, funny, and weirdly tender."
+ },
+ "code-of-the-woosters": {
+  "sections": [
+   "Fiction"
+  ],
+  "note": "Peak Jeeves and Wooster: a cow-creamer, a notebook and a lot of bad decisions. Pure joy."
+ },
+ "those-guys-have-all-the-fun": {
+  "sections": [
+   "Sports",
+   "Business & Media"
+  ],
+  "note": "The ESPN oral history from the Powerhouse guy. You gave Powerhouse five stars; same chatty format."
+ },
+ "tokyo-vice": {
+  "sections": [
+   "Reportage & Travel",
+   "Mystery & Crime"
+  ],
+  "note": "An American crime reporter in the yakuza beat. Wild, if you squint at a few of the stories."
+ },
+ "adventures-in-the-screen-trade": {
+  "sections": [
+   "Film & TV",
+   "Memoir & Lives"
+  ],
+  "note": "Goldman's classic: \"Nobody knows anything.\" Required reading on Hollywood."
+ },
+ "roone": {
+  "sections": [
+   "Sports",
+   "Business & Media",
+   "Memoir & Lives"
+  ],
+  "note": "The man who invented modern TV sports, from Monday Night Football to ABC News."
+ },
+ "lorne": {
+  "sections": [
+   "Film & TV",
+   "Memoir & Lives"
+  ],
+  "note": "The New Yorker editor's big biography of Lorne Michaels. The SNL backstory from his side."
+ },
+ "arabists": {
+  "sections": [
+   "History & Politics",
+   "Reportage & Travel"
+  ],
+  "note": "Kaplan on the American diplomats who fell for the Middle East. Old-school foreign-affairs writing."
+ },
+ "long-goodbye": {
+  "sections": [
+   "Mystery & Crime",
+   "Los Angeles"
+  ],
+  "note": "Marlowe's best case, many say. You loved The Big Sleep; this is the sadder, richer one."
+ },
+ "farewell-my-lovely": {
+  "sections": [
+   "Mystery & Crime",
+   "Los Angeles"
+  ],
+  "note": "Marlowe #2: Moose Malloy and a missing Velma. More of that old L.A. vibe you loved."
+ },
+ "nothing-feels-good": {
+  "sections": [
+   "Music"
+  ],
+  "note": "Early-2000s emo, written while it was happening. Pair it with Where Are Your Boys Tonight?"
+ },
+ "world-of-yesterday": {
+  "sections": [
+   "Memoir & Lives",
+   "History & Politics",
+   "In Translation"
+  ],
+  "note": "Zweig's memoir of Vienna before the wars. Gorgeous and heartbreaking.",
+  "translated": true
+ },
+ "society-of-the-crossed-keys": {
+  "sections": [
+   "Fiction",
+   "In Translation"
+  ],
+  "note": "The Zweig pieces that inspired Wes Anderson's Grand Budapest Hotel. A sampler.",
+  "translated": true
+ },
+ "ham-on-rye": {
+  "sections": [
+   "Fiction",
+   "Los Angeles"
+  ],
+  "note": "Bukowski's L.A. childhood, thinly disguised. Rough, funny, and surprisingly moving."
+ },
+ "huey-long": {
+  "sections": [
+   "History & Politics",
+   "Memoir & Lives"
+  ],
+  "note": "The Pulitzer-winning bio of Louisiana's Kingfish. Old-fashioned, massive, gripping.",
+  "year": 1969,
+  "pages": 884
+ },
+ "queen-and-country": {
+  "sections": [
+   "Fiction",
+   "Mystery & Crime"
+  ],
+  "note": "A British spy novel from a former MI6 man. Quiet, procedural, Le Carré weather."
+ },
+ "1929": {
+  "sections": [
+   "History & Politics",
+   "Business & Media"
+  ],
+  "note": "Sorkin's account of the great crash, the bankers and the panic. Reads like a thriller.",
+  "year": 2025,
+  "pages": 592
+ },
+ "where-are-your-boys-tonight": {
+  "sections": [
+   "Music"
+  ],
+  "note": "The emo oral history: Fall Out Boy, MCR, Taking Back Sunday. Nostalgia in book form."
+ },
+ "when-the-going-was-good": {
+  "sections": [
+   "Business & Media",
+   "Memoir & Lives",
+   "New York"
+  ],
+  "note": "Graydon Carter on the fat years of Vanity Fair. Gossip, lunches, expense accounts."
+ },
+ "spy": {
+  "sections": [
+   "Business & Media",
+   "New York"
+  ],
+  "note": "The '80s magazine that roasted Manhattan, in all its snarky glory. Great to flip through."
+ },
+ "everything-is-tuberculosis": {
+  "sections": [
+   "History & Politics"
+  ],
+  "note": "John Green, of Looking for Alaska, on the world's deadliest disease. Curious and humane."
+ },
+ "burning-down-the-house": {
+  "sections": [
+   "Music",
+   "New York"
+  ],
+  "note": "Talking Heads and the CBGB-era New York scene. Byrne fans, start here.",
+  "year": 2020,
+  "pages": 496
+ },
+ "gomorrah": {
+  "sections": [
+   "Reportage & Travel",
+   "Mystery & Crime",
+   "In Translation"
+  ],
+  "note": "Saviano's exposé of the Camorra, Naples' mafia. He's been under police protection since.",
+  "translated": true
+ },
+ "creation-stories": {
+  "sections": [
+   "Music",
+   "Memoir & Lives"
+  ],
+  "note": "Alan McGee on discovering Oasis and running Creation Records. Britpop chaos, like Kill Your Friends but true.",
+  "year": 2013,
+  "pages": 384
+ },
+ "studio": {
+  "sections": [
+   "Film & TV",
+   "Reportage & Travel"
+  ],
+  "note": "Dunne spent a year inside 20th Century Fox. The original fly-on-the-wall Hollywood book."
+ },
+ "late-shift": {
+  "sections": [
+   "Film & TV",
+   "Business & Media"
+  ],
+  "note": "Letterman vs. Leno for The Tonight Show. Network backstabbing at its finest.",
+  "year": 1994,
+  "pages": 340
+ },
+ "hero-with-a-thousand-faces": {
+  "sections": [
+   "Art & Ideas"
+  ],
+  "note": "Campbell's monomyth: the hero's journey every screenwriter steals from."
+ },
+ "youll-never-eat-lunch-in-this-town-again": {
+  "sections": [
+   "Film & TV",
+   "Memoir & Lives",
+   "Los Angeles"
+  ],
+  "note": "The infamous tell-all from the producer of The Sting. Hollywood excess with no filter."
+ },
+ "city-of-nets": {
+  "sections": [
+   "Film & TV",
+   "Los Angeles",
+   "History & Politics"
+  ],
+  "note": "Hollywood in the 1940s: émigrés, studio moguls, noir, and war. A great companion to Chandler."
+ },
+ "bicycle-diaries": {
+  "sections": [
+   "Music",
+   "Reportage & Travel"
+  ],
+  "note": "David Byrne pedals around the world's cities with a folding bike. Thoughtful and very Byrne.",
+  "year": 2009,
+  "pages": 297
+ },
+ "such-great-heights": {
+  "sections": [
+   "Music"
+  ],
+  "note": "The full cultural history of the indie rock boom. Meet Me in the Bathroom's bigger cousin."
+ },
+ "night-people": {
+  "sections": [
+   "Music",
+   "New York",
+   "Memoir & Lives"
+  ],
+  "note": "Mark Ronson DJing '90s downtown New York. Breezy, name-droppy, fun."
+ },
+ "wager": {
+  "sections": [
+   "History & Politics",
+   "Reportage & Travel"
+  ],
+  "note": "Grann's shipwreck-and-mutiny story. Each castaway tells a different truth. Page-turner nonfiction."
+ },
+ "voices-from-the-grave": {
+  "sections": [
+   "Ireland",
+   "History & Politics"
+  ],
+  "note": "The Boston College tapes that Say Nothing grew out of. You gave Say Nothing five stars; this is the source."
+ },
+ "balkans": {
+  "sections": [
+   "History & Politics"
+  ],
+  "note": "Glenny's big history of the region, from 1804 to the Kosovo war. Dense but clarifying."
+ },
+ "undaunted-courage": {
+  "sections": [
+   "History & Politics"
+  ],
+  "note": "Lewis and Clark, told as an adventure story. Ambrose at his most readable.",
+  "year": 1996,
+  "pages": 511
+ },
+ "murder-of-roger-ackroyd": {
+  "sections": [
+   "Mystery & Crime"
+  ],
+  "note": "The Christie with the twist people still argue about. Don't let anyone spoil it."
+ },
+ "season-ticket": {
+  "sections": [
+   "Fiction",
+   "Sports"
+  ],
+  "note": "Two Newcastle lads scheming to afford season tickets. Funny and bleak in equal measure."
+ },
+ "name-of-the-rose": {
+  "sections": [
+   "Mystery & Crime",
+   "Fiction",
+   "In Translation"
+  ],
+  "note": "A murder mystery in a medieval monastery, with a monk Sherlock. Hound of the Baskervilles fans, take note.",
+  "year": 1980,
+  "pages": 536,
+  "translated": true
+ },
+ "perfection": {
+  "sections": [
+   "Fiction",
+   "In Translation"
+  ],
+  "note": "A thin, sharp novel about two digital creatives in Berlin chasing the perfect, curated life.",
+  "translated": true
+ },
+ "catcher-in-the-rye": {
+  "sections": [
+   "Fiction",
+   "New York"
+  ],
+  "note": "Holden Caulfield's lost weekend in New York. You liked Looking for Alaska; this is its granddad."
+ },
+ "third-policeman": {
+  "sections": [
+   "Fiction",
+   "Ireland",
+   "Sci-Fi & Strange"
+  ],
+  "note": "Flann O'Brien's absurd Irish afterlife comedy. Bicycles, policemen, and philosophy. Very strange, very funny."
+ },
+ "keegan": {
+  "sections": [
+   "Sports",
+   "Memoir & Lives"
+  ],
+  "note": "A life of Kevin Keegan. For the Men in Blazers side of you."
+ },
+ "personal-mba": {
+  "sections": [
+   "Business & Media"
+  ],
+  "note": "A self-taught business school in one book. Skimmable and practical."
+ },
+ "slow-days-fast-company": {
+  "sections": [
+   "Los Angeles",
+   "Memoir & Lives"
+  ],
+  "note": "Eve Babitz's sunny, gossipy L.A. sketches. Joan Didion with a tan."
+ },
+ "cold-cold-ground": {
+  "sections": [
+   "Mystery & Crime",
+   "Ireland"
+  ],
+  "note": "A Catholic cop in Protestant Belfast during the Troubles, hunting a serial killer. Tense, funny, very dark.",
+  "pages": 339
+ },
+ "making-sense-of-the-troubles": {
+  "sections": [
+   "Ireland",
+   "History & Politics"
+  ],
+  "note": "The clearest short history of the Northern Ireland conflict. A good primer after Say Nothing."
+ },
+ "watching-the-door": {
+  "sections": [
+   "Ireland",
+   "Memoir & Lives"
+  ],
+  "note": "A reporter's memoir of 1970s Belfast: pubs, bombs, and close calls.",
+  "year": 2006,
+  "pages": 272
+ },
+ "four-shots-in-the-night": {
+  "sections": [
+   "Ireland",
+   "History & Politics",
+   "Mystery & Crime"
+  ],
+  "note": "The British Army's spy inside the IRA, and the murder that exposed him. Reads like le Carré."
+ },
+ "oh-mary": {
+  "sections": [
+   "Drama"
+  ],
+  "note": "Cole Escola's unhinged Mary Todd Lincoln comedy. Forty-nine pages, one sitting."
+ },
+ "portrait-of-the-artist-as-a-young-man": {
+  "sections": [
+   "Fiction",
+   "Ireland"
+  ],
+  "note": "Joyce's coming-of-age novel. The Joyce you can actually finish.",
+  "year": 1916,
+  "pages": 299
+ },
+ "bright-lights-big-city": {
+  "sections": [
+   "Fiction",
+   "New York"
+  ],
+  "note": "Second-person '80s Manhattan: nightclubs, magazine fact-checking, regret. A quick, punchy read."
+ },
+ "big-nowhere": {
+  "sections": [
+   "Mystery & Crime",
+   "Los Angeles"
+  ],
+  "note": "L.A. Quartet #2: 1950, the Red Scare, and a very bad winter. Ellroy goes full jazz."
+ },
+ "enshittification": {
+  "sections": [
+   "Business & Media",
+   "Art & Ideas"
+  ],
+  "note": "Doctorow names what happened to the internet and how to fix it. Angry and funny."
+ },
+ "on-the-hippie-trail": {
+  "sections": [
+   "Reportage & Travel",
+   "Memoir & Lives"
+  ],
+  "note": "Young Rick Steves overland from Istanbul to Kathmandu in 1978. Before the TV show."
+ },
+ "painted-word": {
+  "sections": [
+   "Art & Ideas"
+  ],
+  "note": "Wolfe's 112-page takedown of the modern art world. Mean and very funny."
+ },
+ "lincoln-in-the-bardo": {
+  "sections": [
+   "Fiction",
+   "Sci-Fi & Strange"
+  ],
+  "note": "Willie Lincoln's ghost and a chorus of the dead. Strange, moving, and great on audio."
+ },
+ "vigil": {
+  "sections": [
+   "Fiction"
+  ],
+  "note": "A short new George Saunders novel. Pair it with Lincoln in the Bardo."
+ },
+ "live-at-mccabes-guitar-shop": {
+  "sections": [
+   "Music",
+   "Los Angeles"
+  ],
+  "note": "The Santa Monica folk venue's history. Pairs nicely with Dylan Goes Electric."
+ },
+ "illusion-of-choice": {
+  "sections": [
+   "Business & Media"
+  ],
+  "note": "Short chapters on the biases behind what we buy. A quick, useful marketing read."
+ },
+ "lonely-city": {
+  "sections": [
+   "Art & Ideas",
+   "New York",
+   "Memoir & Lives"
+  ],
+  "note": "Olivia Laing on loneliness in New York, through Hopper, Warhol and others. Pair it with the Hopper book."
+ },
+ "station-eleven": {
+  "sections": [
+   "Fiction",
+   "Sci-Fi & Strange"
+  ],
+  "note": "A traveling Shakespeare troupe after a pandemic. Hopeful, haunting, and beautifully built."
+ },
+ "soccer-war": {
+  "sections": [
+   "Reportage & Travel",
+   "In Translation",
+   "Sports"
+  ],
+  "note": "Kapuściński's dispatches from the developing world, starting with the 1969 Honduras–El Salvador war.",
+  "translated": true
+ },
+ "by-night-in-chile": {
+  "sections": [
+   "Fiction",
+   "In Translation"
+  ],
+  "note": "One long breathless paragraph from a dying priest. Short Bolaño, the perfect way in.",
+  "translated": true
+ },
+ "london-falling": {
+  "sections": [
+   "Mystery & Crime",
+   "Reportage & Travel"
+  ],
+  "note": "New Patrick Radden Keefe. You gave Say Nothing five stars; that's all the convincing needed."
+ },
+ "exit-party": {
+  "sections": [
+   "Fiction"
+  ],
+  "note": "The new Emily St. John Mandel. Line it up after Station Eleven."
+ },
+ "hollywood-ending": {
+  "sections": [
+   "Fiction",
+   "Film & TV"
+  ],
+  "note": "New John Green. Looking for Alaska got five stars and a nostalgia trip from you."
+ },
+ "fever-pitch": {
+  "sections": [
+   "Sports",
+   "Memoir & Lives"
+  ],
+  "note": "Hornby on his life with Arsenal. You gave High Fidelity five stars; this is the sports version."
+ },
+ "five-decembers": {
+  "sections": [
+   "Mystery & Crime",
+   "History & Politics"
+  ],
+  "note": "A Honolulu cop's manhunt into wartime Japan. Hard Case Crime at its most ambitious."
+ },
+ "parade": {
+  "sections": [
+   "Fiction"
+  ],
+  "note": "Cusk's spare, cool novel about artists. Short but makes you think."
+ },
+ "soccer-in-sun-and-shadow": {
+  "sections": [
+   "Sports",
+   "In Translation"
+  ],
+  "note": "Galeano's lyrical history of the game in tiny vignettes. Great with the World Cup book."
+ },
+ "violent-masterpiece": {
+  "sections": [
+   "Mystery & Crime",
+   "Los Angeles"
+  ],
+  "note": "Jordan Harper's new L.A. crime novel. He wrote Everybody Knows; same sharp edges."
+ },
+ "lost-soldiers": {
+  "sections": [
+   "Mystery & Crime",
+   "In Translation"
+  ],
+  "note": "Kyiv Mysteries #3: Kurkov's historical detective in 1919 Kyiv. Snack Thief fans will feel at home.",
+  "translated": true
+ },
+ "la-confidential": {
+  "sections": [
+   "Mystery & Crime",
+   "Los Angeles"
+  ],
+  "note": "L.A. Quartet #3: Bloody Christmas, Nite Owl, three cops. The one they made the movie of."
+ },
+ "what-moves-the-dead": {
+  "sections": [
+   "Sci-Fi & Strange"
+  ],
+  "note": "A short gothic retelling of The Fall of the House of Usher, with fungus. Creepy fun."
+ },
+ "terracotta-dog": {
+  "sections": [
+   "Mystery & Crime",
+   "In Translation"
+  ],
+  "note": "Montalbano #2. You've enjoyed #1 and #3; this one's the missing link.",
+  "translated": true
+ },
+ "points-and-lines": {
+  "sections": [
+   "Mystery & Crime",
+   "In Translation"
+  ],
+  "note": "Matsumoto's train-timetable mystery. You liked Suspicion; this is his classic.",
+  "translated": true
+ },
+ "tell-them-of-battles-kings-and-elephants": {
+  "sections": [
+   "Fiction",
+   "In Translation"
+  ],
+  "note": "Michelangelo goes to Constantinople to design a bridge. A 151-page jewel.",
+  "translated": true
+ },
+ "football": {
+  "sections": [
+   "Sports"
+  ],
+  "note": "Klosterman on American football's place in the culture. Big ideas, easy chapters."
+ },
+ "city-of-thieves": {
+  "sections": [
+   "Fiction"
+  ],
+  "note": "Two young men in besieged Leningrad hunting a dozen eggs. Funny, warm, gripping."
+ },
+ "miss-lambert-steps-aboard-danger": {
+  "sections": [
+   "Fiction"
+  ],
+  "note": "A new Kazuo Ishiguro. That's the whole pitch."
+ },
+ "emperor": {
+  "sections": [
+   "Reportage & Travel",
+   "In Translation",
+   "History & Politics"
+  ],
+  "note": "Haile Selassie's court, told by his former servants. Kapuściński's eeriest book.",
+  "translated": true
+ },
+ "travels-with-herodotus": {
+  "sections": [
+   "Reportage & Travel",
+   "In Translation",
+   "Memoir & Lives"
+  ],
+  "note": "Kapuściński's first trips abroad, with Herodotus as his travel buddy.",
+  "translated": true
+ },
+ "shadow-of-the-sun": {
+  "sections": [
+   "Reportage & Travel",
+   "In Translation"
+  ],
+  "note": "Kapuściński's forty years of reporting from Africa, in short, vivid pieces.",
+  "translated": true
+ },
+ "sahara-unveiled": {
+  "sections": [
+   "Reportage & Travel"
+  ],
+  "note": "Langewiesche crosses the Sahara. Brainy and sun-blasted travel writing."
+ },
+ "thief-and-the-dogs": {
+  "sections": [
+   "Fiction",
+   "Mystery & Crime",
+   "In Translation"
+  ],
+  "note": "A Cairo ex-con seeks revenge. Mahfouz does noir in 160 pages.",
+  "translated": true
+ },
+ "news-of-a-kidnapping": {
+  "sections": [
+   "Reportage & Travel",
+   "In Translation"
+  ],
+  "note": "García Márquez reports on Pablo Escobar's 1990 kidnappings. Real-life thriller.",
+  "translated": true
+ },
+ "three-musketeers": {
+  "sections": [
+   "Fiction",
+   "In Translation"
+  ],
+  "note": "All for one. Swordfights, intrigue, and the Pevear translation that keeps it zippy.",
+  "translated": true
+ },
+ "born-standing-up": {
+  "sections": [
+   "Memoir & Lives",
+   "Film & TV"
+  ],
+  "note": "Steve Martin on his stand-up years and why he quit. Short, wise, and very funny."
+ },
+ "rubicon": {
+  "sections": [
+   "History & Politics"
+  ],
+  "note": "The fall of the Roman Republic, told like a gangster saga. Holland at his best."
+ },
+ "neuromancer": {
+  "sections": [
+   "Sci-Fi & Strange"
+  ],
+  "note": "The cyberpunk novel that invented the vocabulary. Dense at first; then it clicks."
+ },
+ "here-beside-the-rising-tide": {
+  "sections": [
+   "Music",
+   "History & Politics"
+  ],
+  "note": "Jerry Garcia and the Dead as an American story. Read it before or after Long Strange Trip."
+ },
+ "searcher": {
+  "sections": [
+   "Mystery & Crime",
+   "Ireland"
+  ],
+  "note": "A retired Chicago cop moves to the west of Ireland and gets pulled into a disappearance. Slow-burn and beautiful."
+ },
+ "red-harvest": {
+  "sections": [
+   "Mystery & Crime"
+  ],
+  "note": "The Continental Op cleans up Poisonville. The hardboiled blueprint."
+ },
+ "riddle-of-the-sands": {
+  "sections": [
+   "Fiction",
+   "Mystery & Crime"
+  ],
+  "note": "The first great spy novel: two Englishmen, a small boat, and German sandbanks."
+ },
+ "general-in-his-labyrinth": {
+  "sections": [
+   "Fiction",
+   "In Translation"
+  ],
+  "note": "Simón Bolívar's last river journey. García Márquez in a melancholy key.",
+  "translated": true
+ },
+ "enigma-challenge": {
+  "sections": [
+   "Fiction"
+  ],
+  "note": "A new novel from Sierra Godfrey, writing as S.C. Godfrey. Added on a whim; let's see."
+ },
+ "venice-west": {
+  "sections": [
+   "Los Angeles",
+   "Art & Ideas"
+  ],
+  "note": "The Beats came to Venice Beach too. You read On the Road; here's the L.A. chapter."
+ },
+ "motorcycle-diaries": {
+  "sections": [
+   "Reportage & Travel",
+   "In Translation",
+   "Memoir & Lives"
+  ],
+  "note": "Young Che and a buddy ride across South America. Before the revolution.",
+  "translated": true
+ },
+ "maltese-falcon": {
+  "sections": [
+   "Mystery & Crime"
+  ],
+  "note": "Sam Spade and the black bird. The noir original; pair it with Chandler."
+ },
+ "good-to-great": {
+  "sections": [
+   "Business & Media"
+  ],
+  "note": "The classic business-book study of what makes companies leap ahead. Unlike Relentless, it has data."
+ },
+ "sleeping-beauties": {
+  "sections": [
+   "Art & Ideas"
+  ],
+  "note": "David Byrne on why good ideas go dormant and then wake up."
+ },
+ "slaughterhousefive": {
+  "sections": [
+   "Fiction",
+   "Sci-Fi & Strange"
+  ],
+  "note": "So it goes. Billy Pilgrim, Dresden, Tralfamadore. Short and unforgettable."
+ },
+ "lonesome-dove": {
+  "sections": [
+   "Fiction"
+  ],
+  "note": "Gus and Call drive cattle to Montana. 960 pages that people swear fly by."
+ },
+ "all-them-dogs": {
+  "sections": [
+   "Fiction"
+  ],
+  "note": "A Riverhead novel that's been on your list since September. Time to find out."
+ },
+ "things": {
+  "sections": [
+   "Fiction",
+   "In Translation"
+  ],
+  "note": "Perec's two short novels about wanting stuff in '60s Paris. Perfection's direct ancestor.",
+  "translated": true
+ },
+ "transcendentalists-and-their-world": {
+  "sections": [
+   "History & Politics",
+   "Art & Ideas"
+  ],
+  "note": "Emerson and Thoreau's Concord, from the ground up. A big, patient book."
+ },
+ "cash-out": {
+  "sections": [
+   "Fiction"
+  ],
+  "note": "A new Nick Hornby novel. High Fidelity got five stars from you."
+ },
+ "welcome-to-the-age-of-feudal-media": {
+  "sections": [
+   "Business & Media"
+  ],
+  "note": "A short read on media after the monoculture. A good quick hit after Life After Television."
+ },
+ "factotum": {
+  "sections": [
+   "Fiction",
+   "Los Angeles"
+  ],
+  "note": "Bukowski's Chinaski drifts through one dead-end job after another. Read it after Ham on Rye."
+ },
+ "ask-the-dust": {
+  "sections": [
+   "Fiction",
+   "Los Angeles"
+  ],
+  "note": "Arturo Bandini, Bunker Hill, 1930s L.A. Bukowski's favorite novel, intro included."
+ },
+ "memo-from-david-o-selznick": {
+  "sections": [
+   "Film & TV",
+   "Memoir & Lives"
+  ],
+  "note": "The Gone with the Wind producer's legendary memos. Hollywood history straight from the source."
+ },
+ "were-live": {
+  "sections": [
+   "Sports",
+   "Business & Media"
+  ],
+  "note": "The business of sports TV from two people who did the deals. Roone's sequel, in a way."
+ },
+ "end-of-everything": {
+  "sections": [
+   "Sci-Fi & Strange"
+  ],
+  "note": "New M. John Harrison. Expect strange, slippery, and beautifully written."
+ },
+ "columnist": {
+  "sections": [
+   "Drama",
+   "History & Politics"
+  ],
+  "note": "David Auburn's play about Washington columnist Joseph Alsop. A quick, sharp read."
+ },
+ "feast-of-snakes": {
+  "sections": [
+   "Fiction"
+  ],
+  "note": "Harry Crews's Georgia Gothic: a rattlesnake roundup that goes very wrong. Brutal, wild, short."
+ }
+}
