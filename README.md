@@ -6,11 +6,12 @@ Sibling of [Movie Matrix](https://github.com/dividedsky6/movie-matrix).
 
 ## What it does
 
-- **PICK** (the coin, or press `P`) pulls 1–5 random books onto the shelf, each with a tag tied on in twine.
+- **PICK** (the coin, or press `P`) puts 1–5 random books face-out on the shelf, each with a tag tied on in twine.
 - **Audible and Spotify:** each tag shows whether the book is an audiobook on Audible (with its length) and on Spotify, linking straight to it. A **Listen** filter picks only books you can stream.
 - **Other filters:** length, section (Fiction, Mystery & Crime, Music, Los Angeles, Ireland, In Translation…), publication era, and how long a book has been on the list.
 - **Swap** any single pick with the ↻ on its tag.
-- **After Hours** (or `H`): one book from the whole list, spine-out with a few clues. Drop a coin in the honor box to see it.
+- **Blind Date with a Book** (or `B`): one book from the whole list, wrapped in brown paper with a few clues written on it. Unwrap when ready.
+- **The spines** around each pick are other books from your to-read list, thick or thin by page count. Tap one to pull it off the shelf.
 - **Your Stack:** set aside up to 6 picks, reorder them, and share them as a 4:5 or 9:16 image.
 - **No repeats:** you won't see a book again until you've seen everything that matches.
 - Afternoon and Dusk light (the string lights come on after 6pm). Installable to a home screen.
