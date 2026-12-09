@@ -19,22 +19,20 @@ Sibling of [Movie Matrix](https://github.com/dividedsky6/movie-matrix).
 
 The **Sync Goodreads to-read shelf** action runs every 6 hours, like Movie Matrix's Letterboxd sync. `scripts/build_tbr.py`:
 
-1. reads the to-read, currently-reading and read shelves of Goodreads user `150078292` from Goodreads' RSS feed (see below for the feed key);
+1. reads the to-read, currently-reading and read shelves of Goodreads user `150078292` from Goodreads' shelf widget (see below);
 2. adds StoryGraph to-reads from `data/storygraph_export.csv`, and drops anything read on either service;
 3. fills in covers, page counts and descriptions from Open Library (`data/openlibrary-cache.json`);
 4. checks the Audible catalog and Spotify for an audiobook of each book, re-checking every 14 days (`data/listen-cache.json`).
 
 Sections and the pencilled notes live in `data/shelf-notes.json`. New books without a note get sections guessed from Open Library subjects and show the jacket copy.
 
-### Connecting the Goodreads feed
+### How Goodreads syncs
 
-Goodreads only serves a shelf feed for profiles anyone can view, and usually only with the feed's private `key`.
+Goodreads retired its RSS feeds in October 2026. The sync now reads the shelf widget Goodreads offers for embedding on other sites, which lists the newest 100 books on a shelf (no login or key needed, but your profile has to be visible to anyone: Goodreads → Account settings → Privacy).
 
-1. Goodreads → Account settings → Settings → **Privacy** → *Who can view my profile*: **anyone**.
-2. On the desktop website, open your to-read shelf and copy the **RSS** link at the bottom of the page (it contains `key=`). Add it as a repository secret named `GOODREADS_RSS`.
-3. Run the action once from the Actions tab.
-
-The feed only lists the newest 100 books on a shelf, so older to-reads come from `data/goodreads_library_export.csv` until the feed shows them read. Until the feed works, the list comes from that export.
+- New to-reads appear on the next run. The widget gives no "date added", so a new book is dated the day the sync first sees it.
+- Books you finish or start reading leave the shelf.
+- Older to-reads beyond the newest 100 come from `data/goodreads_library_export.csv`. Upload a fresh export there now and then (Add file → Upload files) to keep those in step.
 
 ### Turning on the Spotify check
 

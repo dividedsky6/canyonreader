@@ -4,10 +4,11 @@
 Sources, all optional except that at least one must give books:
   data/goodreads_library_export.csv   Goodreads  > My Books > Import/Export
   data/storygraph_export.csv          StoryGraph > Manage Account > Export
-  Goodreads RSS                       the to-read, currently-reading and read
-                                      shelves of GOODREADS_USER_ID (default
-                                      150078292), read live the way Movie Matrix
-                                      reads the Letterboxd watchlist
+  Goodreads shelf widget              the newest 100 books on the to-read,
+                                      currently-reading and read shelves of
+                                      GOODREADS_USER_ID (default 150078292), from
+                                      the widget Goodreads offers for embedding.
+                                      (Goodreads retired its RSS feeds in Oct 2026.)
 
 What it does:
   * merges both services into one to-be-read list (matched on ISBN, then title)
@@ -43,9 +44,9 @@ SG_CSV = os.path.join(DATA, "storygraph_export.csv")
 NOTES = os.path.join(DATA, "shelf-notes.json")
 OL_CACHE = os.path.join(DATA, "openlibrary-cache.json")
 LISTEN_CACHE = os.path.join(DATA, "listen-cache.json")
+FIRST_SEEN = os.path.join(DATA, "goodreads-first-seen.json")  # stands in for "date added" on new books
 DEFAULT_GR_USER = "150078292"
 RECHECK_DAYS = 14
-RSS_CAP = 100  # Goodreads shelf feeds stop at the 100 most recently added books
 OUT = os.path.join(ROOT, "books.json")
 STATUS = os.path.join(ROOT, "sync-status.json")
 UA = "CanyonReader/1.0 (+https://github.com/dividedsky6/canyonreader)"
@@ -166,69 +167,52 @@ def fetch(url, accept="*/*", headers=None, data=None):
         return r.read().decode("utf-8", "replace")
 
 
-def rss_base(user_id):
-    """GOODREADS_RSS may hold the RSS link from the bottom of the shelf page,
-    e.g. https://www.goodreads.com/review/list_rss/150078292?key=abc123&shelf=to-read.
-    Goodreads answers 404 to a feed without its key."""
-    link = os.environ.get("GOODREADS_RSS", "").strip()
-    key = ""
-    if link:
-        m = re.search(r"list_rss/(\d+)", link)
-        if m:
-            user_id = m.group(1)
-        k = re.search(r"[?&]key=([^&#\s]+)", link)
-        key = k.group(1) if k else ""
-    base = f"https://www.goodreads.com/review/list_rss/{user_id}?"
-    return base + (f"key={key}&" if key else "")
+WIDGET_CAP = 100  # the Goodreads shelf widget shows at most the 100 newest books on a shelf
 
 
-def from_goodreads_rss(user_id):
-    """Returns the entries from the to-read, currently-reading and read shelves. Raises on network trouble."""
-    out, shelves_ok = [], {}
-    base = rss_base(user_id)
-    for shelf in ("to-read", "currently-reading", "read"):
-        seen = set()
-        for page in range(1, 41):
-            url = f"{base}shelf={shelf}&page={page}"
-            root = ET.fromstring(fetch(url, "application/rss+xml"))
-            items = root.findall("./channel/item")
-            fresh = 0
-            for it in items:
-                g = lambda tag: (it.findtext(tag) or "").strip()
-                bid = g("book_id")
-                if not bid or bid in seen:
-                    continue
-                seen.add(bid)
-                fresh += 1
-                added = ""
-                try:
-                    added = parsedate_to_datetime(g("user_date_added")).strftime("%Y-%m-%d")
-                except (TypeError, ValueError):
-                    pass
-                book = it.find("book")
-                pages = num(book.findtext("num_pages")) if book is not None else None
-                img = g("book_large_image_url") or g("book_image_url")
-                if "nophoto" in img:
-                    img = ""
-                desc = re.sub(r"<[^>]+>", " ", html.unescape(g("book_description")))
-                out.append({
-                    "src": "goodreads",
-                    "status": {"to-read": "to-read", "read": "read", "currently-reading": "reading"}[shelf],
-                    "title": clean_title(g("title")),
-                    "author": clean_author(g("author_name")),
-                    "isbn": isbn13(g("isbn")),
-                    "gr": bid,
-                    "pages": pages,
-                    "year": num(g("book_published")),
-                    "added": added,
-                    "rating": float(g("user_rating") or 0) or None,
-                    "cover": img,
-                    "desc": re.sub(r"\s+", " ", desc).strip(),
-                })
-            if not items or not fresh:
-                break
-            time.sleep(1)
-        shelves_ok[shelf] = True
+def widget_url(user_id, shelf):
+    q = urllib.parse.urlencode({
+        "shelf": shelf, "num_books": str(WIDGET_CAP), "sort": "date_added", "order": "d",
+        "show_author": "1", "show_cover": "1", "show_title": "1", "show_rating": "0",
+        "show_review": "0", "show_tags": "0", "cover_size": "medium", "cover_position": "left",
+        "widget_id": f"canyonreader_{shelf.replace('-', '_')}",
+    })
+    return f"https://www.goodreads.com/review/custom_widget/{user_id}?{q}"
+
+
+def parse_widget(js, status):
+    """The widget is a script that writes HTML into the page; pull the books out of it."""
+    body = js.replace('\\"', '"').replace("\\/", "/").replace("\\n", "\n").replace("\\'", "'")
+    out, seen = [], set()
+    for chunk in re.split(r'class="gr_custom_each_container', body)[1:]:
+        img = re.search(r'<img[^>]*src="([^"]+)"', chunk)
+        m = re.search(r"/book/show/(\d+)", chunk) or (img and re.search(r"/(\d+)\.(?:_[^./]*_\.)?jpe?g", img.group(1)))
+        gr = m.group(1) if m else ""
+        t = re.search(r'gr_custom_title[^"]*"[^>]*>\s*<a[^>]*?(?:title="([^"]*)")?[^>]*>(.*?)</a>', chunk, re.S)
+        title = html.unescape((t.group(1) or re.sub(r"<[^>]+>", "", t.group(2))) if t else "").strip()
+        a = re.search(r'gr_custom_author[^"]*"[^>]*>.*?<a[^>]*>(.*?)</a>', chunk, re.S)
+        author = html.unescape(re.sub(r"<[^>]+>", "", a.group(1))).strip() if a else ""
+        cover = ""
+        if img and "nophoto" not in img.group(1):
+            cover = re.sub(r"\._S[XY]\d+_", "", img.group(1))
+        ident = gr or title_key(title)
+        if not title or ident in seen:
+            continue
+        seen.add(ident)
+        out.append({"src": "goodreads", "status": status, "title": clean_title(title), "author": clean_author(author),
+                    "isbn": "", "gr": gr, "pages": None, "year": None, "added": "", "rating": None, "cover": cover})
+    return out
+
+
+def from_goodreads_widget(user_id):
+    """Newest 100 books on the to-read, currently-reading and read shelves, from Goodreads' embeddable widget."""
+    out = []
+    for shelf, status in (("to-read", "to-read"), ("currently-reading", "reading"), ("read", "read")):
+        rows = parse_widget(fetch(widget_url(user_id, shelf), "text/javascript, */*"), status)
+        if shelf == "to-read" and not rows:
+            raise ValueError("the to-read widget came back empty (is the Goodreads profile visible to anyone?)")
+        out.extend(rows)
+        time.sleep(1)
     return out
 
 
@@ -461,30 +445,46 @@ def main():
 
     status = {"ok": True, "message": "Built from the saved exports"}
     gr_entries = from_goodreads_csv()
+    first_seen = {}
+    if os.path.exists(FIRST_SEEN):
+        with open(FIRST_SEEN, encoding="utf-8") as f:
+            first_seen = json.load(f)
     uid = os.environ.get("GOODREADS_USER_ID", "").strip() or DEFAULT_GR_USER
     if uid:
         try:
-            live = from_goodreads_rss(uid)
-            if live:
-                live_ids = {e["gr"] for e in live}
-                live_to_read = sum(1 for e in live if e["status"] == "to-read")
-                if live_to_read >= RSS_CAP:
-                    # The feed only lists the newest 100 books on a shelf, so older to-reads
-                    # from the export stay unless the feed now shows them as read or reading.
-                    keep = [e for e in gr_entries if e["gr"] not in live_ids]
-                else:
-                    # A short shelf is listed in full: the feed is the truth; keep old reads.
-                    keep = [e for e in gr_entries if e["gr"] not in live_ids and e["status"] == "read"]
-                gr_entries = live + keep
-                status = {"ok": True, "message": "Synced from Goodreads"}
+            live = from_goodreads_widget(uid)
+            known = {e["gr"]: e for e in gr_entries if e["gr"]}
+            by_title = {title_key(e["title"]): e for e in gr_entries}
+            for e in live:  # the widget has no dates, ISBNs or page counts; borrow them from the export
+                old = known.get(e["gr"]) or by_title.get(title_key(e["title"]))
+                if old and not e["gr"]:
+                    e["gr"] = old["gr"]
+                if old:
+                    for f in ("isbn", "pages", "year", "added", "rating"):
+                        e[f] = e[f] or old.get(f)
+                e["added"] = e["added"] or first_seen.setdefault(e["gr"] or title_key(e["title"]), now()[:10])
+            live_ids = {e["gr"] for e in live if e["gr"]}
+            live_titles = {title_key(e["title"]) for e in live}
+            widget_tr = sum(1 for e in live if e["status"] == "to-read")
+            export_tr = sum(1 for e in gr_entries if e["status"] == "to-read")
+            # A full widget means older books are hidden; a widget far shorter than the
+            # export is more likely a hiccup than 30% of the list read at once.
+            if widget_tr >= WIDGET_CAP or widget_tr < export_tr * 0.7:
+                # Only the newest 100 show, so older to-reads from the export stay
+                # unless the widget now shows them as read or reading.
+                keep = [e for e in gr_entries if e["gr"] not in live_ids and title_key(e["title"]) not in live_titles]
+            else:
+                keep = [e for e in gr_entries if e["gr"] not in live_ids and title_key(e["title"]) not in live_titles
+                        and e["status"] == "read"]
+            gr_entries = live + keep
+            status = {"ok": True, "message": "Synced from your Goodreads shelves"}
         except urllib.error.HTTPError as e:
-            hint = (" Check that your Goodreads profile is visible to anyone, then add the RSS link"
-                    " (with its key=) as the GOODREADS_RSS secret."
-                    if e.code in (401, 403, 404) and "key=" not in rss_base(uid) else
-                    " Check that your Goodreads profile is visible to anyone." if e.code in (401, 403, 404) else "")
-            status = {"ok": False, "message": f"Goodreads answered {e.code} for the shelf feed; used the saved exports.{hint}"}
+            status = {"ok": False, "message": f"Goodreads answered {e.code} for the shelf widget; used the saved exports"}
         except Exception as e:  # network trouble: keep going with the CSVs
-            status = {"ok": False, "message": f"Could not read Goodreads RSS ({e}); used the saved exports"}
+            status = {"ok": False, "message": f"Could not read the Goodreads shelf widget ({e}); used the saved exports"}
+        with open(FIRST_SEEN, "w", encoding="utf-8") as f:
+            json.dump(first_seen, f, indent=1, sort_keys=True)
+            f.write("\n")
 
     lib = Library()
     for e in gr_entries + from_storygraph_csv():
