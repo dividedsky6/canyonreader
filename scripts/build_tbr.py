@@ -4,8 +4,10 @@
 Sources, all optional except that at least one must give books:
   data/goodreads_library_export.csv   Goodreads  > My Books > Import/Export
   data/storygraph_export.csv          StoryGraph > Manage Account > Export
-  Goodreads RSS                       set GOODREADS_USER_ID (repo variable) and
-                                      the to-read and read shelves are read live
+  Goodreads RSS                       the to-read, currently-reading and read
+                                      shelves of GOODREADS_USER_ID (default
+                                      150078292), read live the way Movie Matrix
+                                      reads the Letterboxd watchlist
 
 What it does:
   * merges both services into one to-be-read list (matched on ISBN, then title)
@@ -13,6 +15,9 @@ What it does:
   * adds shelf sections and bookseller notes from data/shelf-notes.json
   * with --enrich, looks each book up on Open Library (cover, pages, year,
     subjects, description) and remembers the answers in data/openlibrary-cache.json
+  * with --enrich, checks whether each book is an audiobook on Audible (public
+    catalog) and on Spotify (needs SPOTIFY_CLIENT_ID / SPOTIFY_CLIENT_SECRET),
+    remembered in data/listen-cache.json
 
 Writes books.json and sync-status.json. Only the standard library is used.
 """
@@ -37,6 +42,9 @@ GR_CSV = os.path.join(DATA, "goodreads_library_export.csv")
 SG_CSV = os.path.join(DATA, "storygraph_export.csv")
 NOTES = os.path.join(DATA, "shelf-notes.json")
 OL_CACHE = os.path.join(DATA, "openlibrary-cache.json")
+LISTEN_CACHE = os.path.join(DATA, "listen-cache.json")
+DEFAULT_GR_USER = "150078292"
+RECHECK_DAYS = 14
 OUT = os.path.join(ROOT, "books.json")
 STATUS = os.path.join(ROOT, "sync-status.json")
 UA = "CanyonReader/1.0 (+https://github.com/dividedsky6/canyonreader)"
@@ -149,8 +157,10 @@ def from_storygraph_csv():
     return out
 
 
-def fetch(url, accept="*/*"):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept})
+def fetch(url, accept="*/*", headers=None, data=None):
+    h = {"User-Agent": UA, "Accept": accept}
+    h.update(headers or {})
+    req = urllib.request.Request(url, headers=h, data=data)
     with urllib.request.urlopen(req, timeout=30) as r:
         return r.read().decode("utf-8", "replace")
 
@@ -308,6 +318,120 @@ def ol_lookup(b, cache):
     return rec
 
 
+# ---------- Audible & Spotify ----------
+
+def surname(name):
+    parts = re.sub(r"[^a-z ]", " ", fold(name)).split()
+    parts = [p for p in parts if p not in ("jr", "sr", "ii", "iii")]
+    return parts[-1] if parts else ""
+
+
+def same_book(book, title, authors):
+    tk, bk = title_key(title), book["key"]
+    if not (tk == bk or tk.startswith(bk + "-") or bk.startswith(tk + "-")):
+        return False
+    want = surname(book["author"])
+    return not want or any(want in fold(a) for a in authors)
+
+
+BAD_AUDIBLE = re.compile(r"summary|study guide|analysis of|sparknotes|book review", re.I)
+
+
+def audible_lookup(book):
+    q = {"keywords": re.split(r":", book["title"])[0], "author": book["author"], "num_results": "10",
+         "products_sort_by": "Relevance", "response_groups": "contributors,product_attrs,product_desc"}
+    data = json.loads(fetch("https://api.audible.com/1.0/catalog/products?" + urllib.parse.urlencode(q), "application/json"))
+    for p in data.get("products", []):
+        authors = [a.get("name", "") for a in p.get("authors") or []]
+        title = p.get("title", "")
+        if BAD_AUDIBLE.search(title + " " + (p.get("subtitle") or "")):
+            continue
+        if same_book(book, title, authors) and p.get("asin"):
+            out = {"url": f"https://www.audible.com/pd/{p['asin']}"}
+            if p.get("runtime_length_min"):
+                out["mins"] = int(p["runtime_length_min"])
+            narr = [n.get("name") for n in p.get("narrators") or [] if n.get("name")]
+            if narr:
+                out["narrator"] = narr[0]
+            return out
+    return None
+
+
+class Spotify:
+    def __init__(self):
+        self.id = os.environ.get("SPOTIFY_CLIENT_ID", "").strip()
+        self.secret = os.environ.get("SPOTIFY_CLIENT_SECRET", "").strip()
+        self.token = None
+
+    @property
+    def on(self):
+        return bool(self.id and self.secret)
+
+    def auth(self):
+        import base64
+        basic = base64.b64encode(f"{self.id}:{self.secret}".encode()).decode()
+        body = urllib.parse.urlencode({"grant_type": "client_credentials"}).encode()
+        r = json.loads(fetch("https://accounts.spotify.com/api/token", "application/json",
+                             {"Authorization": f"Basic {basic}", "Content-Type": "application/x-www-form-urlencoded"}, body))
+        self.token = r["access_token"]
+
+    def lookup(self, book):
+        if not self.token:
+            self.auth()
+        q = f"{re.split(r':', book['title'])[0]} {book['author']}"
+        url = "https://api.spotify.com/v1/search?" + urllib.parse.urlencode({"q": q, "type": "audiobook", "market": "US", "limit": "10"})
+        data = json.loads(fetch(url, "application/json", {"Authorization": f"Bearer {self.token}"}))
+        for it in ((data.get("audiobooks") or {}).get("items") or []):
+            if not it:
+                continue
+            authors = [a.get("name", "") for a in it.get("authors") or []]
+            if same_book(book, it.get("name", ""), authors):
+                return {"url": (it.get("external_urls") or {}).get("spotify") or f"https://open.spotify.com/show/{it.get('id')}"}
+        return None
+
+
+def stale(rec):
+    try:
+        then = datetime.fromisoformat(rec["checked"].replace("Z", "+00:00"))
+    except (KeyError, ValueError, TypeError, AttributeError):
+        return True
+    return (datetime.now(timezone.utc) - then).days >= RECHECK_DAYS
+
+
+def check_listening(books, cache):
+    """cache[key] = {"checked", "audible": {...} or None, "spotify": {...} or None}."""
+    spotify = Spotify()
+    rechecks = 0
+    for b in books:
+        rec = cache.get(b["key"]) or {}
+        need_spotify = spotify.on and "spotify" not in rec
+        if rec and not stale(rec) and not need_spotify:
+            continue
+        if rec and not need_spotify:
+            if rechecks >= 40:  # spread re-checks over several runs
+                continue
+            rechecks += 1
+        new, ok = dict(rec), True
+        try:
+            new["audible"] = audible_lookup(b)
+        except Exception as e:  # keep the old answer on trouble
+            print(f"Audible lookup failed for {b['title']}: {e}", file=sys.stderr)
+            ok = False
+        time.sleep(0.4)
+        if spotify.on:
+            try:
+                new["spotify"] = spotify.lookup(b)
+            except Exception as e:
+                print(f"Spotify lookup failed for {b['title']}: {e}", file=sys.stderr)
+                ok = False
+            time.sleep(0.2)
+        if ok:
+            new["checked"] = now()
+        if "audible" in new or "spotify" in new:
+            cache[b["key"]] = new
+    return spotify.on
+
+
 # ---------- main ----------
 
 def main():
@@ -319,7 +443,7 @@ def main():
 
     status = {"ok": True, "message": "Built from the saved exports"}
     gr_entries = from_goodreads_csv()
-    uid = os.environ.get("GOODREADS_USER_ID", "").strip()
+    uid = os.environ.get("GOODREADS_USER_ID", "").strip() or DEFAULT_GR_USER
     if uid:
         try:
             live = from_goodreads_rss(uid)
@@ -399,8 +523,29 @@ def main():
             bk["translated"] = True
         books.append(bk)
 
+    listen = {}
+    if os.path.exists(LISTEN_CACHE):
+        with open(LISTEN_CACHE, encoding="utf-8") as f:
+            listen = json.load(f)
+    if enrich:
+        check_listening(books, listen)
+        with open(LISTEN_CACHE, "w", encoding="utf-8") as f:
+            json.dump(listen, f, ensure_ascii=False, indent=1, sort_keys=True)
+            f.write("\n")
+    checks = {"audible": False, "spotify": False}
+    for bk in books:
+        rec = listen.get(bk["key"])
+        if not rec:
+            continue
+        if "audible" in rec:
+            checks["audible"] = True
+            bk["audible"] = rec["audible"] or False
+        if "spotify" in rec:
+            checks["spotify"] = True
+            bk["spotify"] = rec["spotify"] or False
+
     books.sort(key=lambda x: x["added"] or "9999")
-    payload = {"generated": now(), "count": len(books), "books": books,
+    payload = {"generated": now(), "count": len(books), "checks": checks, "books": books,
                "read": sorted(read, key=lambda r: (-(r["r"] or 0), r["t"]))}
 
     try:
@@ -408,7 +553,7 @@ def main():
             old = json.load(f)
     except (OSError, ValueError):
         old = {}
-    if old.get("books") != books or old.get("read") != payload["read"]:
+    if old.get("books") != books or old.get("read") != payload["read"] or old.get("checks") != checks:
         with open(OUT, "w", encoding="utf-8") as f:
             json.dump(payload, f, ensure_ascii=False, indent=1)
             f.write("\n")

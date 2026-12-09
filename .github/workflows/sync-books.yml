@@ -1,4 +1,4 @@
-name: Sync to-read list
+name: Sync Goodreads to-read shelf
 
 on:
   schedule:
@@ -30,16 +30,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Build the list (Goodreads RSS if set, plus Open Library details)
+      - name: Read the Goodreads to-read shelf, check Audible and Spotify
         id: sync
         continue-on-error: true
+        timeout-minutes: 30
         env:
-          GOODREADS_USER_ID: ${{ vars.GOODREADS_USER_ID }}
+          GOODREADS_USER_ID: ${{ vars.GOODREADS_USER_ID || '150078292' }}
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
         run: python scripts/build_tbr.py --enrich
 
       - name: Save changes
         run: |
-          for f in books.json sync-status.json data/openlibrary-cache.json; do [ -f "$f" ] && git add "$f"; done
+          for f in books.json sync-status.json data/openlibrary-cache.json data/listen-cache.json; do [ -f "$f" ] && git add "$f"; done
           if git diff --cached --quiet; then
             echo "Nothing changed."
             exit 0

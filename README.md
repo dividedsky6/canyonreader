@@ -1,33 +1,37 @@
 # Canyon Reader
 
-A to-be-read picker for dividedsky's Goodreads + StoryGraph lists, styled after an afternoon at Skylight Books in Los Feliz: a diamond-rafter skylight, ficus branches overhead, picks standing on a wooden shelf with handwritten staff-pick cards.
+A to-be-read picker for dividedsky's [Goodreads to-read shelf](https://www.goodreads.com/review/list/150078292?shelf=to-read), styled after the open-air shelves at Bart's Books in Ojai: barn-red bookcases under a tin roof, string lights, books on the honor system. The header photo is dividedsky's own film shot of the store. Set in Jost, a Futura-style sans.
 
 Sibling of [Movie Matrix](https://github.com/dividedsky6/movie-matrix).
 
 ## What it does
 
-- **Ring the bell** (or press `P`) for 1–5 random books from the to-read list.
-- **Filters:** length (pages), section (Fiction, Mystery & Crime, Music, Los Angeles, Ireland, In Translation…), publication era, and how long a book has been on the list ("Gathering dust" = 1 yr+).
-- **Swap** any single pick with the ↻ on its card.
-- **Blind Date with a Book** (or `B`): one book from the whole list, wrapped in kraft paper with a few clues. Unwrap when ready.
-- **Hold Shelf:** set aside up to 6 picks, reorder them, and share them as a 4:5 or 9:16 image.
-- **No repeats:** you aren't shown a book again until you've seen everything that matches.
-- Links on every card to Skylight Books, Libro.fm and StoryGraph; the cover opens Goodreads.
-- Daylight and Evening lighting (auto-switches at 7pm). Installable to a home screen.
+- **PICK** (the coin, or press `P`) pulls 1–5 random books onto the shelf, each with a tag tied on in twine.
+- **Audible and Spotify:** each tag shows whether the book is an audiobook on Audible (with its length) and on Spotify, linking straight to it. A **Listen** filter picks only books you can stream.
+- **Other filters:** length, section (Fiction, Mystery & Crime, Music, Los Angeles, Ireland, In Translation…), publication era, and how long a book has been on the list.
+- **Swap** any single pick with the ↻ on its tag.
+- **After Hours** (or `H`): one book from the whole list, spine-out with a few clues. Drop a coin in the honor box to see it.
+- **Your Stack:** set aside up to 6 picks, reorder them, and share them as a 4:5 or 9:16 image.
+- **No repeats:** you won't see a book again until you've seen everything that matches.
+- Afternoon and Dusk light (the string lights come on after 6pm). Installable to a home screen.
 
 ## How the list stays current
 
-`scripts/build_tbr.py` merges `data/goodreads_library_export.csv` and `data/storygraph_export.csv` into `books.json`: matched on ISBN, then title; anything read, reading or DNF on either service is dropped. Sections and the handwritten notes live in `data/shelf-notes.json`.
+The **Sync Goodreads to-read shelf** action runs every 6 hours, like Movie Matrix's Letterboxd sync. `scripts/build_tbr.py`:
 
-The **Sync to-read list** action runs every 6 hours. It also fills in covers, page counts and descriptions from Open Library (cached in `data/openlibrary-cache.json`).
+1. reads the to-read, currently-reading and read shelves of Goodreads user `150078292` from Goodreads' public RSS feed (set a repository variable `GOODREADS_USER_ID` to change it);
+2. adds StoryGraph to-reads from `data/storygraph_export.csv`, and drops anything read on either service;
+3. fills in covers, page counts and descriptions from Open Library (`data/openlibrary-cache.json`);
+4. checks the Audible catalog and Spotify for an audiobook of each book, re-checking every 14 days (`data/listen-cache.json`).
 
-- **Goodreads, automatic:** add a repository variable `GOODREADS_USER_ID` (Settings → Secrets and variables → Actions → Variables) set to the number in your Goodreads profile URL. The action then reads your to-read, currently-reading and read shelves from Goodreads' public RSS feed.
-- **StoryGraph, by hand:** StoryGraph has no feed. Replace `data/storygraph_export.csv` with a fresh export and push, or drop the CSV into the app's Back room to update just that browser.
+Sections and the pencilled notes live in `data/shelf-notes.json`. New books without a note get sections guessed from Open Library subjects and show the jacket copy.
 
-New books that aren't in `shelf-notes.json` get sections guessed from their Open Library subjects and show the jacket copy instead of a handwritten note.
+### Turning on the Spotify check
+
+Spotify needs a free developer app. At [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard), create an app (any name; redirect URI `http://127.0.0.1:8888/callback`; tick Web API). Then add its **Client ID** and **Client secret** as repository secrets named `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` (Settings → Secrets and variables → Actions). Until then, tags link to a Spotify search instead.
 
 ## Hosting
 
-Turn on GitHub Pages (Settings → Pages → Deploy from branch → `main` / root). The page is plain HTML with no build step.
+GitHub Pages: Settings → Pages → Deploy from branch → `main` / root. Plain HTML, no build step.
 
-Not affiliated with Skylight Books.
+Fan-made; not affiliated with Bart's Books. Jost is under the SIL Open Font License (`fonts/Jost-OFL.txt`).
