@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-10T04:48:50Z",
- "count": 207,
+ "generated": "2026-12-10T04:50:47Z",
+ "count": 206,
  "checks": {
   "audible": true,
   "spotify": true,
@@ -54,9 +54,9 @@
    ],
    "note": "An East Coast transplant tries to explain L.A. as its own city-state. Sprawling, smart, affectionate.",
    "audible": {
-    "url": "https://www.audible.com/pd/1666102644",
     "mins": 460,
-    "narrator": "Rosecrans Baldwin"
+    "narrator": "Rosecrans Baldwin",
+    "url": "https://www.audible.com/pd/1666102644"
    }
   },
   {
@@ -79,9 +79,9 @@
    ],
    "note": "Lumet walks you through how a film actually gets made, step by step. Unpretentious and full of shop talk.",
    "audible": {
-    "url": "https://www.audible.com/pd/B077XN66F8",
     "mins": 443,
-    "narrator": "Richard M. Davidson"
+    "narrator": "Richard M. Davidson",
+    "url": "https://www.audible.com/pd/B077XN66F8"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/1UnBdSVgI0N6NsXal7VnlY"
@@ -113,9 +113,9 @@
    ],
    "note": "Didion's cool, bone-dry Hollywood novel. Short chapters, long freeway drives, zero wasted words.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0D4W4H3NQ",
     "mins": 231,
-    "narrator": "Lauren Fortgang"
+    "narrator": "Lauren Fortgang",
+    "url": "https://www.audible.com/pd/B0D4W4H3NQ"
    }
   },
   {
@@ -144,9 +144,9 @@
    ],
    "note": "The Strokes-era New York oral history. Read it with the playlist going.",
    "audible": {
-    "url": "https://www.audible.com/pd/B06XYTQ668",
     "mins": 1182,
-    "narrator": "Charlie Thurston"
+    "narrator": "Charlie Thurston",
+    "url": "https://www.audible.com/pd/B06XYTQ668"
    }
   },
   {
@@ -197,9 +197,9 @@
    ],
    "note": "Didion's essays on the '60s coming apart. The title piece on Haight-Ashbury is the one everyone quotes.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0D5K7KTDV",
     "mins": 383,
-    "narrator": "Maya Hawke"
+    "narrator": "Maya Hawke",
+    "url": "https://www.audible.com/pd/B0D5K7KTDV"
    }
   },
   {
@@ -222,9 +222,9 @@
    ],
    "note": "The guy behind Brooklyn Bowl and the reopened Capitol Theatre on putting on shows. Phish-adjacent in all the right ways.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0B2CGGYJW",
     "mins": 686,
-    "narrator": "Andrew Eiden"
+    "narrator": "Andrew Eiden",
+    "url": "https://www.audible.com/pd/B0B2CGGYJW"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/1YfHwuYrjzyWer09NyniE2"
@@ -250,9 +250,9 @@
    ],
    "note": "Wolfe rides along with Kesey and the Merry Pranksters. Proto-Dead, full-volume New Journalism.",
    "audible": {
-    "url": "https://www.audible.com/pd/B07N944QPK",
     "mins": 817,
-    "narrator": "Luke Daniels"
+    "narrator": "Luke Daniels",
+    "url": "https://www.audible.com/pd/B07N944QPK"
    },
    "spotify": false
   },
@@ -276,9 +276,9 @@
    ],
    "note": "The SNL oral history. Pick it up after Lorne or before it, but pick it up.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0735H7MRX",
     "mins": 1698,
-    "narrator": "Christina Delaine"
+    "narrator": "Christina Delaine",
+    "url": "https://www.audible.com/pd/B0735H7MRX"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/3T5uEVRpzd9ScPDpv0Mph9"
@@ -304,9 +304,9 @@
    ],
    "note": "Remnick's Pulitzer winner on the Soviet collapse, reported from inside Moscow as it happened.",
    "audible": {
-    "url": "https://www.audible.com/pd/B017RU7VK2",
     "mins": 1746,
-    "narrator": "Michael Prichard"
+    "narrator": "Michael Prichard",
+    "url": "https://www.audible.com/pd/B017RU7VK2"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/2k16IURg6OltdoyC07fDHX"
@@ -332,9 +332,9 @@
    ],
    "note": "The water barons and boosters who sold Los Angeles before it was built. Mulholland and company.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0D79J8VMQ",
     "mins": 685,
-    "narrator": "Paul Haddad"
+    "narrator": "Paul Haddad",
+    "url": "https://www.audible.com/pd/B0D79J8VMQ"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/1lY9dcvT51Ruq0NMfCq1DY"
@@ -366,9 +366,9 @@
    ],
    "note": "Mike Davis's dark, essential take on L.A. power and sprawl. The reason everyone calls him a prophet.",
    "audible": {
-    "url": "https://www.audible.com/pd/B07BNQZK4X",
     "mins": 939,
-    "narrator": "Tim Campbell"
+    "narrator": "Tim Campbell",
+    "url": "https://www.audible.com/pd/B07BNQZK4X"
    }
   },
   {
@@ -390,9 +390,9 @@
    ],
    "note": "Hemingway's Paris memoir: cafés, Fitzgerald, being broke and young. You liked The Old Man and the Sea; this is warmer.",
    "audible": {
-    "url": "https://www.audible.com/pd/B002V5GXIK",
     "mins": 262,
-    "narrator": "James Naughton"
+    "narrator": "James Naughton",
+    "url": "https://www.audible.com/pd/B002V5GXIK"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/6TenTPz77mv0Vg4JMJsmEd"
@@ -417,9 +417,9 @@
    ],
    "note": "The Dead's own publicist wrote the definitive band history. Long, like a second-set jam.",
    "audible": {
-    "url": "https://www.audible.com/pd/B077JDS3C8",
     "mins": 1765,
-    "narrator": "Sean Runnette"
+    "narrator": "Sean Runnette",
+    "url": "https://www.audible.com/pd/B077JDS3C8"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/5ETv1Vaj6xtm0Ldi0odPRz"
@@ -445,9 +445,9 @@
    ],
    "note": "Caro's 1,200-page doorstop on Robert Moses. Everyone says it's worth it; everyone is right.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0051JH67K",
     "mins": 3967,
-    "narrator": "Robertson Dean"
+    "narrator": "Robertson Dean",
+    "url": "https://www.audible.com/pd/B0051JH67K"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/4wnqrulOPBDyaM9OpR6FEO"
@@ -472,9 +472,9 @@
    ],
    "note": "The 1988 presidential race, written up like a novel. Huge, funny, and weirdly tender.",
    "audible": {
-    "url": "https://www.audible.com/pd/1541438922",
     "mins": 3275,
-    "narrator": "Keith Sellon-Wright"
+    "narrator": "Keith Sellon-Wright",
+    "url": "https://www.audible.com/pd/1541438922"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/4kElfxboKy3qvRgmMNLp5J"
@@ -499,9 +499,9 @@
    ],
    "note": "Peak Jeeves and Wooster: a cow-creamer, a notebook and a lot of bad decisions. Pure joy.",
    "audible": {
-    "url": "https://www.audible.com/pd/B002V0KRGO",
     "mins": 424,
-    "narrator": "Jonathan Cecil"
+    "narrator": "Jonathan Cecil",
+    "url": "https://www.audible.com/pd/B002V0KRGO"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/0iJ7yLns9PL2sWCoBj9b77"
@@ -527,9 +527,9 @@
    ],
    "note": "The ESPN oral history from the Powerhouse guy. You gave Powerhouse five stars; same chatty format.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0051QYEL4",
     "mins": 1676,
-    "narrator": "James Andrew Miller"
+    "narrator": "James Andrew Miller",
+    "url": "https://www.audible.com/pd/B0051QYEL4"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/0hFIsuxYbEpf2YSjsELYyD"
@@ -555,9 +555,9 @@
    ],
    "note": "An American crime reporter in the yakuza beat. Wild, if you squint at a few of the stories.",
    "audible": {
-    "url": "https://www.audible.com/pd/B002V0QJQ6",
     "mins": 635,
-    "narrator": "Jake Adelstein"
+    "narrator": "Jake Adelstein",
+    "url": "https://www.audible.com/pd/B002V0QJQ6"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/4OXRfIEnyDWbLOjWVfGGPH"
@@ -589,9 +589,9 @@
    ],
    "note": "Goldman's classic: \"Nobody knows anything.\" Required reading on Hollywood.",
    "audible": {
-    "url": "https://www.audible.com/pd/B09S8FDR2J",
     "mins": 819,
-    "narrator": "Kiff VandenHeuvel"
+    "narrator": "Kiff VandenHeuvel",
+    "url": "https://www.audible.com/pd/B09S8FDR2J"
    }
   },
   {
@@ -644,9 +644,9 @@
    ],
    "note": "The New Yorker editor's big biography of Lorne Michaels. The SNL backstory from his side.",
    "audible": {
-    "url": "https://www.audible.com/pd/B09HSVVTTR",
     "mins": 1370,
-    "narrator": "Kristen DiMercurio"
+    "narrator": "Kristen DiMercurio",
+    "url": "https://www.audible.com/pd/B09HSVVTTR"
    }
   },
   {
@@ -693,9 +693,9 @@
    ],
    "note": "Marlowe's best case, many say. You loved The Big Sleep; this is the sadder, richer one.",
    "audible": {
-    "url": "https://www.audible.com/pd/0593215842",
     "mins": 805,
-    "narrator": "Scott Brick"
+    "narrator": "Scott Brick",
+    "url": "https://www.audible.com/pd/0593215842"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/5dpzyhTlKmwXYruRrUIw2s"
@@ -723,9 +723,9 @@
    ],
    "note": "Marlowe #2: Moose Malloy and a missing Velma. More of that old L.A. vibe you loved.",
    "audible": {
-    "url": "https://www.audible.com/pd/0593216091",
     "mins": 522,
-    "narrator": "Scott Brick"
+    "narrator": "Scott Brick",
+    "url": "https://www.audible.com/pd/0593216091"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/1R0A9NjCqQhfYGCZrtx2zJ"
@@ -781,9 +781,9 @@
    "note": "Zweig's memoir of Vienna before the wars. Gorgeous and heartbreaking.",
    "translated": true,
    "audible": {
-    "url": "https://www.audible.com/pd/B0722WG6Y8",
     "mins": 1070,
-    "narrator": "David Horovitch"
+    "narrator": "David Horovitch",
+    "url": "https://www.audible.com/pd/B0722WG6Y8"
    }
   },
   {
@@ -835,9 +835,9 @@
    ],
    "note": "Bukowski's L.A. childhood, thinly disguised. Rough, funny, and surprisingly moving.",
    "audible": {
-    "url": "https://www.audible.com/pd/B00E65HTJA",
     "mins": 458,
-    "narrator": "Christian Baskous"
+    "narrator": "Christian Baskous",
+    "url": "https://www.audible.com/pd/B00E65HTJA"
    }
   },
   {
@@ -860,9 +860,9 @@
    ],
    "note": "The Pulitzer-winning bio of Louisiana's Kingfish. Old-fashioned, massive, gripping.",
    "audible": {
-    "url": "https://www.audible.com/pd/B002V1CHCA",
     "mins": 1908,
-    "narrator": "Tom Weiner"
+    "narrator": "Tom Weiner",
+    "url": "https://www.audible.com/pd/B002V1CHCA"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/6HMwHtQTzsX359g8NsnxpZ"
@@ -916,9 +916,9 @@
    ],
    "note": "Sorkin's account of the great crash, the bankers and the panic. Reads like a thriller.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0DXQH752D",
     "mins": 810,
-    "narrator": "Andrew Ross Sorkin"
+    "narrator": "Andrew Ross Sorkin",
+    "url": "https://www.audible.com/pd/B0DXQH752D"
    }
   },
   {
@@ -946,9 +946,9 @@
    ],
    "note": "The emo oral history: Fall Out Boy, MCR, Taking Back Sunday. Nostalgia in book form.",
    "audible": {
-    "url": "https://www.audible.com/pd/B09SGLPDBP",
     "mins": 834,
-    "narrator": "Graham Halstead"
+    "narrator": "Graham Halstead",
+    "url": "https://www.audible.com/pd/B09SGLPDBP"
    }
   },
   {
@@ -978,9 +978,9 @@
    ],
    "note": "Graydon Carter on the fat years of Vanity Fair. Gossip, lunches, expense accounts.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0DGQWFG9G",
     "mins": 750,
-    "narrator": "Graydon Carter"
+    "narrator": "Graydon Carter",
+    "url": "https://www.audible.com/pd/B0DGQWFG9G"
    }
   },
   {
@@ -1031,9 +1031,9 @@
    ],
    "note": "John Green, of Looking for Alaska, on the world's deadliest disease. Curious and humane.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0DK2DQZ7P",
     "mins": 335,
-    "narrator": "John Green"
+    "narrator": "John Green",
+    "url": "https://www.audible.com/pd/B0DK2DQZ7P"
    }
   },
   {
@@ -1056,9 +1056,9 @@
    ],
    "note": "Talking Heads and the CBGB-era New York scene. Byrne fans, start here.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0DG13FLC4",
     "mins": 1064,
-    "narrator": "Jason Culp"
+    "narrator": "Jason Culp",
+    "url": "https://www.audible.com/pd/B0DG13FLC4"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/7GuZy0oSHlwCbuEPWTu1Sv"
@@ -1092,9 +1092,9 @@
    "note": "Saviano's exposé of the Camorra, Naples' mafia. He's been under police protection since.",
    "translated": true,
    "audible": {
-    "url": "https://www.audible.com/pd/B002V1BMU8",
     "mins": 680,
-    "narrator": "Michael Kramer"
+    "narrator": "Michael Kramer",
+    "url": "https://www.audible.com/pd/B002V1BMU8"
    }
   },
   {
@@ -1117,9 +1117,9 @@
    ],
    "note": "Alan McGee on discovering Oasis and running Creation Records. Britpop chaos, like Kill Your Friends but true.",
    "audible": {
-    "url": "https://www.audible.com/pd/B082QWNNF7",
     "mins": 444,
-    "narrator": "Phil McKee"
+    "narrator": "Phil McKee",
+    "url": "https://www.audible.com/pd/B082QWNNF7"
    },
    "spotify": false
   },
@@ -1166,9 +1166,9 @@
    ],
    "note": "Letterman vs. Leno for The Tonight Show. Network backstabbing at its finest.",
    "audible": {
-    "url": "https://www.audible.com/pd/1705217664",
     "mins": 823,
-    "narrator": "Michael Butler Murray"
+    "narrator": "Michael Butler Murray",
+    "url": "https://www.audible.com/pd/1705217664"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/3kMX2g3viuzR6s9dkYxqoC"
@@ -1194,9 +1194,9 @@
    ],
    "note": "Campbell's monomyth: the hero's journey every screenwriter steals from.",
    "audible": {
-    "url": "https://www.audible.com/pd/B01BFBXYA0",
     "mins": 877,
-    "narrator": "Arthur Morey"
+    "narrator": "Arthur Morey",
+    "url": "https://www.audible.com/pd/B01BFBXYA0"
    },
    "spotify": false
   },
@@ -1251,9 +1251,9 @@
    ],
    "note": "Hollywood in the 1940s: émigrés, studio moguls, noir, and war. A great companion to Chandler.",
    "audible": {
-    "url": "https://www.audible.com/pd/B09P21RLCX",
     "mins": 1557,
-    "narrator": "P.J. Ochlan"
+    "narrator": "P.J. Ochlan",
+    "url": "https://www.audible.com/pd/B09P21RLCX"
    }
   },
   {
@@ -1303,9 +1303,9 @@
    ],
    "note": "The full cultural history of the indie rock boom. Meet Me in the Bathroom's bigger cousin.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0F4RQYZHY",
     "mins": 556,
-    "narrator": "Chris DeVille"
+    "narrator": "Chris DeVille",
+    "url": "https://www.audible.com/pd/B0F4RQYZHY"
    }
   },
   {
@@ -1335,9 +1335,9 @@
    ],
    "note": "Mark Ronson DJing '90s downtown New York. Breezy, name-droppy, fun.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0DTRQPXCF",
     "mins": 417,
-    "narrator": "Mark Ronson"
+    "narrator": "Mark Ronson",
+    "url": "https://www.audible.com/pd/B0DTRQPXCF"
    }
   },
   {
@@ -1361,9 +1361,9 @@
    ],
    "note": "Grann's shipwreck-and-mutiny story. Each castaway tells a different truth. Page-turner nonfiction.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0B9T9GJ5H",
     "mins": 508,
-    "narrator": "Dion Graham"
+    "narrator": "Dion Graham",
+    "url": "https://www.audible.com/pd/B0B9T9GJ5H"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/1MNCNSS9l1DaOadTXRmkZ6"
@@ -1390,9 +1390,9 @@
    ],
    "note": "The Boston College tapes that Say Nothing grew out of. You gave Say Nothing five stars; this is the source.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0GS6NKZZ3",
     "mins": 1054,
-    "narrator": "Connor Donne"
+    "narrator": "Connor Donne",
+    "url": "https://www.audible.com/pd/B0GS6NKZZ3"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/1Qe86hkH9HgcCzkB1RRJVG"
@@ -1439,9 +1439,9 @@
    ],
    "note": "Lewis and Clark, told as an adventure story. Ambrose at his most readable.",
    "audible": {
-    "url": "https://www.audible.com/pd/B002V0QS0I",
     "mins": 1300,
-    "narrator": "Barrett Whitener"
+    "narrator": "Barrett Whitener",
+    "url": "https://www.audible.com/pd/B002V0QS0I"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/1GaCDU8JXPhfPSHA5dUsK7"
@@ -1472,9 +1472,9 @@
    ],
    "note": "The Christie with the twist people still argue about. Don't let anyone spoil it.",
    "audible": {
-    "url": "https://www.audible.com/pd/B008DF9K32",
     "mins": 414,
-    "narrator": "Hugh Fraser"
+    "narrator": "Hugh Fraser",
+    "url": "https://www.audible.com/pd/B008DF9K32"
    }
   },
   {
@@ -1522,9 +1522,9 @@
    "note": "A murder mystery in a medieval monastery, with a monk Sherlock. Hound of the Baskervilles fans, take note.",
    "translated": true,
    "audible": {
-    "url": "https://www.audible.com/pd/B00HCQCGJ8",
     "mins": 1265,
-    "narrator": "Sean Barrett"
+    "narrator": "Sean Barrett",
+    "url": "https://www.audible.com/pd/B00HCQCGJ8"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/1QCBhtsqPiN0EgTaOvcZny"
@@ -1557,9 +1557,9 @@
    "note": "A thin, sharp novel about two digital creatives in Berlin chasing the perfect, curated life.",
    "translated": true,
    "audible": {
-    "url": "https://www.audible.com/pd/B0FC8PBBJD",
     "mins": 194,
-    "narrator": "Sophie Roberts"
+    "narrator": "Sophie Roberts",
+    "url": "https://www.audible.com/pd/B0FC8PBBJD"
    }
   },
   {
@@ -1609,9 +1609,9 @@
    ],
    "note": "Flann O'Brien's absurd Irish afterlife comedy. Bicycles, policemen, and philosophy. Very strange, very funny.",
    "audible": {
-    "url": "https://www.audible.com/pd/B002V1BJE2",
     "mins": 403,
-    "narrator": "Jim Norton"
+    "narrator": "Jim Norton",
+    "url": "https://www.audible.com/pd/B002V1BJE2"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/2ZOYls4lW3ZpbebdEfI6qH"
@@ -1658,9 +1658,9 @@
    ],
    "note": "A self-taught business school in one book. Skimmable and practical.",
    "audible": {
-    "url": "https://www.audible.com/pd/B008XM83T2",
     "mins": 925,
-    "narrator": "Josh Kaufman"
+    "narrator": "Josh Kaufman",
+    "url": "https://www.audible.com/pd/B008XM83T2"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/78bKKgiIzzbuYe25bO8IQg"
@@ -1692,9 +1692,9 @@
    ],
    "note": "Eve Babitz's sunny, gossipy L.A. sketches. Joan Didion with a tan.",
    "audible": {
-    "url": "https://www.audible.com/pd/B01JK3V9P2",
     "mins": 332,
-    "narrator": "Mia Barron"
+    "narrator": "Mia Barron",
+    "url": "https://www.audible.com/pd/B01JK3V9P2"
    }
   },
   {
@@ -1723,9 +1723,9 @@
    ],
    "note": "A Catholic cop in Protestant Belfast during the Troubles, hunting a serial killer. Tense, funny, very dark.",
    "audible": {
-    "url": "https://www.audible.com/pd/B006VY36EQ",
     "mins": 604,
-    "narrator": "Gerard Doyle"
+    "narrator": "Gerard Doyle",
+    "url": "https://www.audible.com/pd/B006VY36EQ"
    }
   },
   {
@@ -1800,9 +1800,9 @@
    ],
    "note": "The British Army's spy inside the IRA, and the murder that exposed him. Reads like le Carré.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0CFCDHS2L",
     "mins": 544,
-    "narrator": "Jamie Parker"
+    "narrator": "Jamie Parker",
+    "url": "https://www.audible.com/pd/B0CFCDHS2L"
    }
   },
   {
@@ -1847,9 +1847,9 @@
    ],
    "note": "Joyce's coming-of-age novel. The Joyce you can actually finish.",
    "audible": {
-    "url": "https://www.audible.com/pd/B07JPFY29K",
     "mins": 497,
-    "narrator": "Colin Farrell"
+    "narrator": "Colin Farrell",
+    "url": "https://www.audible.com/pd/B07JPFY29K"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/6gDn4BGaxHdxXubB8XUImS"
@@ -1876,9 +1876,9 @@
    ],
    "note": "Second-person '80s Manhattan: nightclubs, magazine fact-checking, regret. A quick, punchy read.",
    "audible": {
-    "url": "https://www.audible.com/pd/B002V9ZAUI",
     "mins": 311,
-    "narrator": "Daniel Passer"
+    "narrator": "Daniel Passer",
+    "url": "https://www.audible.com/pd/B002V9ZAUI"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/0TwamNWHCJFaaUSDnFZpum"
@@ -1905,9 +1905,9 @@
    ],
    "note": "L.A. Quartet #2: 1950, the Red Scare, and a very bad winter. Ellroy goes full jazz.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0F8R5LN5K",
     "mins": 1155,
-    "narrator": "Craig Wasson"
+    "narrator": "Craig Wasson",
+    "url": "https://www.audible.com/pd/B0F8R5LN5K"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/4iWG8A9wMfZF46WvSGbGy7"
@@ -1964,9 +1964,9 @@
    ],
    "note": "Young Rick Steves overland from Istanbul to Kathmandu in 1978. Before the TV show.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0D7NHWCG8",
     "mins": 256,
-    "narrator": "Rick Steves"
+    "narrator": "Rick Steves",
+    "url": "https://www.audible.com/pd/B0D7NHWCG8"
    }
   },
   {
@@ -1988,9 +1988,9 @@
    ],
    "note": "Wolfe's 112-page takedown of the modern art world. Mean and very funny.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0096PAIN4",
     "mins": 126,
-    "narrator": "Harold N. Cropp"
+    "narrator": "Harold N. Cropp",
+    "url": "https://www.audible.com/pd/B0096PAIN4"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/5O3yAFeShmm9DZoSvohPEQ"
@@ -2016,9 +2016,9 @@
    ],
    "note": "Willie Lincoln's ghost and a chorus of the dead. Strange, moving, and great on audio.",
    "audible": {
-    "url": "https://www.audible.com/pd/B01MYV9WSI",
     "mins": 445,
-    "narrator": "George Saunders"
+    "narrator": "George Saunders",
+    "url": "https://www.audible.com/pd/B01MYV9WSI"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/61724zflMMfdPUkCBZn5h0"
@@ -2043,9 +2043,9 @@
    ],
    "note": "A short new George Saunders novel. Pair it with Lincoln in the Bardo.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0FHWZ6QV3",
     "mins": 332,
-    "narrator": "Judy Greer"
+    "narrator": "Judy Greer",
+    "url": "https://www.audible.com/pd/B0FHWZ6QV3"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/4lXzbFzhm4KDxG3Q94o5aF"
@@ -2092,9 +2092,9 @@
    ],
    "note": "Short chapters on the biases behind what we buy. A quick, useful marketing read.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0GQD1NDSJ",
     "mins": 278,
-    "narrator": "Simon Cole"
+    "narrator": "Simon Cole",
+    "url": "https://www.audible.com/pd/B0GQD1NDSJ"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/0xtrq1W44H4B3vCDoa4AUM"
@@ -2121,9 +2121,9 @@
    ],
    "note": "Olivia Laing on loneliness in New York, through Hopper, Warhol and others. Pair it with the Hopper book.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0FML5YSMF",
     "mins": 577,
-    "narrator": "Tilda Swinton"
+    "narrator": "Tilda Swinton",
+    "url": "https://www.audible.com/pd/B0FML5YSMF"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/0feuEgnzoAOIIrfEsfVyXf"
@@ -2154,9 +2154,9 @@
    ],
    "note": "A traveling Shakespeare troupe after a pandemic. Hopeful, haunting, and beautifully built.",
    "audible": {
-    "url": "https://www.audible.com/pd/B00M27L7TC",
     "mins": 640,
-    "narrator": "Kirsten Potter"
+    "narrator": "Kirsten Potter",
+    "url": "https://www.audible.com/pd/B00M27L7TC"
    }
   },
   {
@@ -2210,9 +2210,9 @@
    "note": "One long breathless paragraph from a dying priest. Short Bolaño, the perfect way in.",
    "translated": true,
    "audible": {
-    "url": "https://www.audible.com/pd/B0FKHP3Y9X",
     "mins": 309,
-    "narrator": "Nicole Krauss"
+    "narrator": "Nicole Krauss",
+    "url": "https://www.audible.com/pd/B0FKHP3Y9X"
    }
   },
   {
@@ -2235,9 +2235,9 @@
    ],
    "note": "New Patrick Radden Keefe. You gave Say Nothing five stars; that's all the convincing needed.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0FKVQTQJK",
     "mins": 779,
-    "narrator": "Patrick Radden Keefe"
+    "narrator": "Patrick Radden Keefe",
+    "url": "https://www.audible.com/pd/B0FKVQTQJK"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/0iljQqZkpY9W3tyG51kI5N"
@@ -2262,9 +2262,9 @@
    ],
    "note": "The new Emily St. John Mandel. Line it up after Station Eleven.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0G79HNG5Q",
     "mins": 749,
-    "narrator": "Kirsten Potter"
+    "narrator": "Kirsten Potter",
+    "url": "https://www.audible.com/pd/B0G79HNG5Q"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/6i2DKOmNtjKnfXi0Sm3oG6"
@@ -2290,9 +2290,9 @@
    ],
    "note": "New John Green. Looking for Alaska got five stars and a nostalgia trip from you.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0GSTGFNLM",
     "mins": 521,
-    "narrator": "Zachary Chastain"
+    "narrator": "Zachary Chastain",
+    "url": "https://www.audible.com/pd/B0GSTGFNLM"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/67T31pgiO83B7LZrrIMis8"
@@ -2344,9 +2344,9 @@
    ],
    "note": "A Honolulu cop's manhunt into wartime Japan. Hard Case Crime at its most ambitious.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0B1LK5HZS",
     "mins": 630,
-    "narrator": "Edoardo Ballerini"
+    "narrator": "Edoardo Ballerini",
+    "url": "https://www.audible.com/pd/B0B1LK5HZS"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/2lk0hIR8Dncggt9yGVfuV8"
@@ -2371,9 +2371,9 @@
    ],
    "note": "Cusk's spare, cool novel about artists. Short but makes you think.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0CKLZBNZ9",
     "mins": 340,
-    "narrator": "Genevieve Gaunt"
+    "narrator": "Genevieve Gaunt",
+    "url": "https://www.audible.com/pd/B0CKLZBNZ9"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/1q6k0LLLrekfZWUNSwglB3"
@@ -2426,9 +2426,9 @@
    ],
    "note": "Jordan Harper's new L.A. crime novel. He wrote Everybody Knows; same sharp edges.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0FMKPB1YN",
     "mins": 758,
-    "narrator": "Peter Giles"
+    "narrator": "Peter Giles",
+    "url": "https://www.audible.com/pd/B0FMKPB1YN"
    }
   },
   {
@@ -2457,9 +2457,9 @@
    "note": "Kyiv Mysteries #3: Kurkov's historical detective in 1919 Kyiv. Snack Thief fans will feel at home.",
    "translated": true,
    "audible": {
-    "url": "https://www.audible.com/pd/B0FP5SLTZT",
     "mins": 637,
-    "narrator": "Daniel Henning"
+    "narrator": "Daniel Henning",
+    "url": "https://www.audible.com/pd/B0FP5SLTZT"
    }
   },
   {
@@ -2483,9 +2483,9 @@
    ],
    "note": "L.A. Quartet #3: Bloody Christmas, Nite Owl, three cops. The one they made the movie of.",
    "audible": {
-    "url": "https://www.audible.com/pd/B00ZAUMFR6",
     "mins": 1055,
-    "narrator": "Craig Wasson"
+    "narrator": "Craig Wasson",
+    "url": "https://www.audible.com/pd/B00ZAUMFR6"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/7izUWQ2HR4SeGeT5sxhnOu"
@@ -2510,9 +2510,9 @@
    ],
    "note": "A short gothic retelling of The Fall of the House of Usher, with fungus. Creepy fun.",
    "audible": {
-    "url": "https://www.audible.com/pd/B09VVRD3RN",
     "mins": 325,
-    "narrator": "Avi Roque"
+    "narrator": "Avi Roque",
+    "url": "https://www.audible.com/pd/B09VVRD3RN"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/7pTudhztPb0wzytoe06kAT"
@@ -2539,9 +2539,9 @@
    "note": "Montalbano #2. You've enjoyed #1 and #3; this one's the missing link.",
    "translated": true,
    "audible": {
-    "url": "https://www.audible.com/pd/B002V8H156",
     "mins": 447,
-    "narrator": "Grover Gardner"
+    "narrator": "Grover Gardner",
+    "url": "https://www.audible.com/pd/B002V8H156"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/6EIl4UJO7D77jFBF9cwUsi"
@@ -2557,9 +2557,10 @@
    "year": 1958,
    "added": "2026-06-21",
    "on": [
-    "goodreads"
+    "goodreads",
+    "spotify"
    ],
-   "audio": false,
+   "audio": true,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1234812784l/880842.jpg",
    "sections": [
     "Mystery & Crime",
@@ -2567,8 +2568,11 @@
    ],
    "note": "Matsumoto's train-timetable mystery. You liked Suspicion; this is his classic.",
    "translated": true,
-   "audible": false,
-   "spotify": false
+   "spotify": {
+    "url": "https://open.spotify.com/show/5Lbtoa3hq1fvVhJ8a2TszQ",
+    "saved": true
+   },
+   "audible": false
   },
   {
    "key": "tell-them-of-battles-kings-and-elephants",
@@ -2617,9 +2621,9 @@
    ],
    "note": "Klosterman on American football's place in the culture. Big ideas, easy chapters.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0FLKFR81B",
     "mins": 582,
-    "narrator": "Chuck Klosterman"
+    "narrator": "Chuck Klosterman",
+    "url": "https://www.audible.com/pd/B0FLKFR81B"
    }
   },
   {
@@ -2641,9 +2645,9 @@
    ],
    "note": "Two young men in besieged Leningrad hunting a dozen eggs. Funny, warm, gripping.",
    "audible": {
-    "url": "https://www.audible.com/pd/B002V8KN0G",
     "mins": 508,
-    "narrator": "Ron Perlman"
+    "narrator": "Ron Perlman",
+    "url": "https://www.audible.com/pd/B002V8KN0G"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/08lC5HlPr3x3tmhPK3a2Je"
@@ -2668,8 +2672,8 @@
    ],
    "note": "A new Kazuo Ishiguro. That's the whole pitch.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0H4PRSFSR",
-    "mins": 420
+    "mins": 420,
+    "url": "https://www.audible.com/pd/B0H4PRSFSR"
    },
    "spotify": false
   },
@@ -2719,9 +2723,9 @@
    "note": "Kapuściński's first trips abroad, with Herodotus as his travel buddy.",
    "translated": true,
    "audible": {
-    "url": "https://www.audible.com/pd/B09WX3TLJY",
     "mins": 603,
-    "narrator": "Nicolas Coster"
+    "narrator": "Nicolas Coster",
+    "url": "https://www.audible.com/pd/B09WX3TLJY"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/29fevNAItjNu2j5nNnG7CP"
@@ -2748,9 +2752,9 @@
    "note": "Kapuściński's forty years of reporting from Africa, in short, vivid pieces.",
    "translated": true,
    "audible": {
-    "url": "https://www.audible.com/pd/B0GD2JRL9G",
     "mins": 732,
-    "narrator": "Donald Corren"
+    "narrator": "Donald Corren",
+    "url": "https://www.audible.com/pd/B0GD2JRL9G"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/61scuv1sho5Ot25U53FYtE"
@@ -2822,9 +2826,9 @@
    "note": "García Márquez reports on Pablo Escobar's 1990 kidnappings. Real-life thriller.",
    "translated": true,
    "audible": {
-    "url": "https://www.audible.com/pd/1665039418",
     "mins": 682,
-    "narrator": "Christopher Salazar"
+    "narrator": "Christopher Salazar",
+    "url": "https://www.audible.com/pd/1665039418"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/3Rde3NwTx9KVvSE5QWfLmD"
@@ -2852,9 +2856,9 @@
    "note": "All for one. Swordfights, intrigue, and the Pevear translation that keeps it zippy.",
    "translated": true,
    "audible": {
-    "url": "https://www.audible.com/pd/B0HGRN5GS9",
     "mins": 382,
-    "narrator": "Christopher Chung"
+    "narrator": "Christopher Chung",
+    "url": "https://www.audible.com/pd/B0HGRN5GS9"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/1IE2DbW21a2waMpc2h5YWj"
@@ -2880,9 +2884,9 @@
    ],
    "note": "Steve Martin on his stand-up years and why he quit. Short, wise, and very funny.",
    "audible": {
-    "url": "https://www.audible.com/pd/B002V8HDCW",
     "mins": 242,
-    "narrator": "Steve Martin"
+    "narrator": "Steve Martin",
+    "url": "https://www.audible.com/pd/B002V8HDCW"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/1kPmfXrinzxd65Ca0cWedL"
@@ -2912,9 +2916,9 @@
    ],
    "note": "The fall of the Roman Republic, told like a gangster saga. Holland at his best.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0D4MPZLCL",
     "mins": 869,
-    "narrator": "Tom Holland"
+    "narrator": "Tom Holland",
+    "url": "https://www.audible.com/pd/B0D4MPZLCL"
    }
   },
   {
@@ -2942,9 +2946,9 @@
    ],
    "note": "The cyberpunk novel that invented the vocabulary. Dense at first; then it clicks.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0057HR4E6",
     "mins": 631,
-    "narrator": "Robertson Dean"
+    "narrator": "Robertson Dean",
+    "url": "https://www.audible.com/pd/B0057HR4E6"
    }
   },
   {
@@ -2972,9 +2976,9 @@
    ],
    "note": "Jerry Garcia and the Dead as an American story. Read it before or after Long Strange Trip.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0DWC87VSV",
     "mins": 936,
-    "narrator": "Jim Newton"
+    "narrator": "Jim Newton",
+    "url": "https://www.audible.com/pd/B0DWC87VSV"
    }
   },
   {
@@ -2997,9 +3001,9 @@
    ],
    "note": "A retired Chicago cop moves to the west of Ireland and gets pulled into a disappearance. Slow-burn and beautiful.",
    "audible": {
-    "url": "https://www.audible.com/pd/1984838032",
     "mins": 872,
-    "narrator": "Roger Clark"
+    "narrator": "Roger Clark",
+    "url": "https://www.audible.com/pd/1984838032"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/24o1JThfdfDRlkNwKIEMu4"
@@ -3029,9 +3033,9 @@
    ],
    "note": "The Continental Op cleans up Poisonville. The hardboiled blueprint.",
    "audible": {
-    "url": "https://www.audible.com/pd/B005CB1SMG",
     "mins": 387,
-    "narrator": "Richard Ferrone"
+    "narrator": "Richard Ferrone",
+    "url": "https://www.audible.com/pd/B005CB1SMG"
    }
   },
   {
@@ -3054,9 +3058,9 @@
    ],
    "note": "The first great spy novel: two Englishmen, a small boat, and German sandbanks.",
    "audible": {
-    "url": "https://www.audible.com/pd/B002V0KPYI",
     "mins": 609,
-    "narrator": "Anton Lesser"
+    "narrator": "Anton Lesser",
+    "url": "https://www.audible.com/pd/B002V0KPYI"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/0Ioa3hjflnfie1xJj7USf4"
@@ -3083,9 +3087,9 @@
    "note": "Simón Bolívar's last river journey. García Márquez in a melancholy key.",
    "translated": true,
    "audible": {
-    "url": "https://www.audible.com/pd/1665039019",
     "mins": 479,
-    "narrator": "Michael Manuel"
+    "narrator": "Michael Manuel",
+    "url": "https://www.audible.com/pd/1665039019"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/5AyoXnjKBXEcJCK26CzFzx"
@@ -3110,9 +3114,9 @@
    ],
    "note": "A new novel from Sierra Godfrey, writing as S.C. Godfrey. Added on a whim; let's see.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0G1XQXK8F",
     "mins": 615,
-    "narrator": "Larissa Thompson"
+    "narrator": "Larissa Thompson",
+    "url": "https://www.audible.com/pd/B0G1XQXK8F"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/6WcPi7WJy9d1a4rMX1Nxfr"
@@ -3162,9 +3166,9 @@
    "note": "Young Che and a buddy ride across South America. Before the revolution.",
    "translated": true,
    "audible": {
-    "url": "https://www.audible.com/pd/B09R51RG9P",
     "mins": 328,
-    "narrator": "Jason Manuel Olazabal"
+    "narrator": "Jason Manuel Olazabal",
+    "url": "https://www.audible.com/pd/B09R51RG9P"
    },
    "spotify": false
   },
@@ -3193,9 +3197,9 @@
    ],
    "note": "Sam Spade and the black bird. The noir original; pair it with Chandler.",
    "audible": {
-    "url": "https://www.audible.com/pd/1982525428",
     "mins": 471,
-    "narrator": "Robertson Dean"
+    "narrator": "Robertson Dean",
+    "url": "https://www.audible.com/pd/1982525428"
    }
   },
   {
@@ -3222,9 +3226,9 @@
    ],
    "note": "The classic business-book study of what makes companies leap ahead. Unlike Relentless, it has data.",
    "audible": {
-    "url": "https://www.audible.com/pd/B003UDDK7O",
     "mins": 601,
-    "narrator": "Jim Collins"
+    "narrator": "Jim Collins",
+    "url": "https://www.audible.com/pd/B003UDDK7O"
    }
   },
   {
@@ -3246,9 +3250,9 @@
    ],
    "note": "David Byrne on why good ideas go dormant and then wake up.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0GXCXZ5PB",
     "mins": 762,
-    "narrator": "David Byrne"
+    "narrator": "David Byrne",
+    "url": "https://www.audible.com/pd/B0GXCXZ5PB"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/1YOK002EfuzL9OKz8Sjfh2"
@@ -3296,9 +3300,9 @@
    ],
    "note": "Gus and Call drive cattle to Montana. 960 pages that people swear fly by.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0FL8719VQ",
     "mins": 2149,
-    "narrator": "Will Patton"
+    "narrator": "Will Patton",
+    "url": "https://www.audible.com/pd/B0FL8719VQ"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/32nS86ZCJP9VWJ9YxndtxB"
@@ -3323,9 +3327,9 @@
    ],
    "note": "A Riverhead novel that's been on your list since September. Time to find out.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0FPZ1FCDR",
     "mins": 391,
-    "narrator": "Conor Dunne"
+    "narrator": "Conor Dunne",
+    "url": "https://www.audible.com/pd/B0FPZ1FCDR"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/1sSdvaPCMa4qZWEUbjS6cJ"
@@ -3374,9 +3378,9 @@
    ],
    "note": "Emerson and Thoreau's Concord, from the ground up. A big, patient book.",
    "audible": {
-    "url": "https://www.audible.com/pd/B09XY5Y9FC",
     "mins": 1573,
-    "narrator": "Paul Brion"
+    "narrator": "Paul Brion",
+    "url": "https://www.audible.com/pd/B09XY5Y9FC"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/5K6mAIshjWEnEVFAMg8UtV"
@@ -3401,8 +3405,8 @@
    ],
    "note": "A new Nick Hornby novel. High Fidelity got five stars from you.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0HJ76LTB7",
-    "mins": 540
+    "mins": 540,
+    "url": "https://www.audible.com/pd/B0HJ76LTB7"
    },
    "spotify": false
   },
@@ -3447,9 +3451,9 @@
    ],
    "note": "Bukowski's Chinaski drifts through one dead-end job after another. Read it after Ham on Rye.",
    "audible": {
-    "url": "https://www.audible.com/pd/B00E63UCQO",
     "mins": 308,
-    "narrator": "Christian Baskous"
+    "narrator": "Christian Baskous",
+    "url": "https://www.audible.com/pd/B00E63UCQO"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/3aTJSCVUyxH4W6csSs5CKY"
@@ -3480,9 +3484,9 @@
    ],
    "note": "Arturo Bandini, Bunker Hill, 1930s L.A. Bukowski's favorite novel, intro included.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0FSF9YTZX",
     "mins": 339,
-    "narrator": "Roger Wayne"
+    "narrator": "Roger Wayne",
+    "url": "https://www.audible.com/pd/B0FSF9YTZX"
    }
   },
   {
@@ -3553,9 +3557,9 @@
    ],
    "note": "New M. John Harrison. Expect strange, slippery, and beautifully written.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0HDH4ZFV1",
     "mins": 230,
-    "narrator": "Russ Bain"
+    "narrator": "Russ Bain",
+    "url": "https://www.audible.com/pd/B0HDH4ZFV1"
    }
   },
   {
@@ -3583,9 +3587,9 @@
    ],
    "note": "David Auburn's play about Washington columnist Joseph Alsop. A quick, sharp read.",
    "audible": {
-    "url": "https://www.audible.com/pd/B00ISAEZTG",
     "mins": 115,
-    "narrator": "Tara Lynne Barr"
+    "narrator": "Tara Lynne Barr",
+    "url": "https://www.audible.com/pd/B00ISAEZTG"
    }
   },
   {
@@ -3629,9 +3633,9 @@
     "Fiction"
    ],
    "audible": {
-    "url": "https://www.audible.com/pd/B0F14RPXHR",
     "mins": 521,
-    "narrator": "Hugh Laurie"
+    "narrator": "Hugh Laurie",
+    "url": "https://www.audible.com/pd/B0F14RPXHR"
    },
    "spotify": {
     "url": "https://open.spotify.com/show/2IEBhnu61ieYGFRPEJIO40"
@@ -3657,14 +3661,13 @@
    "cover": "https://i.scdn.co/image/ab676663000022a8ca2deae2411b916f30d32495",
    "ol": 7090544,
    "sections": [
-    "History & Politics",
-    "Reportage & Travel"
+    "History & Politics"
    ],
    "jacket": "Author(s): Paul Mason Narrator(s): Paul Mason “Surprising and provocative…this book is so well-timed.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0GVNTYLGS",
     "mins": 1123,
-    "narrator": "Paul Mason"
+    "narrator": "Paul Mason",
+    "url": "https://www.audible.com/pd/B0GVNTYLGS"
    }
   },
   {
@@ -3687,24 +3690,24 @@
    "cover": "https://i.scdn.co/image/ab676663000022a8b5912b0aaa74e3439a88158a",
    "ol": 14625525,
    "sections": [
-    "History & Politics",
-    "Business & Ideas"
+    "Business & Media",
+    "History & Politics"
    ],
    "jacket": "Author(s): Grace Blakeley Narrator(s): Grace Blakeley Winner of the 2025 Ellen Meiksins Wood Prize In the vein of The Shock Doctrine and Evil Geniuses, this timely and “galvanizing” (Naomi Klein, New York Times bestselling author)…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0CF6CXD9X",
     "mins": 705,
-    "narrator": "Grace Blakeley"
+    "narrator": "Grace Blakeley",
+    "url": "https://www.audible.com/pd/B0CF6CXD9X"
    }
   },
   {
    "key": "meditations",
-   "title": "Meditations: Penguin Classics",
+   "title": "Meditations",
    "author": "Marcus Aurelius",
    "isbn": "",
    "gr": "",
    "pages": null,
-   "year": 2020,
+   "year": 180,
    "added": "",
    "on": [
     "spotify"
@@ -3716,13 +3719,15 @@
    },
    "cover": "https://i.scdn.co/image/ab676663000022a846a5a9714bf6483584e8d6a9",
    "sections": [
-    "Miscellany"
+    "Art & Ideas",
+    "In Translation"
    ],
    "jacket": "Author(s): Marcus Aurelius, Diskin Clay Narrator(s): Richard Armitage This Penguin Classic is performed by Richard Armitage, star of Peter Jackson'sThe Hobbit trilogy and also known for his roles in Ocean's 8 and Spooks.",
+   "translated": true,
    "audible": {
-    "url": "https://www.audible.com/pd/B004IBRMZS",
     "mins": 309,
-    "narrator": "Duncan Steen"
+    "narrator": "Duncan Steen",
+    "url": "https://www.audible.com/pd/B004IBRMZS"
    }
   },
   {
@@ -3745,14 +3750,13 @@
    "cover": "https://i.scdn.co/image/ab676663000022a8720f46b85349e7dd369001f6",
    "ol": 581387,
    "sections": [
-    "Mystery & Crime",
     "History & Politics"
    ],
    "jacket": "Author(s): Thomas Frank Narrator(s): Thomas Frank The New York Times bestseller, praised as \"hilariously funny . . .",
    "audible": {
-    "url": "https://www.audible.com/pd/1250850525",
     "mins": 537,
-    "narrator": "Thomas Frank"
+    "narrator": "Thomas Frank",
+    "url": "https://www.audible.com/pd/1250850525"
    }
   },
   {
@@ -3762,7 +3766,7 @@
    "isbn": "",
    "gr": "",
    "pages": 260,
-   "year": 1982,
+   "year": 1979,
    "added": "",
    "on": [
     "spotify"
@@ -3775,14 +3779,15 @@
    "cover": "https://i.scdn.co/image/ab676663000022a8cc306f63328a234c715560ba",
    "ol": 12007967,
    "sections": [
-    "History & Politics",
-    "Reportage & Travel"
+    "Fiction",
+    "In Translation"
    ],
    "jacket": "Author(s): Italo Calvino Narrator(s): Jefferson Mays \"You are about to begin reading Italo Calvino's new novel … Relax. Concentrate. Dispel every other thought.",
+   "translated": true,
    "audible": {
-    "url": "https://www.audible.com/pd/B074CHKVFT",
     "mins": 599,
-    "narrator": "Jefferson Mays"
+    "narrator": "Jefferson Mays",
+    "url": "https://www.audible.com/pd/B074CHKVFT"
    }
   },
   {
@@ -3805,24 +3810,23 @@
    "cover": "https://i.scdn.co/image/ab676663000022a8c22957c32cf2aad761b1d98f",
    "ol": 913692,
    "sections": [
-    "History & Politics",
-    "Business & Ideas"
+    "History & Politics"
    ],
    "jacket": "Author(s): Mike Davis Narrator(s): David Sadzin This comprehensive study of class struggle in America asks: Why has there never been a mass working class party in the United States?\"One of the most uncompromising books about American…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0FTBSY5Y5",
     "mins": 849,
-    "narrator": "David Sadzin"
+    "narrator": "David Sadzin",
+    "url": "https://www.audible.com/pd/B0FTBSY5Y5"
    }
   },
   {
    "key": "rhetoric",
-   "title": "Rhetoric: The Art of Persuasion and Public Speaking - A Modern Translation - Adapted for the Contemporary Reader",
+   "title": "Rhetoric",
    "author": "Aristotle",
    "isbn": "",
    "gr": "",
    "pages": 369,
-   "year": 1515,
+   "year": -350,
    "added": "",
    "on": [
     "spotify"
@@ -3835,13 +3839,15 @@
    "cover": "https://i.scdn.co/image/ab676663000022a865c0afb00353e32bed24f85f",
    "ol": 8715387,
    "sections": [
-    "Miscellany"
+    "Art & Ideas",
+    "In Translation"
    ],
    "jacket": "Author(s): Aristotle Narrator(s): Zeke Ring What if you could sway hearts and minds with the power of your words?Aristotle’s classic work on persuasion stands as the cornerstone of Western rhetoric.",
+   "translated": true,
    "audible": {
-    "url": "https://www.audible.com/pd/B08SHZZZV9",
     "mins": 413,
-    "narrator": "Matthew Coles"
+    "narrator": "Matthew Coles",
+    "url": "https://www.audible.com/pd/B08SHZZZV9"
    }
   },
   {
@@ -3851,7 +3857,7 @@
    "isbn": "",
    "gr": "",
    "pages": 156,
-   "year": 1515,
+   "year": 1532,
    "added": "",
    "on": [
     "spotify"
@@ -3865,13 +3871,14 @@
    "ol": 12726168,
    "sections": [
     "History & Politics",
-    "Business & Ideas"
+    "In Translation"
    ],
    "jacket": "Author(s): Niccolo Machiavelli Narrator(s): Simon Callow Brought to you by Penguin.",
+   "translated": true,
    "audible": {
-    "url": "https://www.audible.com/pd/B00FDUJBUC",
     "mins": 287,
-    "narrator": "Grover Gardner"
+    "narrator": "Grover Gardner",
+    "url": "https://www.audible.com/pd/B00FDUJBUC"
    }
   },
   {
@@ -3893,14 +3900,14 @@
    },
    "cover": "https://i.scdn.co/image/ab676663000022a8f670fc68965d879a4a93080a",
    "sections": [
-    "History & Politics",
-    "Memoir & Lives"
+    "Memoir & Lives",
+    "History & Politics"
    ],
    "jacket": "Author(s): Daniel Burke, Scott Detrow Narrator(s): Scott Detrow From the co-host of NPR’s All Things Considered and NPR’s Senior Editor of Religion and Spirituality, a deeply reported, revelatory biography of Robert Prevost, now known as…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0GHZF9B27",
     "mins": 647,
-    "narrator": "Scott Detrow"
+    "narrator": "Scott Detrow",
+    "url": "https://www.audible.com/pd/B0GHZF9B27"
    }
   },
   {
@@ -3924,18 +3931,18 @@
    "ol": 12576335,
    "sections": [
     "Music",
-    "History & Politics"
+    "Memoir & Lives"
    ],
    "jacket": "Author(s): Jerry Garcia Narrator(s): Jerry Garcia These never-before-published interviews with Jerry Garcia reveal his thoughts on religion, politics, his personal life, and his creative process.",
    "audible": {
-    "url": "https://www.audible.com/pd/B010I33EFG",
     "mins": 330,
-    "narrator": "Jerry Garcia"
+    "narrator": "Jerry Garcia",
+    "url": "https://www.audible.com/pd/B010I33EFG"
    }
   },
   {
    "key": "paradise-lost",
-   "title": "Paradise Lost: Penguin Classics",
+   "title": "Paradise Lost",
    "author": "John Milton",
    "isbn": "",
    "gr": "",
@@ -3953,24 +3960,24 @@
    "cover": "https://i.scdn.co/image/ab676663000022a819ed8248703ed43dbac12a01",
    "ol": 5992814,
    "sections": [
-    "History & Politics",
-    "Memoir & Lives"
+    "Fiction",
+    "Art & Ideas"
    ],
    "jacket": "Author(s): John Milton, John Leonard Narrator(s): Adrian Schiller Brought to you by Penguin. This Penguin Classic is performed by Adrian Schiller.",
    "audible": {
-    "url": "https://www.audible.com/pd/B002V9Z6GG",
     "mins": 551,
-    "narrator": "Simon Vance"
+    "narrator": "Simon Vance",
+    "url": "https://www.audible.com/pd/B002V9Z6GG"
    }
   },
   {
    "key": "desolation-angels",
-   "title": "Desolation Angels: A Novel",
+   "title": "Desolation Angels",
    "author": "Jack Kerouac",
    "isbn": "",
    "gr": "",
    "pages": 366,
-   "year": 1960,
+   "year": 1965,
    "added": "",
    "on": [
     "spotify"
@@ -3983,14 +3990,13 @@
    "cover": "https://i.scdn.co/image/ab676663000022a84cd1a97f3e104f78a979dafb",
    "ol": 9253487,
    "sections": [
-    "Music",
-    "Reportage & Travel"
+    "Fiction"
    ],
    "jacket": "Author(s): Jack Kerouac Narrator(s): Andrew Eiden Originally published in 1965, this autobiographical novel covers a key year in Jack Kerouac’s life—the period that led up to the publication of On the Road in September of 1957.After…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0BYGRZ8ZH",
     "mins": 845,
-    "narrator": "Andrew Eiden"
+    "narrator": "Andrew Eiden",
+    "url": "https://www.audible.com/pd/B0BYGRZ8ZH"
    }
   },
   {
@@ -4000,7 +4006,7 @@
    "isbn": "",
    "gr": "",
    "pages": 204,
-   "year": 1950,
+   "year": 1958,
    "added": "",
    "on": [
     "spotify"
@@ -4013,24 +4019,23 @@
    "cover": "https://i.scdn.co/image/ab676663000022a8cdc2d67e4b337e435794db8f",
    "ol": 9253514,
    "sections": [
-    "Memoir & Lives",
     "Fiction"
    ],
    "jacket": "Author(s): Jack Kerouac Narrator(s): Allen Ginsberg Jack Kerouac's follow up to On the Road read by his fellow Beat Generation icon Allen Ginsberg. Ray Smith is a young man seeking a life of simplicity and truth.",
    "audible": {
-    "url": "https://www.audible.com/pd/0593165276",
     "mins": 436,
-    "narrator": "Ethan Hawke"
+    "narrator": "Ethan Hawke",
+    "url": "https://www.audible.com/pd/0593165276"
    }
   },
   {
-   "key": "anam-cara-twentyfifth-anniversary-edition",
-   "title": "Anam Cara [Twenty-fifth Anniversary Edition]: A Book of Celtic Wisdom",
-   "author": "John O'Donohue PhD",
+   "key": "anam-cara",
+   "title": "Anam Cara: A Book of Celtic Wisdom",
+   "author": "John O'Donohue",
    "isbn": "",
    "gr": "",
-   "pages": null,
-   "year": null,
+   "pages": 224,
+   "year": 1997,
    "added": "",
    "on": [
     "spotify"
@@ -4041,7 +4046,9 @@
     "saved": true
    },
    "cover": "https://i.scdn.co/image/ab676663000022a876b3bd1b8a00f896e30ad432",
+   "ol": 40509,
    "sections": [
+    "Art & Ideas",
     "Ireland"
    ],
    "jacket": "Author(s): John O'Donohue PhD, Michael D. Higgins Narrator(s): Pat O'Donohue A special twenty-fifth anniversary audio edition of Celtic spirituality and mysticism by beloved poet and philosopher John O’Donohue includes a new introduction…",
@@ -4075,9 +4082,9 @@
    ],
    "jacket": "Author(s): Kai Bird, Susan Goldmark Narrator(s): Ari Fliakos INSTANT NEW YORK TIMES BESTSELLER • “A narrative masterwork.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0GPJ7X9Z3",
     "mins": 942,
-    "narrator": "Ari Fliakos"
+    "narrator": "Ari Fliakos",
+    "url": "https://www.audible.com/pd/B0GPJ7X9Z3"
    }
   },
   {
@@ -4087,7 +4094,7 @@
    "isbn": "",
    "gr": "",
    "pages": 324,
-   "year": 1888,
+   "year": -375,
    "added": "",
    "on": [
     "spotify"
@@ -4100,18 +4107,20 @@
    "cover": "https://i.scdn.co/image/ab676663000022a8a67a9e6b68e6f8e3f382d871",
    "ol": 14377522,
    "sections": [
-    "History & Politics"
+    "Art & Ideas",
+    "In Translation"
    ],
    "jacket": "Author(s): Plato Narrator(s): James Langton \"What is at stake is far from insignificant: it is how one should live one's life.\"Plato's The Republic is widely acknowledged as the cornerstone of Western philosophy.",
+   "translated": true,
    "audible": {
-    "url": "https://www.audible.com/pd/B0F24ZXT63",
     "mins": 688,
-    "narrator": "Jeffrey Ito"
+    "narrator": "Jeffrey Ito",
+    "url": "https://www.audible.com/pd/B0F24ZXT63"
    }
   },
   {
    "key": "one-of-the-family",
-   "title": "One of the Family: A Novel",
+   "title": "One of the Family",
    "author": "Mark Edwards",
    "isbn": "",
    "gr": "",
@@ -4128,14 +4137,13 @@
    },
    "cover": "https://i.scdn.co/image/ab676663000022a8224098808832eb9e400b5669",
    "sections": [
-    "Mystery & Crime",
-    "Fiction"
+    "Mystery & Crime"
    ],
    "jacket": "Author(s): Mark Edwards Narrator(s): Anna Burnett, Kirsty Strain, Peter Caulfield, Sarah Slimani, Thomas Judd The “so clever and fresh” (Lisa Jewell, #1 New York Times bestselling author) author of The Wasp Trap returns with a novel best…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0GP1KLCMR",
     "mins": 560,
-    "narrator": "Anna Burnett"
+    "narrator": "Anna Burnett",
+    "url": "https://www.audible.com/pd/B0GP1KLCMR"
    }
   },
   {
@@ -4145,7 +4153,7 @@
    "isbn": "",
    "gr": "",
    "pages": 155,
-   "year": 1960,
+   "year": 1971,
    "added": "",
    "on": [
     "spotify"
@@ -4158,19 +4166,19 @@
    "cover": "https://i.scdn.co/image/ab676663000022a8c16db52f0e9cb58bb1975156",
    "ol": 472678,
    "sections": [
-    "Music",
-    "Fiction"
+    "Fiction",
+    "Music"
    ],
    "jacket": "Author(s): Bob Dylan, Dennis Boutsikaris Narrator(s): Will Patton WINNER OF THE NOBEL PRIZE IN LITERATURE Music legend Bob Dylan's only work of fiction—a combination of stream of consciousness prose, lyrics, and poetry that gives fans…",
    "audible": {
-    "url": "https://www.audible.com/pd/1508229015",
     "mins": 190,
-    "narrator": "Will Patton"
+    "narrator": "Will Patton",
+    "url": "https://www.audible.com/pd/1508229015"
    }
   },
   {
    "key": "shards",
-   "title": "The Shards: A novel",
+   "title": "The Shards",
    "author": "Bret Easton Ellis",
    "isbn": "",
    "gr": "",
@@ -4188,14 +4196,15 @@
    "cover": "https://i.scdn.co/image/ab676663000022a81160a555051fe8e3723ea0fd",
    "ol": 13172921,
    "sections": [
+    "Fiction",
     "Los Angeles",
-    "Business & Ideas"
+    "Mystery & Crime"
    ],
    "jacket": "Author(s): Bret Easton Ellis Narrator(s): Bret Easton Ellis NOW AN FX DRAMA SERIES • NEW YORK TIMES BEST SELLER • A novel of sensational literary and psychological suspense from the best-selling author of Less Than Zero and American Psycho…",
    "audible": {
-    "url": "https://www.audible.com/pd/B09YL39D1G",
     "mins": 1384,
-    "narrator": "Bret Easton Ellis"
+    "narrator": "Bret Easton Ellis",
+    "url": "https://www.audible.com/pd/B09YL39D1G"
    }
   },
   {
@@ -4218,13 +4227,15 @@
    "cover": "https://i.scdn.co/image/ab676663000022a8d5b17b2255c89cebbb9491f1",
    "ol": 15315929,
    "sections": [
-    "Miscellany"
+    "Fiction",
+    "In Translation"
    ],
    "jacket": "Author(s): Stefan Zweig Narrator(s): Nicholas Boulton In the twilight of the Austro-Hungarian Empire, a young cavalry officer is invited to a dance at the home of a rich landowner.There - with a small act of attempted charity - he commits…",
+   "translated": true,
    "audible": {
-    "url": "https://www.audible.com/pd/B072N3M2F5",
     "mins": 883,
-    "narrator": "Nicholas Boulton"
+    "narrator": "Nicholas Boulton",
+    "url": "https://www.audible.com/pd/B072N3M2F5"
    }
   },
   {
@@ -4247,19 +4258,18 @@
    "cover": "https://i.scdn.co/image/ab676663000022a80d295e2214f5ee6258436b47",
    "ol": 5937,
    "sections": [
-    "Mystery & Crime",
-    "Fiction"
+    "Mystery & Crime"
    ],
    "jacket": "Author(s): Tim Dorsey Narrator(s): George K. Wilson Sunshine State trivia buff Serge A. Storms loves eliminating jerks and pests. His drug-addled partner Coleman loves cartoons.",
    "audible": {
-    "url": "https://www.audible.com/pd/B005CQ4H7Y",
     "mins": 621,
-    "narrator": "George K. Wilson"
+    "narrator": "George K. Wilson",
+    "url": "https://www.audible.com/pd/B005CQ4H7Y"
    }
   },
   {
    "key": "men-in-love",
-   "title": "Men in Love: A Novel",
+   "title": "Men in Love",
    "author": "Irvine Welsh",
    "isbn": "",
    "gr": "",
@@ -4280,39 +4290,9 @@
    ],
    "jacket": "Author(s): Irvine Welsh Narrator(s): Tam Dean Burn In this sequel to the iconic Trainspotting, Renton, Sick Boy, Spud, and Begbie are back, as they search for love, self, and meaning in this brilliantly comic new novel by Irvine Welsh.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0GV5CZS3R",
     "mins": 1205,
-    "narrator": "Tam Dean Burn"
-   }
-  },
-  {
-   "key": "tokyo-express",
-   "title": "Tokyo Express: A Novel",
-   "author": "Seicho Matsumoto",
-   "isbn": "",
-   "gr": "",
-   "pages": 205,
-   "year": 2022,
-   "added": "",
-   "on": [
-    "spotify"
-   ],
-   "audio": true,
-   "spotify": {
-    "url": "https://open.spotify.com/show/5Lbtoa3hq1fvVhJ8a2TszQ",
-    "saved": true
-   },
-   "cover": "https://i.scdn.co/image/ab676663000022a8457cb31c26b216c962c0747b",
-   "ol": 15122599,
-   "sections": [
-    "Mystery & Crime",
-    "Music"
-   ],
-   "jacket": "Author(s): Seicho Matsumoto, Amor Towles Narrator(s): Eleanor Matsuura From “Japan's Agatha Christie” (The Sunday Times): A secluded bay. An apparent lovers’ suicide.",
-   "audible": {
-    "url": "https://www.audible.com/pd/B0DWCC3CH6",
-    "mins": 318,
-    "narrator": "Eleanor Matsuura"
+    "narrator": "Tam Dean Burn",
+    "url": "https://www.audible.com/pd/B0GV5CZS3R"
    }
   },
   {
@@ -4336,13 +4316,13 @@
    "ol": 499073,
    "sections": [
     "Sports",
-    "History & Politics"
+    "Reportage & Travel"
    ],
    "jacket": "Author(s): Simon Kuper Narrator(s): Mark Meadows 'GREAT' Independent'TERRIFIC' Guardian'WONDERFUL' Time Out'QUALITY' Mail on Sunday'DEFINITIVE' FourFourTwoWinner of the William Hill Sports Book AwardFeatured in FourFourTwo's list of 'The…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0FL2CMMNK",
     "mins": 709,
-    "narrator": "Mark Meadows"
+    "narrator": "Mark Meadows",
+    "url": "https://www.audible.com/pd/B0FL2CMMNK"
    }
   },
   {
@@ -4365,13 +4345,13 @@
    "cover": "https://i.scdn.co/image/ab676663000022a8c0fdfc696e0e6520adf7c70c",
    "ol": 15249725,
    "sections": [
-    "Business & Ideas"
+    "Business & Media"
    ],
    "jacket": "Author(s): Kyla Scanlon, Morgan Housel Narrator(s): Kyla Scanlon, Morgan Housel The book Jon Stewart (The Daily Show) hailed as “essential reading” for anyone who wants to “make informed decisions” and “have a basic understanding of the…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0CDF4C97H",
     "mins": 578,
-    "narrator": "Kyla Scanlon"
+    "narrator": "Kyla Scanlon",
+    "url": "https://www.audible.com/pd/B0CDF4C97H"
    }
   },
   {
@@ -4397,14 +4377,14 @@
    ],
    "jacket": "Author(s): Rory Smith Narrator(s): Simon Darwen Shortlisted for the William Hill Sports Book of the Year Award 2022 Football has always measured success by what you win, but only in the last twenty years have clubs started to think about…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0B1VYFQMY",
     "mins": 586,
-    "narrator": "Simon Darwen"
+    "narrator": "Simon Darwen",
+    "url": "https://www.audible.com/pd/B0B1VYFQMY"
    }
   },
   {
    "key": "transcription",
-   "title": "Transcription: A Novel",
+   "title": "Transcription",
    "author": "Ben Lerner",
    "isbn": "",
    "gr": "",
@@ -4422,14 +4402,13 @@
    "cover": "https://i.scdn.co/image/ab676663000022a86699b0dca6454ad06f0f72a6",
    "ol": 15252595,
    "sections": [
-    "Reportage & Travel",
-    "Drama"
+    "Fiction"
    ],
    "jacket": "Author(s): Ben Lerner Narrator(s): Seth Numrich \"Actor Seth Numrich is the reader who ably negotiates the multilayered prose, the unusual narrative flourishes (such as Transcription’s breaking of the fourth wall) and teases out the…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0F6G3Y19K",
     "mins": 255,
-    "narrator": "Seth Numrich"
+    "narrator": "Seth Numrich",
+    "url": "https://www.audible.com/pd/B0F6G3Y19K"
    }
   },
   {
@@ -4439,7 +4418,7 @@
    "isbn": "",
    "gr": "",
    "pages": null,
-   "year": null,
+   "year": 1983,
    "added": "",
    "on": [
     "spotify"
@@ -4452,13 +4431,13 @@
    "cover": "https://i.scdn.co/image/ab676663000022a8eb55fff60f1207d82b6c8e55",
    "sections": [
     "Sports",
-    "Business & Ideas"
+    "Business & Media"
    ],
    "jacket": "Author(s): Bill Rasmussen, Mike Soltys, Garrett Sutton Esq., Chris Berman Narrator(s): Chris Berman, Garrett Sutton Esq., Mike Soltys, Will Damron A PACIFIC BOOK REVIEW NOTABLE BOOK PICK • \"The balance the authors found between personal…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0G7LQ9TTD",
     "mins": 429,
-    "narrator": "Chris Berman"
+    "narrator": "Chris Berman",
+    "url": "https://www.audible.com/pd/B0G7LQ9TTD"
    }
   },
   {
@@ -4481,14 +4460,13 @@
    "cover": "https://i.scdn.co/image/ab676663000022a82af1c0bf8267d22ae161b6c1",
    "ol": 6673876,
    "sections": [
-    "Film, TV & Media",
     "Fiction"
    ],
    "jacket": "Author(s): Irvine Welsh Narrator(s): Tam Dean Burn Burn Brought to you by Penguin.Read the seminal bestselling novel that changed the face of British fiction and inspired Danny Boyle's film.'The best book ever written by man or woman...",
    "audible": {
-    "url": "https://www.audible.com/pd/B008Z2NTO4",
     "mins": 721,
-    "narrator": "Tam Dean Burn Burn"
+    "narrator": "Tam Dean Burn Burn",
+    "url": "https://www.audible.com/pd/B008Z2NTO4"
    }
   },
   {
@@ -4511,14 +4489,13 @@
    "cover": "https://i.scdn.co/image/ab676663000022a862b358a8d7ad39b4f88746d7",
    "ol": 786491,
    "sections": [
-    "Drama",
-    "Fiction"
+    "Drama"
    ],
    "jacket": "Author(s): Thornton Wilder Narrator(s): Full Cast, Robert Glenister, Annette Badland, Tom Goodman-Hill, Barbara Barnes, Helen McCrory, Robert Hardy, Sean Barrett, Elizabeth Proud Four of Thornton Wilder's most acclaimed works, adapted for…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0CSRMPR1F",
     "mins": 272,
-    "narrator": "Full Cast"
+    "narrator": "Full Cast",
+    "url": "https://www.audible.com/pd/B0CSRMPR1F"
    }
   },
   {
@@ -4541,14 +4518,13 @@
    "cover": "https://i.scdn.co/image/ab676663000022a855f2b2f38d57e3898a8a2565",
    "ol": 526702,
    "sections": [
-    "Mystery & Crime",
-    "History & Politics"
+    "Fiction"
    ],
    "jacket": "Author(s): Thornton Wilder Narrator(s): Tristan Morris \"\"Thornton Wilder's 1926 debut novelprobes the inscrutable mystery of the ancient, fabulous wealth that confers akind of immortality on its custodians, allowing their natures to form…",
    "audible": {
-    "url": "https://www.audible.com/pd/0062972197",
     "mins": 349,
-    "narrator": "Tristan Morris"
+    "narrator": "Tristan Morris",
+    "url": "https://www.audible.com/pd/0062972197"
    }
   },
   {
@@ -4574,19 +4550,19 @@
    ],
    "jacket": "Author(s): Odd Arne Westad Narrator(s): Brian Troxell A Foreign Policy most anticipated book of the yearFrom a renowned Yale historian comes a chilling look at the looming threat of the next Great Power war and the urgent interventions…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0F9MGX4C9",
     "mins": 391,
-    "narrator": "Brian Troxell"
+    "narrator": "Brian Troxell",
+    "url": "https://www.audible.com/pd/B0F9MGX4C9"
    }
   },
   {
-   "key": "underground-railroad-oprahs-book-club",
-   "title": "The Underground Railroad (Oprah's Book Club): A Novel",
+   "key": "underground-railroad",
+   "title": "The Underground Railroad",
    "author": "Colson Whitehead",
    "isbn": "",
    "gr": "",
-   "pages": null,
-   "year": null,
+   "pages": 378,
+   "year": 2016,
    "added": "",
    "on": [
     "spotify"
@@ -4597,8 +4573,8 @@
     "saved": true
    },
    "cover": "https://i.scdn.co/image/ab676663000022a84f69df2f506826793bc0f202",
+   "ol": 7899016,
    "sections": [
-    "Los Angeles",
     "Fiction"
    ],
    "jacket": "Author(s): Colson Whitehead Narrator(s): Bahni Turpin #1 NEW YORK TIMES BESTSELLER • PULITZER PRIZE WINNER • NATIONAL BOOK AWARD WINNER • \"An American masterpiece\" (NPR) that chronicles a young slave's adventures as she makes a desperate…",
@@ -4628,14 +4604,13 @@
    "cover": "https://i.scdn.co/image/ab676663000022a8b6f2bdc49a3caec70a23105b",
    "ol": 9266992,
    "sections": [
-    "History & Politics",
-    "Reportage & Travel"
+    "History & Politics"
    ],
    "jacket": "Author(s): Adam Higginbotham Narrator(s): Jacques Roy One of AudioFile’s Best Audiobooks of 2019!A New York Times Best Book of the Year A Time Best Book of the Year A Kirkus Reviews Best Nonfiction Book of the Year 2020 Andrew Carnegie…",
    "audible": {
-    "url": "https://www.audible.com/pd/1508278512",
     "mins": 835,
-    "narrator": "Jacques Roy"
+    "narrator": "Jacques Roy",
+    "url": "https://www.audible.com/pd/1508278512"
    }
   },
   {
@@ -4645,7 +4620,7 @@
    "isbn": "",
    "gr": "",
    "pages": 268,
-   "year": 1983,
+   "year": 1942,
    "added": "",
    "on": [
     "spotify"
@@ -4658,13 +4633,15 @@
    "cover": "https://i.scdn.co/image/ab676663000022a8ccbc466bfa5fd781bdd56c6b",
    "ol": 8260706,
    "sections": [
-    "Fiction"
+    "Fiction",
+    "In Translation"
    ],
    "jacket": "Author(s): Stefan Zweig Narrator(s): Dan Mellins-Cohen The fame of the \"The Royal Game\" is evident in the number of translations. The last work of the Austrian writer Stefan Zweig can be read today in over 60 languages.",
+   "translated": true,
    "audible": {
-    "url": "https://www.audible.com/pd/3945324254",
     "mins": 132,
-    "narrator": "Dan Mellins-Cohen"
+    "narrator": "Dan Mellins-Cohen",
+    "url": "https://www.audible.com/pd/3945324254"
    }
   },
   {
@@ -4687,14 +4664,13 @@
    "cover": "https://i.scdn.co/image/ab676663000022a87d76fa8641a693cc9a1cd325",
    "ol": 11386937,
    "sections": [
-    "Mystery & Crime",
-    "Los Angeles"
+    "Fiction"
    ],
    "jacket": "Author(s): John Steinbeck Narrator(s): Richard Poe The masterpiece of Steinbeck’s later years—at once a family saga and a modern retelling of the Book of Genesis—now a Netflix limited series, written and executive produced by Zoe Kazan,…",
    "audible": {
-    "url": "https://www.audible.com/pd/B00546SXO0",
     "mins": 1523,
-    "narrator": "Richard Poe"
+    "narrator": "Richard Poe",
+    "url": "https://www.audible.com/pd/B00546SXO0"
    }
   },
   {
@@ -4704,7 +4680,7 @@
    "isbn": "",
    "gr": "",
    "pages": null,
-   "year": null,
+   "year": 2025,
    "added": "",
    "on": [
     "spotify"
@@ -4716,13 +4692,14 @@
    },
    "cover": "https://i.scdn.co/image/ab676663000022a8d7d062d82bdb9b90f60b479c",
    "sections": [
+    "Business & Media",
     "History & Politics"
    ],
    "jacket": "Author(s): Alexander C. Karp, Nicholas W. Zamiska Narrator(s): Nicholas W. Zamiska INSTANT #1 NEW YORK TIMES BESTSELLER • AN NPR BEST BOOK OF THE YEAR • “A cri de coeur that takes aim at the tech industry for abandoning its history of…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0DB69P3W3",
     "mins": 410,
-    "narrator": "Nicholas W. Zamiska"
+    "narrator": "Nicholas W. Zamiska",
+    "url": "https://www.audible.com/pd/B0DB69P3W3"
    }
   },
   {
@@ -4745,14 +4722,13 @@
    "cover": "https://i.scdn.co/image/ab676663000022a82d41116e80988a6cc8b619bb",
    "ol": 15264018,
    "sections": [
-    "Mystery & Crime",
-    "Business & Ideas"
+    "Mystery & Crime"
    ],
    "jacket": "Author(s): Benjamin Stevenson Narrator(s): Barton Welch, Megan Smart From the bestselling author of Everyone in My Family Has Killed Someone, a fiendishly fun locked room (train) murder mystery in the spirit of Murder on the Orient…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0CKWNXWVZ",
     "mins": 507,
-    "narrator": "Barton Welch"
+    "narrator": "Barton Welch",
+    "url": "https://www.audible.com/pd/B0CKWNXWVZ"
    }
   },
   {
@@ -4775,19 +4751,18 @@
    "cover": "https://i.scdn.co/image/ab676663000022a86076bfc17b656845973870e5",
    "ol": 1053011,
    "sections": [
-    "Ireland",
-    "History & Politics"
+    "Fiction"
    ],
    "jacket": "Author(s): Rudyard Kipling Narrator(s): Margaret Hilton Nobel Laureate Rudyard Kipling provides a rare study of the exotic opulence and the political conflict of British-ruled India in this classic story of the friendship between a British…",
    "audible": {
-    "url": "https://www.audible.com/pd/B002V8HG88",
     "mins": 714,
-    "narrator": "Sam Dastor"
+    "narrator": "Sam Dastor",
+    "url": "https://www.audible.com/pd/B002V8HG88"
    }
   },
   {
    "key": "fahrenheit-451",
-   "title": "Fahrenheit 451: A Novel",
+   "title": "Fahrenheit 451",
    "author": "Ray Bradbury",
    "isbn": "",
    "gr": "",
@@ -4805,14 +4780,14 @@
    "cover": "https://i.scdn.co/image/ab676663000022a881b5cdb746b13017c83c4292",
    "ol": 12993656,
    "sections": [
-    "Film, TV & Media",
-    "History & Politics"
+    "Fiction",
+    "Sci-Fi & Strange"
    ],
    "jacket": "Author(s): Ray Bradbury Narrator(s): Penn Badgley A new recording of Ray Bradbury’s timeless classic Fahrenheit 451 narrated by Penn Badgley!More than seventy years after its original publication, Ray Bradbury’s internationally acclaimed…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0F4TCT1GK",
     "mins": 288,
-    "narrator": "Penn Badgley"
+    "narrator": "Penn Badgley",
+    "url": "https://www.audible.com/pd/B0F4TCT1GK"
    }
   },
   {
@@ -4822,7 +4797,7 @@
    "isbn": "",
    "gr": "",
    "pages": 304,
-   "year": 1900,
+   "year": 2005,
    "added": "",
    "on": [
     "spotify"
@@ -4835,14 +4810,14 @@
    "cover": "https://i.scdn.co/image/ab676663000022a8d741a6301135a5ebbb5af0ff",
    "ol": 9296899,
    "sections": [
-    "Mystery & Crime",
-    "History & Politics"
+    "Fiction",
+    "Mystery & Crime"
    ],
    "jacket": "Author(s): Cormac McCarthy Narrator(s): Tom Stechschulte Llewelyn Moss, hunting antelope near the Rio Grande, instead finds men shot dead, a load of heroin, and more than $2 million in cash.",
    "audible": {
-    "url": "https://www.audible.com/pd/B002VA8NLK",
     "mins": 449,
-    "narrator": "Tom Stechschulte"
+    "narrator": "Tom Stechschulte",
+    "url": "https://www.audible.com/pd/B002VA8NLK"
    }
   },
   {
@@ -4865,19 +4840,20 @@
    "cover": "https://i.scdn.co/image/ab676663000022a8d5bfcf1966c43d2428c41316",
    "ol": 295395,
    "sections": [
-    "Film, TV & Media",
-    "Los Angeles"
+    "Fiction",
+    "Los Angeles",
+    "Film & TV"
    ],
    "jacket": "Author(s): Nathanael West Narrator(s): Grover Gardner Admired by F. Scott Fitzgerald, Dorothy Parker, and Dashiell Hammett, and hailed as one of the best one hundred English-language novels by Time magazine, The Day of the Locust continues…",
    "audible": {
-    "url": "https://www.audible.com/pd/B07L9F1LBR",
     "mins": 321,
-    "narrator": "Grover Gardner"
+    "narrator": "Grover Gardner",
+    "url": "https://www.audible.com/pd/B07L9F1LBR"
    }
   },
   {
    "key": "james",
-   "title": "James: A Novel",
+   "title": "James",
    "author": "Percival Everett",
    "isbn": "",
    "gr": "",
@@ -4895,14 +4871,13 @@
    "cover": "https://i.scdn.co/image/ab676663000022a8eba772447a98ee043840e832",
    "ol": 15094964,
    "sections": [
-    "Film, TV & Media",
-    "Los Angeles"
+    "Fiction"
    ],
    "jacket": "Author(s): Percival Everett Narrator(s): Dominic Hoffman PULITZER PRIZE WINNER • #1 NEW YORK TIMES BESTSELLER • NATIONAL BOOK AWARD WINNER • A brilliant, action-packed reimagining of Adventures of Huckleberry Finn, both harrowing and…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0CBCY41WF",
     "mins": 469,
-    "narrator": "Dominic Hoffman"
+    "narrator": "Dominic Hoffman",
+    "url": "https://www.audible.com/pd/B0CBCY41WF"
    }
   },
   {
@@ -4929,9 +4904,9 @@
    ],
    "jacket": "Author(s): Iain MacGregor Narrator(s): Dugald Bruce-Lockhart A “constantly captivating…well-researched and often moving” (The Wall Street Journal) history of Checkpoint Charlie, the famous military gate on the border of East and West…",
    "audible": {
-    "url": "https://www.audible.com/pd/1508297061",
     "mins": 604,
-    "narrator": "Dugald Bruce-Lockhart"
+    "narrator": "Dugald Bruce-Lockhart",
+    "url": "https://www.audible.com/pd/1508297061"
    }
   },
   {
@@ -4954,14 +4929,14 @@
    "cover": "https://i.scdn.co/image/ab676663000022a8f737940a81320f3fd961c3cc",
    "ol": 1072931,
    "sections": [
-    "Film, TV & Media",
+    "Fiction",
     "Sci-Fi & Strange"
    ],
    "jacket": "Author(s): C. S. Lewis Narrator(s): Kenneth Branagh Soon to be a major motion picture, directed by Greta Gerwig, releasing in IMAX and globally in theaters February 12, 2027.Immerse yourself in the fantastical world of Narnia in The…",
    "audible": {
-    "url": "https://www.audible.com/pd/B002V0JTCW",
     "mins": 236,
-    "narrator": "Kenneth Branagh"
+    "narrator": "Kenneth Branagh",
+    "url": "https://www.audible.com/pd/B002V0JTCW"
    }
   },
   {
@@ -4984,14 +4959,14 @@
    "cover": "https://i.scdn.co/image/ab676663000022a89c1b5a9d403bdd42307508ea",
    "ol": 14627509,
    "sections": [
-    "Music",
-    "Film, TV & Media"
+    "Fiction",
+    "Sci-Fi & Strange"
    ],
    "jacket": "Author(s): J.R.R. Tolkien Narrator(s): Andy Serkis THE GREAT MODERN CLASSIC AND PRELUDE TO THE LORD OF THE RINGSDeep down here by the dark water lived old Gollum, a small slimy creature.",
    "audible": {
-    "url": "https://www.audible.com/pd/1705009050",
     "mins": 625,
-    "narrator": "Andy Serkis"
+    "narrator": "Andy Serkis",
+    "url": "https://www.audible.com/pd/1705009050"
    }
   },
   {
@@ -5014,14 +4989,14 @@
    "cover": "https://i.scdn.co/image/ab676663000022a867c3ce1ae504246e6bf94aae",
    "ol": 12989059,
    "sections": [
-    "Mystery & Crime",
-    "Film, TV & Media"
+    "History & Politics",
+    "Reportage & Travel"
    ],
    "jacket": "Author(s): Bob Woodward, Carl Bernstein Narrator(s): Richard Poe 50th Anniversary Edition—now with a new foreword on what Watergate means today.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0095YTAL2",
     "mins": 814,
-    "narrator": "Richard Poe"
+    "narrator": "Richard Poe",
+    "url": "https://www.audible.com/pd/B0095YTAL2"
    }
   },
   {
@@ -5031,7 +5006,7 @@
    "isbn": "",
    "gr": "",
    "pages": null,
-   "year": null,
+   "year": 1975,
    "added": "",
    "on": [
     "spotify"
@@ -5043,13 +5018,13 @@
    },
    "cover": "https://i.scdn.co/image/ab676663000022a80dd1e9cfb8a4c19cd24055e2",
    "sections": [
-    "History & Politics"
+    "Fiction"
    ],
    "jacket": "Author(s): Edward Abbey Narrator(s): Michael Kramer Ex-Green Beret George Hayduke has returned from war to find his beloved southwestern desert threatened by industrial development.",
    "audible": {
-    "url": "https://www.audible.com/pd/B007N42NK6",
     "mins": 1001,
-    "narrator": "Michael Kramer"
+    "narrator": "Michael Kramer",
+    "url": "https://www.audible.com/pd/B007N42NK6"
    }
   },
   {
@@ -5059,7 +5034,7 @@
    "isbn": "",
    "gr": "",
    "pages": 416,
-   "year": 2025,
+   "year": 2011,
    "added": "",
    "on": [
     "spotify"
@@ -5071,13 +5046,14 @@
    },
    "cover": "https://i.scdn.co/image/ab676663000022a87624480f2dd9a452f3c3bb34",
    "sections": [
-    "History & Politics"
+    "History & Politics",
+    "Reportage & Travel"
    ],
    "jacket": "Author(s): Jason K. Stearns Narrator(s): Robert Fass A “meticulously researched and comprehensive” (Financial Times) history of the devastating war in the heart of Africa’s Congo At the heart of Africa is the Congo, a country the size of…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0FCVT5V16",
     "mins": 938,
-    "narrator": "Robert Fass"
+    "narrator": "Robert Fass",
+    "url": "https://www.audible.com/pd/B0FCVT5V16"
    }
   },
   {
@@ -5103,9 +5079,9 @@
    ],
    "jacket": "Author(s): Simon Morrison Narrator(s): Curt Ford An erudite and entertaining history of Moscow, a city defined by its survival and reinvention, and whose rich history offers crucial insight into contemporary global politics \"A magisterial…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0FGK23NCJ",
     "mins": 948,
-    "narrator": "Curt Ford"
+    "narrator": "Curt Ford",
+    "url": "https://www.audible.com/pd/B0FGK23NCJ"
    }
   },
   {
@@ -5115,7 +5091,7 @@
    "isbn": "",
    "gr": "",
    "pages": 112,
-   "year": 1900,
+   "year": 2010,
    "added": "",
    "on": [
     "spotify"
@@ -5128,14 +5104,14 @@
    "cover": "https://i.scdn.co/image/ab676663000022a86dcaa93c616de21e48c4bebb",
    "ol": 10335372,
    "sections": [
-    "Ireland",
-    "Fiction"
+    "Fiction",
+    "Ireland"
    ],
    "jacket": "Author(s): Claire Keegan Narrator(s): Aoife McMahon An international bestseller and one of the Times's \"Top 50 Novels Published in the 21st Century,\" Claire Keegan's piercing contemporary classic Foster is a heartbreaking story of…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0BJS4V74R",
     "mins": 86,
-    "narrator": "Aoife McMahon"
+    "narrator": "Aoife McMahon",
+    "url": "https://www.audible.com/pd/B0BJS4V74R"
    }
   },
   {
@@ -5145,7 +5121,7 @@
    "isbn": "",
    "gr": "",
    "pages": 109,
-   "year": 1982,
+   "year": 1942,
    "added": "",
    "on": [
     "spotify"
@@ -5158,13 +5134,15 @@
    "cover": "https://i.scdn.co/image/ab676663000022a8eb71e0767b9f9f152cc5cbce",
    "ol": 13987820,
    "sections": [
-    "History & Politics"
+    "Memoir & Lives",
+    "In Translation"
    ],
    "jacket": "Author(s): Stefan Zweig Narrator(s): Tyler Boss \"The others form the human being, I depict him; and here I present an individual who is quite poorly formed and whom I would certainly make largely differently if I had to reshape him.",
+   "translated": true,
    "audible": {
-    "url": "https://www.audible.com/pd/B0BZW6QHVL",
     "mins": 172,
-    "narrator": "Tyler Boss"
+    "narrator": "Tyler Boss",
+    "url": "https://www.audible.com/pd/B0BZW6QHVL"
    }
   },
   {
@@ -5192,9 +5170,9 @@
    ],
    "jacket": "Author(s): Rory Carroll Narrator(s): John Keating **A Goodreads Choice Awards Nomination for Best History & Biography****An NPR Book We Love**A race-against-the-clock narrative that finally illuminates a history-changing event: the IRA’s…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0B9NZK8Z5",
     "mins": 846,
-    "narrator": "John Keating"
+    "narrator": "John Keating",
+    "url": "https://www.audible.com/pd/B0B9NZK8Z5"
    }
   },
   {
@@ -5216,14 +5194,13 @@
    },
    "cover": "https://i.scdn.co/image/ab676663000022a824730c607545c7e13c57e64c",
    "sections": [
-    "Sports",
-    "Business & Ideas"
+    "Sports"
    ],
    "jacket": "Author(s): Paul Ferris Narrator(s): Ruairi Conaghan Bloomsbury presents Once Upon a Toon: 18 Years Inside Newcastle United by Paul Ferris read by Ruairi Conaghan, with the foreword read by Alan Shearer ‘A must-read for any Newcastle…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0F63PPQMF",
     "mins": 443,
-    "narrator": "Ruairi Conaghan"
+    "narrator": "Ruairi Conaghan",
+    "url": "https://www.audible.com/pd/B0F63PPQMF"
    }
   },
   {
@@ -5233,7 +5210,7 @@
    "isbn": "",
    "gr": "",
    "pages": 262,
-   "year": 1741,
+   "year": 1937,
    "added": "",
    "on": [
     "spotify"
@@ -5246,14 +5223,13 @@
    "cover": "https://i.scdn.co/image/ab676663000022a88006aa32a8a1ccd375bd08cb",
    "ol": 428087,
    "sections": [
-    "Music",
     "Fiction"
    ],
    "jacket": "Author(s): Ernest Hemingway Narrator(s): Will Patton From one of the best writers in American literature, a classic novel about smuggling, intrigue, and love.To Have and Have Not is the dramatic story of Harry Morgan, an honest man who is…",
    "audible": {
-    "url": "https://www.audible.com/pd/B002V5BSJ4",
     "mins": 325,
-    "narrator": "Will Patton"
+    "narrator": "Will Patton",
+    "url": "https://www.audible.com/pd/B002V5BSJ4"
    }
   },
   {
@@ -5276,14 +5252,14 @@
    "cover": "https://i.scdn.co/image/ab676663000022a811507dd74ea0f27f37ec0379",
    "ol": 9267242,
    "sections": [
-    "Mystery & Crime",
-    "Music"
+    "Fiction",
+    "Sci-Fi & Strange"
    ],
    "jacket": "Author(s): George Orwell Narrator(s): Theo Solomon One of the most celebrated classics of the twentieth century, this cautionary tale of a man trapped under the gaze of an authoritarian state is more relevant now than ever…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0D63FJ2ZK",
     "mins": 738,
-    "narrator": "Theo Solomon"
+    "narrator": "Theo Solomon",
+    "url": "https://www.audible.com/pd/B0D63FJ2ZK"
    }
   },
   {
@@ -5311,9 +5287,9 @@
    ],
    "jacket": "Author(s): Bob Dylan Narrator(s): Sean Penn WINNER OF THE NOBEL PRIZE IN LITERATURE The celebrated first memoir from arguably the most influential singer-songwriter in the country, Bob Dylan.“I’d come from a long ways off and had started a…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0FDJGQS4H",
     "mins": 502,
-    "narrator": "Sean Penn"
+    "narrator": "Sean Penn",
+    "url": "https://www.audible.com/pd/B0FDJGQS4H"
    }
   },
   {
@@ -5336,13 +5312,13 @@
    "cover": "https://i.scdn.co/image/ab676663000022a8bd56f67cf763ce3bd5e20e5e",
    "ol": 405359,
    "sections": [
-    "History & Politics"
+    "Art & Ideas"
    ],
    "jacket": "Author(s): Bertrand Russell Narrator(s): Jonathan Keeble Hailed as “lucid and magisterial” by The Observer, this book is universally acclaimed as the outstanding one-volume work on the subject of Western philosophy.Considered to be one of…",
    "audible": {
-    "url": "https://www.audible.com/pd/1797122045",
     "mins": 2283,
-    "narrator": "Jonathan Keeble"
+    "narrator": "Jonathan Keeble",
+    "url": "https://www.audible.com/pd/1797122045"
    }
   },
   {
@@ -5352,7 +5328,7 @@
    "isbn": "",
    "gr": "",
    "pages": 278,
-   "year": 1941,
+   "year": 1843,
    "added": "",
    "on": [
     "spotify"
@@ -5365,23 +5341,25 @@
    "cover": "https://i.scdn.co/image/ab676663000022a846b5955fd883fb713c86b6f6",
    "ol": 7282015,
    "sections": [
-    "Miscellany"
+    "Art & Ideas",
+    "In Translation"
    ],
    "jacket": "Author(s): Soren Kierkegaard Narrator(s): Ron Welch Fear and Trembling is a philosophical work by Soren Kierkegaard, published in 1843.",
+   "translated": true,
    "audible": {
-    "url": "https://www.audible.com/pd/178198171X",
     "mins": 280,
-    "narrator": "Mark Meadows"
+    "narrator": "Mark Meadows",
+    "url": "https://www.audible.com/pd/178198171X"
    }
   },
   {
-   "key": "infinite-jest-30th-anniversary-edition",
-   "title": "Infinite Jest (30th Anniversary Edition)",
+   "key": "infinite-jest",
+   "title": "Infinite Jest",
    "author": "David Foster Wallace",
    "isbn": "",
    "gr": "",
-   "pages": null,
-   "year": null,
+   "pages": 1079,
+   "year": 1996,
    "added": "",
    "on": [
     "spotify"
@@ -5392,6 +5370,7 @@
     "saved": true
    },
    "cover": "https://i.scdn.co/image/ab676663000022a86ff88583548b673aec2156f4",
+   "ol": 8237639,
    "sections": [
     "Fiction"
    ],
@@ -5409,7 +5388,7 @@
    "isbn": "",
    "gr": "",
    "pages": 848,
-   "year": 2019,
+   "year": 1952,
    "added": "",
    "on": [
     "spotify"
@@ -5422,14 +5401,15 @@
    "cover": "https://i.scdn.co/image/ab676663000022a88960d4f8c31fe115a0a932ff",
    "ol": 10121463,
    "sections": [
-    "History & Politics",
-    "Fiction"
+    "Fiction",
+    "In Translation"
    ],
    "jacket": "Author(s): Vasily Grossman Narrator(s): Elliot Levey, Leighton Pugh In April 1942, Hitler and Mussolini meet in Salzburg where they agree on a renewed assault on the Soviet Union.",
+   "translated": true,
    "audible": {
-    "url": "https://www.audible.com/pd/B0D4355MJZ",
     "mins": 2234,
-    "narrator": "Leighton Pugh"
+    "narrator": "Leighton Pugh",
+    "url": "https://www.audible.com/pd/B0D4355MJZ"
    }
   },
   {
@@ -5452,14 +5432,14 @@
    "cover": "https://i.scdn.co/image/ab676663000022a87c43075909af034496f1deb8",
    "ol": 420794,
    "sections": [
-    "History & Politics",
-    "Reportage & Travel"
+    "Reportage & Travel",
+    "History & Politics"
    ],
    "jacket": "Author(s): Robert D. Kaplan Narrator(s): Nigel Patterson From the assassination that triggered World War I to the ethnic warfare in Serbia, Bosnia, and Croatia, the Balkans have been the crucible of the twentieth century, the place where…",
    "audible": {
-    "url": "https://www.audible.com/pd/1977364799",
     "mins": 776,
-    "narrator": "Nigel Patterson"
+    "narrator": "Nigel Patterson",
+    "url": "https://www.audible.com/pd/1977364799"
    }
   },
   {
@@ -5482,14 +5462,14 @@
    "cover": "https://i.scdn.co/image/ab676663000022a84c206183098f399fb42bb982",
    "ol": 528111,
    "sections": [
-    "Mystery & Crime",
-    "History & Politics"
+    "History & Politics",
+    "Reportage & Travel"
    ],
    "jacket": "Author(s): Martin Dugard Narrator(s): Simon Jones With the utterance of a single line—“Doctor Livingstone, I presume?”—a remote meeting in the heart of Africa was transformed into one of the most famous encounters in exploration history.",
    "audible": {
-    "url": "https://www.audible.com/pd/B002V5A1JC",
     "mins": 706,
-    "narrator": "John Lee"
+    "narrator": "John Lee",
+    "url": "https://www.audible.com/pd/B002V5A1JC"
    }
   },
   {
@@ -5512,14 +5492,13 @@
    "cover": "https://i.scdn.co/image/ab676663000022a85e3b67987b8cadd0ad92a810",
    "ol": 12307847,
    "sections": [
-    "Mystery & Crime",
-    "History & Politics"
+    "Fiction"
    ],
    "jacket": "Author(s): Joseph Conrad Narrator(s): Steven Crossley In Heart of Darkness, Polish-British author Joseph Conrad deploys atmosphere, ambiguity and nuance to spin a languid tale of intrigue and madness in late 19th-century Colonial Africa.",
    "audible": {
-    "url": "https://www.audible.com/pd/B004AFXAZS",
     "mins": 229,
-    "narrator": "Kenneth Branagh"
+    "narrator": "Kenneth Branagh",
+    "url": "https://www.audible.com/pd/B004AFXAZS"
    }
   },
   {
@@ -5542,14 +5521,14 @@
    "cover": "https://i.scdn.co/image/ab676663000022a8a24f4d5c2a218487f0b08a3c",
    "ol": 204556,
    "sections": [
-    "Business & Ideas",
+    "Business & Media",
     "Memoir & Lives"
    ],
    "jacket": "Author(s): Michael Lewis Narrator(s): Michael Lewis Michael Lewis's latest book, Blockers: Rebels in the Deep State is available now.The classic Michael Lewis book that defined an era of greed, gluttony, and outrageous fortune, available…",
    "audible": {
-    "url": "https://www.audible.com/pd/B09R3X66PP",
     "mins": 616,
-    "narrator": "Michael Lewis"
+    "narrator": "Michael Lewis",
+    "url": "https://www.audible.com/pd/B09R3X66PP"
    }
   },
   {
@@ -5572,14 +5551,13 @@
    "cover": "https://i.scdn.co/image/ab676663000022a896f0804f5cd82523021740c8",
    "ol": 10351216,
    "sections": [
-    "History & Politics",
-    "Fiction"
+    "Art & Ideas"
    ],
    "jacket": "Author(s): George Saunders Narrator(s): George Saunders, Phylicia Rashad, Nick Offerman, Glenn Close, Keith David, Rainn Wilson, BD Wong, Renée Elise Goldsberry From the New York Times bestselling, Booker Prize–winning author of Lincoln in…",
    "audible": {
-    "url": "https://www.audible.com/pd/059339402X",
     "mins": 884,
-    "narrator": "George Saunders"
+    "narrator": "George Saunders",
+    "url": "https://www.audible.com/pd/059339402X"
    }
   },
   {
@@ -5602,14 +5580,13 @@
    "cover": "https://i.scdn.co/image/ab676663000022a8f64541014f5c6100a9588b2f",
    "ol": 10728498,
    "sections": [
-    "History & Politics",
-    "Drama"
+    "Fiction"
    ],
    "jacket": "Author(s): Robert Penn Warren Narrator(s): Michael Emerson This landmark book is a loosely fictionalized account of Governor Huey Long of Louisiana, one of the nation's most astounding politicians.",
    "audible": {
-    "url": "https://www.audible.com/pd/B002V1CIQ0",
     "mins": 1252,
-    "narrator": "Michael Emerson"
+    "narrator": "Michael Emerson",
+    "url": "https://www.audible.com/pd/B002V1CIQ0"
    }
   },
   {
@@ -5632,14 +5609,13 @@
    "cover": "https://i.scdn.co/image/ab676663000022a8f1b5a9a43177a59fb3b2abeb",
    "ol": 546038,
    "sections": [
-    "Music",
-    "Ireland"
+    "Music"
    ],
    "jacket": "Author(s): Paolo Hewitt Narrator(s): Will Watt Between 1994 and 1996, music writer Paolo Hewitt spent the greater part of his life on the road with Oasis, in the U.K., Europe and America.",
    "audible": {
-    "url": "https://www.audible.com/pd/B0DKGF3F45",
     "mins": 923,
-    "narrator": "Will Watt"
+    "narrator": "Will Watt",
+    "url": "https://www.audible.com/pd/B0DKGF3F45"
    }
   },
   {
@@ -5666,9 +5642,9 @@
    ],
    "jacket": "Author(s): Tim Weiner Narrator(s): Stefan Rudnicki New York Times Bestseller * A New Yorker Best Book of the Year * A Washington Post Notable Book of the Year * A New York Times Editors' Choice \"No one has opened up the CIA to us like…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0DPJH7VL4",
     "mins": 1026,
-    "narrator": "Stefan Rudnicki"
+    "narrator": "Stefan Rudnicki",
+    "url": "https://www.audible.com/pd/B0DPJH7VL4"
    }
   },
   {
@@ -5678,7 +5654,7 @@
    "isbn": "",
    "gr": "",
    "pages": 129,
-   "year": 1536,
+   "year": -335,
    "added": "",
    "on": [
     "spotify"
@@ -5691,14 +5667,15 @@
    "cover": "https://i.scdn.co/image/ab676663000022a81c08ff3b7883522adacc6f13",
    "ol": 6528920,
    "sections": [
-    "History & Politics",
-    "Drama"
+    "Art & Ideas",
+    "In Translation"
    ],
    "jacket": "Author(s): Aristotle Narrator(s): Nicholas Khan, Roy McMillan Brought to you by Penguin.This Penguin Classic is performed by Nicholas Khan, best known for their role in Transformers.",
+   "translated": true,
    "audible": {
-    "url": "https://www.audible.com/pd/B0FTTFWDMX",
     "mins": 102,
-    "narrator": "Jeffrey Ito"
+    "narrator": "Jeffrey Ito",
+    "url": "https://www.audible.com/pd/B0FTTFWDMX"
    }
   },
   {
@@ -5721,14 +5698,14 @@
    "cover": "https://i.scdn.co/image/ab676663000022a8985185c9cbc10ae058146947",
    "ol": 4395836,
    "sections": [
-    "Film, TV & Media",
-    "History & Politics"
+    "Reportage & Travel",
+    "Los Angeles"
    ],
    "jacket": "Author(s): Joan Didion Narrator(s): Susan Varon \"First appearing in print in 1979, this remarkable and intimate audiobook chronicles the implosion of the 1960s and reports on the people, mores, and trends that defined that turbulent…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0D4ZT222Q",
     "mins": 441,
-    "narrator": "Susan Varon"
+    "narrator": "Susan Varon",
+    "url": "https://www.audible.com/pd/B0D4ZT222Q"
    }
   },
   {
@@ -5738,7 +5715,7 @@
    "isbn": "",
    "gr": "",
    "pages": 294,
-   "year": 1709,
+   "year": 1935,
    "added": "",
    "on": [
     "spotify"
@@ -5756,9 +5733,9 @@
    ],
    "jacket": "Author(s): Ernest Hemingway Narrator(s): Josh Lucas The most intimate and elaborately enhanced addition to the Hemingway Library series: Hemingway’s memoir of his safari across the Serengeti—presented with archival material from the…",
    "audible": {
-    "url": "https://www.audible.com/pd/B002V1CNM4",
     "mins": 358,
-    "narrator": "Josh Lucas"
+    "narrator": "Josh Lucas",
+    "url": "https://www.audible.com/pd/B002V1CNM4"
    }
   },
   {
@@ -5781,14 +5758,15 @@
    "cover": "https://i.scdn.co/image/ab676663000022a8c5cf5a5a94023277455c5f5b",
    "ol": 2237620,
    "sections": [
-    "Music",
-    "Fiction"
+    "Fiction",
+    "In Translation"
    ],
    "jacket": "Author(s): Haruki Murakami Narrator(s): John Chancer From the bestselling author of Kafka on the Shore: A magnificent coming-of-age story steeped in nostalgia, “a masterly novel” (The New York Times Book Review) blending the music, the…",
+   "translated": true,
    "audible": {
-    "url": "https://www.audible.com/pd/B00ESK1VGA",
     "mins": 801,
-    "narrator": "John Chancer"
+    "narrator": "John Chancer",
+    "url": "https://www.audible.com/pd/B00ESK1VGA"
    }
   },
   {
@@ -5812,13 +5790,13 @@
    "ol": 133834,
    "sections": [
     "History & Politics",
-    "Business & Ideas"
+    "Business & Media"
    ],
    "jacket": "Author(s): David Harvey Narrator(s): Clive Chafer Neoliberalism—the doctrine that market exchange is an ethic in itself, capable of acting as a guide for all human action—has become dominant in both thought and practice throughout much of…",
    "audible": {
-    "url": "https://www.audible.com/pd/B072C3MN93",
     "mins": 521,
-    "narrator": "Clive Chafer"
+    "narrator": "Clive Chafer",
+    "url": "https://www.audible.com/pd/B072C3MN93"
    }
   }
  ],

@@ -140,6 +140,30 @@
   "checked": "2026-12-10T04:43:27Z",
   "v": 2
  },
+ "anam-cara": {
+  "checked": "2026-12-10T04:50:38Z",
+  "cover_i": 40509,
+  "desc": "Discover the Celtic Circle of BelongingJohn O'Donohue, poet, philosopher, and scholar, guides you through the spiritual landscape of the Irish imagination.",
+  "pages": 224,
+  "subjects": [
+   "Nonfiction",
+   "Religion & Spirituality",
+   "Religion",
+   "Celts",
+   "Religious aspects",
+   "Friendship",
+   "Spiritual life",
+   "Ireland, religion",
+   "Relationships - friendship",
+   "New age",
+   "Celtic history",
+   "Religion - europe",
+   "Spirituality"
+  ],
+  "v": 2,
+  "work": "/works/OL273450W",
+  "year": 1998
+ },
  "anam-cara-twentyfifth-anniversary-edition": {
   "checked": "2026-12-10T04:43:26Z",
   "v": 2
@@ -847,6 +871,34 @@
   "v": 2,
   "work": "/works/OL37619985W",
   "year": 2024
+ },
+ "infinite-jest": {
+  "checked": "2026-12-10T04:50:43Z",
+  "cover_i": 8237639,
+  "desc": "A gargantuan, mind-altering comedy about the Pursuit of Happiness in America Set in an addicts' halfway house and a tennis academy, and featuring the most endearingly screwed-up family to come along in recent fiction, Infinite Jest explores essential questions about what entertainment is and why it has come to so dominate our lives; about how our desire for entertainment affects our need to connect with other people; and about what the pleasures we choose say about who we are.",
+  "pages": 1104,
+  "subjects": [
+   "Saddness",
+   "Compulsive behavior",
+   "Entertainment",
+   "Tennis",
+   "Addicts",
+   "Fiction",
+   "Separatist movements",
+   "Motion pictures",
+   "Humorous stories",
+   "Family life",
+   "Coming of age",
+   "Friendship",
+   "Dominance (Psychology)",
+   "Fiction, humorous",
+   "nyt:trade-fiction-paperback=2008-10-05",
+   "New York Times bestseller",
+   "Fiction, humorous, general"
+  ],
+  "v": 2,
+  "work": "/works/OL2943602W",
+  "year": 1996
  },
  "infinite-jest-30th-anniversary-edition": {
   "checked": "2026-12-10T04:44:45Z",
@@ -1965,6 +2017,45 @@
   "v": 2,
   "work": "/works/OL478578W",
   "year": 1996
+ },
+ "underground-railroad": {
+  "checked": "2026-12-10T04:50:40Z",
+  "cover_i": 7899016,
+  "desc": "Cora is a slave on a cotton plantation in Georgia. Life is hell for all the slaves, but especially bad for Cora; an outcast even among her fellow Africans, she is coming into womanhood—where even greater pain awaits. When Caesar, a recent arrival from Virginia, tells her about the Underground Railroad, they decide to take a terrifying risk and escape. Matters do not go as planned—Cora kills a young white boy who tries to capture her. Though they manage to find a station and head north, they are being hunted.",
+  "pages": 378,
+  "subjects": [
+   "FICTION / African American / General",
+   "History",
+   "Fiction",
+   "Fugitive slaves",
+   "Historical fiction",
+   "FICTION / Literary",
+   "FICTION / Historical",
+   "Literary",
+   "Historical",
+   "African American",
+   "General",
+   "18.06 Anglo-American literature",
+   "Historischer Roman",
+   "Amerikanisches Englisch",
+   "nyt:hardcover-fiction=2016-08-21",
+   "New York Times bestseller",
+   "New York Times reviewed",
+   "Slaves, fiction",
+   "Fiction, african american & black, historical",
+   "Fiction, historical",
+   "Southern states, fiction",
+   "Fiction, historical, general",
+   "Large type books",
+   "Historia",
+   "Esclavos fugitivos",
+   "Ficción",
+   "Esclavitud- -- Estados Unidos- -- Novelas",
+   "Underground railroad"
+  ],
+  "v": 2,
+  "work": "/works/OL17619932W",
+  "year": 2000
  },
  "underground-railroad-oprahs-book-club": {
   "checked": "2026-12-10T04:43:58Z",

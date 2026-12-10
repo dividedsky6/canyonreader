@@ -87,6 +87,17 @@
    "url": "https://open.spotify.com/show/3f5fRo5PYuk0jYTzRQRxrO"
   }
  },
+ "anam-cara": {
+  "audible": {
+   "mins": 522,
+   "narrator": "Pat O'Donohue",
+   "url": "https://www.audible.com/pd/B0BMK345QM"
+  },
+  "checked": "2026-12-10T04:50:45Z",
+  "spotify": {
+   "url": "https://open.spotify.com/show/1L8IBsWU602Ot5ukx8JIv8"
+  }
+ },
  "anam-cara-twentyfifth-anniversary-edition": {
   "audible": {
    "mins": 522,
@@ -814,6 +825,17 @@
   "checked": "2026-12-10T04:47:57Z",
   "spotify": {
    "url": "https://open.spotify.com/show/2DSy8t0lNeg5wUyT2GDHxL"
+  }
+ },
+ "infinite-jest": {
+  "audible": {
+   "mins": 3849,
+   "narrator": "Sean Pratt",
+   "url": "https://www.audible.com/pd/B0CZ4XD7HH"
+  },
+  "checked": "2026-12-10T04:50:47Z",
+  "spotify": {
+   "url": "https://open.spotify.com/show/5rnU1Qw8VYSYrRtdXPYqEG"
   }
  },
  "infinite-jest-30th-anniversary-edition": {
@@ -1888,6 +1910,17 @@
   "checked": "2026-12-10T04:47:30Z",
   "spotify": {
    "url": "https://open.spotify.com/show/1GaCDU8JXPhfPSHA5dUsK7"
+  }
+ },
+ "underground-railroad": {
+  "audible": {
+   "mins": 643,
+   "narrator": "Bahni Turpin",
+   "url": "https://www.audible.com/pd/B01J6CZQGA"
+  },
+  "checked": "2026-12-10T04:50:46Z",
+  "spotify": {
+   "url": "https://open.spotify.com/show/3ZbsS03O60YcBLJ4cpaolG"
   }
  },
  "underground-railroad-oprahs-book-club": {
