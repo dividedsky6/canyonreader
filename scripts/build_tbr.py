@@ -420,6 +420,8 @@ class Spotify:
                 # drop the credits paragraphs Spotify puts first
                 raw = re.sub(r"<p>\s*(?:Author|Narrator)\(s\):.*?</p>", " ", raw, flags=re.I | re.S)
                 desc = re.sub(r"<[^>]+>", " ", html.unescape(raw or ab.get("description") or ""))
+                desc = strip_credits(desc, [a.get("name", "") for a in ab.get("authors") or []],
+                                     [n.get("name", "") for n in ab.get("narrators") or []])
                 out.append({
                     "id": ab.get("id", ""), "title": title,
                     "author": ", ".join(a.get("name", "") for a in ab.get("authors") or []).split(",")[0].strip(),
@@ -440,6 +442,26 @@ def tidy_audiobook_title(t):
     if t.lower().startswith("rhetoric:"):
         t = "Rhetoric"
     return re.sub(r"\s+", " ", t).strip()
+
+
+def strip_credits(text, authors, narrators):
+    """Spotify descriptions open "Author(s): A, B Narrator(s): C ..." with the same names it lists."""
+    t = re.sub(r"\s+", " ", text or "").strip()
+    for label, names in (("Author(s):", authors), ("Narrator(s):", narrators)):
+        if not t.startswith(label):
+            continue
+        t = t[len(label):].lstrip()
+        names = sorted({n for n in names if n}, key=len, reverse=True)
+        changed = True
+        while changed:
+            changed = False
+            for n in names:
+                if t.startswith(n):
+                    t = t[len(n):].lstrip(" ,;&").lstrip()
+                    if t.startswith("and "):
+                        t = t[4:]
+                    changed = True
+    return t
 
 
 def tidy_blurb(text):
