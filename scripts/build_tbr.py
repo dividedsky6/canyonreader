@@ -263,16 +263,17 @@ def shorten(text, limit=240):
 AUTO_SECTIONS = [
     ("Mystery & Crime", r"detective|mystery|crime|noir|murder|police"),
     ("Music", r"\bmusic|rock|musician|punk|jazz|bands?\b|concert"),
-    ("Film, TV & Media", r"motion picture|film|television|hollywood|broadcast|journalism|magazine|media"),
+    ("Film & TV", r"motion picture|film|television|hollywood|broadcast|journalism|magazine|media"),
     ("Los Angeles", r"los angeles|california"),
     ("Sports", r"soccer|football|sport|basketball|baseball|athlet"),
     ("Ireland", r"ireland|irish"),
     ("History & Politics", r"\bhistory\b|politic|war\b|government"),
     ("Reportage & Travel", r"travel|description and travel|journalis"),
-    ("Business & Ideas", r"business|economic|management|marketing|psycholog"),
+    ("Business & Media", r"business|economic|management|marketing|psycholog"),
     ("Drama", r"\bdrama\b|plays\b"),
     ("Sci-Fi & Strange", r"science fiction|fantasy|horror|dystopi"),
     ("Memoir & Lives", r"biography|autobiograph|memoir"),
+    ("Art & Ideas", r"philosoph|ethics|rhetoric|art\b|criticism"),
     ("Fiction", r"\bfiction\b|novel"),
 ]
 
@@ -413,7 +414,7 @@ class Spotify:
                 ab = (item or {}).get("audiobook") or item or {}
                 if not ab.get("name"):
                     continue
-                title = re.sub(r"\s*[\(\[](?:un)?abridged[\)\]]\s*", " ", ab["name"], flags=re.I).strip()
+                title = tidy_audiobook_title(ab["name"])
                 imgs = sorted(ab.get("images") or [], key=lambda i: -(i.get("width") or 0))
                 desc = re.sub(r"<[^>]+>", " ", html.unescape(ab.get("html_description") or ab.get("description") or ""))
                 out.append({
@@ -425,6 +426,17 @@ class Spotify:
                 })
             url = data.get("next")
         return out
+
+
+def tidy_audiobook_title(t):
+    """Audiobook listings carry edition clutter the printed book doesn't."""
+    t = re.sub(r"\s*[\(\[][^\)\]]*(?:abridged|edition|book club|classics)[^\)\]]*[\)\]]", "", t, flags=re.I)
+    t = re.sub(r":\s*(?:penguin|oxford|vintage|modern library)[^:]*classics.*$", "", t, flags=re.I)
+    t = re.sub(r"\s+-\s+.*$", "", t)                      # "Rhetoric: ... - A Modern Translation - ..."
+    t = re.sub(r":\s*a\s+novel\s*$", "", t, flags=re.I)
+    if t.lower().startswith("rhetoric:"):
+        t = "Rhetoric"
+    return re.sub(r"\s+", " ", t).strip()
 
 
 def from_spotify_saved():
@@ -447,7 +459,8 @@ def from_spotify_saved():
         with open(SPOTIFY_SAVED, encoding="utf-8") as f:
             saved = json.load(f)
     entries = [{
-        "src": "spotify", "status": "to-read", "title": clean_title(a["title"]), "author": clean_author(a["author"]),
+        "src": "spotify", "status": "to-read", "title": clean_title(tidy_audiobook_title(a["title"])),
+        "author": clean_author(re.sub(r",?\s+(?:PhD|Ph\.D\.|MD)$", "", a["author"])),
         "isbn": "", "pages": None, "year": None, "added": a.get("added") or "", "rating": None,
         "cover": a.get("cover") or "", "desc": a.get("desc") or "", "format": "audio", "spotify_url": a["url"],
     } for a in (saved or [])]
@@ -623,6 +636,16 @@ def main():
         if n.get("translated"):
             bk["translated"] = True
         books.append(bk)
+
+    by_key = {x["key"]: x for x in books}
+    for x in list(books):
+        target = by_key.get((notes.get(x["key"]) or {}).get("same_as", ""))
+        if target and target is not x:
+            if x.get("spotify"):
+                target["spotify"] = x["spotify"]
+            target["on"] = sorted(set(target["on"]) | set(x["on"]))
+            target["audio"] = target["audio"] or x["audio"]
+            books.remove(x)
 
     listen = {}
     if os.path.exists(LISTEN_CACHE):

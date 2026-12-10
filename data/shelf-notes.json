@@ -941,5 +941,493 @@
    "Fiction"
   ],
   "note": "Harry Crews's Georgia Gothic: a rattlesnake roundup that goes very wrong. Brutal, wild, short."
+ },
+ "reds": {
+  "sections": [
+   "History & Politics"
+  ]
+ },
+ "vulture-capitalism": {
+  "sections": [
+   "Business & Media",
+   "History & Politics"
+  ],
+  "year": 2024
+ },
+ "meditations": {
+  "sections": [
+   "Art & Ideas",
+   "In Translation"
+  ],
+  "year": 180,
+  "translated": true
+ },
+ "whats-the-matter-with-kansas": {
+  "sections": [
+   "History & Politics"
+  ],
+  "year": 2004
+ },
+ "if-on-a-winters-night-a-traveler": {
+  "sections": [
+   "Fiction",
+   "In Translation"
+  ],
+  "year": 1979,
+  "translated": true
+ },
+ "prisoners-of-the-american-dream": {
+  "sections": [
+   "History & Politics"
+  ],
+  "year": 1986
+ },
+ "rhetoric": {
+  "sections": [
+   "Art & Ideas",
+   "In Translation"
+  ],
+  "year": -350,
+  "translated": true
+ },
+ "prince": {
+  "sections": [
+   "History & Politics",
+   "In Translation"
+  ],
+  "year": 1532,
+  "translated": true
+ },
+ "american-pope": {
+  "sections": [
+   "Memoir & Lives",
+   "History & Politics"
+  ]
+ },
+ "jerry-on-jerry": {
+  "sections": [
+   "Music",
+   "Memoir & Lives"
+  ],
+  "year": 2015
+ },
+ "paradise-lost": {
+  "sections": [
+   "Fiction",
+   "Art & Ideas"
+  ],
+  "year": 1667
+ },
+ "desolation-angels": {
+  "sections": [
+   "Fiction"
+  ],
+  "year": 1965
+ },
+ "dharma-bums": {
+  "sections": [
+   "Fiction"
+  ],
+  "year": 1958
+ },
+ "anam-cara": {
+  "sections": [
+   "Art & Ideas",
+   "Ireland"
+  ],
+  "year": 1997
+ },
+ "american-scoundrel": {
+  "sections": [
+   "History & Politics",
+   "Memoir & Lives"
+  ]
+ },
+ "republic": {
+  "sections": [
+   "Art & Ideas",
+   "In Translation"
+  ],
+  "year": -375,
+  "translated": true
+ },
+ "one-of-the-family": {
+  "sections": [
+   "Mystery & Crime"
+  ]
+ },
+ "tarantula": {
+  "sections": [
+   "Fiction",
+   "Music"
+  ],
+  "year": 1971
+ },
+ "shards": {
+  "sections": [
+   "Fiction",
+   "Los Angeles",
+   "Mystery & Crime"
+  ],
+  "year": 2023
+ },
+ "beware-of-pity": {
+  "sections": [
+   "Fiction",
+   "In Translation"
+  ],
+  "year": 1939,
+  "translated": true
+ },
+ "florida-roadkill": {
+  "sections": [
+   "Mystery & Crime"
+  ],
+  "year": 1999
+ },
+ "men-in-love": {
+  "sections": [
+   "Fiction"
+  ],
+  "year": 2025
+ },
+ "football-against-the-enemy": {
+  "sections": [
+   "Sports",
+   "Reportage & Travel"
+  ],
+  "year": 1994
+ },
+ "in-this-economy": {
+  "sections": [
+   "Business & Media"
+  ],
+  "year": 2024
+ },
+ "expected-goals": {
+  "sections": [
+   "Sports"
+  ],
+  "year": 2022
+ },
+ "transcription": {
+  "sections": [
+   "Fiction"
+  ]
+ },
+ "sports-heaven": {
+  "sections": [
+   "Sports",
+   "Business & Media"
+  ],
+  "year": 1983
+ },
+ "trainspotting": {
+  "sections": [
+   "Fiction"
+  ],
+  "year": 1993
+ },
+ "thornton-wilder": {
+  "sections": [
+   "Drama"
+  ]
+ },
+ "cabala": {
+  "sections": [
+   "Fiction"
+  ],
+  "year": 1926
+ },
+ "coming-storm": {
+  "sections": [
+   "History & Politics"
+  ]
+ },
+ "underground-railroad": {
+  "sections": [
+   "Fiction"
+  ],
+  "year": 2016
+ },
+ "midnight-in-chernobyl": {
+  "sections": [
+   "History & Politics"
+  ],
+  "year": 2019
+ },
+ "royal-game": {
+  "sections": [
+   "Fiction",
+   "In Translation"
+  ],
+  "year": 1942,
+  "translated": true
+ },
+ "east-of-eden": {
+  "sections": [
+   "Fiction"
+  ],
+  "year": 1952
+ },
+ "technological-republic": {
+  "sections": [
+   "Business & Media",
+   "History & Politics"
+  ],
+  "year": 2025
+ },
+ "everyone-on-this-train-is-a-suspect": {
+  "sections": [
+   "Mystery & Crime"
+  ],
+  "year": 2024
+ },
+ "kim": {
+  "sections": [
+   "Fiction"
+  ],
+  "year": 1901
+ },
+ "fahrenheit-451": {
+  "sections": [
+   "Fiction",
+   "Sci-Fi & Strange"
+  ],
+  "year": 1953
+ },
+ "no-country-for-old-men": {
+  "sections": [
+   "Fiction",
+   "Mystery & Crime"
+  ],
+  "year": 2005
+ },
+ "day-of-the-locust": {
+  "sections": [
+   "Fiction",
+   "Los Angeles",
+   "Film & TV"
+  ],
+  "year": 1939
+ },
+ "james": {
+  "sections": [
+   "Fiction"
+  ],
+  "year": 2024
+ },
+ "checkpoint-charlie": {
+  "sections": [
+   "History & Politics"
+  ],
+  "year": 2019
+ },
+ "magicians-nephew": {
+  "sections": [
+   "Fiction",
+   "Sci-Fi & Strange"
+  ],
+  "year": 1955
+ },
+ "hobbit": {
+  "sections": [
+   "Fiction",
+   "Sci-Fi & Strange"
+  ],
+  "year": 1937
+ },
+ "all-the-presidents-men": {
+  "sections": [
+   "History & Politics",
+   "Reportage & Travel"
+  ],
+  "year": 1974
+ },
+ "monkey-wrench-gang": {
+  "sections": [
+   "Fiction"
+  ],
+  "year": 1975
+ },
+ "dancing-in-the-glory-of-monsters": {
+  "sections": [
+   "History & Politics",
+   "Reportage & Travel"
+  ],
+  "year": 2011
+ },
+ "kingdom-and-a-village": {
+  "sections": [
+   "History & Politics"
+  ]
+ },
+ "foster": {
+  "sections": [
+   "Fiction",
+   "Ireland"
+  ],
+  "year": 2010
+ },
+ "montaigne": {
+  "sections": [
+   "Memoir & Lives",
+   "In Translation"
+  ],
+  "year": 1942,
+  "translated": true
+ },
+ "there-will-be-fire": {
+  "sections": [
+   "Ireland",
+   "History & Politics"
+  ],
+  "year": 2023
+ },
+ "once-upon-a-toon": {
+  "sections": [
+   "Sports"
+  ],
+  "year": 2025
+ },
+ "to-have-and-have-not": {
+  "sections": [
+   "Fiction"
+  ],
+  "year": 1937
+ },
+ "1984": {
+  "sections": [
+   "Fiction",
+   "Sci-Fi & Strange"
+  ],
+  "year": 1949
+ },
+ "chronicles": {
+  "sections": [
+   "Music",
+   "Memoir & Lives"
+  ],
+  "year": 2004
+ },
+ "history-of-western-philosophy": {
+  "sections": [
+   "Art & Ideas"
+  ],
+  "year": 1945
+ },
+ "fear-and-trembling": {
+  "sections": [
+   "Art & Ideas",
+   "In Translation"
+  ],
+  "year": 1843,
+  "translated": true
+ },
+ "infinite-jest": {
+  "sections": [
+   "Fiction"
+  ],
+  "year": 1996,
+  "pages": 1079
+ },
+ "stalingrad": {
+  "sections": [
+   "Fiction",
+   "In Translation"
+  ],
+  "year": 1952,
+  "translated": true
+ },
+ "balkan-ghosts": {
+  "sections": [
+   "Reportage & Travel",
+   "History & Politics"
+  ],
+  "year": 1993
+ },
+ "into-africa": {
+  "sections": [
+   "History & Politics",
+   "Reportage & Travel"
+  ],
+  "year": 2003
+ },
+ "heart-of-darkness": {
+  "sections": [
+   "Fiction"
+  ],
+  "year": 1899
+ },
+ "liars-poker": {
+  "sections": [
+   "Business & Media",
+   "Memoir & Lives"
+  ],
+  "year": 1989
+ },
+ "swim-in-a-pond-in-the-rain": {
+  "sections": [
+   "Art & Ideas"
+  ],
+  "year": 2021
+ },
+ "all-the-kings-men": {
+  "sections": [
+   "Fiction"
+  ],
+  "year": 1946
+ },
+ "getting-high": {
+  "sections": [
+   "Music"
+  ],
+  "year": 1997
+ },
+ "mission": {
+  "sections": [
+   "History & Politics"
+  ],
+  "year": 2025
+ },
+ "poetics": {
+  "sections": [
+   "Art & Ideas",
+   "In Translation"
+  ],
+  "year": -335,
+  "translated": true
+ },
+ "white-album": {
+  "sections": [
+   "Reportage & Travel",
+   "Los Angeles"
+  ],
+  "year": 1979
+ },
+ "green-hills-of-africa": {
+  "sections": [
+   "Reportage & Travel",
+   "Memoir & Lives"
+  ],
+  "year": 1935
+ },
+ "norwegian-wood": {
+  "sections": [
+   "Fiction",
+   "In Translation"
+  ],
+  "year": 1987,
+  "translated": true
+ },
+ "brief-history-of-neoliberalism": {
+  "sections": [
+   "History & Politics",
+   "Business & Media"
+  ],
+  "year": 2005
+ },
+ "tokyo-express": {
+  "same_as": "points-and-lines"
  }
 }
