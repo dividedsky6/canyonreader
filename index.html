@@ -178,12 +178,13 @@ html.dusk .lights .bulb:nth-of-type(3n) { animation-delay: -1s; } html.dusk .lig
 @keyframes swing { 0% { transform: rotate(-8deg); opacity: 0; } 35% { opacity: 1; } 60% { transform: rotate(var(--tilt)); } 80% { transform: rotate(calc(var(--tilt) * -0.5)); } 100% { transform: rotate(var(--tilt)); } }
 
 /* generated cover when no image (a worn cloth binding) */
+.book, .slip .thumb { container-type: inline-size; }
 .gen { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; gap: 6px; padding: 14% 11% 11%; color: #FBF3E2; background: var(--c, var(--oak)); text-align: left; }
 .gen::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 30% 20%, rgba(255,255,255,.12), transparent 60%), radial-gradient(90% 60% at 80% 100%, rgba(0,0,0,.22), transparent 70%); pointer-events: none; }
 .gen .gs { font-size: 8.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .82; }
-.gen .gt { align-self: center; font-weight: 600; font-size: clamp(15px, 1.8vw, 19px); line-height: 1.08; text-transform: uppercase; letter-spacing: .03em; overflow-wrap: break-word; hyphens: auto; }
-.gen.long .gt { font-size: clamp(12px, 1.4vw, 15px); }
-.gen .ga { font-size: 12px; font-weight: 500; opacity: .9; border-top: 1px solid rgba(251,243,226,.45); padding-top: 6px; }
+.gen .gt { align-self: center; font-weight: 600; font-size: clamp(9px, 12cqi, 19px); line-height: 1.08; text-transform: uppercase; letter-spacing: .03em; overflow-wrap: break-word; hyphens: auto; }
+.gen.long .gt { font-size: clamp(8px, 9.5cqi, 15px); }
+.gen .ga { font-size: clamp(8px, 8cqi, 12px); font-weight: 500; opacity: .9; border-top: 1px solid rgba(251,243,226,.45); padding-top: 6px; }
 
 /* spines: real books from the to-read list, thick or thin by page count */
 .spine {
@@ -500,6 +501,11 @@ html.wes .status { border-radius: 0; }
   .board { display: none; }
 }
 @media (max-width: 380px) { .slot { flex-basis: 100%; max-width: 100%; } }
+@media (max-width: 720px) {
+  html.wes .tag h3 { font-size: 14px; letter-spacing: .02em; hyphens: auto; overflow-wrap: normal; }
+  html.wes .tag .label-chip { font-size: 9px; letter-spacing: .1em; }
+  .pill { font-size: 11px; padding: 5px 8px; }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -942,7 +948,7 @@ html.wes .status { border-radius: 0; }
     if (b.audible) out.push(pill('audible yes', b.audible.url, 'Audible', b.audible.mins ? fmtMins(b.audible.mins) : null));
     else if (b.audible === false) out.push(h('span', { class: 'pill no', title: 'No match in the Audible catalog' }, 'Not on Audible'));
     else out.push(pill('audible', L.audibleSearch, 'Find on Audible'));
-    if (b.spotify && b.spotify.saved) out.push(pill('spotify yes', b.spotify.url, 'In your Spotify library'));
+    if (b.spotify && b.spotify.saved) out.push(pill('spotify yes', b.spotify.url, 'Saved on Spotify'));
     else if (b.spotify) out.push(pill('spotify yes', b.spotify.url, 'Spotify'));
     else if (b.spotify === false) out.push(h('span', { class: 'pill no', title: 'No audiobook match on Spotify' }, 'Not on Spotify'));
     else out.push(pill('spotify', L.spotifySearch, 'Find on Spotify'));

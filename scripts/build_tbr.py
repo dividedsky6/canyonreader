@@ -416,7 +416,10 @@ class Spotify:
                     continue
                 title = tidy_audiobook_title(ab["name"])
                 imgs = sorted(ab.get("images") or [], key=lambda i: -(i.get("width") or 0))
-                desc = re.sub(r"<[^>]+>", " ", html.unescape(ab.get("html_description") or ab.get("description") or ""))
+                raw = ab.get("html_description") or ""
+                # drop the credits paragraphs Spotify puts first
+                raw = re.sub(r"<p>\s*(?:Author|Narrator)\(s\):.*?</p>", " ", raw, flags=re.I | re.S)
+                desc = re.sub(r"<[^>]+>", " ", html.unescape(raw or ab.get("description") or ""))
                 out.append({
                     "id": ab.get("id", ""), "title": title,
                     "author": ", ".join(a.get("name", "") for a in ab.get("authors") or []).split(",")[0].strip(),
@@ -437,6 +440,17 @@ def tidy_audiobook_title(t):
     if t.lower().startswith("rhetoric:"):
         t = "Rhetoric"
     return re.sub(r"\s+", " ", t).strip()
+
+
+def tidy_blurb(text):
+    """Publisher copy: drop a leading run of ALL-CAPS praise ("#1 NEW YORK TIMES BESTSELLER ...")."""
+    words = re.sub(r"\s+", " ", text or "").strip().split(" ")
+    run = 0
+    while run < len(words) and not re.search(r"[a-z]", words[run]):
+        run += 1
+    if run >= 3:  # a lone "I" or "A" is just the start of a sentence
+        words = words[run:]
+    return " ".join(words).strip(" ·•—-")
 
 
 def from_spotify_saved():
@@ -462,7 +476,7 @@ def from_spotify_saved():
         "src": "spotify", "status": "to-read", "title": clean_title(tidy_audiobook_title(a["title"])),
         "author": clean_author(re.sub(r",?\s+(?:PhD|Ph\.D\.|MD)$", "", a["author"])),
         "isbn": "", "pages": None, "year": None, "added": a.get("added") or "", "rating": None,
-        "cover": a.get("cover") or "", "desc": a.get("desc") or "", "format": "audio", "spotify_url": a["url"],
+        "cover": a.get("cover") or "", "desc": tidy_blurb(a.get("desc")), "format": "audio", "spotify_url": a["url"],
     } for a in (saved or [])]
     return entries, note
 
