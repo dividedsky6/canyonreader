@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T05:39:09Z",
+ "generated": "2026-12-10T05:42:20Z",
  "count": 206,
  "checks": {
   "audible": true,
@@ -776,7 +776,8 @@
    "sections": [
     "Memoir & Lives",
     "History & Politics",
-    "In Translation"
+    "In Translation",
+    "Stefan Zweig"
    ],
    "note": "Zweig's memoir of Vienna before the wars. Gorgeous and heartbreaking.",
    "translated": true,
@@ -802,7 +803,8 @@
    "audio": false,
    "sections": [
     "Fiction",
-    "In Translation"
+    "In Translation",
+    "Stefan Zweig"
    ],
    "note": "The Zweig pieces that inspired Wes Anderson's Grand Budapest Hotel. A sampler.",
    "translated": true,
@@ -4228,7 +4230,8 @@
    "ol": 15315929,
    "sections": [
     "Fiction",
-    "In Translation"
+    "In Translation",
+    "Stefan Zweig"
    ],
    "jacket": "In the twilight of the Austro-Hungarian Empire, a young cavalry officer is invited to a dance at the home of a rich landowner.There - with a small act of attempted charity - he commits a simple faux pas.",
    "translated": true,
@@ -4634,7 +4637,8 @@
    "ol": 8260706,
    "sections": [
     "Fiction",
-    "In Translation"
+    "In Translation",
+    "Stefan Zweig"
    ],
    "jacket": "The fame of the \"The Royal Game\" is evident in the number of translations. The last work of the Austrian writer Stefan Zweig can be read today in over 60 languages. The first translation into English appeared in New York in 1944.",
    "translated": true,
@@ -5135,7 +5139,8 @@
    "ol": 13987820,
    "sections": [
     "Memoir & Lives",
-    "In Translation"
+    "In Translation",
+    "Stefan Zweig"
    ],
    "jacket": "\"The others form the human being, I depict him; and here I present an individual who is quite poorly formed and whom I would certainly make largely differently if I had to reshape him.",
    "translated": true,
