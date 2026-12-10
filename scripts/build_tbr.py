@@ -664,6 +664,8 @@ def main():
         if not sections:
             hay = fold(" ".join((ol or {}).get("subjects", [])) + " " + (desc or ""))
             sections = [name for name, rx in AUTO_SECTIONS if re.search(rx, hay)][:2] or ["Miscellany"]
+        if "zweig" in fold(author) and "Stefan Zweig" not in sections:
+            sections = list(sections) + ["Stefan Zweig"]  # his own shelf
         bk["sections"] = sections
         if n.get("note"):
             bk["note"] = n["note"]

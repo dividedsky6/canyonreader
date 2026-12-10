@@ -390,7 +390,7 @@ html.dusk footer a, html.dusk .step a { color: #E88A63; }
    The Wes Anderson look: a perfectly symmetrical pastel bookshop.
    Original shopfront and palette in his style; Jost stands in for Futura.
    ========================================================================== */
-.front, .chapter { display: none; }
+.front, .chapter, .dedication { display: none; }
 html.wes {
   --canvas: #FBF1E6; --canvas-2: #F6E3D6; --ink: #3B1F2B; --ink-soft: #7A5C66;
   --pink: #F2C6C2; --rasp: #B5455B; --mustard: #E1B23A; --powder: #A8CFD9; --mint: #BFD8C2; --wine: #7A2E3A; --cream: #FBF3E4;
@@ -407,9 +407,11 @@ html.wes .hero img, html.wes .hero::after, html.wes .lights { display: none; }
 html.wes .sign { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; }
 html.wes .front { display: block; width: 100%; height: clamp(260px, 46vw, 560px); }
 html.wes .front svg { display: block; width: 100%; height: 100%; }
-html.wes .hero-in { position: relative; max-width: none; justify-content: center; padding: 0 16px 22px; margin-top: -2px; background: #E9D5B5; }
+html.wes .hero-in { position: relative; max-width: none; justify-content: center; padding: 0 16px 22px; margin-top: -2px; background: #FBF1E6; }
 html.wes .board { transform: none; text-align: center; margin-top: -40px; min-width: 220px; border: 3px double var(--wine); background: var(--cream); box-shadow: 0 10px 20px -12px rgba(59,31,43,.5); }
 html.wes .board::before { display: none; }
+html.wes .hero-in { flex-direction: column; align-items: center; gap: 0; }
+html.wes .dedication { display: block; order: 2; margin: 14px 0 0; font-style: italic; font-size: 14px; letter-spacing: .06em; color: var(--wine); }
 html.wes .board span { color: var(--rasp); }
 html.wes .board b { color: var(--wine); }
 /* chapter title cards */
@@ -471,7 +473,9 @@ html.wes .stack h2 { color: var(--wine); text-align: center; flex-basis: 100%; }
 html.wes .stack-head { justify-content: center; }
 html.wes .stack-meta { flex: 0 1 auto; }
 html.wes .slip { border-radius: 0; border-color: rgba(122,46,58,.25); }
-html.wes .slip::before { background: var(--mustard); color: var(--wine); }
+html.wes .slip::before { content: "Held for dividedsky"; background: var(--mustard); color: var(--wine); }
+html.wes .slip .n { font-size: 13px; letter-spacing: .1em; bottom: 8px; right: 8px; padding: 6px 7px 4px; border-radius: 50% 50% 8px 8px; background: radial-gradient(circle at 35% 30%, #F8E7A6, #C9A227 70%); color: #5B2A4E; }
+html.wes .slip .n::before { content: "Nº "; }
 html.wes .counter { background: var(--cream); border: 0; border-radius: 0; box-shadow: 0 0 0 2px var(--wine), 0 0 0 7px var(--cream), 0 0 0 8.5px var(--rasp); margin-top: 8px; }
 html.wes .label { color: var(--rasp); }
 html.wes .chip { border-radius: 0; border-color: rgba(122,46,58,.35); }
@@ -518,13 +522,14 @@ html.wes .status { border-radius: 0; }
       <h1>Canyon Reader</h1>
       <p>Open-air picks from <a href="https://www.goodreads.com/review/list/150078292?shelf=to-read" target="_blank" rel="noopener">dividedsky's Goodreads to-read shelf</a></p>
     </div>
+    <p class="dedication">In memory of Stefan Zweig, 1881–1942</p>
     <div class="board" aria-live="polite"><span id="board-head">On the shelves</span><b id="register">— books</b><small id="board-sub">open 24 hours</small></div>
   </div>
 </header>
 <svg class="lights" viewBox="0 0 1200 54" preserveAspectRatio="none" aria-hidden="true" id="lights"></svg>
 
 <main class="shop">
-  <p class="chapter"><span>Chapter One</span><b>The Shelf</b></p>
+  <p class="chapter"><span>Part One</span><b>The Reading Room</b></p>
   <div class="case">
     <div class="roof" aria-hidden="true"></div>
     <section class="bay" aria-label="Your picks">
@@ -532,7 +537,7 @@ html.wes .status { border-radius: 0; }
     </section>
   </div>
 
-  <p class="chapter"><span>Chapter Two</span><b>Set Aside</b></p>
+  <p class="chapter"><span>Part Two</span><b>Held at the Concierge</b></p>
   <section class="stack" aria-labelledby="stack-title">
     <div class="stack-head">
       <h2 id="stack-title">Your Stack</h2>
@@ -543,7 +548,7 @@ html.wes .status { border-radius: 0; }
     <ol class="lineup" id="lineup"></ol>
   </section>
 
-  <p class="chapter"><span>Chapter Three</span><b>The Front Desk</b></p>
+  <p class="chapter"><span>Part Three</span><b>The Front Desk</b></p>
   <section class="counter" aria-label="Controls">
     <div class="blind-row">
       <button type="button" class="blind" id="blind" title="One wrapped book from your whole list (shortcut: B)">Blind Date with a Book</button>
@@ -596,7 +601,7 @@ html.wes .status { border-radius: 0; }
     <div class="backroom-body">
       <div class="step">
         <h3>Look</h3>
-        <p>The open-air shelves in Ojai, or a perfectly symmetrical pastel bookshop in the style of Wes Anderson.</p>
+        <p>The open-air shelves in Ojai, or the reading room of an imagined Alpine grand hotel in the style of Wes Anderson, dedicated to Stefan Zweig.</p>
         <div class="look-pick chips" id="look" role="group" aria-label="Look">
           <button type="button" class="chip" data-look="ojai">Ojai, open air</button>
           <button type="button" class="chip" data-look="wes">Wes Anderson</button>
@@ -685,7 +690,7 @@ html.wes .status { border-radius: 0; }
     'Fiction': '#4C6B3C', 'Mystery & Crime': '#2F3444', 'Music': '#B4542E', 'Film & TV': '#7C2F36',
     'Los Angeles': '#C0822F', 'New York': '#4B4B52', 'Sports': '#2D6680', 'History & Politics': '#6A4F36',
     'Reportage & Travel': '#7A6F2E', 'Ireland': '#2E7556', 'Business & Media': '#46546A', 'Drama': '#8A3B63',
-    'Sci-Fi & Strange': '#4D4186', 'Memoir & Lives': '#9A4F2B', 'In Translation': '#55707F', 'Art & Ideas': '#AD4E38',
+    'Sci-Fi & Strange': '#4D4186', 'Memoir & Lives': '#9A4F2B', 'In Translation': '#55707F', 'Art & Ideas': '#AD4E38', 'Stefan Zweig': '#5B2A4E',
     'Miscellany': '#77706A',
   };
   const SECTION_ORDER = Object.keys(SECTION_COLORS);
@@ -872,9 +877,10 @@ html.wes .status { border-radius: 0; }
   function renderRegister() {
     const n = pool().length, all = state.books.length, f = activeFilters();
     $('register').textContent = `${n} book${n === 1 ? '' : 's'}`;
-    $('board-head').textContent = f ? 'Matching' : 'On the shelves';
+    const wesLook = document.documentElement.classList.contains('wes');
+    $('board-head').textContent = f ? 'Matching' : wesLook ? 'In the reading room' : 'On the shelves';
     const fresh = state.norepeat ? pool().filter(b => !state.seen.has(b.key)).length : n;
-    $('board-sub').textContent = f ? `of ${all} on your list` : (state.norepeat && fresh < n ? `${fresh} not shown yet` : 'open 24 hours');
+    $('board-sub').textContent = f ? `of ${all} on your list` : (state.norepeat && fresh < n ? `${fresh} not shown yet` : wesLook ? 'guests always welcome' : 'open 24 hours');
     $('coin').disabled = n === 0;
     $('reset-filters').disabled = !f;
     $('filter-note').textContent = f ? `${f} filter${f === 1 ? '' : 's'} on` : '';
@@ -1301,9 +1307,10 @@ html.wes .status { border-radius: 0; }
       x.fillStyle = '#A8CFD9'; x.fillRect(0, 0, W, photoH);
       x.drawImage(photo, (W - sw) / 2, 0, sw, sh);
       const k = sh / 560;
-      x.textAlign = 'center'; x.fillStyle = '#FBF3E4'; x.font = `600 ${Math.round(40 * k)}px Jost, sans-serif`;
-      x.fillText('CANYON READER', W / 2, 208 * k);
-      x.fillStyle = '#E1B23A'; x.font = `500 ${Math.round(12 * k)}px Jost, sans-serif`; x.fillText('BOOKSELLERS · EST. MMXXIII', W / 2, 229 * k);
+      x.textAlign = 'center'; x.fillStyle = '#F3D98B'; x.font = `600 ${Math.round(20 * k)}px Jost, sans-serif`;
+      if ('letterSpacing' in x) x.letterSpacing = `${Math.round(10 * k)}px`;
+      x.fillText('HOTEL CANYON READER', W / 2, 92 * k);
+      if ('letterSpacing' in x) x.letterSpacing = '0px';
       x.textAlign = 'left';
     } else if (photo) {
       const sw = photo.naturalWidth, sh = sw * photoH / W, sy = Math.max(0, (photo.naturalHeight - sh) * .3);
@@ -1314,7 +1321,7 @@ html.wes .status { border-radius: 0; }
     if (wes) {
       x.fillStyle = '#7A2E3A'; x.fillRect(0, photoH, W, 74);
       x.fillStyle = '#FBF3E4'; x.textAlign = 'center'; x.font = '600 26px Jost, sans-serif';
-      x.fillText('CHAPTER TWO  ·  SET ASIDE FOR DIVIDEDSKY', W / 2, photoH + 47); x.textAlign = 'left';
+      x.fillText('HELD AT THE CONCIERGE FOR DIVIDEDSKY', W / 2, photoH + 47); x.textAlign = 'left';
     } else {
       x.fillStyle = '#9A3A22'; x.fillRect(60, photoH - 120, 640, 150);
       x.fillStyle = '#FBF8F0'; x.font = '600 64px Jost, sans-serif'; x.fillText('CANYON READER', 92, photoH - 42);
@@ -1353,7 +1360,7 @@ html.wes .status { border-radius: 0; }
       x.restore();
     }
     x.fillStyle = '#64544A'; x.font = '500 20px Jost, sans-serif'; x.textAlign = 'center';
-    x.fillText(new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).toUpperCase() + (wes ? '  ·  CANYON READER, BOOKSELLERS' : '  ·  OPEN 24 HOURS ON THE HONOR SYSTEM'), W / 2, H - 56);
+    x.fillText(new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).toUpperCase() + (wes ? '  ·  HOTEL CANYON READER, THE READING ROOM' : '  ·  OPEN 24 HOURS ON THE HONOR SYSTEM'), W / 2, H - 56);
     return c;
   }
   let shareFmt = 'post', shareBlob = null;
@@ -1418,54 +1425,76 @@ html.wes .status { border-radius: 0; }
     out.textContent = `Read ${list.length} books from ${src === 'goodreads' ? 'Goodreads' : 'StoryGraph'}: ${adds.length} new to-read, ${removes.length} taken off the shelves.`;
   }
 
-  // ---------- the Wes look: an illustrated shopfront, symmetrical to the pixel ----------
+  // ---------- the Wes look: the reading room of an imagined Alpine grand hotel, symmetrical to the pixel ----------
   function shopfrontSVG(withText) {
-    const W = 1200, cx = 600;
-    const mirror = (x, w) => [x, W - x - w];
+    const W = 1200, cx = 600, mx = x => W - x;
+    const P = ['#E1B23A', '#BFD8C2', '#B5455B', '#FBF3E4', '#6E9FB5', '#C9B6D9', '#E8A0A8', '#7FAE8E', '#F3D98B', '#D97A5C'];
     let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">`;
-    s += `<rect width="${W}" height="560" fill="#A8CFD9"/>`;
-    // flat clouds, one each side
-    for (const x of mirror(70, 150)) s += `<rect x="${x}" y="70" width="150" height="34" rx="17" fill="#FBF3E4"/><rect x="${x + 30}" y="52" width="80" height="34" rx="17" fill="#FBF3E4"/>`;
-    // building, cornice, dentils, pediment
-    s += `<rect x="190" y="110" width="820" height="450" fill="#F2C6C2"/>`;
-    s += `<polygon points="${cx},20 ${cx - 250},110 ${cx + 250},110" fill="#FBF3E4"/><polygon points="${cx},42 ${cx - 205},104 ${cx + 205},104" fill="#E9A3A6"/>`;
-    s += `<circle cx="${cx}" cy="76" r="20" fill="#FBF3E4"/><circle cx="${cx}" cy="76" r="13" fill="#A8CFD9"/><path d="M${cx - 13} 76 h26 M${cx} 63 v26" stroke="#FBF3E4" stroke-width="3"/>`;
-    s += `<rect x="170" y="104" width="860" height="22" fill="#FBF3E4"/>`;
-    for (let x = 182; x < 1020; x += 22) s += `<rect x="${x}" y="126" width="11" height="10" fill="#E9D5B5"/>`;
-    // pilasters
-    for (const x of mirror(190, 34)) s += `<rect x="${x}" y="136" width="34" height="424" fill="#FBF3E4"/><rect x="${x + 8}" y="150" width="18" height="396" fill="#F6E3D6"/>`;
-    // sign board
-    s += `<rect x="330" y="150" width="540" height="96" fill="#7A2E3A"/><rect x="342" y="162" width="516" height="72" fill="none" stroke="#E1B23A" stroke-width="3"/>`;
-    for (const x of mirror(350, 6)) s += `<circle cx="${x + 3}" cy="198" r="3.5" fill="#E1B23A"/>`;
-    if (withText) {
-      s += `<text x="${cx}" y="208" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="600" font-size="40" letter-spacing="7" fill="#FBF3E4">CANYON READER</text>`;
-      s += `<text x="${cx}" y="229" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="500" font-size="12" letter-spacing="6" fill="#E1B23A">BOOKSELLERS · EST. MMXXIII</text>`;
+    s += `<defs><clipPath id="win"><path d="M505 430 V235 a95 95 0 0 1 190 0 V430 Z"/></clipPath>`;
+    s += `<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FBCD0"/><stop offset="1" stop-color="#D6E9EE"/></linearGradient></defs>`;
+    // coffered ceiling and cornice
+    s += `<rect width="${W}" height="104" fill="#FBF3E4"/>`;
+    for (let x = 20; x < W; x += 80) s += `<rect x="${x}" y="12" width="60" height="44" fill="none" stroke="#E9C6C2" stroke-width="3"/>`;
+    s += `<rect x="0" y="66" width="${W}" height="38" fill="#7A2E3A"/><rect x="0" y="66" width="${W}" height="4" fill="#E1B23A"/><rect x="0" y="100" width="${W}" height="4" fill="#E1B23A"/>`;
+    if (withText) s += `<text x="${cx}" y="92" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="600" font-size="20" letter-spacing="10" fill="#F3D98B">HOTEL CANYON READER</text>`;
+    // walls and wainscot
+    s += `<rect x="0" y="104" width="${W}" height="330" fill="#F2C6C2"/>`;
+    s += `<rect x="0" y="430" width="${W}" height="44" fill="#5B2A4E"/><rect x="0" y="430" width="${W}" height="4" fill="#E1B23A"/>`;
+    // the window onto the mountains
+    s += `<path d="M493 434 V235 a107 107 0 0 1 214 0 V434 Z" fill="#FBF3E4"/>`;
+    s += `<g clip-path="url(#win)"><rect x="505" y="130" width="190" height="300" fill="url(#sky)"/>`;
+    s += `<polygon points="505,430 505,360 545,300 575,345 600,262 625,345 655,300 695,360 695,430" fill="#9DB7C7"/>`;
+    s += `<polygon points="586,288 600,262 614,288 606,284 600,292 594,284" fill="#FFFFFF"/><polygon points="536,315 545,300 554,315 545,312" fill="#FFFFFF"/><polygon points="646,315 655,300 664,315 655,312" fill="#FFFFFF"/>`;
+    s += `<polygon points="505,430 505,395 560,370 600,388 640,370 695,395 695,430" fill="#7FAE8E"/></g>`;
+    s += `<path d="M600 140 V430 M505 330 H695" stroke="#FBF3E4" stroke-width="6"/>`;
+    s += `<rect x="512" y="436" width="176" height="20" fill="#FBF3E4"/>`;
+    if (withText) s += `<text x="${cx}" y="450" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="600" font-size="10" letter-spacing="3" fill="#7A2E3A">THE READING ROOM</text>`;
+    // arched bookcases, two each side, mirrored book for book
+    const bays = [[215, 170], [395, 90]];
+    for (const [x, w] of bays) for (const side of [0, 1]) {
+      const bx = side ? mx(x + w) : x;
+      s += `<path d="M${bx - 10} 434 V${180 + w / 2} a${w / 2 + 10} ${w / 2 + 10} 0 0 1 ${w + 20} 0 V434 Z" fill="#FBF3E4"/>`;
+      s += `<path d="M${bx} 430 V${180 + w / 2} a${w / 2} ${w / 2} 0 0 1 ${w} 0 V430 Z" fill="#5B2A4E"/>`;
+      for (const [row, base] of [[0, 300], [1, 362], [2, 424]]) {
+        s += `<rect x="${bx}" y="${base}" width="${w}" height="6" fill="#C9A227"/>`;
+        const books = [];
+        let used = 6, i = 0;
+        while (true) {
+          const bw = 9 + ((x * 7 + row * 13 + i * 5) % 7), bh = 38 + ((x + row * 11 + i * 17) % 18);
+          if (used + bw > w - 6) break;
+          books.push([used, bw, bh, P[(x + row * 3 + i * 7) % P.length]]); used += bw + 1; i++;
+        }
+        const off = (w - used) / 2;
+        for (const [u, bw, bh, c] of books) {
+          const lx = side ? bx + w - (u + off) - bw : bx + u + off;
+          s += `<rect x="${lx}" y="${base - bh}" width="${bw}" height="${bh}" fill="${c}"/>`;
+        }
+      }
     }
-    // striped awning with scallops
-    for (let i = 0, x = 230; x < 970; i++, x += 37) s += `<rect x="${x}" y="268" width="37" height="44" fill="${i % 2 ? '#FBF3E4' : '#B5455B'}"/><circle cx="${x + 18.5}" cy="312" r="18.5" fill="${i % 2 ? '#FBF3E4' : '#B5455B'}"/>`;
-    s += `<rect x="224" y="262" width="752" height="10" fill="#7A2E3A"/>`;
-    // display windows, each with a tidy pyramid of books
-    const books = ['#E1B23A', '#BFD8C2', '#B5455B', '#FBF3E4', '#6E9FB5', '#C9B6D9', '#7A2E3A'];
-    for (const [k, x] of mirror(262, 230).entries()) {
-      s += `<rect x="${x}" y="350" width="230" height="160" fill="#7A2E3A"/><rect x="${x + 10}" y="360" width="210" height="140" fill="#FBF3E4"/>`;
-      s += `<rect x="${x + 10}" y="360" width="210" height="140" fill="#A8CFD9" opacity=".35"/>`;
-      const hs = [46, 58, 70, 84, 70, 58, 46], ws = [18, 20, 22, 26, 22, 20, 18];
-      let bx = x + 115 - ws.reduce((a, b) => a + b + 3, 0) / 2;
-      hs.forEach((hh, i) => { s += `<rect x="${bx}" y="${490 - hh}" width="${ws[i]}" height="${hh}" fill="${books[(i + k * 2) % books.length]}"/>`; bx += ws[i] + 3; });
-      s += `<rect x="${x + 10}" y="488" width="210" height="12" fill="#E9D5B5"/>`;
-      s += `<rect x="${x + 112}" y="394" width="6" height="94" fill="#7A2E3A" opacity=".9"/>`;
-      if (withText) s += `<text x="${x + 115}" y="384" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="600" font-size="11" letter-spacing="3" fill="#B5455B">${k ? 'OLD FAVOURITES' : 'NEW ARRIVALS'}</text>`;
+    // potted palms at the far ends
+    for (const side of [0, 1]) {
+      const px = side ? mx(70) : 70;
+      s += `<rect x="${px - 22}" y="398" width="44" height="36" fill="#B5455B"/><rect x="${px - 26}" y="392" width="52" height="8" fill="#7A2E3A"/>`;
+      s += `<path d="M${px} 392 V330" stroke="#7A2E3A" stroke-width="5"/>`;
+      for (const a of [-70, -40, -12, 12, 40, 70]) { const r = a * Math.PI / 180; s += `<path d="M${px} 330 q ${Math.sin(r) * 30} ${-20} ${Math.sin(r) * 54} ${-Math.cos(r) * 30 + 14}" stroke="#7FAE8E" stroke-width="9" fill="none" stroke-linecap="round"/>`; }
     }
-    // door with arched transom, centred
-    s += `<path d="M535 560 V380 a65 65 0 0 1 130 0 V560 Z" fill="#7A2E3A"/><path d="M547 560 V384 a53 53 0 0 1 106 0 V560 Z" fill="#6E9FB5"/>`;
-    s += `<path d="M547 384 a53 53 0 0 1 106 0 Z" fill="#E1B23A" opacity=".85"/>`;
-    for (const a of [-60, -30, 0, 30, 60]) { const r = a * Math.PI / 180; s += `<line x1="${cx}" y1="384" x2="${cx + Math.sin(r) * 53}" y2="${384 - Math.cos(r) * 53}" stroke="#7A2E3A" stroke-width="2"/>`; }
-    s += `<rect x="565" y="400" width="70" height="60" fill="#A8CFD9" stroke="#FBF3E4" stroke-width="4"/><circle cx="640" cy="490" r="5" fill="#E1B23A"/>`;
-    if (withText) s += `<rect x="574" y="418" width="52" height="22" fill="#FBF3E4"/><text x="${cx}" y="434" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="600" font-size="12" letter-spacing="3" fill="#B5455B">OPEN</text>`;
-    // lamps and topiaries, mirrored
-    for (const x of mirror(510, 12)) s += `<rect x="${x}" y="336" width="12" height="20" fill="#E1B23A"/><rect x="${x - 4}" y="330" width="20" height="6" fill="#7A2E3A"/>`;
-    for (const x of mirror(118, 56)) s += `<rect x="${x + 24}" y="470" width="8" height="50" fill="#7A2E3A"/><circle cx="${x + 28}" cy="460" r="28" fill="#7FAE8E"/><circle cx="${x + 28}" cy="412" r="20" fill="#7FAE8E"/><rect x="${x + 6}" y="512" width="44" height="40" fill="#B5455B"/><rect x="${x + 2}" y="506" width="52" height="10" fill="#7A2E3A"/>`;
-    s += `<rect x="0" y="548" width="${W}" height="12" fill="#E9D5B5"/>`;
+    // chandelier
+    s += `<path d="M600 104 V150" stroke="#C9A227" stroke-width="3"/><ellipse cx="600" cy="166" rx="62" ry="14" fill="none" stroke="#C9A227" stroke-width="4"/>`;
+    for (const dx of [-62, -38, -12, 12, 38, 62]) s += `<rect x="${600 + dx - 3}" y="146" width="6" height="18" fill="#FBF3E4"/><circle cx="${600 + dx}" cy="142" r="4" fill="#F3D98B"/>`;
+    s += `<circle cx="600" cy="182" r="7" fill="#C9A227"/>`;
+    // carpet
+    s += `<rect x="0" y="474" width="${W}" height="86" fill="#B5455B"/>`;
+    for (let x = 0; x < W; x += 60) s += `<polygon points="${x + 30},482 ${x + 52},517 ${x + 30},552 ${x + 8},517" fill="#E8A0A8"/><circle cx="${x + 30}" cy="517" r="5" fill="#E1B23A"/>`;
+    s += `<rect x="0" y="474" width="${W}" height="5" fill="#7A2E3A"/>`;
+    // reading table with two green-shaded lamps and an open book
+    s += `<rect x="455" y="470" width="290" height="16" fill="#7A2E3A"/><rect x="470" y="486" width="12" height="60" fill="#7A2E3A"/><rect x="718" y="486" width="12" height="60" fill="#7A2E3A"/>`;
+    for (const lx of [482, 718]) s += `<rect x="${lx - 3}" y="438" width="6" height="32" fill="#C9A227"/><polygon points="${lx - 24},442 ${lx + 24},442 ${lx + 16},424 ${lx - 16},424" fill="#2F6B4F"/><rect x="${lx - 14}" y="466" width="28" height="5" fill="#C9A227"/>`;
+    s += `<path d="M600 468 l-46 -6 v-4 l46 5 l46 -5 v4 Z" fill="#FBF3E4"/><path d="M600 463 V468" stroke="#7A2E3A" stroke-width="1.5"/>`;
+    // armchairs
+    for (const side of [0, 1]) {
+      const ax = side ? mx(300) : 300;
+      s += `<rect x="${ax - 40}" y="470" width="80" height="44" rx="8" fill="#5B2A4E"/><rect x="${ax - 48}" y="456" width="18" height="62" rx="8" fill="#5B2A4E"/><rect x="${ax + 30}" y="456" width="18" height="62" rx="8" fill="#5B2A4E"/><rect x="${ax - 36}" y="438" width="72" height="40" rx="10" fill="#6E3A60"/>`;
+    }
     return s + '</svg>';
   }
   const LOOKS = { ojai: 'Ojai, open air', wes: 'Wes Anderson' };
@@ -1482,7 +1511,7 @@ html.wes .status { border-radius: 0; }
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = look === 'wes' ? '#A8CFD9' : '#F2EBDD';
     $('footer-credit').replaceChildren(...(look === 'wes'
-      ? ['A fan-made picker in the style of Wes Anderson’s films; not affiliated.']
+      ? ['A fan-made picker in the style of Wes Anderson’s films, with a bow to Stefan Zweig; not affiliated.']
       : ['A fan-made picker inspired by ', h('a', { href: 'https://bartsbooksojai.com', target: '_blank', rel: 'noopener' }, 'Bart’s Books'), ', Ojai; not affiliated.']));
     if (state.books.length) renderWindows(false);
   }
