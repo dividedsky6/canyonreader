@@ -14,7 +14,8 @@ Sibling of [Movie Matrix](https://github.com/dividedsky6/movie-matrix).
 - **The spines** around each pick are other books from your to-read list, thick or thin by page count. Tap one to pull it off the shelf.
 - **Your Stack:** set aside up to 6 picks, reorder them, and share them as a 4:5 or 9:16 image.
 - **No repeats:** you won't see a book again until you've seen everything that matches.
-- Afternoon and Dusk light (the string lights come on after 6pm). Installable to a home screen.
+- **Two looks**, switched in the Back room like Movie Matrix: *Ojai, open air* (the Bart's Books shelves, with Afternoon and Dusk light) and *Wes Anderson* (a symmetrical pastel bookshop with chapter title cards and color-ordered shelves).
+- Installable to a home screen.
 
 ## How the list stays current
 

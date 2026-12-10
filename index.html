@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2EBDD">
-<script>try{var l=JSON.parse(localStorage.getItem('cr_light')||'"auto"'),h=new Date().getHours();if(l==='dusk'||(l==='auto'&&(h>=18||h<6)))document.documentElement.classList.add('dusk');}catch(e){}</script>
+<script>try{var d=document.documentElement,w=JSON.parse(localStorage.getItem('cr_look')||'"ojai"')==='wes',l=JSON.parse(localStorage.getItem('cr_light')||'"auto"'),h=new Date().getHours();if(w)d.classList.add('wes');else if(l==='dusk'||(l==='auto'&&(h>=18||h<6)))d.classList.add('dusk');}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -385,6 +385,110 @@ html.dusk .share-box { background: #2E2018; }
 html.dusk .done { color: #9CC98C; }
 html.dusk footer a, html.dusk .step a { color: #E88A63; }
 
+/* ==========================================================================
+   The Wes Anderson look: a perfectly symmetrical pastel bookshop.
+   Original shopfront and palette in his style; Jost stands in for Futura.
+   ========================================================================== */
+.front, .chapter { display: none; }
+html.wes {
+  --canvas: #FBF1E6; --canvas-2: #F6E3D6; --ink: #3B1F2B; --ink-soft: #7A5C66;
+  --pink: #F2C6C2; --rasp: #B5455B; --mustard: #E1B23A; --powder: #A8CFD9; --mint: #BFD8C2; --wine: #7A2E3A; --cream: #FBF3E4;
+  color-scheme: light;
+}
+html.wes body {
+  background:
+    repeating-linear-gradient(90deg, rgba(181,69,91,.06) 0 2px, transparent 2px 28px),
+    linear-gradient(180deg, #FBF1E6, #F6E3D6);
+}
+/* hero becomes an illustrated shopfront, dead centre */
+html.wes .hero { height: auto; background: var(--powder); overflow: hidden; }
+html.wes .hero img, html.wes .hero::after, html.wes .lights { display: none; }
+html.wes .sign { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; }
+html.wes .front { display: block; width: 100%; height: clamp(260px, 46vw, 560px); }
+html.wes .front svg { display: block; width: 100%; height: 100%; }
+html.wes .hero-in { position: relative; max-width: none; justify-content: center; padding: 0 16px 22px; margin-top: -2px; background: #E9D5B5; }
+html.wes .board { transform: none; text-align: center; margin-top: -40px; min-width: 220px; border: 3px double var(--wine); background: var(--cream); box-shadow: 0 10px 20px -12px rgba(59,31,43,.5); }
+html.wes .board::before { display: none; }
+html.wes .board span { color: var(--rasp); }
+html.wes .board b { color: var(--wine); }
+/* chapter title cards */
+html.wes .chapter { display: block; margin: 34px 0 14px; text-align: center; }
+html.wes .chapter span { display: block; font-size: 12px; font-weight: 600; letter-spacing: .4em; text-transform: uppercase; color: var(--rasp); }
+html.wes .chapter b { display: block; font-size: clamp(26px, 4vw, 38px); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--wine); line-height: 1.1; margin-top: 4px; }
+html.wes .chapter::after { content: ""; display: block; width: 64px; height: 3px; margin: 12px auto 0; background: var(--mustard); }
+/* the bookcase: painted pink, scalloped valance, wallpapered back */
+html.wes .case { padding: 0 22px; }
+html.wes .roof {
+  height: 40px; margin: 0; border-radius: 0; box-shadow: none; clip-path: none;
+  background:
+    radial-gradient(circle at 20px 0, var(--rasp) 19px, transparent 20px) 0 18px / 40px 22px repeat-x,
+    linear-gradient(180deg, var(--wine) 0 6px, var(--rasp) 6px 20px, transparent 20px);
+}
+html.wes .roof::after { display: none; }
+html.wes .case::before, html.wes .case::after { top: 0; width: 22px; box-shadow: none; background: linear-gradient(90deg, #E7AFAA, var(--pink) 40%, #E7AFAA); border-left: 2px solid rgba(122,46,58,.25); border-right: 2px solid rgba(122,46,58,.25); }
+html.wes .bay {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(225,178,58,.55) 0 2px, transparent 2.5px) 0 0 / 36px 36px,
+    repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 9px, transparent 9px 18px),
+    #9FC6D2;
+  box-shadow: inset 0 18px 22px -14px rgba(59,31,43,.35);
+}
+html.wes .bay::after { left: -22px; right: -22px; height: 16px; bottom: -8px; background: var(--wine); }
+html.wes .ledge { height: 20px; background: linear-gradient(180deg, #F6D7D2, var(--pink) 50%, #E3A9A4); box-shadow: inset 0 -2px 0 rgba(122,46,58,.25); }
+html.wes .ledge::before { top: -8px; height: 8px; background: linear-gradient(180deg, #E7AFAA, #F2C6C2); }
+html.wes .ledge::after { height: 18px; background: linear-gradient(180deg, rgba(59,31,43,.25), transparent); }
+html.wes .book { box-shadow: 6px 4px 0 rgba(59,31,43,.18); border-radius: 0; }
+html.wes .book::after { background: linear-gradient(90deg, rgba(0,0,0,.16) 0, rgba(255,255,255,.14) 2.5%, transparent 6%); }
+html.wes .spine { box-shadow: 2px 0 0 rgba(59,31,43,.16); background: linear-gradient(90deg, rgba(0,0,0,.1) 0, rgba(255,255,255,.12) 20%, rgba(255,255,255,0) 60%, rgba(0,0,0,.1) 100%), var(--c); border-radius: 0; }
+html.wes .spine.faded::after { display: none; }
+html.wes .spine .st { opacity: .7; }
+/* tags: hotel luggage labels, centred */
+html.wes .tag { background: var(--cream); border-radius: 2px; text-align: center; padding: 24px 16px 16px; box-shadow: 0 0 0 1px rgba(122,46,58,.25), inset 0 0 0 6px var(--cream), inset 0 0 0 7.5px var(--rasp), 0 12px 20px -14px rgba(59,31,43,.6); --tilt: 0deg !important; }
+html.wes .tag::before { background: #9FC6D2; box-shadow: 0 0 0 3px var(--mustard); }
+html.wes .tag::after { background: var(--rasp); width: 1.5px; }
+html.wes .tag .label-chip { background: var(--rasp) !important; border-radius: 0; }
+html.wes .tag h3 { color: var(--wine); text-transform: uppercase; letter-spacing: .06em; font-size: 17px; }
+html.wes .tag .note { color: var(--ink-soft); }
+html.wes .tag .listen, html.wes .tag .links, html.wes .tag .actions { justify-content: center; }
+html.wes .tag .links a { color: var(--rasp); border-color: rgba(181,69,91,.4); }
+html.wes .holdbtn { border-color: var(--wine); color: var(--wine); border-radius: 0; }
+html.wes .holdbtn[aria-pressed="true"] { background: var(--wine); color: var(--cream); }
+html.wes .reroll { border-radius: 0; }
+/* blind date: mint paper, mustard ribbon */
+html.wes .wrap { background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.4) 0 1.5px, transparent 2px) 0 0 / 14px 14px, var(--mint); color: var(--wine); box-shadow: 6px 4px 0 rgba(59,31,43,.18); border-radius: 0; }
+html.wes .wrap::before, html.wes .wrap::after { background: var(--mustard); box-shadow: none; }
+html.wes .wrap::before { top: 50%; height: 8px; margin-top: -4px; }
+html.wes .wrap::after { left: 50%; width: 8px; margin-left: -4px; }
+html.wes .wrap .clues { transform: none; background: var(--cream); padding: 10px 8px; box-shadow: 0 0 0 2px var(--wine); font-size: 11.5px; }
+html.wes .wrap .heart { color: var(--rasp); }
+html.wes .unwrap { border-radius: 0; border-color: var(--wine); background: var(--cream); color: var(--wine); }
+html.wes .blind { background: var(--mint); color: var(--wine); border-radius: 0; box-shadow: 0 4px 0 #8FB59A; }
+html.wes .blind::after { background: var(--mustard); width: 8px; }
+/* stack, counter, back room */
+html.wes .stack { background: var(--cream); border-top: 0; box-shadow: 0 0 0 2px var(--wine), 0 0 0 7px var(--cream), 0 0 0 8.5px var(--rasp); border-radius: 0; margin-top: 8px; }
+html.wes .stack h2 { color: var(--wine); text-align: center; flex-basis: 100%; }
+html.wes .stack-head { justify-content: center; }
+html.wes .stack-meta { flex: 0 1 auto; }
+html.wes .slip { border-radius: 0; border-color: rgba(122,46,58,.25); }
+html.wes .slip::before { background: var(--mustard); color: var(--wine); }
+html.wes .counter { background: var(--cream); border: 0; border-radius: 0; box-shadow: 0 0 0 2px var(--wine), 0 0 0 7px var(--cream), 0 0 0 8.5px var(--rasp); margin-top: 8px; }
+html.wes .label { color: var(--rasp); }
+html.wes .chip { border-radius: 0; border-color: rgba(122,46,58,.35); }
+html.wes .chip[aria-pressed="true"] { background: var(--wine); border-color: var(--wine); color: var(--cream); }
+html.wes .chip.sec[aria-pressed="true"] { background: var(--c); }
+html.wes .btn, html.wes .key { border-radius: 0; border-color: var(--wine); color: var(--wine); }
+html.wes .backroom { border-radius: 0; border-color: var(--rasp); background: rgba(251,243,228,.7); }
+html.wes footer a, html.wes .step a { color: var(--rasp); }
+/* PICK: a raspberry medallion */
+html.wes .coin {
+  background: radial-gradient(circle, var(--rasp) 0 54%, var(--cream) 55% 60%, var(--rasp) 61%);
+  box-shadow: 0 0 0 3px var(--cream), 0 0 0 6px var(--wine), 0 6px 0 4px #5E1F2B, 0 16px 26px -6px rgba(59,31,43,.5);
+  color: var(--cream); text-shadow: none;
+}
+html.wes .status { border-radius: 0; }
+/* the Look switch */
+.look-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+
 @media (max-width: 720px) {
   .slot { flex-basis: 50%; max-width: 50%; }
   .windows:has(> .slot:only-child) .slot, .slot:last-child:nth-child(odd) { max-width: 100%; }
@@ -401,6 +505,7 @@ html.dusk footer a, html.dusk .step a { color: #E88A63; }
 </head>
 <body>
 <header class="hero">
+  <div class="front" id="front"></div>
   <img src="img/film-2000.jpg" srcset="img/film-1000.jpg 1000w, img/film-2000.jpg 2000w" sizes="100vw" alt="Barn-red outdoor bookshelves under a tin roof, a white sail shade and string lights, with green trees behind">
   <div class="hero-in">
     <div class="sign">
@@ -413,6 +518,7 @@ html.dusk footer a, html.dusk .step a { color: #E88A63; }
 <svg class="lights" viewBox="0 0 1200 54" preserveAspectRatio="none" aria-hidden="true" id="lights"></svg>
 
 <main class="shop">
+  <p class="chapter"><span>Chapter One</span><b>The Shelf</b></p>
   <div class="case">
     <div class="roof" aria-hidden="true"></div>
     <section class="bay" aria-label="Your picks">
@@ -420,6 +526,7 @@ html.dusk footer a, html.dusk .step a { color: #E88A63; }
     </section>
   </div>
 
+  <p class="chapter"><span>Chapter Two</span><b>Set Aside</b></p>
   <section class="stack" aria-labelledby="stack-title">
     <div class="stack-head">
       <h2 id="stack-title">Your Stack</h2>
@@ -430,6 +537,7 @@ html.dusk footer a, html.dusk .step a { color: #E88A63; }
     <ol class="lineup" id="lineup"></ol>
   </section>
 
+  <p class="chapter"><span>Chapter Three</span><b>The Front Desk</b></p>
   <section class="counter" aria-label="Controls">
     <div class="blind-row">
       <button type="button" class="blind" id="blind" title="One wrapped book from your whole list (shortcut: B)">Blind Date with a Book</button>
@@ -481,6 +589,14 @@ html.dusk footer a, html.dusk .step a { color: #E88A63; }
     <summary>Back room</summary>
     <div class="backroom-body">
       <div class="step">
+        <h3>Look</h3>
+        <p>The open-air shelves in Ojai, or a perfectly symmetrical pastel bookshop in the style of Wes Anderson.</p>
+        <div class="look-pick chips" id="look" role="group" aria-label="Look">
+          <button type="button" class="chip" data-look="ojai">Ojai, open air</button>
+          <button type="button" class="chip" data-look="wes">Wes Anderson</button>
+        </div>
+      </div>
+      <div class="step" id="light-step">
         <h3>Light</h3>
         <p>Afternoon sun, or dusk with the string lights on. Auto switches at 6pm.</p>
         <div class="chips" id="light" role="group" aria-label="Light">
@@ -533,7 +649,7 @@ html.dusk footer a, html.dusk .step a { color: #E88A63; }
   <span class="status" id="status" role="status"></span>
 </div>
 
-<footer>Covers from <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a> and Goodreads. Audiobook matches from the Audible catalog and Spotify. A fan-made picker inspired by <a href="https://bartsbooksojai.com" target="_blank" rel="noopener">Bart's Books</a>, Ojai; not affiliated. Click a cover to open the book on Goodreads.</footer>
+<footer>Covers from <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a> and Goodreads. Audiobook matches from the Audible catalog and Spotify. <span id="footer-credit">A fan-made picker inspired by <a href="https://bartsbooksojai.com" target="_blank" rel="noopener">Bart's Books</a>, Ojai; not affiliated.</span> Click a cover to open the book on Goodreads.</footer>
 
 <script>
 (() => {
@@ -856,6 +972,8 @@ html.dusk footer a, html.dusk .step a { color: #E88A63; }
   function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   // Cloth and paper colors you'd actually see on a shelf
   const SPINE_COLORS = ['#1F2A44', '#7A1F1F', '#E8DCC2', '#262626', '#C9A227', '#335C4A', '#B8462E', '#F1ECE0', '#4A5D73', '#6B2D4F', '#D9772B', '#284B63', '#8C8C7A', '#3C3C3C', '#A83232', '#E6C88A', '#5B7F6E', '#2F2A4A', '#C7BFAE', '#8A5A2B', '#D8D2C4', '#0F3D3E', '#9E2B25', '#EDE3CC'];
+  const WES_SPINES = ['#F2C6C2', '#E8A0A8', '#B5455B', '#E1B23A', '#F3D98B', '#A8CFD9', '#6E9FB5', '#BFD8C2', '#7FAE8E', '#FBF3E4', '#C9B6D9', '#7A2E3A', '#E9D5B5', '#D97A5C'];
+  const isWes = () => document.documentElement.classList.contains('wes');
   function light(hex) { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 150; }
   function spineSize(b, H) {
     const r = hash(b.key);
@@ -865,10 +983,11 @@ html.dusk footer a, html.dusk .step a { color: #E88A63; }
   }
   function spineEl(b, H, slotIndex) {
     const r = hash(b.key), { w, hgt } = spineSize(b, H);
-    const c = SPINE_COLORS[r % SPINE_COLORS.length];
+    const pal = isWes() ? WES_SPINES : SPINE_COLORS;
+    const c = pal[r % pal.length];
     const t = light(c) ? '#2A1E17' : '#F6EEDC';
     const cls = ['spine', (r >> 3) % 3 === 0 ? 'faded' : '', (r >> 7) % 4 === 0 ? 'band' : '', (r >> 9) % 3 === 0 ? 'serifish' : ''].filter(Boolean).join(' ');
-    const band = SPINE_COLORS[(r >> 11) % SPINE_COLORS.length];
+    const band = pal[(r >> 11) % pal.length];
     const el = h('button', {
       type: 'button', class: cls, tabindex: '-1', title: `${b.title} — ${b.author} (tap to pull it out)`, 'aria-label': `Pull out ${b.title} by ${b.author}`,
       style: `--c:${c};--t:${t};--b:${band};width:${w}px;height:${hgt}px`,
@@ -905,8 +1024,18 @@ html.dusk footer a, html.dusk .step a { color: #E88A63; }
       k = 0;
       // a leftover gap gets one book leaning against its neighbours
       const li = cards.findIndex(c => spineSize(c, H).w + 12 <= per - used);
-      if (per - used > 30 && li >= 0) { const lean = spineEl(cards.splice(li, 1)[0], H, slotIndex); lean.classList.add('lean'); els.push(lean); }
-      if (box.classList.contains('l')) els.reverse();
+      if (!isWes() && per - used > 30 && li >= 0) { const lean = spineEl(cards.splice(li, 1)[0], H, slotIndex); lean.classList.add('lean'); els.push(lean); }
+      if (isWes()) {
+        // everything in its place: heights rise toward the centre of each shelf
+        const ht = e => parseFloat(e.style.height);
+        els.sort((a, b) => ht(a) - ht(b));
+        if (box.classList.contains('r')) els.reverse();
+        else if (box.classList.contains('all')) {
+          const left = [], right = [];
+          els.forEach((e, i) => (i % 2 ? right : left).push(e));
+          els.splice(0, els.length, ...left, ...right.reverse());
+        }
+      } else if (box.classList.contains('l')) els.reverse();
       box.append(...els);
     }
   }
@@ -1154,18 +1283,37 @@ html.dusk footer a, html.dusk .step a { color: #E88A63; }
     const W = 1080, H = fmt === 'story' ? 1920 : 1350;
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const x = c.getContext('2d');
-    x.fillStyle = '#F2EBDD'; x.fillRect(0, 0, W, H);
+    const wes = isWes();
+    x.fillStyle = wes ? '#FBF1E6' : '#F2EBDD'; x.fillRect(0, 0, W, H);
     const photoH = fmt === 'story' ? 560 : 400;
-    const photo = await loadImg('img/film-2000.jpg', false);
-    if (photo) {
+    const photo = wes
+      ? await loadImg(URL.createObjectURL(new Blob([shopfrontSVG(false)], { type: 'image/svg+xml' })), false)
+      : await loadImg('img/film-2000.jpg', false);
+    if (photo && wes) {
+      // draw the shopfront, then letter the sign ourselves so it uses Jost
+      const sh = photoH, sw = sh * 1200 / 560;
+      x.fillStyle = '#A8CFD9'; x.fillRect(0, 0, W, photoH);
+      x.drawImage(photo, (W - sw) / 2, 0, sw, sh);
+      const k = sh / 560;
+      x.textAlign = 'center'; x.fillStyle = '#FBF3E4'; x.font = `600 ${Math.round(40 * k)}px Jost, sans-serif`;
+      x.fillText('CANYON READER', W / 2, 208 * k);
+      x.fillStyle = '#E1B23A'; x.font = `500 ${Math.round(12 * k)}px Jost, sans-serif`; x.fillText('BOOKSELLERS · EST. MMXXIII', W / 2, 229 * k);
+      x.textAlign = 'left';
+    } else if (photo) {
       const sw = photo.naturalWidth, sh = sw * photoH / W, sy = Math.max(0, (photo.naturalHeight - sh) * .3);
       x.drawImage(photo, 0, sy, sw, sh, 0, 0, W, photoH);
       const gr = x.createLinearGradient(0, photoH * .45, 0, photoH); gr.addColorStop(0, 'rgba(42,20,10,0)'); gr.addColorStop(1, 'rgba(42,20,10,.55)');
       x.fillStyle = gr; x.fillRect(0, 0, W, photoH);
     } else { x.fillStyle = '#6E2614'; x.fillRect(0, 0, W, photoH); }
-    x.fillStyle = '#9A3A22'; x.fillRect(60, photoH - 120, 640, 150);
-    x.fillStyle = '#FBF8F0'; x.font = '600 64px Jost, sans-serif'; x.fillText('CANYON READER', 92, photoH - 42);
-    x.fillStyle = '#F8DCC8'; x.font = '500 22px Jost, sans-serif'; x.fillText('MY STACK · DIVIDEDSKY', 94, photoH + 2);
+    if (wes) {
+      x.fillStyle = '#7A2E3A'; x.fillRect(0, photoH, W, 74);
+      x.fillStyle = '#FBF3E4'; x.textAlign = 'center'; x.font = '600 26px Jost, sans-serif';
+      x.fillText('CHAPTER TWO  ·  SET ASIDE FOR DIVIDEDSKY', W / 2, photoH + 47); x.textAlign = 'left';
+    } else {
+      x.fillStyle = '#9A3A22'; x.fillRect(60, photoH - 120, 640, 150);
+      x.fillStyle = '#FBF8F0'; x.font = '600 64px Jost, sans-serif'; x.fillText('CANYON READER', 92, photoH - 42);
+      x.fillStyle = '#F8DCC8'; x.font = '500 22px Jost, sans-serif'; x.fillText('MY STACK · DIVIDEDSKY', 94, photoH + 2);
+    }
     const list = state.holds.map(k => state.byKey.get(k)).filter(Boolean);
     const n = list.length, top = photoH + 80, avail = H - top - 110;
     const rowH = Math.min(fmt === 'story' ? 300 : 250, avail / n);
@@ -1175,15 +1323,16 @@ html.dusk footer a, html.dusk .step a { color: #E88A63; }
       const b = list[i], y = y0 + i * rowH, boxH = rowH - 20;
       x.save(); x.translate(60, y);
       x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W - 120, boxH);
-      x.fillStyle = '#3F6A2E'; x.fillRect(0, 0, 8, boxH);
+      if (wes) { x.strokeStyle = '#B5455B'; x.lineWidth = 2; x.strokeRect(8, 8, W - 136, boxH - 16); }
+      else { x.fillStyle = '#3F6A2E'; x.fillRect(0, 0, 8, boxH); }
       const cy = (boxH - coverH) / 2;
       const img = withCovers ? await firstCover(b) : null;
       x.shadowColor = 'rgba(0,0,0,.3)'; x.shadowBlur = 10; x.shadowOffsetX = 4; x.shadowOffsetY = 4;
       if (img) {
-        // fit the cover inside its slot at its own proportions, standing on the bottom edge
+        // fit the cover inside its slot at its own proportions, centred
         const ar = img.naturalWidth / img.naturalHeight;
         const w = Math.min(coverW, coverH * ar), hh = w / ar;
-        x.drawImage(img, 30 + (coverW - w) / 2, cy + coverH - hh, w, hh);
+        x.drawImage(img, 30 + (coverW - w) / 2, cy + (coverH - hh) / 2, w, hh);
       } else drawGenCover(x, b, 30, cy, coverW, coverH);
       x.shadowColor = 'transparent';
       const tx = 30 + coverW + 30, tw = W - 120 - tx - 30, tsize = Math.round(Math.min(42, rowH * .16));
@@ -1198,7 +1347,7 @@ html.dusk footer a, html.dusk .step a { color: #E88A63; }
       x.restore();
     }
     x.fillStyle = '#64544A'; x.font = '500 20px Jost, sans-serif'; x.textAlign = 'center';
-    x.fillText(new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).toUpperCase() + '  ·  OPEN 24 HOURS ON THE HONOR SYSTEM', W / 2, H - 56);
+    x.fillText(new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).toUpperCase() + (wes ? '  ·  CANYON READER, BOOKSELLERS' : '  ·  OPEN 24 HOURS ON THE HONOR SYSTEM'), W / 2, H - 56);
     return c;
   }
   let shareFmt = 'post', shareBlob = null;
@@ -1263,6 +1412,75 @@ html.dusk footer a, html.dusk .step a { color: #E88A63; }
     out.textContent = `Read ${list.length} books from ${src === 'goodreads' ? 'Goodreads' : 'StoryGraph'}: ${adds.length} new to-read, ${removes.length} taken off the shelves.`;
   }
 
+  // ---------- the Wes look: an illustrated shopfront, symmetrical to the pixel ----------
+  function shopfrontSVG(withText) {
+    const W = 1200, cx = 600;
+    const mirror = (x, w) => [x, W - x - w];
+    let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">`;
+    s += `<rect width="${W}" height="560" fill="#A8CFD9"/>`;
+    // flat clouds, one each side
+    for (const x of mirror(70, 150)) s += `<rect x="${x}" y="70" width="150" height="34" rx="17" fill="#FBF3E4"/><rect x="${x + 30}" y="52" width="80" height="34" rx="17" fill="#FBF3E4"/>`;
+    // building, cornice, dentils, pediment
+    s += `<rect x="190" y="110" width="820" height="450" fill="#F2C6C2"/>`;
+    s += `<polygon points="${cx},20 ${cx - 250},110 ${cx + 250},110" fill="#FBF3E4"/><polygon points="${cx},42 ${cx - 205},104 ${cx + 205},104" fill="#E9A3A6"/>`;
+    s += `<circle cx="${cx}" cy="76" r="20" fill="#FBF3E4"/><circle cx="${cx}" cy="76" r="13" fill="#A8CFD9"/><path d="M${cx - 13} 76 h26 M${cx} 63 v26" stroke="#FBF3E4" stroke-width="3"/>`;
+    s += `<rect x="170" y="104" width="860" height="22" fill="#FBF3E4"/>`;
+    for (let x = 182; x < 1020; x += 22) s += `<rect x="${x}" y="126" width="11" height="10" fill="#E9D5B5"/>`;
+    // pilasters
+    for (const x of mirror(190, 34)) s += `<rect x="${x}" y="136" width="34" height="424" fill="#FBF3E4"/><rect x="${x + 8}" y="150" width="18" height="396" fill="#F6E3D6"/>`;
+    // sign board
+    s += `<rect x="330" y="150" width="540" height="96" fill="#7A2E3A"/><rect x="342" y="162" width="516" height="72" fill="none" stroke="#E1B23A" stroke-width="3"/>`;
+    for (const x of mirror(350, 6)) s += `<circle cx="${x + 3}" cy="198" r="3.5" fill="#E1B23A"/>`;
+    if (withText) {
+      s += `<text x="${cx}" y="208" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="600" font-size="40" letter-spacing="7" fill="#FBF3E4">CANYON READER</text>`;
+      s += `<text x="${cx}" y="229" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="500" font-size="12" letter-spacing="6" fill="#E1B23A">BOOKSELLERS · EST. MMXXIII</text>`;
+    }
+    // striped awning with scallops
+    for (let i = 0, x = 230; x < 970; i++, x += 37) s += `<rect x="${x}" y="268" width="37" height="44" fill="${i % 2 ? '#FBF3E4' : '#B5455B'}"/><circle cx="${x + 18.5}" cy="312" r="18.5" fill="${i % 2 ? '#FBF3E4' : '#B5455B'}"/>`;
+    s += `<rect x="224" y="262" width="752" height="10" fill="#7A2E3A"/>`;
+    // display windows, each with a tidy pyramid of books
+    const books = ['#E1B23A', '#BFD8C2', '#B5455B', '#FBF3E4', '#6E9FB5', '#C9B6D9', '#7A2E3A'];
+    for (const [k, x] of mirror(262, 230).entries()) {
+      s += `<rect x="${x}" y="350" width="230" height="160" fill="#7A2E3A"/><rect x="${x + 10}" y="360" width="210" height="140" fill="#FBF3E4"/>`;
+      s += `<rect x="${x + 10}" y="360" width="210" height="140" fill="#A8CFD9" opacity=".35"/>`;
+      const hs = [46, 58, 70, 84, 70, 58, 46], ws = [18, 20, 22, 26, 22, 20, 18];
+      let bx = x + 115 - ws.reduce((a, b) => a + b + 3, 0) / 2;
+      hs.forEach((hh, i) => { s += `<rect x="${bx}" y="${490 - hh}" width="${ws[i]}" height="${hh}" fill="${books[(i + k * 2) % books.length]}"/>`; bx += ws[i] + 3; });
+      s += `<rect x="${x + 10}" y="488" width="210" height="12" fill="#E9D5B5"/>`;
+      s += `<rect x="${x + 112}" y="394" width="6" height="94" fill="#7A2E3A" opacity=".9"/>`;
+      if (withText) s += `<text x="${x + 115}" y="384" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="600" font-size="11" letter-spacing="3" fill="#B5455B">${k ? 'OLD FAVOURITES' : 'NEW ARRIVALS'}</text>`;
+    }
+    // door with arched transom, centred
+    s += `<path d="M535 560 V380 a65 65 0 0 1 130 0 V560 Z" fill="#7A2E3A"/><path d="M547 560 V384 a53 53 0 0 1 106 0 V560 Z" fill="#6E9FB5"/>`;
+    s += `<path d="M547 384 a53 53 0 0 1 106 0 Z" fill="#E1B23A" opacity=".85"/>`;
+    for (const a of [-60, -30, 0, 30, 60]) { const r = a * Math.PI / 180; s += `<line x1="${cx}" y1="384" x2="${cx + Math.sin(r) * 53}" y2="${384 - Math.cos(r) * 53}" stroke="#7A2E3A" stroke-width="2"/>`; }
+    s += `<rect x="565" y="400" width="70" height="60" fill="#A8CFD9" stroke="#FBF3E4" stroke-width="4"/><circle cx="640" cy="490" r="5" fill="#E1B23A"/>`;
+    if (withText) s += `<rect x="574" y="418" width="52" height="22" fill="#FBF3E4"/><text x="${cx}" y="434" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="600" font-size="12" letter-spacing="3" fill="#B5455B">OPEN</text>`;
+    // lamps and topiaries, mirrored
+    for (const x of mirror(510, 12)) s += `<rect x="${x}" y="336" width="12" height="20" fill="#E1B23A"/><rect x="${x - 4}" y="330" width="20" height="6" fill="#7A2E3A"/>`;
+    for (const x of mirror(118, 56)) s += `<rect x="${x + 24}" y="470" width="8" height="50" fill="#7A2E3A"/><circle cx="${x + 28}" cy="460" r="28" fill="#7FAE8E"/><circle cx="${x + 28}" cy="412" r="20" fill="#7FAE8E"/><rect x="${x + 6}" y="512" width="44" height="40" fill="#B5455B"/><rect x="${x + 2}" y="506" width="52" height="10" fill="#7A2E3A"/>`;
+    s += `<rect x="0" y="548" width="${W}" height="12" fill="#E9D5B5"/>`;
+    return s + '</svg>';
+  }
+  const LOOKS = { ojai: 'Ojai, open air', wes: 'Wes Anderson' };
+  function applyLook(look) {
+    look = look === 'wes' ? 'wes' : 'ojai';
+    store.set('look', look);
+    const root = document.documentElement;
+    root.classList.toggle('wes', look === 'wes');
+    if (look === 'wes' && !$('front').firstChild) $('front').innerHTML = shopfrontSVG(true);
+    $('look').querySelectorAll('[data-look]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.look === look)));
+    // the hotel keeps its lights on: no dusk in the Wes look
+    $('light-step').hidden = look === 'wes';
+    applyLight(store.get('light', 'auto'));
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = look === 'wes' ? '#A8CFD9' : '#F2EBDD';
+    $('footer-credit').replaceChildren(...(look === 'wes'
+      ? ['A fan-made picker in the style of Wes Anderson’s films; not affiliated.']
+      : ['A fan-made picker inspired by ', h('a', { href: 'https://bartsbooksojai.com', target: '_blank', rel: 'noopener' }, 'Bart’s Books'), ', Ojai; not affiliated.']));
+    if (state.books.length) renderWindows(false);
+  }
+
   // ---------- wiring ----------
   $('coin').addEventListener('click', pick);
   $('blind').addEventListener('click', blindDate);
@@ -1294,11 +1512,14 @@ html.dusk footer a, html.dusk .step a { color: #E88A63; }
   function applyLight(l) {
     store.set('light', l);
     const hr = new Date().getHours();
-    document.documentElement.classList.toggle('dusk', l === 'dusk' || (l === 'auto' && (hr >= 18 || hr < 6)));
+    const wes = document.documentElement.classList.contains('wes');
+    document.documentElement.classList.toggle('dusk', !wes && (l === 'dusk' || (l === 'auto' && (hr >= 18 || hr < 6))));
     $('light').querySelectorAll('[data-light]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.light === l)));
   }
   $('light').addEventListener('click', e => { const b = e.target.closest('[data-light]'); if (b) applyLight(b.dataset.light); });
   applyLight(store.get('light', 'auto'));
+  $('look').addEventListener('click', e => { const b = e.target.closest('[data-look]'); if (b) applyLook(b.dataset.look); });
+  applyLook(store.get('look', 'ojai'));
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !$('share-modal').hidden) { closeShare(); return; }
     if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || !$('share-modal').hidden) return;
