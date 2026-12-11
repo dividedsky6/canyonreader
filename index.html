@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2EBDD">
-<script>try{var d=document.documentElement,w=JSON.parse(localStorage.getItem('cr_look')||'"ojai"')==='wes',l=JSON.parse(localStorage.getItem('cr_light')||'"auto"'),h=new Date().getHours();if(w)d.classList.add('wes');else if(l==='dusk'||(l==='auto'&&(h>=18||h<6)))d.classList.add('dusk');}catch(e){}</script>
+<script>try{var d=document.documentElement,lk=JSON.parse(localStorage.getItem('cr_look')||'"ojai"'),w=lk==='wes'||lk==='sea',l=JSON.parse(localStorage.getItem('cr_light')||'"auto"'),h=new Date().getHours();if(w)d.classList.add('wes');if(lk==='sea')d.classList.add('sea');else if(l==='dusk'||(l==='auto'&&(h>=18||h<6)))d.classList.add('dusk');}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -54,7 +54,7 @@ a { color: inherit; }
 :focus-visible { outline: 3px solid var(--barn-light); outline-offset: 2px; border-radius: 4px; }
 
 /* ---------- Hero: the film photo ---------- */
-.hero { position: relative; height: clamp(300px, 52vh, 560px); overflow: hidden; background: #6b3a24; }
+.hero { position: relative; height: clamp(230px, 36vh, 440px); overflow: hidden; background: #6b3a24; }
 .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; filter: saturate(1.05); }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(42,20,10,.55) 100%); pointer-events: none; }
 .hero-in { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; max-width: 1160px; margin: 0 auto; padding: 0 clamp(14px, 3vw, 30px) 26px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 24px; }
@@ -405,7 +405,7 @@ html.wes body {
 html.wes .hero { height: auto; background: var(--powder); overflow: hidden; }
 html.wes .hero img, html.wes .hero::after, html.wes .lights { display: none; }
 html.wes .sign { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; }
-html.wes .front { display: block; width: 100%; height: clamp(260px, 46vw, 560px); }
+html.wes .front { display: block; width: 100%; height: clamp(220px, 31.1vw, 460px); }
 html.wes .front svg { display: block; width: 100%; height: 100%; }
 html.wes .hero-in { position: relative; max-width: none; justify-content: center; padding: 0 16px 22px; margin-top: -2px; background: #FBF1E6; }
 html.wes .board { transform: none; text-align: center; margin-top: -40px; min-width: 220px; border: 3px double var(--wine); background: var(--cream); box-shadow: 0 10px 20px -12px rgba(59,31,43,.5); }
@@ -494,6 +494,96 @@ html.wes .status { border-radius: 0; }
 /* the Look switch */
 .look-pick { display: flex; flex-wrap: wrap; gap: 8px; }
 
+/* Blind Date sits with PICK in the corner, so both are always next to the books */
+.blindfab {
+  pointer-events: auto; position: relative; cursor: pointer; width: 74px; height: 74px; border-radius: 50%; border: 0; overflow: hidden;
+  background: linear-gradient(160deg, #C79B68, #A97B4C); color: #3A2410;
+  box-shadow: 0 0 0 3px #7B5530, 0 4px 0 3px #5E3F22, 0 12px 18px -8px rgba(60,30,10,.6);
+  font-weight: 600; font-size: 11px; line-height: 1.05; letter-spacing: .08em; text-transform: uppercase; padding: 0 6px;
+}
+.blindfab::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 5px; margin-left: -2.5px; background: repeating-linear-gradient(45deg, #E9DBC0 0 3px, #C7B391 3px 6px); opacity: .9; }
+.blindfab span { position: relative; z-index: 1; display: inline-block; background: rgba(255,248,232,.92); padding: 3px 4px 2px; border-radius: 2px; }
+.blindfab:active { transform: translateY(3px); }
+html.wes .blindfab { background: var(--mint); color: var(--wine); border-radius: 0; box-shadow: 0 0 0 3px var(--wine), 0 4px 0 3px #8FB59A; }
+html.wes .blindfab::after { background: var(--mustard); width: 8px; margin-left: -4px; }
+html.dusk .blindfab span { color: #3A2410; }
+/* ==========================================================================
+   The Explorers' Club look: the library of an imagined oceanographic society.
+   Built on the symmetrical Wes structure (html.wes), with its own palette.
+   ========================================================================== */
+html.wes.sea {
+  --canvas: #EEF3F2; --canvas-2: #DCE8EA; --ink: #14263D; --ink-soft: #4D6175;
+  --pink: #A9774A; --rasp: #C8382C; --mustard: #D9A93A; --powder: #9CC7DB; --mint: #A8D5C2; --wine: #1F3A5F; --cream: #F4ECD8;
+}
+html.wes.sea body { background: repeating-linear-gradient(0deg, rgba(31,58,95,.05) 0 1px, transparent 1px 32px), repeating-linear-gradient(90deg, rgba(31,58,95,.05) 0 1px, transparent 1px 32px), linear-gradient(180deg, #EEF3F2, #DCE8EA); }
+html.wes.sea .hero, html.wes.sea .hero-in { background: #EEF3F2; }
+html.wes.sea .hero { background: #1F3A5F; }
+/* teak bookcase under a bunting of signal flags */
+html.wes.sea .roof { background:
+    linear-gradient(135deg, transparent 50%, var(--wine) 50%) 0 10px / 20px 20px repeat-x,
+    linear-gradient(225deg, transparent 50%, var(--wine) 50%) 0 10px / 20px 20px repeat-x,
+    repeating-linear-gradient(90deg, var(--rasp) 0 40px, var(--mustard) 40px 80px, var(--cream) 80px 120px, var(--powder) 120px 160px) 0 10px / 100% 20px no-repeat,
+    linear-gradient(180deg, var(--wine) 0 10px, transparent 10px);
+}
+html.wes.sea .case::before, html.wes.sea .case::after { background: var(--grain-v), linear-gradient(90deg, #7A522F, #A9774A 40%, #7A522F); background-size: 90px 600px, auto; border-color: rgba(20,38,61,.3); }
+html.wes.sea .bay {
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 46px, rgba(31,58,95,.12) 46px 47px, transparent 48px) 0 0 / 140px 140px,
+    repeating-linear-gradient(0deg, rgba(31,58,95,.1) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, rgba(31,58,95,.1) 0 1px, transparent 1px 28px),
+    #E9E1C8;
+}
+html.wes.sea .bay::after { background: var(--wine); }
+html.wes.sea .ledge { background: var(--grain-h), linear-gradient(180deg, #C08A57, #A9774A 50%, #7A522F); background-size: 600px 80px, auto; }
+html.wes.sea .ledge::before { background: linear-gradient(180deg, #7A522F, #A9774A); }
+/* tags: expedition specimen labels */
+html.wes.sea .tag { box-shadow: 0 0 0 1px rgba(20,38,61,.25), inset 0 0 0 6px var(--cream), inset 0 0 0 7.5px var(--wine), 0 12px 20px -14px rgba(20,38,61,.6); }
+html.wes.sea .tag::before { background: var(--wine); box-shadow: 0 0 0 3px var(--mustard); }
+html.wes.sea .tag::after { background: repeating-linear-gradient(180deg, #CBB487 0 3px, #A68B5B 3px 5px); width: 2px; }
+html.wes.sea .tag .label-chip { background: var(--wine) !important; }
+html.wes.sea .tag h3 { color: var(--wine); }
+html.wes.sea .tag .links a { color: var(--rasp); }
+html.wes.sea .holdbtn { border-color: var(--wine); color: var(--wine); }
+html.wes.sea .holdbtn[aria-pressed="true"] { background: var(--wine); color: var(--cream); }
+/* the mystery: a book wrapped in an old sea chart */
+html.wes.sea .wrap {
+  background:
+    radial-gradient(circle at 70% 65%, transparent 0 22px, rgba(31,58,95,.25) 22px 23px, transparent 24px),
+    radial-gradient(circle at 30% 30%, transparent 0 30px, rgba(31,58,95,.2) 30px 31px, transparent 32px),
+    repeating-linear-gradient(0deg, rgba(31,58,95,.12) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(90deg, rgba(31,58,95,.12) 0 1px, transparent 1px 16px),
+    #EFE3C2;
+}
+html.wes.sea .wrap::before, html.wes.sea .wrap::after { background: var(--rasp); }
+html.wes.sea .wrap .clues { box-shadow: 0 0 0 2px var(--wine); }
+html.wes.sea .wrap .heart { color: var(--rasp); }
+html.wes.sea .blindcard h3 { color: var(--rasp); }
+html.wes.sea .unwrap { border-color: var(--wine); color: var(--wine); }
+/* stack, counter */
+html.wes.sea .stack, html.wes.sea .counter { box-shadow: 0 0 0 2px var(--wine), 0 0 0 7px var(--cream), 0 0 0 8.5px var(--rasp); }
+html.wes.sea .slip::before { content: "Kit bag · dividedsky"; background: var(--wine); color: var(--cream); }
+html.wes.sea .slip .n { background: radial-gradient(circle at 35% 30%, #F6E3A8, #D9A93A 70%); color: var(--wine); border-radius: 50%; }
+html.wes.sea .slip .n::before { content: "Exp. "; }
+html.wes.sea .chapter b { color: var(--wine); }
+html.wes.sea .chapter span, html.wes.sea .label { color: var(--rasp); }
+html.wes.sea .chapter::after { background: var(--rasp); }
+html.wes.sea .chip[aria-pressed="true"] { background: var(--wine); border-color: var(--wine); }
+html.wes.sea .chip.sec[aria-pressed="true"] { background: var(--c); border-color: var(--c); }
+html.wes.sea .board { border-color: var(--wine); }
+html.wes.sea .board span { color: var(--rasp); }
+html.wes.sea .board b, html.wes.sea .dedication { color: var(--wine); }
+/* PICK: a brass compass */
+html.wes.sea .coin {
+  background:
+    conic-gradient(from 0deg, transparent 0 43deg, rgba(20,38,61,.35) 43deg 47deg, transparent 47deg 133deg, rgba(20,38,61,.35) 133deg 137deg, transparent 137deg 223deg, rgba(20,38,61,.35) 223deg 227deg, transparent 227deg 313deg, rgba(20,38,61,.35) 313deg 317deg, transparent 317deg),
+    radial-gradient(circle, var(--cream) 0 56%, #B88A2E 57% 60%, var(--cream) 61% 64%, #D9A93A 65%);
+  box-shadow: 0 0 0 4px #8C6420, 0 0 0 7px var(--wine), 0 6px 0 5px #0E2038, 0 16px 26px -6px rgba(20,38,61,.5);
+  color: var(--rasp);
+}
+html.wes.sea .blindfab { background: repeating-linear-gradient(0deg, rgba(31,58,95,.15) 0 1px, transparent 1px 10px), repeating-linear-gradient(90deg, rgba(31,58,95,.15) 0 1px, transparent 1px 10px), #EFE3C2; color: var(--wine); box-shadow: 0 0 0 3px var(--wine), 0 4px 0 3px #0E2038, 0 12px 18px -8px rgba(20,38,61,.5); }
+html.wes.sea .blindfab::after { background: var(--rasp); }
+html.wes.sea footer a, html.wes.sea .step a { color: var(--rasp); }
+
 @media (max-width: 720px) {
   .slot { flex-basis: 50%; max-width: 50%; }
   .windows:has(> .slot:only-child) .slot, .slot:last-child:nth-child(odd) { max-width: 100%; }
@@ -522,14 +612,14 @@ html.wes .status { border-radius: 0; }
       <h1>Canyon Reader</h1>
       <p>Open-air picks from <a href="https://www.goodreads.com/review/list/150078292?shelf=to-read" target="_blank" rel="noopener">dividedsky's Goodreads to-read shelf</a></p>
     </div>
-    <p class="dedication">In memory of Stefan Zweig, 1881–1942</p>
+    <p class="dedication" id="dedication">In memory of Stefan Zweig, 1881–1942</p>
     <div class="board" aria-live="polite"><span id="board-head">On the shelves</span><b id="register">— books</b><small id="board-sub">open 24 hours</small></div>
   </div>
 </header>
 <svg class="lights" viewBox="0 0 1200 54" preserveAspectRatio="none" aria-hidden="true" id="lights"></svg>
 
 <main class="shop">
-  <p class="chapter"><span>Part One</span><b>The Reading Room</b></p>
+  <p class="chapter" data-ch="0"><span>Part One</span><b>The Reading Room</b></p>
   <div class="case">
     <div class="roof" aria-hidden="true"></div>
     <section class="bay" aria-label="Your picks">
@@ -537,7 +627,7 @@ html.wes .status { border-radius: 0; }
     </section>
   </div>
 
-  <p class="chapter"><span>Part Two</span><b>Held at the Concierge</b></p>
+  <p class="chapter" data-ch="1"><span>Part Two</span><b>Held at the Concierge</b></p>
   <section class="stack" aria-labelledby="stack-title">
     <div class="stack-head">
       <h2 id="stack-title">Your Stack</h2>
@@ -548,12 +638,8 @@ html.wes .status { border-radius: 0; }
     <ol class="lineup" id="lineup"></ol>
   </section>
 
-  <p class="chapter"><span>Part Three</span><b>The Front Desk</b></p>
+  <p class="chapter" data-ch="2"><span>Part Three</span><b>The Front Desk</b></p>
   <section class="counter" aria-label="Controls">
-    <div class="blind-row">
-      <button type="button" class="blind" id="blind" title="One wrapped book from your whole list (shortcut: B)">Blind Date with a Book</button>
-      <span class="blind-note">One book from your whole list, wrapped in brown paper with a few clues written on it. Ignores every filter.</span>
-    </div>
     <div class="row">
       <div>
         <span class="label" id="count-label">How many</span>
@@ -601,10 +687,11 @@ html.wes .status { border-radius: 0; }
     <div class="backroom-body">
       <div class="step">
         <h3>Look</h3>
-        <p>The open-air shelves in Ojai, or the reading room of an imagined Alpine grand hotel in the style of Wes Anderson, dedicated to Stefan Zweig.</p>
+        <p>The open-air shelves in Ojai, or one of two Wes Anderson-style rooms: an Alpine grand hotel's reading room for Stefan Zweig, or the library of an oceanographic explorers' society.</p>
         <div class="look-pick chips" id="look" role="group" aria-label="Look">
           <button type="button" class="chip" data-look="ojai">Ojai, open air</button>
-          <button type="button" class="chip" data-look="wes">Wes Anderson</button>
+          <button type="button" class="chip" data-look="wes">Hotel reading room</button>
+          <button type="button" class="chip" data-look="sea">Explorers' club</button>
         </div>
       </div>
       <div class="step" id="light-step">
@@ -656,6 +743,7 @@ html.wes .status { border-radius: 0; }
 </div>
 
 <div class="coin-wrap">
+  <button type="button" class="blindfab" id="blind" title="Blind Date with a Book: one wrapped book from your whole list (shortcut: B)" aria-label="Blind Date with a Book"><span>Blind<br>date</span></button>
   <button type="button" class="coin" id="coin" title="Pick books (shortcut: P)">PICK</button>
   <span class="status" id="status" role="status"></span>
 </div>
@@ -877,10 +965,10 @@ html.wes .status { border-radius: 0; }
   function renderRegister() {
     const n = pool().length, all = state.books.length, f = activeFilters();
     $('register').textContent = `${n} book${n === 1 ? '' : 's'}`;
-    const wesLook = document.documentElement.classList.contains('wes');
-    $('board-head').textContent = f ? 'Matching' : wesLook ? 'In the reading room' : 'On the shelves';
+    const lk = currentLook();
+    $('board-head').textContent = f ? 'Matching' : lk === 'wes' ? 'In the reading room' : lk === 'sea' ? 'In the archive' : 'On the shelves';
     const fresh = state.norepeat ? pool().filter(b => !state.seen.has(b.key)).length : n;
-    $('board-sub').textContent = f ? `of ${all} on your list` : (state.norepeat && fresh < n ? `${fresh} not shown yet` : wesLook ? 'guests always welcome' : 'open 24 hours');
+    $('board-sub').textContent = f ? `of ${all} on your list` : (state.norepeat && fresh < n ? `${fresh} not shown yet` : lk === 'wes' ? 'guests always welcome' : lk === 'sea' ? 'expeditions waiting' : 'open 24 hours');
     $('coin').disabled = n === 0;
     $('reset-filters').disabled = !f;
     $('filter-note').textContent = f ? `${f} filter${f === 1 ? '' : 's'} on` : '';
@@ -985,7 +1073,9 @@ html.wes .status { border-radius: 0; }
   // Cloth and paper colors you'd actually see on a shelf
   const SPINE_COLORS = ['#1F2A44', '#7A1F1F', '#E8DCC2', '#262626', '#C9A227', '#335C4A', '#B8462E', '#F1ECE0', '#4A5D73', '#6B2D4F', '#D9772B', '#284B63', '#8C8C7A', '#3C3C3C', '#A83232', '#E6C88A', '#5B7F6E', '#2F2A4A', '#C7BFAE', '#8A5A2B', '#D8D2C4', '#0F3D3E', '#9E2B25', '#EDE3CC'];
   const WES_SPINES = ['#F2C6C2', '#E8A0A8', '#B5455B', '#E1B23A', '#F3D98B', '#A8CFD9', '#6E9FB5', '#BFD8C2', '#7FAE8E', '#FBF3E4', '#C9B6D9', '#7A2E3A', '#E9D5B5', '#D97A5C'];
+  const SEA_SPINES = ['#1F3A5F', '#C8382C', '#D9A93A', '#F4ECD8', '#5E8FB0', '#A8D5C2', '#8C6A44', '#2F6B6B', '#E0C9A0', '#9CC7DB', '#14263D', '#E8E2D0'];
   const isWes = () => document.documentElement.classList.contains('wes');
+  const currentLook = () => document.documentElement.classList.contains('sea') ? 'sea' : isWes() ? 'wes' : 'ojai';
   function light(hex) { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 150; }
   function spineSize(b, H) {
     const r = hash(b.key);
@@ -995,7 +1085,7 @@ html.wes .status { border-radius: 0; }
   }
   function spineEl(b, H, slotIndex) {
     const r = hash(b.key), { w, hgt } = spineSize(b, H);
-    const pal = isWes() ? WES_SPINES : SPINE_COLORS;
+    const pal = currentLook() === 'sea' ? SEA_SPINES : isWes() ? WES_SPINES : SPINE_COLORS;
     const c = pal[r % pal.length];
     const t = light(c) ? '#2A1E17' : '#F6EEDC';
     const cls = ['spine', (r >> 3) % 3 === 0 ? 'faded' : '', (r >> 7) % 4 === 0 ? 'band' : '', (r >> 9) % 3 === 0 ? 'serifish' : ''].filter(Boolean).join(' ');
@@ -1156,20 +1246,12 @@ html.wes .status { border-radius: 0; }
     const s = $('status'); s.textContent = msg || ''; s.classList.toggle('warn', !!warn);
     clearTimeout(statusTimer); if (msg) statusTimer = setTimeout(() => { s.textContent = ''; }, 5000);
   }
-  function clink(big) {
-    try {
-      const ctx = clink.ctx || (clink.ctx = new (window.AudioContext || window.webkitAudioContext)());
-      const t = ctx.currentTime;
-      (big ? [2100, 3300, 5200] : [2600, 4100]).forEach((f, i) => {
-        const o = ctx.createOscillator(), g = ctx.createGain(), at = t + (big ? 0 : i * 0.09);
-        o.type = 'triangle'; o.frequency.value = f;
-        g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(0.06, at + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.35);
-        o.connect(g).connect(ctx.destination); o.start(at); o.stop(at + 0.4);
-      });
-    } catch {}
-  }
-  function flipCoin() { const c = $('coin'); c.classList.remove('flip'); void c.offsetWidth; c.classList.add('flip'); clink(true); }
+  function flipCoin() { const c = $('coin'); c.classList.remove('flip'); void c.offsetWidth; c.classList.add('flip'); }
 
+  function showShelf() {
+    const r = document.querySelector('.case').getBoundingClientRect();
+    if (r.top < 0 || r.top > innerHeight * 0.3) scrollTo({ top: scrollY + r.top - 10, behavior: reduce ? 'auto' : 'smooth' });
+  }
   async function pick() {
     const list = pool();
     if (!list.length) { setStatus('Nothing matches those filters.', true); return; }
@@ -1179,7 +1261,7 @@ html.wes .status { border-radius: 0; }
     await pullOut();
     newSeed();
     state.picks = out.map(b => ({ key: b.key }));
-    savePicks(); renderWindows(true); renderRegister(); updateSeen();
+    savePicks(); renderWindows(true); renderRegister(); updateSeen(); showShelf();
     if (cycled) setStatus("You've seen every book here, so the shelf starts over.");
     else if (k < state.count) setStatus(`Only ${k} book${k === 1 ? '' : 's'} match${k === 1 ? 'es' : ''} those filters.`);
     else setStatus('');
@@ -1196,17 +1278,15 @@ html.wes .status { border-radius: 0; }
   function newSeed() { state.spineSeed = (Math.random() * 2 ** 31) | 0; store.set('spineSeed', state.spineSeed); }
   async function blindDate() {
     if (!state.books.length) return;
-    clink(false);
     const { out } = draw(state.books, 1);
     await pullOut();
     newSeed();
     state.picks = [{ key: out[0].key, blind: true, open: false }];
     savePicks(); renderWindows(true); renderRegister(); updateSeen();
-    $('windows').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    showShelf();
   }
   function pullSpine(slotIndex, key) {
     state.seen.add(key); store.set('seen', [...state.seen]);
-    clink(false);
     if (!state.picks.length) {
       newSeed();
       state.picks = [{ key }]; savePicks(); renderWindows(true);
@@ -1296,21 +1376,26 @@ html.wes .status { border-radius: 0; }
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const x = c.getContext('2d');
     const wes = isWes();
-    x.fillStyle = wes ? '#FBF1E6' : '#F2EBDD'; x.fillRect(0, 0, W, H);
+    x.fillStyle = !wes ? '#F2EBDD' : currentLook() === 'sea' ? '#EEF3F2' : '#FBF1E6'; x.fillRect(0, 0, W, H);
     const photoH = fmt === 'story' ? 560 : 400;
     const photo = wes
-      ? await loadImg(URL.createObjectURL(new Blob([shopfrontSVG(false)], { type: 'image/svg+xml' })), false)
+      ? await loadImg(URL.createObjectURL(new Blob([currentLook() === 'sea' ? seaSVG(false) : shopfrontSVG(false)], { type: 'image/svg+xml' })), false)
       : await loadImg('img/film-2000.jpg', false);
     if (photo && wes) {
       // draw the shopfront, then letter the sign ourselves so it uses Jost
-      const sh = photoH, sw = sh * 1200 / 560;
+      const sh = photoH, sw = sh * 1800 / 560;
       x.fillStyle = '#A8CFD9'; x.fillRect(0, 0, W, photoH);
       x.drawImage(photo, (W - sw) / 2, 0, sw, sh);
       const k = sh / 560;
-      x.textAlign = 'center'; x.fillStyle = '#F3D98B'; x.font = `600 ${Math.round(20 * k)}px Jost, sans-serif`;
-      if ('letterSpacing' in x) x.letterSpacing = `${Math.round(10 * k)}px`;
-      x.fillText('HOTEL CANYON READER', W / 2, 92 * k);
-      if ('letterSpacing' in x) x.letterSpacing = '0px';
+      x.textAlign = 'center';
+      const sp = v => { if ('letterSpacing' in x) x.letterSpacing = `${Math.round(v * k)}px`; };
+      if (currentLook() === 'sea') {
+        x.fillStyle = '#F4ECD8'; x.font = `600 ${Math.round(19 * k)}px Jost, sans-serif`; sp(6); x.fillText('CANYON READER', W / 2, 112 * k);
+        x.fillStyle = '#D9A93A'; x.font = `500 ${Math.round(10 * k)}px Jost, sans-serif`; sp(5); x.fillText('OCEANOGRAPHIC SOCIETY · LIBRARY', W / 2, 131 * k);
+      } else {
+        x.fillStyle = '#F3D98B'; x.font = `600 ${Math.round(20 * k)}px Jost, sans-serif`; sp(10); x.fillText('HOTEL CANYON READER', W / 2, 92 * k);
+      }
+      sp(0);
       x.textAlign = 'left';
     } else if (photo) {
       const sw = photo.naturalWidth, sh = sw * photoH / W, sy = Math.max(0, (photo.naturalHeight - sh) * .3);
@@ -1319,9 +1404,10 @@ html.wes .status { border-radius: 0; }
       x.fillStyle = gr; x.fillRect(0, 0, W, photoH);
     } else { x.fillStyle = '#6E2614'; x.fillRect(0, 0, W, photoH); }
     if (wes) {
-      x.fillStyle = '#7A2E3A'; x.fillRect(0, photoH, W, 74);
-      x.fillStyle = '#FBF3E4'; x.textAlign = 'center'; x.font = '600 26px Jost, sans-serif';
-      x.fillText('HELD AT THE CONCIERGE FOR DIVIDEDSKY', W / 2, photoH + 47); x.textAlign = 'left';
+      const sea = currentLook() === 'sea';
+      x.fillStyle = sea ? '#1F3A5F' : '#7A2E3A'; x.fillRect(0, photoH, W, 74);
+      x.fillStyle = sea ? '#F4ECD8' : '#FBF3E4'; x.textAlign = 'center'; x.font = '600 26px Jost, sans-serif';
+      x.fillText(sea ? 'PACKED IN THE KIT BAG FOR DIVIDEDSKY' : 'HELD AT THE CONCIERGE FOR DIVIDEDSKY', W / 2, photoH + 47); x.textAlign = 'left';
     } else {
       x.fillStyle = '#9A3A22'; x.fillRect(60, photoH - 120, 640, 150);
       x.fillStyle = '#FBF8F0'; x.font = '600 64px Jost, sans-serif'; x.fillText('CANYON READER', 92, photoH - 42);
@@ -1336,7 +1422,7 @@ html.wes .status { border-radius: 0; }
       const b = list[i], y = y0 + i * rowH, boxH = rowH - 20;
       x.save(); x.translate(60, y);
       x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W - 120, boxH);
-      if (wes) { x.strokeStyle = '#B5455B'; x.lineWidth = 2; x.strokeRect(8, 8, W - 136, boxH - 16); }
+      if (wes) { x.strokeStyle = currentLook() === 'sea' ? '#1F3A5F' : '#B5455B'; x.lineWidth = 2; x.strokeRect(8, 8, W - 136, boxH - 16); }
       else { x.fillStyle = '#3F6A2E'; x.fillRect(0, 0, 8, boxH); }
       const cy = (boxH - coverH) / 2;
       const img = withCovers ? await firstCover(b) : null;
@@ -1360,7 +1446,7 @@ html.wes .status { border-radius: 0; }
       x.restore();
     }
     x.fillStyle = '#64544A'; x.font = '500 20px Jost, sans-serif'; x.textAlign = 'center';
-    x.fillText(new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).toUpperCase() + (wes ? '  ·  HOTEL CANYON READER, THE READING ROOM' : '  ·  OPEN 24 HOURS ON THE HONOR SYSTEM'), W / 2, H - 56);
+    x.fillText(new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).toUpperCase() + (wes ? (currentLook() === 'sea' ? '  ·  CANYON READER OCEANOGRAPHIC SOCIETY' : '  ·  HOTEL CANYON READER, THE READING ROOM') : '  ·  OPEN 24 HOURS ON THE HONOR SYSTEM'), W / 2, H - 56);
     return c;
   }
   let shareFmt = 'post', shareBlob = null;
@@ -1429,17 +1515,17 @@ html.wes .status { border-radius: 0; }
   function shopfrontSVG(withText) {
     const W = 1200, cx = 600, mx = x => W - x;
     const P = ['#E1B23A', '#BFD8C2', '#B5455B', '#FBF3E4', '#6E9FB5', '#C9B6D9', '#E8A0A8', '#7FAE8E', '#F3D98B', '#D97A5C'];
-    let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">`;
+    let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 0 1800 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">`;
     s += `<defs><clipPath id="win"><path d="M505 430 V235 a95 95 0 0 1 190 0 V430 Z"/></clipPath>`;
     s += `<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FBCD0"/><stop offset="1" stop-color="#D6E9EE"/></linearGradient></defs>`;
     // coffered ceiling and cornice
-    s += `<rect width="${W}" height="104" fill="#FBF3E4"/>`;
-    for (let x = 20; x < W; x += 80) s += `<rect x="${x}" y="12" width="60" height="44" fill="none" stroke="#E9C6C2" stroke-width="3"/>`;
-    s += `<rect x="0" y="66" width="${W}" height="38" fill="#7A2E3A"/><rect x="0" y="66" width="${W}" height="4" fill="#E1B23A"/><rect x="0" y="100" width="${W}" height="4" fill="#E1B23A"/>`;
+    s += `<rect x="-300" width="1800" height="104" fill="#FBF3E4"/>`;
+    for (let x = -300; x < W + 300; x += 80) s += `<rect x="${x}" y="12" width="60" height="44" fill="none" stroke="#E9C6C2" stroke-width="3"/>`;
+    s += `<rect x="-300" y="66" width="1800" height="38" fill="#7A2E3A"/><rect x="-300" y="66" width="1800" height="4" fill="#E1B23A"/><rect x="-300" y="100" width="1800" height="4" fill="#E1B23A"/>`;
     if (withText) s += `<text x="${cx}" y="92" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="600" font-size="20" letter-spacing="10" fill="#F3D98B">HOTEL CANYON READER</text>`;
     // walls and wainscot
-    s += `<rect x="0" y="104" width="${W}" height="330" fill="#F2C6C2"/>`;
-    s += `<rect x="0" y="430" width="${W}" height="44" fill="#5B2A4E"/><rect x="0" y="430" width="${W}" height="4" fill="#E1B23A"/>`;
+    s += `<rect x="-300" y="104" width="1800" height="330" fill="#F2C6C2"/>`;
+    s += `<rect x="-300" y="430" width="1800" height="44" fill="#5B2A4E"/><rect x="-300" y="430" width="1800" height="4" fill="#E1B23A"/>`;
     // the window onto the mountains
     s += `<path d="M493 434 V235 a107 107 0 0 1 214 0 V434 Z" fill="#FBF3E4"/>`;
     s += `<g clip-path="url(#win)"><rect x="505" y="130" width="190" height="300" fill="url(#sky)"/>`;
@@ -1483,9 +1569,9 @@ html.wes .status { border-radius: 0; }
     for (const dx of [-62, -38, -12, 12, 38, 62]) s += `<rect x="${600 + dx - 3}" y="146" width="6" height="18" fill="#FBF3E4"/><circle cx="${600 + dx}" cy="142" r="4" fill="#F3D98B"/>`;
     s += `<circle cx="600" cy="182" r="7" fill="#C9A227"/>`;
     // carpet
-    s += `<rect x="0" y="474" width="${W}" height="86" fill="#B5455B"/>`;
-    for (let x = 0; x < W; x += 60) s += `<polygon points="${x + 30},482 ${x + 52},517 ${x + 30},552 ${x + 8},517" fill="#E8A0A8"/><circle cx="${x + 30}" cy="517" r="5" fill="#E1B23A"/>`;
-    s += `<rect x="0" y="474" width="${W}" height="5" fill="#7A2E3A"/>`;
+    s += `<rect x="-300" y="474" width="1800" height="86" fill="#B5455B"/>`;
+    for (let x = -300; x < W + 300; x += 60) s += `<polygon points="${x + 30},482 ${x + 52},517 ${x + 30},552 ${x + 8},517" fill="#E8A0A8"/><circle cx="${x + 30}" cy="517" r="5" fill="#E1B23A"/>`;
+    s += `<rect x="-300" y="474" width="1800" height="5" fill="#7A2E3A"/>`;
     // reading table with two green-shaded lamps and an open book
     s += `<rect x="455" y="470" width="290" height="16" fill="#7A2E3A"/><rect x="470" y="486" width="12" height="60" fill="#7A2E3A"/><rect x="718" y="486" width="12" height="60" fill="#7A2E3A"/>`;
     for (const lx of [482, 718]) s += `<rect x="${lx - 3}" y="438" width="6" height="32" fill="#C9A227"/><polygon points="${lx - 24},442 ${lx + 24},442 ${lx + 16},424 ${lx - 16},424" fill="#2F6B4F"/><rect x="${lx - 14}" y="466" width="28" height="5" fill="#C9A227"/>`;
@@ -1497,23 +1583,122 @@ html.wes .status { border-radius: 0; }
     }
     return s + '</svg>';
   }
-  const LOOKS = { ojai: 'Ojai, open air', wes: 'Wes Anderson' };
+  // ---------- the Explorers' Club look: library of an imagined oceanographic society ----------
+  function seaSVG(withText) {
+    const W = 1200, cx = 600, mx = x => W - x;
+    const P = ['#1F3A5F', '#C8382C', '#D9A93A', '#F4ECD8', '#5E8FB0', '#A8D5C2', '#8C6A44', '#2F6B6B', '#E0C9A0', '#9CC7DB'];
+    let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 0 1800 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">`;
+    s += `<defs><clipPath id="pl"><circle cx="150" cy="200" r="58"/></clipPath><clipPath id="pr"><circle cx="1050" cy="200" r="58"/></clipPath>`;
+    s += `<linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E9FBE"/><stop offset="1" stop-color="#1F4E6E"/></linearGradient></defs>`;
+    // navy wall, teak wainscot
+    s += `<rect x="-300" width="1800" height="560" fill="#1F3A5F"/>`;
+    for (let x = -300; x < W + 300; x += 24) s += `<rect x="${x}" y="0" width="1" height="420" fill="#2A4B73"/>`;
+    s += `<rect x="-300" y="0" width="1800" height="44" fill="#14263D"/>`;
+    // signal-flag bunting
+    const flags = ['#C8382C', '#D9A93A', '#F4ECD8', '#9CC7DB'];
+    const sag = x => { const t = (((x % 600) + 600) % 600) / 600; return 46 + 4 * 32 * t * (1 - t) / 2; };
+    let line = 'M-300 46';
+    for (let x = -290; x <= W + 300; x += 10) line += ` L${x} ${sag(x).toFixed(1)}`;
+    s += `<path d="${line}" fill="none" stroke="#F4ECD8" stroke-width="1.5"/>`;
+    for (let i = 0, x = -280; x < W + 300; i++, x += 40) {
+      const y = sag(x);
+      s += `<polygon points="${x - 12},${y} ${x + 12},${y} ${x},${y + 22}" fill="${flags[i % 4]}"/>`;
+    }
+    // society name on a brass-edged board
+    s += `<rect x="360" y="84" width="480" height="58" fill="#14263D" stroke="#D9A93A" stroke-width="3"/>`;
+    if (withText) {
+      s += `<text x="${cx}" y="112" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="600" font-size="19" letter-spacing="6" fill="#F4ECD8">CANYON READER</text>`;
+      s += `<text x="${cx}" y="131" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="500" font-size="10" letter-spacing="5" fill="#D9A93A">OCEANOGRAPHIC SOCIETY · LIBRARY</text>`;
+    }
+    // the great chart, centred: coastline, compass rose, a dashed route to a red X
+    s += `<rect x="430" y="160" width="340" height="230" fill="#8C6A44"/><rect x="440" y="170" width="320" height="210" fill="#EFE3C2"/>`;
+    for (let x = 460; x < 760; x += 40) s += `<rect x="${x}" y="170" width="1" height="210" fill="#C9B88E"/>`;
+    for (let y = 190; y < 380; y += 40) s += `<rect x="440" y="${y}" width="320" height="1" fill="#C9B88E"/>`;
+    s += `<path d="M440 250 q30 -10 50 5 t40 -5 q20 20 0 45 t-30 40 q-20 15 -60 10 Z" fill="#CBB98F"/>`;
+    s += `<path d="M760 215 q-40 5 -55 30 t-10 50 q15 30 65 25 Z" fill="#CBB98F"/>`;
+    s += `<path d="M505 330 C 560 300, 600 340, 640 290 S 700 250, 720 270" fill="none" stroke="#1F3A5F" stroke-width="2.5" stroke-dasharray="7 6"/>`;
+    s += `<path d="M712 262 l16 16 M728 262 l-16 16" stroke="#C8382C" stroke-width="5" stroke-linecap="round"/>`;
+    s += `<g transform="translate(600 240)"><circle r="26" fill="none" stroke="#1F3A5F" stroke-width="1.5"/><polygon points="0,-34 6,-6 0,0 -6,-6" fill="#C8382C"/><polygon points="0,34 6,6 0,0 -6,6" fill="#1F3A5F"/><polygon points="-34,0 -6,6 0,0 -6,-6" fill="#1F3A5F"/><polygon points="34,0 6,6 0,0 6,-6" fill="#1F3A5F"/></g>`;
+    // portholes onto the deep, one each side, mirrored
+    for (const [px, clip] of [[150, 'pl'], [1050, 'pr']]) {
+      s += `<circle cx="${px}" cy="200" r="74" fill="#B88A2E"/><circle cx="${px}" cy="200" r="66" fill="#8C6420"/>`;
+      for (let a = 0; a < 360; a += 45) { const r = a * Math.PI / 180; s += `<circle cx="${px + Math.cos(r) * 70}" cy="${200 + Math.sin(r) * 70}" r="3.5" fill="#F6E3A8"/>`; }
+      s += `<g clip-path="url(#${clip})"><rect x="${px - 60}" y="140" width="120" height="120" fill="url(#deep)"/>`;
+      const dir = px < cx ? 1 : -1;
+      for (const [fx, fy, sz, c] of [[-22, -18, 1, '#D9A93A'], [18, 8, .8, '#F4ECD8'], [-6, 26, .7, '#C8382C']]) {
+        const x0 = px + fx * dir, y0 = 200 + fy;
+        s += `<g transform="translate(${x0} ${y0}) scale(${dir * sz} ${sz})"><ellipse cx="0" cy="0" rx="14" ry="7" fill="${c}"/><polygon points="12,0 22,-7 22,7" fill="${c}"/><circle cx="-7" cy="-2" r="1.6" fill="#14263D"/></g>`;
+      }
+      for (const [bx, by, r] of [[30, -30, 3], [34, -42, 2], [27, -50, 1.6]]) s += `<circle cx="${px + bx * dir}" cy="${200 + by}" r="${r}" fill="none" stroke="#D6EEF5" stroke-width="1.2"/>`;
+      s += `<path d="M${px - 60} 262 q15 -40 5 -70 M${px - 42} 262 q-10 -30 4 -55" stroke="#2F6B4F" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
+      s += `<circle cx="${px}" cy="200" r="58" fill="none" stroke="#F6E3A8" stroke-width="2" opacity=".5"/>`;
+    }
+    // bookcases, mirrored book for book
+    for (const side of [0, 1]) {
+      const bx = side ? mx(240 + 150) : 240, w = 150;
+      s += `<rect x="${bx - 8}" y="150" width="${w + 16}" height="282" fill="#7A522F"/><rect x="${bx}" y="158" width="${w}" height="270" fill="#14263D"/>`;
+      for (const [row, base] of [[0, 240], [1, 330], [2, 424]]) {
+        s += `<rect x="${bx}" y="${base}" width="${w}" height="6" fill="#A9774A"/>`;
+        let used = 5, i = 0; const books = [];
+        while (true) {
+          const bw = 9 + ((row * 13 + i * 5) % 7), bh = 44 + ((row * 11 + i * 17) % 22);
+          if (used + bw > w - 5) break;
+          books.push([used, bw, bh, P[(row * 3 + i * 7) % P.length]]); used += bw + 1; i++;
+        }
+        const off = (w - used) / 2;
+        for (const [u, bw, bh, c] of books) {
+          const lx = side ? bx + w - (u + off) - bw : bx + u + off;
+          s += `<rect x="${lx}" y="${base - bh}" width="${bw}" height="${bh}" fill="${c}"/>`;
+        }
+      }
+    }
+    // teak wainscot and deck floor
+    s += `<rect x="-300" y="430" width="1800" height="50" fill="#8C6A44"/><rect x="-300" y="430" width="1800" height="4" fill="#D9A93A"/>`;
+    for (let x = -300; x < W + 300; x += 80) s += `<rect x="${x}" y="440" width="70" height="32" fill="none" stroke="#6E5030" stroke-width="2"/>`;
+    s += `<rect x="-300" y="480" width="1800" height="80" fill="#B8875A"/>`;
+    for (let y = 492; y < 560; y += 14) s += `<rect x="-300" y="${y}" width="1800" height="2" fill="#7A522F"/>`;
+    // a brass diving helmet on a plinth, dead centre
+    s += `<rect x="560" y="440" width="80" height="62" fill="#14263D"/><rect x="552" y="434" width="96" height="10" fill="#D9A93A"/>`;
+    s += `<rect x="572" y="420" width="56" height="16" rx="3" fill="#8C6420"/><circle cx="600" cy="392" r="40" fill="#D9A93A"/><circle cx="600" cy="392" r="40" fill="none" stroke="#8C6420" stroke-width="3"/>`;
+    s += `<circle cx="600" cy="394" r="17" fill="#5E9FBE" stroke="#8C6420" stroke-width="5"/><path d="M590 394 h20 M600 384 v20" stroke="#8C6420" stroke-width="2"/>`;
+    for (const sx of [-1, 1]) s += `<circle cx="${600 + sx * 31}" cy="392" r="8" fill="#5E9FBE" stroke="#8C6420" stroke-width="3"/>`;
+    s += `<circle cx="600" cy="356" r="6" fill="#8C6420"/>`;
+    // globes on stands either side
+    for (const side of [0, 1]) {
+      const gx = side ? mx(470) : 470;
+      s += `<path d="M${gx} 470 v40 M${gx - 22} 512 h44" stroke="#7A522F" stroke-width="6" stroke-linecap="round"/>`;
+      s += `<circle cx="${gx}" cy="440" r="30" fill="#9CC7DB"/><path d="M${gx - 18} 428 q10 -8 20 2 t14 10 q-6 12 -20 8 Z M${gx + 4} 452 q8 -4 14 4 q-6 6 -12 4 Z" fill="#7FAE8E"/>`;
+      s += `<path d="M${gx - 36} 440 a36 36 0 0 1 72 0" fill="none" stroke="#D9A93A" stroke-width="4"/>`;
+    }
+    return s + '</svg>';
+  }
+
+  const LOOKS = {
+    ojai: { color: '#F2EBDD', chapters: [], dedication: '' },
+    wes: { color: '#A8CFD9', chapters: [['Part One', 'The Reading Room'], ['Part Two', 'Held at the Concierge'], ['Part Three', 'The Front Desk']],
+      dedication: 'In memory of Stefan Zweig, 1881–1942', credit: 'A fan-made picker in the style of Wes Anderson’s films, with a bow to Stefan Zweig; not affiliated.' },
+    sea: { color: '#1F3A5F', chapters: [['Expedition One', 'The Library'], ['Expedition Two', 'The Kit Bag'], ['Expedition Three', 'Mission Control']],
+      dedication: 'For every expedition still waiting on the shelf', credit: 'A fan-made picker in the style of Wes Anderson’s films; not affiliated.' },
+  };
   function applyLook(look) {
-    look = look === 'wes' ? 'wes' : 'ojai';
+    look = LOOKS[look] ? look : 'ojai';
     store.set('look', look);
-    const root = document.documentElement;
-    root.classList.toggle('wes', look === 'wes');
-    if (look === 'wes' && !$('front').firstChild) $('front').innerHTML = shopfrontSVG(true);
+    const root = document.documentElement, L = LOOKS[look];
+    root.classList.toggle('wes', look !== 'ojai');
+    root.classList.toggle('sea', look === 'sea');
+    $('front').innerHTML = look === 'sea' ? seaSVG(true) : look === 'wes' ? shopfrontSVG(true) : '';
+    document.querySelectorAll('.chapter[data-ch]').forEach(p => { const c = L.chapters[+p.dataset.ch]; if (c) { p.querySelector('span').textContent = c[0]; p.querySelector('b').textContent = c[1]; } });
+    $('dedication').textContent = L.dedication;
     $('look').querySelectorAll('[data-look]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.look === look)));
-    // the hotel keeps its lights on: no dusk in the Wes look
-    $('light-step').hidden = look === 'wes';
+    // the indoor rooms keep their lights on: dusk belongs to Ojai
+    $('light-step').hidden = look !== 'ojai';
     applyLight(store.get('light', 'auto'));
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = look === 'wes' ? '#A8CFD9' : '#F2EBDD';
-    $('footer-credit').replaceChildren(...(look === 'wes'
-      ? ['A fan-made picker in the style of Wes Anderson’s films, with a bow to Stefan Zweig; not affiliated.']
+    if (meta) meta.content = L.color;
+    $('footer-credit').replaceChildren(...(look !== 'ojai'
+      ? [L.credit]
       : ['A fan-made picker inspired by ', h('a', { href: 'https://bartsbooksojai.com', target: '_blank', rel: 'noopener' }, 'Bart’s Books'), ', Ojai; not affiliated.']));
-    if (state.books.length) renderWindows(false);
+    if (state.books.length) { renderWindows(false); renderRegister(); }
   }
 
   // ---------- wiring ----------

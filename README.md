@@ -6,7 +6,7 @@ Sibling of [Movie Matrix](https://github.com/dividedsky6/movie-matrix).
 
 ## What it does
 
-- **PICK** (the coin, or press `P`) puts 1–5 random books face-out on the shelf, each with a tag tied on in twine.
+- **PICK** (bottom right, or press `P`) puts 1–5 random books face-out on the shelf, each with a tag tied on in twine. **Blind Date** sits just above it. Both bring the shelf into view, wherever you are on the page.
 - **Audible and Spotify:** each tag shows whether the book is an audiobook on Audible (with its length) and on Spotify, linking straight to it. A **Listen** filter picks only books you can stream.
 - **Other filters:** length, section (Fiction, Mystery & Crime, Music, Los Angeles, Ireland, In Translation…), publication era, and how long a book has been on the list.
 - **Swap** any single pick with the ↻ on its tag.
@@ -14,7 +14,7 @@ Sibling of [Movie Matrix](https://github.com/dividedsky6/movie-matrix).
 - **The spines** around each pick are other books from your to-read list, thick or thin by page count. Tap one to pull it off the shelf.
 - **Your Stack:** set aside up to 6 picks, reorder them, and share them as a 4:5 or 9:16 image.
 - **No repeats:** you won't see a book again until you've seen everything that matches.
-- **Two looks**, switched in the Back room like Movie Matrix: *Ojai, open air* (the Bart's Books shelves, with Afternoon and Dusk light) and *Wes Anderson* (a symmetrical pastel bookshop with chapter title cards and color-ordered shelves).
+- **Three looks**, switched in the Back room like Movie Matrix: *Ojai, open air* (the Bart's Books shelves, with Afternoon and Dusk light), *Hotel reading room* (an Alpine grand hotel's library, for Stefan Zweig) and *Explorers' club* (the library of an oceanographic society). The two indoor rooms are in the style of Wes Anderson.
 - Installable to a home screen.
 
 ## How the list stays current
