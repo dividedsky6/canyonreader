@@ -1565,6 +1565,17 @@
   "checked": "2026-12-10T04:45:43Z",
   "spotify": null
  },
+ "screenplay": {
+  "audible": {
+   "mins": 667,
+   "narrator": "Eric Michael Summerer",
+   "url": "https://www.audible.com/pd/B0D4ZVR5V6"
+  },
+  "checked": "2026-12-12T19:58:21Z",
+  "spotify": {
+   "url": "https://open.spotify.com/show/21jr8P4buS0X44uPiJOXv6"
+  }
+ },
  "searcher": {
   "audible": {
    "mins": 872,

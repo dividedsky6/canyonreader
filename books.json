@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-10T05:42:20Z",
- "count": 206,
+ "generated": "2026-12-12T19:58:21Z",
+ "count": 207,
  "checks": {
   "audible": true,
   "spotify": true,
@@ -3641,6 +3641,36 @@
    },
    "spotify": {
     "url": "https://open.spotify.com/show/2IEBhnu61ieYGFRPEJIO40"
+   }
+  },
+  {
+   "key": "screenplay",
+   "title": "Screenplay: The Foundations of Screenwriting",
+   "author": "Syd Field",
+   "isbn": "",
+   "gr": "",
+   "pages": 246,
+   "year": 1979,
+   "added": "",
+   "on": [
+    "spotify"
+   ],
+   "audio": true,
+   "spotify": {
+    "url": "https://open.spotify.com/show/21jr8P4buS0X44uPiJOXv6",
+    "saved": true
+   },
+   "cover": "https://i.scdn.co/image/ab676663000022a8e919e8140c24ec1ae8752b90",
+   "ol": 6808112,
+   "sections": [
+    "Film & TV",
+    "Drama"
+   ],
+   "jacket": "Hollywood's script guru teaches you how to write a screenplay in \"the 'bible' of screenwriting\" (The New York Times)—now celebrating forty years of screenwriting success!Syd Field's books on the essential structure of emotionally…",
+   "audible": {
+    "url": "https://www.audible.com/pd/B0D4ZVR5V6",
+    "mins": 667,
+    "narrator": "Eric Michael Summerer"
    }
   },
   {
