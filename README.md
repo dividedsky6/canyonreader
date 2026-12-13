@@ -52,4 +52,4 @@ Fan-made; not affiliated with Bart's Books. Jost is under the SIL Open Font Lice
 
 ## Book Club tab
 
-The **Book Club** tab (also at `#bookclub`) lists the books being read now, with links to the summaries and seminars from the BookTok chats with Claude. It reads `data/bookclub.json`: one entry per book (`key` matches `books.json` when the book is on the shelf), each with a list of `notes` (`title`, `part`, `kind`, `about`, `url`, `added`). Add a note there and push; the tab picks it up on the next load.
+The **Book Club** tab (also at `#bookclub`) lists the books being read now, with links to the summaries and seminars from the BookTok chats with Claude. It reads `data/bookclub.json`: one entry per book (`key` matches `books.json` when the book is on the shelf), each with a list of `notes` (`id`, `title`, `part`, `kind`, `about`, `url`, `added`, and `page`). A note with a `page` (an HTML file in `bookclub/`) opens in the app's own reader, at `#bookclub/<id>`, so you never leave the app; `url` is the original on Claude. Add the page and the note, push, and the tab picks it up on the next load.

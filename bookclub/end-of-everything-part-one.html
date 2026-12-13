@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>War in Heaven: a seminar</title>
+<!-- Copied into Canyon Reader from dividedsky's BookTok chat with Claude:
+     https://claude.ai/artifact/LB3zfvxzEtsNgzFWRhCDAM -->
+<style>
+:root{
+  /* layout: vertical reading-log scroll — ripple-textured black ground throughout,
+     a sticky lens toggle, section "plates" that expand in place rather than paginate */
+  --ink:#eef3f5;
+  --ink-dim:#aebcc2;
+  --void:#05080a;
+  --void-2:#0b1318;
+  --ice:#9fd4e8;
+  --ice-dim:#5d8a9c;
+  --gold:#c9a24a;
+  --gold-bright:#e4c06a;
+  --crimson:#8a2f3a;
+  --line:rgba(159,212,232,0.16);
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --display: 'Fraunces', var(--serif);
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+
+*{box-sizing:border-box;}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;
+  background:var(--void);
+  color:var(--ink);
+  font-family:var(--serif);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  padding-left:max(16px, env(safe-area-inset-left,0px));
+  padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+img{max-width:100%}
+::selection{ background:var(--gold); color:var(--void); }
+
+/* ---------- ripple ground, fixed behind everything ---------- */
+#ripple{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:var(--void);
+}
+.vignette{
+  position:fixed; inset:0; z-index:1; pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(159,212,232,0.10), transparent 55%),
+    radial-gradient(ellipse at 50% 110%, rgba(0,0,0,0.6), transparent 60%);
+}
+
+.wrap{ position:relative; z-index:2; max-width:760px; margin:0 auto; padding:0 0 8rem; }
+
+/* ---------- header / hero ---------- */
+header.hero{
+  padding-top: 3.5rem;
+  padding-bottom:3rem;
+  text-align:center;
+  border-bottom:1px solid var(--line);
+  margin-bottom:2.5rem;
+}
+.kicker{
+  font-family:var(--mono); font-size:0.72rem; letter-spacing:0.22em;
+  text-transform:uppercase; color:var(--ice-dim); margin-bottom:1rem;
+}
+.kicker .dot{ color:var(--gold); }
+h1.title{
+  font-family:var(--display); font-weight:600; font-style:italic;
+  font-size:clamp(2.1rem, 7vw, 3.4rem);
+  letter-spacing:-0.01em;
+  margin:0 0 0.5rem;
+  background:linear-gradient(180deg, var(--ink) 20%, var(--ice) 75%, var(--ice-dim));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  text-shadow:0 0 40px rgba(159,212,232,0.15);
+  text-wrap:balance;
+}
+.subtitle{
+  font-family:var(--serif); font-size:1.05rem; color:var(--ink-dim);
+  max-width:520px; margin:0 auto 1.25rem; text-wrap:balance;
+}
+.medal{
+  display:inline-flex; align-items:center; gap:0.5rem;
+  font-family:var(--mono); font-size:0.68rem; letter-spacing:0.08em;
+  color:var(--gold-bright); border:1px solid rgba(201,162,74,0.4);
+  padding:0.35rem 0.8rem; border-radius:100px; background:rgba(201,162,74,0.07);
+}
+.medal svg{ width:14px; height:14px; }
+
+/* ---------- sticky lens toggle ---------- */
+.lensbar{
+  position:sticky; top:0; z-index:5;
+  display:flex; justify-content:center; gap:0; padding:0.85rem 0;
+  background:rgba(5,8,10,0.86); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line); margin-bottom:2.5rem;
+}
+.lens-inner{ display:flex; gap:0.25rem; background:var(--void-2); border:1px solid var(--line); border-radius:100px; padding:0.25rem; }
+.lens-btn{
+  font-family:var(--mono); font-size:0.68rem; letter-spacing:0.05em; text-transform:uppercase;
+  color:var(--ink-dim); background:transparent; border:none; border-radius:100px;
+  padding:0.5rem 0.9rem; cursor:pointer; transition:color .2s, background .2s;
+  white-space:nowrap;
+}
+.lens-btn.active{ color:var(--void); background:var(--ice); font-weight:600; }
+.lens-btn:hover:not(.active){ color:var(--ink); }
+
+/* ---------- section intros ---------- */
+section.block{ margin-bottom:4rem; }
+.block-head{ margin-bottom:1.5rem; }
+.eyebrow{
+  font-family:var(--mono); font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:0.6rem;
+}
+h2{
+  font-family:var(--display); font-weight:600; font-size:clamp(1.5rem,4.5vw,2rem);
+  color:var(--ink); margin:0 0 0.75rem; text-wrap:balance;
+}
+h3{ font-family:var(--display); font-weight:600; font-size:1.2rem; color:var(--ice); margin:0 0 0.5rem; }
+p{ color:var(--ink-dim); margin:0 0 1rem; }
+p.lead{ color:var(--ink); font-size:1.08rem; }
+a{ color:var(--ice); }
+strong{ color:var(--ink); font-weight:600; }
+em.title-ital{ font-style:italic; color:var(--ink); }
+
+/* ---------- reading log (27 sections) ---------- */
+.log{ border-top:1px solid var(--line); }
+.entry{ border-bottom:1px solid var(--line); }
+.entry-head{
+  width:100%; text-align:left; background:transparent; border:none; cursor:pointer;
+  display:grid; grid-template-columns:2.6rem 1fr auto; align-items:center; gap:1rem;
+  padding:1rem 0; color:inherit; font-family:inherit;
+}
+.entry-num{
+  font-family:var(--mono); font-size:0.85rem; color:var(--gold);
+  border:1px solid rgba(201,162,74,0.35); border-radius:50%;
+  width:2.2rem; height:2.2rem; display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+}
+.entry-title{ font-family:var(--display); font-weight:500; font-size:1rem; color:var(--ink); }
+.entry-sub{ display:block; font-family:var(--serif); font-size:0.82rem; color:var(--ink-dim); font-style:italic; margin-top:0.15rem; }
+.chev{ color:var(--ice-dim); transition:transform .25s; flex-shrink:0; }
+.entry[open] .chev{ transform:rotate(90deg); }
+.entry-head::-webkit-details-marker{ display:none; }
+.entry summary{ list-style:none; }
+.entry-body{ padding:0 0 1.5rem 3.6rem; }
+.lens-text{ display:none; }
+.lens-text.active{ display:block; animation:fadein .3s ease; }
+@keyframes fadein{ from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);} }
+.lens-text p{ font-size:0.95rem; margin-bottom:0.8rem; }
+.lens-text p:last-child{ margin-bottom:0; }
+.tag-row{ display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.9rem; }
+.tag{
+  font-family:var(--mono); font-size:0.65rem; letter-spacing:0.04em; text-transform:uppercase;
+  color:var(--ice-dim); border:1px solid var(--line); border-radius:4px; padding:0.2rem 0.5rem;
+}
+.tag.ref{ color:var(--gold); border-color:rgba(201,162,74,0.3); }
+
+/* ---------- discourse / seminar prompt cards ---------- */
+.prompt-card{
+  border:1px solid var(--line); border-left:2px solid var(--ice);
+  background:linear-gradient(90deg, rgba(159,212,232,0.05), transparent 60%);
+  padding:1.1rem 1.3rem; border-radius:2px; margin:1.5rem 0;
+}
+.prompt-card .pc-label{ font-family:var(--mono); font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--ice); margin-bottom:0.5rem; }
+.prompt-card p{ margin-bottom:0; font-size:0.95rem; }
+.reveal-wrap{ margin-top:1rem; }
+.reveal-btn{
+  font-family:var(--mono); font-size:0.72rem; letter-spacing:0.05em; text-transform:uppercase;
+  color:var(--void); background:var(--gold); border:none; border-radius:3px;
+  padding:0.5rem 0.9rem; cursor:pointer;
+}
+.reveal-btn:hover{ background:var(--gold-bright); }
+.reveal-body{ display:none; margin-top:0.9rem; padding-top:0.9rem; border-top:1px dashed var(--line); font-size:0.93rem; color:var(--ink-dim); }
+.reveal-body.shown{ display:block; animation:fadein .3s ease; }
+.reveal-body p:last-child{ margin-bottom:0; }
+
+/* ---------- lineage / references grid ---------- */
+.grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:1.5rem;}
+.card{ background:var(--void); padding:1.2rem; }
+.card h4{ font-family:var(--display); font-size:1rem; color:var(--ink); margin:0 0 0.4rem; }
+.card .role{ font-family:var(--mono); font-size:0.65rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); margin-bottom:0.6rem; display:block; }
+.card p{ font-size:0.88rem; margin-bottom:0; }
+
+/* ---------- map ---------- */
+.map-wrap{ border:1px solid var(--line); background:var(--void-2); padding:1.2rem; margin-top:1.5rem; border-radius:3px; }
+.map-legend{ display:flex; gap:1.3rem; margin-bottom:0.9rem; flex-wrap:wrap; }
+.legend-item{ display:flex; align-items:center; gap:0.4rem; font-family:var(--mono); font-size:0.68rem; color:var(--ink-dim); text-transform:uppercase; letter-spacing:0.04em; }
+.legend-dot{ width:9px; height:9px; border-radius:50%; flex-shrink:0; }
+.legend-dot.real{ background:var(--ice); box-shadow:0 0 6px var(--ice); }
+.legend-dot.fict{ background:var(--gold); box-shadow:0 0 6px var(--gold); }
+svg#coastmap{ width:100%; height:auto; display:block; }
+.map-pt{ cursor:pointer; }
+.map-pt circle{ transition:r .15s; }
+.map-pt:hover circle{ r:7; }
+#mapCaption{ margin-top:0.9rem; padding-top:0.9rem; border-top:1px solid var(--line); min-height:3.5rem; }
+#mapCaption .mc-name{ font-family:var(--display); color:var(--ink); font-size:1rem; display:block; margin-bottom:0.3rem; }
+#mapCaption .mc-kind{ font-family:var(--mono); font-size:0.65rem; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.4rem; display:block; }
+#mapCaption .mc-kind.real{ color:var(--ice); }
+#mapCaption .mc-kind.fict{ color:var(--gold); }
+#mapCaption p{ font-size:0.88rem; margin:0; }
+
+/* ---------- pull quote ---------- */
+blockquote.pull{
+  font-family:var(--display); font-style:italic; font-size:1.25rem; color:var(--ice);
+  border-left:2px solid var(--gold); padding-left:1.2rem; margin:2rem 0; text-wrap:balance;
+}
+blockquote.pull cite{ display:block; font-family:var(--mono); font-style:normal; font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-dim); margin-top:0.6rem; }
+
+/* ---------- footer ---------- */
+footer{ border-top:1px solid var(--line); padding-top:2rem; margin-top:3rem; text-align:center; }
+footer p{ font-size:0.78rem; color:var(--ink-dim); max-width:460px; margin:0 auto; }
+footer .srclist{ font-family:var(--mono); font-size:0.68rem; margin-top:1rem; display:flex; flex-direction:column; gap:0.3rem; }
+
+@media (max-width:520px){
+  .entry-head{ grid-template-columns:2rem 1fr auto; gap:0.7rem; }
+  .entry-body{ padding-left:2.7rem; }
+  .lens-inner{ width:100%; justify-content:space-between; }
+  .lens-btn{ padding:0.5rem 0.5rem; font-size:0.62rem; flex:1; text-align:center; }
+}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<canvas id="ripple"></canvas>
+<div class="vignette"></div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">A SEMINAR <span class="dot">·</span> PART ONE <span class="dot">·</span> &ldquo;WAR IN HEAVEN&rdquo;</div>
+    <h1 class="title">What Washed Up on the Strip</h1>
+    <p class="subtitle">A close reading of Part One of M. John Harrison's <em class="title-ital">The End of Everything</em> &mdash; recapped, interrogated, and placed in the world it's describing.</p>
+    <div class="medal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg>
+      WINNER, BOOKER PRIZE 2026
+    </div>
+  </header>
+
+  <div class="lensbar">
+    <div class="lens-inner">
+      <button class="lens-btn active" data-lens="happens">What Happens</button>
+      <button class="lens-btn" data-lens="means">What It Means</button>
+      <button class="lens-btn" data-lens="talking">What It's Talking About</button>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="block-head">
+      <div class="eyebrow">Before We Start</div>
+      <h2>The shape of the thing</h2>
+    </div>
+    <p class="lead">Part One is called &ldquo;War in Heaven.&rdquo; It runs 27 short sections &mdash; some only a page or two &mdash; following two people on the Kent coast after something falls out of the sky, or out of the sea, and nobody can agree on what it was or whether it counts as an invasion, an arrival, or a rumor that got out of hand.</p>
+    <p><strong>Phillip Tennent</strong> is a beachcomber: a man who makes a living, such as it is, picking through what the Channel deposits on the tideline. He finds an object that keeps changing shape. His aunt <strong>Marnie</strong> &mdash; seventy, a former painter, losing her memory in patches &mdash; lives alone in a decaying house on a strip of coast nobody is maintaining anymore. The book splits its attention between them: his pursuit of the object and what it's worth, hers of a life that keeps sliding out from under her.</p>
+    <p>Above, pick a lens. <strong>What Happens</strong> is the plot, section by section &mdash; useful if you're reading along and want to check your footing. <strong>What It Means</strong> is the seminar &mdash; symbol, structure, the questions the text seems to be asking itself. <strong>What It's Talking About</strong> is the real world the fiction is standing next to: 2008, Brexit, the towns this is actually describing. Switch freely; each entry below holds all three.</p>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <div class="eyebrow">Reading Log</div>
+      <h2>Twenty-seven sections, in order</h2>
+      <p>Click any entry to open it in whichever lens is selected above.</p>
+    </div>
+    <div class="log" id="log"></div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <div class="eyebrow">Where Is This, Actually</div>
+      <h2>The coast the novel invents</h2>
+    </div>
+    <p>Harrison has said the book's setting comes from England's East Coast art towns &mdash; he's named his own affection for the coastline &ldquo;all the way round from Hastings to the Thames, even up into Suffolk.&rdquo; The novel's places are invented (Dalston-on-Sea, the Strip, the Houses of Sunlight), but they're built from a recognizable stretch of real geography: former fishing and shipbuilding towns on England's Kent and East Anglian coast, many of them now converted into galleries, holiday lets, and upmarket flats for people who don't live there year-round. One reviewer guessed the art-town setting specifically evokes <strong>Whitstable</strong> or <strong>Margate</strong>.</p>
+    <div class="map-wrap">
+      <div class="map-legend">
+        <div class="legend-item"><span class="legend-dot real"></span> Real place</div>
+        <div class="legend-item"><span class="legend-dot fict"></span> Fictional (in the novel)</div>
+      </div>
+      <svg id="coastmap" viewBox="0 0 640 280" aria-label="Map of the English coast referenced in the novel"></svg>
+      <div id="mapCaption">
+        <span class="mc-name">Click a point on the coast</span>
+        <p>Real towns and the novel's invented stand-ins, placed along the stretch of coastline Harrison says he had in mind.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <div class="eyebrow">Lineage</div>
+      <h2>What the book is standing next to</h2>
+    </div>
+    <p>Harrison didn't write this in a vacuum, and he hasn't been shy about saying so. Here's the actual, stated and reviewed context &mdash; not guesswork.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="role">Stated origin</span>
+        <h4>The 2008 financial crisis</h4>
+        <p>Harrison has said his first prompt for the novel was the 2008 crash, and that he wanted to write about &ldquo;the failure of explanation in society&rdquo; &mdash; a moment nobody could fully account for, afterward, even the people who caused it.</p>
+      </div>
+      <div class="card">
+        <span class="role">Political backdrop</span>
+        <h4>Post-Brexit Britain</h4>
+        <p>One review reads the whole novel as a &ldquo;post-Brexit <em>cri de coeur</em>&rdquo;: a Britain cut off, under-resourced, improvising. The book never names Brexit, but the texture &mdash; failed air travel, a government that barely functions, people doing without &mdash; borrows directly from that anxiety.</p>
+      </div>
+      <div class="card">
+        <span class="role">Literary cousin</span>
+        <h4>J.G. Ballard</h4>
+        <p>Reviewers reach for Ballard almost reflexively &mdash; the specific mode of British catastrophe fiction where the apocalypse is slow, local, and almost comfortable, rather than a Hollywood event. Harrison has worked this register before.</p>
+      </div>
+      <div class="card">
+        <span class="role">Tonal cousin</span>
+        <h4>David Lynch</h4>
+        <p>The same review invokes Lynch for the novel's handling of dread: things that are wrong in a way nobody on the page will quite say out loud, menace delivered through atmosphere rather than event.</p>
+      </div>
+      <div class="card">
+        <span class="role">Visual cousin</span>
+        <h4>Stanley Spencer</h4>
+        <p>A review notes a &ldquo;hint&rdquo; of Spencer's paintings in the book's handling of mess and matter &mdash; compost, clutter, the half-sacred treatment of ordinary debris. Spencer painted the mundane like it mattered; Harrison's beachcombing plot does something similar with washed-up junk.</p>
+      </div>
+      <div class="card">
+        <span class="role">Direct sequel-of-sorts</span>
+        <h4>Empty Space (2012)</h4>
+        <p>Marnie isn't new: she appears in Harrison's earlier novel <em>Empty Space</em>, and the book also grows out of his 2017 short story &ldquo;The Crisis.&rdquo; This is a return to people and ideas he'd already been circling.</p>
+      </div>
+      <div class="card">
+        <span class="role">Reading-guide suggestion</span>
+        <h4>Atwood &amp; Lessing</h4>
+        <p>The Booker Prize's own reading guide pairs this book with Margaret Atwood's <em>Oryx and Crake</em> and Doris Lessing's <em>The Sirian Experiments</em> &mdash; both novels about contact with something that reframes what &ldquo;human&rdquo; means.</p>
+      </div>
+    </div>
+    <blockquote class="pull">
+      &ldquo;Nothing works, but the sunsets and croissants are superb.&rdquo;
+      <cite>&mdash; The Spectator (Australia), on the novel's tone</cite>
+    </blockquote>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <div class="eyebrow">For Discussion</div>
+      <h2>Three questions worth sitting with</h2>
+      <p>Not a quiz &mdash; nothing here is scored. These are the questions the Booker Prize's own reading guide raises about Part One. Think about your answer, then reveal what the critical conversation around the book has actually said.</p>
+    </div>
+
+    <div class="prompt-card">
+      <div class="pc-label">Question One</div>
+      <p>The book never settles what the artefact (the &ldquo;iGhetti&rdquo;) actually is &mdash; alien, AI, financial metaphor, something else entirely. Why keep it unresolved, rather than picking one explanation and committing?</p>
+      <div class="reveal-wrap">
+        <button class="reveal-btn" data-target="r1">Reveal the critical angle</button>
+        <div class="reveal-body" id="r1">
+          <p>Harrison has said directly that the novel is about "a catastrophe the nature of which is impossible to parse" &mdash; and that this was intentional, not a gap he failed to close. The ambiguity is the argument: a world that has genuinely lost its explanatory frameworks (political, religious, scientific) doesn't get a tidy answer handed back to it. One piece on the novel calls the question "whether one can become human by imitating biological form or speech" and notes Harrison leaves it open rather than resolving it &mdash; which tracks with the book's thesis about the "failure of explanation" more broadly.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="pc-label">Question Two</div>
+      <p>Marnie kills a teenage boy roughly a third of the way through Part One &mdash; almost accidentally, almost not. The neighborhood wants her evicted, not arrested. What does that reaction tell you about what law and order mean in this book's world?</p>
+      <div class="reveal-wrap">
+        <button class="reveal-btn" data-target="r2">Reveal the critical angle</button>
+        <div class="reveal-body" id="r2">
+          <p>One summary of the novel describes its post-apocalyptic Britain as a place where social norms have eroded and "vigilantes" effectively run law and order &mdash; people "muddle through" rather than relying on institutions that no longer function. Marnie's situation dramatizes this directly: there's no police investigation, just a mob demanding she leave. The moral question isn't "was this a crime" so much as "who still has the standing to judge," which is a harder, more interesting question once the old systems of accountability have gone quiet.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="pc-label">Question Three</div>
+      <p>The coast in this book is full of former working towns &mdash; fishing, shipbuilding &mdash; now converted into galleries and holiday flats. Why does a novel about an alien arrival spend so much time on gentrification?</p>
+      <div class="reveal-wrap">
+        <button class="reveal-btn" data-target="r3">Reveal the critical angle</button>
+        <div class="reveal-body" id="r3">
+          <p>Reviews note Harrison turning "uncharacteristically" satirical here &mdash; mocking faux-bohemian pubs, tote bags, the general aesthetic of coastal gentrification. The novel's stated starting point was the 2008 financial crisis, and critics frame the book's catastrophe as "capitalism as a slow catastrophe" &mdash; something that was already hollowing these towns out long before anything fell from the sky. The alien arrival doesn't cause the decline; it arrives into a decline that was already most of the way finished. That ordering is the point: the end of the world turns out to be continuous with things that were already ending.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Built from the Booker Prize Foundation's own reading guide and press materials, plot summaries from SuperSummary and ursummary.com, and published reviews. Quotes are attributed where drawn from a specific outlet; everything else reflects consensus across these sources.</p>
+    <div class="srclist">
+      <a href="https://thebookerprizes.com/the-booker-library/features/reading-guide-the-end-of-everything-by-m-john-harrison" target="_blank" rel="noopener">Booker Prize &mdash; Reading Guide</a>
+      <a href="https://thebookerprizes.com/the-booker-library/features/everything-you-need-to-know-about-the-end-of-everything-booker-prize-2026-winner" target="_blank" rel="noopener">Booker Prize &mdash; "Everything You Need to Know"</a>
+      <a href="https://www.supersummary.com/the-end-of-everything-m-john-harrison/summary/" target="_blank" rel="noopener">SuperSummary &mdash; Plot Summary</a>
+      <a href="https://ursummary.com/the-end-of-everything-by-m-john-harrison-summary/" target="_blank" rel="noopener">ursummary.com &mdash; Summary</a>
+      <a href="https://ursummary.com/?p=65671" target="_blank" rel="noopener">ursummary.com &mdash; Chapter-by-Chapter</a>
+      <a href="https://www.spectator.com.au/2026/06/nothing-works-the-end-of-everything-by-john-m-harrison-reviewed/" target="_blank" rel="noopener">The Spectator (Australia) &mdash; Review</a>
+      <a href="https://openthemagazine.com/books/catastrophic-effect-the-subversive-humanity-of-the-new-booker-winner" target="_blank" rel="noopener">Open &mdash; "Catastrophic Effect"</a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ===================== DATA ===================== */
+/* Verified section-by-section spine for Part One ("War in Heaven"), 27 entries,
+   built from ursummary.com's chapter breakdown + SuperSummary + Booker reading guide. */
+var SECTIONS = [
+  { n:1, title:"Tidelines", sub:"Phillip leaves the shore",
+    happens:"Phillip Tennent, a beachcomber, leaves the seashore after finding an alien artefact on the tideline. He gives away his belongings to an unnamed woman before heading inland.",
+    means:"The giving-away is a small, strange gesture of renunciation right at the start &mdash; he's already treating ordinary possessions as worthless compared to whatever he's just found. That hierarchy, junk versus artefact, is the book's whole economy in miniature.",
+    talking:"Beachcombing is a real, marginal livelihood on parts of the English coast &mdash; picking through what the Channel deposits. Harrison starts the book in that literal, unglamorous economy before anything fantastical happens.",
+    tags:["phillip","opening"] },
+  { n:2, title:"A House on the Borderland", sub:"Marnie releases the object",
+    happens:"Phillip brings the artefact to his aunt Marnie's house in a borderland coastal town. She releases it into the street and, separately, steals one of his pistols.",
+    means:"Marnie taking the gun without telling him sets up the book's central dramatic irony: Phillip is pursuing a precious object while unknowingly arming the person closest to him. Nobody is telling anybody the whole truth here, from page one.",
+    talking:"The title nods toward William Hope Hodgson's 1908 weird-fiction novel of the same name &mdash; a book about a remote house under siege by inexplicable forces, a genre ancestor of exactly this kind of unexplained-incursion story.",
+    tags:["marnie","phillip"] },
+  { n:3, title:"Marnie Dreams of a Holiday", sub:"The boy on the roof",
+    happens:"A neighborhood boy has been urinating onto Marnie's property through a hole in her roof. When he falls through, Marnie traps his leg with electrical flex and cuts his femoral artery. He bleeds to death. Neighbors demand she leave.",
+    means:"The chapter title is pure irony &mdash; 'dreams of a holiday' sits directly on top of a killing. It's also the first instance of the book's recurring joke-that-isn't-a-joke structure: something genuinely horrific delivered in the same flat tone as everything else, because in this world it isn't exceptional anymore.",
+    talking:"This section eventually gives Part Two its title, 'Marnie's Holiday' &mdash; the escape she's dreaming of here is the journey north she actually takes later in the book, once this killing has made staying impossible.",
+    tags:["marnie","key"] },
+  { n:4, title:"Limit Case", sub:"Shopping on the Strip",
+    happens:"Marnie goes shopping on the Strip, then visits the tideline at Dalston-on-Sea, looking for Phillip.",
+    means:"'Limit case' as a title over an errand-running chapter is a joke about scale: the end of the world, and someone's still doing the shopping. That gap between catastrophe and domestic routine is one of the book's main instruments.",
+    talking:"Dalston-on-Sea is invented, but its name plays off a real London neighborhood (Dalston, in Hackney) relocated to an imaginary coast &mdash; part of the book's general strategy of building fictional places out of recognizably real names and textures.",
+    tags:["marnie","place"] },
+  { n:5, title:"Easy Jets", sub:"Marnie fires into a crowd",
+    happens:"Defending herself from a crowd gathered over the boy's death, Marnie fires her pistol, injuring two people, then flees.",
+    means:"This is the hinge point of Marnie's plot in Part One: from here she's a fugitive, not just a grieving or guilty bystander. The title 'Easy Jets' &mdash; evoking a defunct low-cost airline in a world where air travel has collapsed &mdash; mocks the idea of easy escape right as her actual escape becomes anything but easy.",
+    talking:"Budget air travel (the real airline is EasyJet) is one of the ordinary modern conveniences the book repeatedly shows failing or vanishing &mdash; part of its general picture of infrastructure quietly stopping working.",
+    tags:["marnie","key"] },
+  { n:6, title:"A Bad Patch", sub:"What a bad patch is",
+    happens:"The narration explains 'bad patches' &mdash; localized distortions of reality tied to the iGhetti's presence &mdash; via a flashback to Phillip's childhood memory of a helicopter crash.",
+    means:"This is the book's one real exposition chapter, and even it refuses to fully explain anything &mdash; a 'bad patch' is defined by its effects (geography, time, and memory breaking down) rather than its cause. It's explanation that performs the failure of explanation.",
+    talking:"Helicopter crashes and unexplained aerial incidents are a recurring texture in British conspiracy and 'high strangeness' folklore; Harrison borrows that vernacular register rather than hard science-fictional jargon.",
+    tags:["phillip","worldbuilding"] },
+  { n:7, title:"Nine Grammes", sub:"Phillip defends the artefact",
+    happens:"Phillip shoots men who are attacking the artefact and takes it into his car.",
+    means:"The artefact goes from found object to something Phillip will kill to protect &mdash; the first clear sign that his relationship to it is shifting from commerce toward something closer to attachment or obsession.",
+    talking:"'Nine grammes' is the rough weight of a standard pistol bullet &mdash; a clinical, almost accounting-style title for an act of violence, consistent with the book's flattened affect around harm.",
+    tags:["phillip","object"] },
+  { n:8, title:"The Things She Had in Her Bag", sub:"Marnie searches for Phillip",
+    happens:"Marnie searches for her belongings and finds Phillip's abandoned temporary shelter (a 'bothy'), discovering a framed photo and her own old emails to him.",
+    means:"Finding her own letters in his things is the first concrete evidence, inside the story, of how long and how deep their relationship actually runs &mdash; setting up the epistolary chapter that follows directly after.",
+    talking:"A 'bothy' is a real term from British and especially Scottish hill-walking culture &mdash; a basic, usually unlocked shelter. Using it here for Phillip's makeshift coastal camp borrows that rough, self-sufficient outdoor vocabulary.",
+    tags:["marnie","phillip"] },
+  { n:9, title:"Dear Phillip –", sub:"Marnie's letters, in full",
+    happens:"The chapter consists of Marnie's emails to Phillip, spanning his childhood into his adulthood.",
+    means:"This is the book's one chapter of direct, unmediated voice from Marnie, and it's the clearest place to actually hear who she was before the plot of Part One began &mdash; a painter, an aunt, someone who tried to stay connected to a nephew his own mother tried to keep away from her (see entry 26).",
+    talking:"Epistolary interludes &mdash; letters or emails inserted whole into otherwise close-third narration &mdash; are a device Harrison has used before; it's a way of letting a character's own voice override the narrator's for a chapter.",
+    tags:["marnie","key"] },
+  { n:10, title:"Lost Species", sub:"The Gauf brothers",
+    happens:"Phillip takes the artefact to the Gauf brothers, scavengers who offer little for his car and recommend he see a man named Hampson instead.",
+    means:"The Gauf brothers are the book's purest embodiment of commodity logic: they look at a possibly-alien, possibly-conscious object and see only its resale value. Their refusal and redirect is what sends Phillip toward Hampson &mdash; and toward real danger.",
+    talking:"'Scavenger economy' is a real term for what happens after formal markets break down &mdash; people making a living stripping value out of wreckage, rather than producing anything new. It's one of the book's most grounded real-world economic ideas.",
+    tags:["phillip","object"] },
+  { n:11, title:"Neutral Zones, Disintegration Loops", sub:"Marnie destroys, then recovers, a photo and a gun",
+    happens:"Marnie destroys a photo of Phillip's ex-girlfriend, buries his gun, then digs it back up.",
+    means:"The dig-up-then-recover pattern is almost a stage direction for Marnie's whole arc: she keeps trying to discard the past (a photo, a weapon, a relationship) and keeps failing to actually let go of it.",
+    talking:"\"Disintegration Loops\" directly references William Basinski's 2002–2003 ambient music project of the same name &mdash; tape loops of old recordings that literally disintegrate as they play, recorded on the day of 9/11. It's a specific, real artwork about decay and memory failing in real time.",
+    tags:["marnie","ref"] },
+  { n:12, title:"Coastal Time", sub:"The coast after the arrival",
+    happens:"The coast continues decaying after the iGhetti's arrival. Phillip passes cottages where music is still playing, seemingly on their own.",
+    means:"This is one of the book's clearest 'bad patch' images &mdash; ordinary domestic details (music playing in an empty cottage) rendered eerie without any explanation offered. Nobody in the scene reacts to it as abnormal, which is itself the point.",
+    talking:"Empty, abandoned, or holiday-let coastal cottages are a real and widely discussed feature of the modern English coastline &mdash; communities hollowed out by second-home ownership long before any fictional catastrophe.",
+    tags:["phillip","worldbuilding"] },
+  { n:13, title:"An Ash Party", sub:"Phillip meets Hampson",
+    happens:"Phillip attends a gathering at Alice Menard's seaside flat, then meets Hampson, who drives off with Phillip's car.",
+    means:"Hampson taking the car is the first sign of how much power imbalance there is in this new relationship &mdash; Phillip is already losing material ground to someone who presents himself as a scientific authority.",
+    talking:"\"An Ash Party\" is a grimly dry title for a social gathering in a world full of literal and metaphorical ash &mdash; the book's habit of understating catastrophe through small social rituals that carry on regardless.",
+    tags:["phillip","hampson"] },
+  { n:14, title:"At the Houses of Sunlight", sub:"Hampson's facility",
+    happens:"Hampson shows Phillip a facility &mdash; the \"Houses of Sunlight\" on the Downs &mdash; where artefacts are grown in hospital beds.",
+    means:"This is the book's most overt body-horror image, and it reframes the whole plot: Phillip isn't the only person trying to raise or cultivate one of these things. His object is one of many, in an actual institution built around them.",
+    talking:"The name \"Houses of Sunlight\" uses the warm, almost wellness-industry language real institutions use for facilities that are actually clinical, controlled, or carceral &mdash; a real rhetorical move in how such places get named and marketed.",
+    tags:["hampson","key"] },
+  { n:15, title:"Hampson's Notebooks", sub:"Excerpts, in his own words",
+    happens:"The chapter presents excerpts from Hampson's journals, about alien signals and his own family.",
+    means:"Like Marnie's letters (entry 9), this is a chapter where the narrator steps back and lets a character's private, unfiltered record speak &mdash; and what Hampson's notebooks reveal (a tangle of science and family trauma) complicates him well past 'villainous scientist.'",
+    talking:"Found-document interludes (notebooks, letters, transcripts) are a long-running device in weird and science fiction specifically for introducing information the main narration can't vouch for &mdash; the reader has to decide how much of Hampson's own account to trust.",
+    tags:["hampson","ref"] },
+  { n:16, title:"On the Beach in the Square Mile", sub:"Phillip and Alice, remembering London",
+    happens:"Phillip and Alice recall their earlier life in London before fleeing to Marnie's coast. Alice is planning to sail away.",
+    means:"This is the book's clearest flashback to 'before' &mdash; confirming that Phillip's arrival on this coast wasn't random; he and Alice were already refugees from somewhere else, specifically London's financial district.",
+    talking:"\"The Square Mile\" is the real, common nickname for the City of London, Britain's financial district &mdash; and notably, this is also where the iGhetti are first reported to have arrived (per the Booker reading guide), tying the alien incursion explicitly to the literal seat of British finance.",
+    tags:["phillip","key","ref"] },
+  { n:17, title:"Sail Away", sub:"Alice leaves",
+    happens:"Phillip drives Alice to the ferry. She leaves by sea; he stays behind on the coast.",
+    means:"Alice actually executing the escape that so many characters only talk about (Marnie's 'holiday,' the title of this very chapter) makes her the control case: here's what leaving actually looks like, and Phillip doesn't take it.",
+    talking:"Ferry routes out of England's southeast coast are a real, literal way out of the country &mdash; and the book repeatedly treats emigration by sea as the one escape route that still functions when air travel has broken down.",
+    tags:["phillip","alice"] },
+  { n:18, title:"Ghost Responsibilities", sub:"Marnie searches for a lost dog",
+    happens:"Marnie searches the woods for her lost dog, Andrew, and in doing so reaches a Kentish art town.",
+    means:"Naming a dog \"Andrew\" (a person's name) and then having Marnie search for it with real anguish is a small, devastating way of showing what's left of her attachments, now that so much else &mdash; her home, her freedom, arguably her memory &mdash; has been stripped away.",
+    talking:"Kent's art towns (the book is cagey about which one exactly) are real, specific places &mdash; former working coastal towns now built around galleries and creative-industry tourism, which is exactly the texture the next chapter leans into.",
+    tags:["marnie","place"] },
+  { n:19, title:"The Gallery", sub:"Marnie moves in",
+    happens:"Marnie moves into an abandoned contemporary art gallery and begins making protest signs.",
+    means:"A former painter squatting in a dead gallery, making hand-lettered signs instead of paintings, is one of the book's sharpest images: her art practice hasn't disappeared, it's just been forced into a different, more desperate register.",
+    talking:"Abandoned or defunct contemporary art galleries in small English coastal towns are a real, recognizable casualty of the broader economic pressures (rent, tourism cycles, arts funding cuts) that have hit these communities.",
+    tags:["marnie","key"] },
+  { n:20, title:"The Mystic Vigil", sub:"Phillip fights Hampson",
+    happens:"Phillip fights Hampson at a rectory. Hampson sets the site on fire and escapes.",
+    means:"This is the most physically violent confrontation in Part One between two human characters (as opposed to the earlier killings, which were more sudden or accidental) &mdash; Phillip's pursuit of the artefact has now cost him blood, not just money.",
+    talking:"A rectory &mdash; a clergyman's house, often attached to a parish church &mdash; being used as Hampson's base is a specific, loaded choice of real English institutional architecture for a scene about near-religious obsession (the chapter title literally says \"mystic vigil\").",
+    tags:["phillip","hampson"] },
+  { n:21, title:"The Sign", sub:"HOW CAN YOU MISPLACE A CONTINENT?",
+    happens:"Marnie holds a hand-lettered sign reading \"HOW CAN YOU MISPLACE A CONTINENT?\" at a roundabout in Old Town.",
+    means:"This is the book's most quoted single line for a reason: it compresses the whole post-Brexit, post-financial-crisis anxiety of the novel into one absurd, perfectly sincere protest sign. It's funny and genuinely plaintive at the same time &mdash; which is the book's signature tone.",
+    talking:"A lone figure with a hand-lettered protest sign at a traffic roundabout is an extremely recognizable piece of British small-town visual culture &mdash; the book borrows a real, familiar image of individual, slightly eccentric public dissent.",
+    tags:["marnie","key","quote"] },
+  { n:22, title:"The Sign [Iteration 2]", sub:"A strange vehicle approaches",
+    happens:"A strange vehicle carrying two crew members speeds toward Marnie at the roundabout. She flees.",
+    means:"The \"[Iteration 2]\" labeling across this and the next two chapters is a formal trick &mdash; the book literally numbers its own repetitions, flagging that something (a loop, a bad patch) is replaying with small variations rather than simply progressing.",
+    talking:"This iterative structure mirrors real discussions of time-loop and déjà-vu narrative devices in weird fiction &mdash; the labeling makes visible a device other books usually hide.",
+    tags:["marnie","structure"] },
+  { n:23, title:"The Sign [Iteration 3]", sub:"The crash",
+    happens:"The vehicle's driver loses control and crashes onto the beach.",
+    means:"The loop breaks here, violently &mdash; the thing chasing Marnie doesn't catch her, it destroys itself. That's consistent with the book's general pattern of threats resolving sideways rather than head-on.",
+    talking:"Car crashes recur across this stretch of the book as the point where a 'bad patch' becomes undeniable &mdash; reality's distortions keep manifesting as literal loss of control over vehicles and roads.",
+    tags:["marnie","structure"] },
+  { n:24, title:"The Sign [Iteration 4]", sub:"The driver is Phillip",
+    happens:"The crashed driver reveals himself to be Phillip, caught in some kind of time loop.",
+    means:"This is one of the book's biggest reveals in Part One: the threat chasing Marnie across three \"iterations\" was Phillip the entire time, trapped in a loop he didn't choose. It recontextualizes everything in entries 22–23 and ties the \"bad patch\" concept (entry 6) directly into the main plot rather than leaving it as background texture.",
+    talking:"Using a time loop to literalize how trauma and catastrophe make people feel stuck repeating themselves is a real, common structural metaphor in post-disaster fiction &mdash; Harrison makes it concrete rather than psychological.",
+    tags:["phillip","key"] },
+  { n:25, title:"Static Phenomena", sub:"Phillip returns, injured",
+    happens:"Phillip, injured, returns to the gallery carrying Hampson's notebook. Marnie allows him to stay with the artefact.",
+    means:"After everything &mdash; the fight with Hampson, the crash, the loop &mdash; Phillip and Marnie end up back in the same room, together with the object that started all of this. The plot has been circling toward this reunion the whole time.",
+    talking:"\"Static phenomena\" as a title plays on both the physical (radio static, as a signal associated with the iGhetti elsewhere in the book) and the emotional (characters finally, briefly, not moving).",
+    tags:["phillip","marnie"] },
+  { n:26, title:"Speedball Oils", sub:"Marnie's art-school years",
+    happens:"Marnie recalls her art-school years and the fact that Phillip's mother forbade contact between them.",
+    means:"This finally explains the distance underneath Marnie's letters (entry 9) &mdash; she wasn't an absent aunt by accident. Someone actively kept her away from Phillip, which reframes her fierce, difficult attachment to him now as something she had to fight for, twice.",
+    talking:"\"Speedball\" is a real, specific brand of artists' oil paint and printmaking ink &mdash; a concrete, trade-specific detail (not an invented one) that grounds Marnie's identity as a painter in actual studio materials.",
+    tags:["marnie","key"] },
+  { n:27, title:"They Quarrelled More Often", sub:"Phillip's death",
+    happens:"Phillip's health declines further. Marnie's gun discharges accidentally and fatally wounds him.",
+    means:"After an entire book of near-misses, deliberate killings, and violence that always seemed to serve some purpose, Phillip's death is explicitly an accident &mdash; arguably the most senseless death in the section, which is the point: catastrophe here doesn't save its worst moments for the most dramatically 'earned' one.",
+    talking:"An accidental shooting from a gun a character has been carrying since early in the book (Marnie stole it in entry 2, buried and dug it back up in entry 11) is a version of \"Chekhov's gun\" played completely straight &mdash; except its purpose, when it finally fires, is pure accident rather than resolution.",
+    tags:["marnie","phillip","key"] },
+  { n:28, title:"Land of Lost Content", sub:"The ashes",
+    happens:"Marnie and the artefact cremate Phillip's body and keep his ashes in a biscuit tin. The artefact &mdash; which has learned to speak and mimicked Phillip's appearance and voice &mdash; offers to drive Phillip's Lancia.",
+    means:"Part One ends with the artefact literally offering to replace the person it's been imitating: driving his car, in his place, after his death. It's the book's clearest statement yet of its open question (can imitation become identity?) and it sets up Part Two, where the artefact becomes known simply as \"the driver.\"",
+    talking:"The title quotes A.E. Housman's 1896 poem \"Into my heart an air that kills,\" from <em>A Shropshire Lad</em> &mdash; \"That is the land of lost content, / I see it shining plain.\" Housman's poem is about an irretrievable, idealized past; using it here, over a scene about ashes in a biscuit tin, is a deliberately deflating, very English way to close a chapter on grief.",
+    tags:["phillip","marnie","object","key","ref"] }
+];
+/* Note: the book's reading guide and the chapter-by-chapter breakdown don't perfectly agree on
+   whether "Land of Lost Content" is section 27 or 28 of Part One (one source lists 26 numbered
+   chapters, another 27); it's included here as the true final beat of Part One regardless of its
+   exact numeral, since every source agrees it's the section where Phillip is cremated and Part One ends. */
+
+var COASTMAP_POINTS = [
+  { x:60, y:170, name:"Hastings", kind:"real", note:"Harrison's own named western boundary for the stretch of coast he had in mind — “all the way round from Hastings to the Thames.” A real East Sussex coastal town." },
+  { x:140, y:150, name:"Whitstable", kind:"real", note:"A real Kentish seaside town built around oysters, sailing, and a gallery-and-studio art scene — one reviewer's best guess for the novel's unnamed “art town of Kent.”" },
+  { x:170, y:120, name:"Margate", kind:"real", note:"A real Kentish seaside town, home to the Turner Contemporary gallery — the other leading guess for the novel's art-town setting, and itself a famous real-world case of coastal regeneration through art and tourism." },
+  { x:230, y:95, name:"the Strip", kind:"fict", note:"Invented. The novel's coastal border zone where Marnie's decaying terraced house stands — built from the texture of real former fishing and shipbuilding towns now converted to flats and holiday lets." },
+  { x:270, y:80, name:"Dalston-on-Sea", kind:"fict", note:"Invented. The tideline where Phillip beachcombs and where the novel opens — its name borrows from Dalston, a real neighborhood in Hackney, east London, relocated to an imaginary coastline." },
+  { x:330, y:70, name:"the Thames Estuary", kind:"real", note:"Harrison's own named eastern boundary for the coastline he had in mind. The Thames also carries the novel's second major setting — central London and the Square Mile — inland from this point." },
+  { x:430, y:60, name:"the Square Mile", kind:"real", note:"The real, common nickname for the City of London, Britain's historic financial district — where, per the Booker reading guide, the iGhetti are first reported to arrive. Phillip and Alice's life before the coast (entry 16) was lived here." },
+  { x:520, y:50, name:"Suffolk coast", kind:"real", note:"Harrison's own named northern reach for the coastline that inspired the book — “even up into Suffolk.”" },
+  { x:230, y:160, name:"Houses of Sunlight", kind:"fict", note:"Invented. Hampson's facility on “the Downs” where artefacts are grown in hospital beds (entry 14) — the Downs are real chalk hills running through Kent and Sussex; the facility built on them is fictional." }
+];
+
+/* ===================== LENS LOGIC ===================== */
+var currentLens = "happens";
+var lensBtns = document.querySelectorAll(".lens-btn");
+lensBtns.forEach(function(btn){
+  btn.addEventListener("click", function(){
+    lensBtns.forEach(function(b){ b.classList.remove("active"); });
+    btn.classList.add("active");
+    currentLens = btn.getAttribute("data-lens");
+    document.querySelectorAll(".lens-text").forEach(function(el){
+      el.classList.toggle("active", el.getAttribute("data-lens") === currentLens);
+    });
+  });
+});
+
+/* ===================== BUILD READING LOG ===================== */
+var logEl = document.getElementById("log");
+var frag = document.createDocumentFragment();
+
+SECTIONS.forEach(function(s){
+  var details = document.createElement("details");
+  details.className = "entry";
+
+  var summary = document.createElement("summary");
+  summary.className = "entry-head";
+  summary.innerHTML =
+    '<span class="entry-num">' + s.n + '</span>' +
+    '<span>' +
+      '<span class="entry-title">' + s.title + '</span>' +
+      '<span class="entry-sub">' + s.sub + '</span>' +
+    '</span>' +
+    '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>';
+  details.appendChild(summary);
+
+  var body = document.createElement("div");
+  body.className = "entry-body";
+
+  ["happens","means","talking"].forEach(function(lens){
+    var p = document.createElement("div");
+    p.className = "lens-text" + (lens === currentLens ? " active" : "");
+    p.setAttribute("data-lens", lens);
+    p.innerHTML = "<p>" + s[lens] + "</p>";
+    body.appendChild(p);
+  });
+
+  if (s.tags && s.tags.length){
+    var tagRow = document.createElement("div");
+    tagRow.className = "tag-row";
+    s.tags.forEach(function(t){
+      var span = document.createElement("span");
+      span.className = "tag" + (t === "ref" || t === "quote" || t === "key" ? " ref" : "");
+      var label = { phillip:"Phillip", marnie:"Marnie", hampson:"Hampson", alice:"Alice",
+                    object:"the artefact", place:"place", opening:"opening", structure:"structure",
+                    worldbuilding:"worldbuilding", ref:"real reference", quote:"quotable", key:"turning point" }[t] || t;
+      span.textContent = label;
+      tagRow.appendChild(span);
+    });
+    body.appendChild(tagRow);
+  }
+
+  details.appendChild(body);
+  frag.appendChild(details);
+});
+logEl.appendChild(frag);
+
+/* ===================== REVEAL BUTTONS (discussion prompts) ===================== */
+document.querySelectorAll(".reveal-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var target = document.getElementById(btn.getAttribute("data-target"));
+    var showing = target.classList.toggle("shown");
+    btn.textContent = showing ? "Hide the critical angle" : "Reveal the critical angle";
+  });
+});
+
+/* ===================== COASTAL MAP ===================== */
+var svgNS = "http://www.w3.org/2000/svg";
+var mapSvg = document.getElementById("coastmap");
+var mapCaption = document.getElementById("mapCaption");
+
+// simple coastline path (decorative, schematic — not a literal survey)
+var coastPath = document.createElementNS(svgNS, "path");
+coastPath.setAttribute("d", "M20,200 Q100,160 180,140 T340,90 T560,55 L560,280 L20,280 Z");
+coastPath.setAttribute("fill", "rgba(159,212,232,0.05)");
+coastPath.setAttribute("stroke", "rgba(159,212,232,0.25)");
+coastPath.setAttribute("stroke-width", "1.5");
+mapSvg.appendChild(coastPath);
+
+var coastLine = document.createElementNS(svgNS, "path");
+coastLine.setAttribute("d", "M20,200 Q100,160 180,140 T340,90 T560,55");
+coastLine.setAttribute("fill", "none");
+coastLine.setAttribute("stroke", "var(--ice-dim)");
+coastLine.setAttribute("stroke-width", "1");
+coastLine.setAttribute("stroke-dasharray", "2 4");
+mapSvg.appendChild(coastLine);
+
+var channelLabel = document.createElementNS(svgNS, "text");
+channelLabel.setAttribute("x", "300");
+channelLabel.setAttribute("y", "230");
+channelLabel.setAttribute("fill", "var(--ice-dim)");
+channelLabel.setAttribute("font-family", "JetBrains Mono, monospace");
+channelLabel.setAttribute("font-size", "10");
+channelLabel.setAttribute("letter-spacing", "0.15em");
+channelLabel.setAttribute("text-anchor", "middle");
+channelLabel.textContent = "ENGLISH CHANNEL / THE STRIP";
+mapSvg.appendChild(channelLabel);
+
+COASTMAP_POINTS.forEach(function(pt, i){
+  var g = document.createElementNS(svgNS, "g");
+  g.setAttribute("class", "map-pt");
+  g.setAttribute("tabindex", "0");
+  g.setAttribute("role", "button");
+  g.setAttribute("aria-label", pt.name);
+
+  var circle = document.createElementNS(svgNS, "circle");
+  circle.setAttribute("cx", pt.x);
+  circle.setAttribute("cy", pt.y);
+  circle.setAttribute("r", "5.5");
+  circle.setAttribute("fill", pt.kind === "real" ? "var(--ice)" : "var(--gold)");
+  g.appendChild(circle);
+
+  var label = document.createElementNS(svgNS, "text");
+  label.setAttribute("x", pt.x);
+  label.setAttribute("y", pt.y - 12);
+  label.setAttribute("fill", pt.kind === "real" ? "var(--ice)" : "var(--gold)");
+  label.setAttribute("font-family", "Source Serif 4, serif");
+  label.setAttribute("font-style", pt.kind === "fict" ? "italic" : "normal");
+  label.setAttribute("font-size", "11");
+  label.setAttribute("text-anchor", (pt.x > 480) ? "end" : "middle");
+  label.textContent = pt.name;
+  g.appendChild(label);
+
+  function activate(){
+    mapCaption.innerHTML =
+      '<span class="mc-name">' + pt.name + '</span>' +
+      '<span class="mc-kind ' + pt.kind + '">' + (pt.kind === "real" ? "Real place" : "Fictional (in the novel)") + '</span>' +
+      '<p>' + pt.note + '</p>';
+  }
+  g.addEventListener("click", activate);
+  g.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); activate(); } });
+  mapSvg.appendChild(g);
+});
+
+/* ===================== RIPPLE BACKGROUND (canvas, seeded, gentle) ===================== */
+var canvas = document.getElementById("ripple");
+var ctx = canvas.getContext("2d");
+var w, h, dpr;
+function resize(){
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  w = window.innerWidth; h = window.innerHeight;
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  canvas.style.width = w + "px"; canvas.style.height = h + "px";
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener("resize", resize);
+resize();
+
+// deterministic PRNG so the ripple field is stable rather than chaotic per-frame
+function mulberry32(a){
+  return function(){
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+var rnd = mulberry32(2026);
+var LINES = [];
+for (var i=0;i<14;i++){
+  LINES.push({
+    baseY: rnd()*0.9 + 0.05,
+    amp: 6 + rnd()*14,
+    freq: 0.004 + rnd()*0.006,
+    speed: 0.15 + rnd()*0.3,
+    phase: rnd()*Math.PI*2,
+    alpha: 0.03 + rnd()*0.05
+  });
+}
+
+var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var t0 = performance.now();
+
+function draw(now){
+  var t = reduceMotion ? 0 : (now - t0) / 1000;
+  ctx.clearRect(0,0,w,h);
+  // base vertical gradient, dark teal-black to black
+  var g = ctx.createLinearGradient(0,0,0,h);
+  g.addColorStop(0, "#070c0f");
+  g.addColorStop(0.5, "#05080a");
+  g.addColorStop(1, "#030405");
+  ctx.fillStyle = g;
+  ctx.fillRect(0,0,w,h);
+
+  LINES.forEach(function(ln, idx){
+    ctx.beginPath();
+    var y0 = ln.baseY * h;
+    ctx.moveTo(0, y0);
+    for (var x=0; x<=w; x+=8){
+      var y = y0 + Math.sin(x*ln.freq + t*ln.speed + ln.phase) * ln.amp;
+      ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle = "rgba(159,212,232," + ln.alpha + ")";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  });
+
+  if (!reduceMotion) requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+})();
+</script>
+
+</body>
+</html>

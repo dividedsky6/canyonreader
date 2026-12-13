@@ -724,6 +724,18 @@ html.wes .club-note .k { color: var(--rasp); }
 .club-note .go { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-decoration: underline; text-underline-offset: 3px; }
 .club-empty { text-align: center; color: var(--ink-soft); }
 @media (max-width: 620px) { .club-book { grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px; } .club-cover { width: 92px; } .tab { padding: 9px 12px; letter-spacing: .14em; } }
+
+/* ---------- in-app reader for Book Club notes ---------- */
+.reader { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; background: #05080a; }
+.reader[hidden] { display: none; }
+.reader-bar { --acc: var(--barn); display: flex; align-items: center; gap: 12px; padding: 10px 14px; padding-top: max(10px, env(safe-area-inset-top)); padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); background: var(--canvas); color: var(--ink); border-bottom: 3px solid var(--acc); font-family: var(--futura); }
+html.wes .reader-bar { --acc: var(--rasp); } html.wes.sea .reader-bar { --acc: var(--yellow); }
+.reader-back { flex: none; font: 600 13px/1 var(--futura); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); background: none; border: 1.5px solid var(--ink); border-radius: 999px; padding: 9px 14px 8px; cursor: pointer; }
+html.wes .reader-back { border-radius: 0; }
+.reader-title { min-width: 0; flex: 1; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; padding-right: 60px; }
+.reader iframe { flex: 1; width: 100%; border: 0; background: #05080a; }
+body.reading { overflow: hidden; }
+@media (max-width: 520px) { .reader-title { padding-right: 0; font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -875,6 +887,11 @@ html.wes .club-note .k { color: var(--rasp); }
   <div class="club-head"><span id="club-kicker">Now reading</span><b>Book Club</b><p>Summaries, seminars and notes from the BookTok chat, for the books on the nightstand.</p></div>
   <div id="club-list"><p class="club-empty">Loading the club…</p></div>
 </section>
+
+<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="reader-title">
+  <div class="reader-bar"><button type="button" class="reader-back" id="reader-back">‹ Book Club</button><div class="reader-title" id="reader-title"></div></div>
+  <iframe id="reader-frame" title="Book Club notes"></iframe>
+</div>
 
 <div class="coin-wrap">
   <button type="button" class="blindfab" id="blind" title="Blind Date with a Book: one wrapped book from your whole list (shortcut: B)" aria-label="Blind Date with a Book"><span>Blind<br>date</span></button>
@@ -1905,11 +1922,13 @@ html.wes .club-note .k { color: var(--rasp); }
       body.appendChild(h('p', { class: 'by' }, b.author || match.author || ''));
       if (b.blurb) body.appendChild(h('p', { class: 'blurb' }, b.blurb));
       (b.notes || []).forEach(n => {
-        const a = h('a', { class: 'club-note', href: n.url, target: '_blank', rel: 'noopener' });
+        const inApp = !!(n.page && n.id);
+        const a = h('a', inApp ? { class: 'club-note', href: '#bookclub/' + n.id } : { class: 'club-note', href: n.url, target: '_blank', rel: 'noopener' });
+        if (inApp) a.addEventListener('click', e => { e.preventDefault(); openNote(n.id, true); });
         a.appendChild(h('span', { class: 'k' }, [n.part, n.kind].filter(Boolean).join(' · ')));
         a.appendChild(h('b', {}, n.title));
         if (n.about) a.appendChild(h('p', {}, n.about));
-        a.appendChild(h('span', { class: 'go' }, 'Open the notes ↗' + (n.added ? '  ·  added ' + clubDate(n.added) : '')));
+        a.appendChild(h('span', { class: 'go' }, (inApp ? 'Read it here →' : 'Open the notes ↗') + (n.added ? '  ·  added ' + clubDate(n.added) : '')));
         body.appendChild(a);
       });
       card.appendChild(body);
@@ -1929,14 +1948,38 @@ html.wes .club-note .k { color: var(--rasp); }
   }
   $('tab-shelves').addEventListener('click', () => setTab('shelves'));
   $('tab-club').addEventListener('click', () => setTab('club'));
-  window.addEventListener('hashchange', () => setTab(location.hash === '#bookclub' ? 'club' : 'shelves', false));
+  function findNote(id) { for (const b of (club.data && club.data.books) || []) for (const n of b.notes || []) if (n.id === id) return { b, n }; return null; }
+  function openNote(id, push) {
+    const f = findNote(id); if (!f || !f.n.page) return;
+    if (push) { try { history.pushState({ note: id }, '', '#bookclub/' + id); } catch (e) {} }
+    setTab('club', false);
+    $('reader-title').textContent = f.b.title + ' · ' + f.n.title;
+    const fr = $('reader-frame'); if (fr.getAttribute('src') !== f.n.page) fr.setAttribute('src', f.n.page);
+    $('reader').hidden = false; document.body.classList.add('reading');
+    $('reader-back').focus({ preventScroll: true });
+  }
+  function closeNote() { $('reader').hidden = true; document.body.classList.remove('reading'); }
+  function route() {
+    const m = location.hash.match(/^#bookclub(?:\/(.+))?$/);
+    if (m && m[1]) { if (club.data) openNote(decodeURIComponent(m[1]), false); else setTab('club', false); return; }
+    closeNote();
+    setTab(m ? 'club' : 'shelves', false);
+  }
+  $('reader-back').addEventListener('click', () => {
+    if (history.state && history.state.note) history.back();
+    else { closeNote(); try { history.replaceState(null, '', '#bookclub'); } catch (e) {} }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('reader').hidden) $('reader-back').click(); });
+  window.addEventListener('hashchange', route);
+  window.addEventListener('popstate', route);
   fetch('data/bookclub.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).then(d => {
     club.data = d || { books: [] };
     const n = (club.data.books || []).length;
     if (n) { $('club-n').textContent = n; $('club-n').hidden = false; }
     if (!$('club').hidden) renderClub();
+    if (/^#bookclub\/./.test(location.hash)) route();
   }).catch(() => { club.data = { books: [] }; });
-  if (location.hash === '#bookclub') setTab('club', false);
+  if (/^#bookclub/.test(location.hash)) setTab('club', false);
   $('coin').addEventListener('click', pick);
   $('blind').addEventListener('click', blindDate);
   $('minus').addEventListener('click', () => { state.count = Math.max(1, state.count - 1); store.set('count', state.count); syncCount(); if (!state.picks.length) renderWindows(false); });
