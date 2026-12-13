@@ -756,7 +756,7 @@ body.reading { overflow: hidden; }
 
 <nav class="tabs" role="tablist" aria-label="Sections">
   <button type="button" class="tab" role="tab" id="tab-shelves" aria-selected="true" aria-controls="shelves">The Shelves</button>
-  <button type="button" class="tab" role="tab" id="tab-club" aria-selected="false" aria-controls="club">Book Club<span class="n" id="club-n" hidden></span></button>
+  <button type="button" class="tab" role="tab" id="tab-club" aria-selected="false" aria-controls="club">Book Club</button>
 </nav>
 
 <main class="shop" id="shelves">
@@ -1974,8 +1974,6 @@ body.reading { overflow: hidden; }
   window.addEventListener('popstate', route);
   fetch('data/bookclub.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).then(d => {
     club.data = d || { books: [] };
-    const n = (club.data.books || []).length;
-    if (n) { $('club-n').textContent = n; $('club-n').hidden = false; }
     if (!$('club').hidden) renderClub();
     if (/^#bookclub\/./.test(location.hash)) route();
   }).catch(() => { club.data = { books: [] }; });
