@@ -49,3 +49,7 @@ With those, every sync:
 GitHub Pages: Settings → Pages → Deploy from branch → `main` / root. Plain HTML, no build step.
 
 Fan-made; not affiliated with Bart's Books. Jost is under the SIL Open Font License (`fonts/Jost-OFL.txt`).
+
+## Book Club tab
+
+The **Book Club** tab (also at `#bookclub`) lists the books being read now, with links to the summaries and seminars from the BookTok chats with Claude. It reads `data/bookclub.json`: one entry per book (`key` matches `books.json` when the book is on the shelf), each with a list of `notes` (`title`, `part`, `kind`, `about`, `url`, `added`). Add a note there and push; the tab picks it up on the next load.

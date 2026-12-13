@@ -683,6 +683,47 @@ html.wes.sea .blindfab::after { background: linear-gradient(90deg, #C99A1E, #F2C
   html.wes .tag .label-chip { font-size: 9px; letter-spacing: .1em; }
   .pill { font-size: 11px; padding: 5px 8px; }
 }
+
+/* ---------- tabs: The Shelves / Book Club ---------- */
+.tabs { --acc: var(--barn); --hi: var(--bulb); position: sticky; top: 0; z-index: 30; display: flex; justify-content: center; gap: 6px; padding: 10px 12px calc(10px); padding-top: max(10px, env(safe-area-inset-top)); background: color-mix(in srgb, var(--canvas) 88%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
+.tab { font: 600 13px/1 var(--futura); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); background: none; border: 1.5px solid transparent; border-radius: 999px; padding: 10px 18px; cursor: pointer; }
+.tab[aria-selected="true"] { color: var(--sail, #fff); background: var(--acc); border-color: var(--acc); }
+.tab:not([aria-selected="true"]):hover { color: var(--ink); border-color: color-mix(in srgb, var(--ink) 25%, transparent); }
+.tab .n { display: inline-block; margin-left: 7px; min-width: 18px; padding: 3px 5px 2px; border-radius: 999px; background: var(--hi); color: var(--ink); font-size: 10px; letter-spacing: 0; }
+html.wes .tabs { --acc: var(--rasp); --hi: var(--mustard); border-radius: 0; }
+html.wes .tab { border-radius: 0; }
+html.wes.sea .tabs { --acc: var(--wine); --hi: var(--yellow); background: color-mix(in srgb, var(--canvas) 92%, transparent); border-bottom: 3px solid var(--yellow); }
+html.wes.sea .tab[aria-selected="true"] { color: var(--yellow); }
+html.dusk .tabs { background: rgba(30,22,18,.85); }
+body.club-on .shop, body.club-on .coin-wrap { display: none; }
+.club { max-width: 980px; margin: 0 auto; padding: 8px 18px 60px; }
+.club-head { text-align: center; margin: 34px 0 26px; }
+.club-head span { display: block; font-size: 12px; font-weight: 600; letter-spacing: .4em; text-transform: uppercase; color: var(--barn); }
+.club-head b { display: block; font-size: clamp(28px, 4.4vw, 42px); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); line-height: 1.1; margin-top: 6px; }
+.club-head p { max-width: 560px; margin: 12px auto 0; color: var(--ink-soft); font-size: 15px; }
+html.wes .club-head span { color: var(--rasp); } html.wes .club-head b { color: var(--wine); }
+html.wes .club-head b::after { content: ""; display: block; width: 64px; height: 3px; margin: 12px auto 0; background: var(--mustard); }
+.club-book { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 26px; align-items: start; padding: 24px; margin-bottom: 22px; background: var(--tag); border-radius: 6px; box-shadow: 0 14px 22px -16px rgba(0,0,0,.45), 0 0 0 1px rgba(0,0,0,.06); }
+html.wes .club-book { border-radius: 0; background: var(--cream); box-shadow: inset 0 0 0 6px var(--cream), inset 0 0 0 7.5px var(--rasp), 0 14px 22px -16px rgba(0,0,0,.45); }
+html.wes.sea .club-book { background: var(--paper-tex), linear-gradient(180deg, #FBF6E6, #F1E8CF); }
+html.dusk .club-book { background: rgba(255,255,255,.06); }
+.club-cover { width: 150px; aspect-ratio: 2/3; object-fit: cover; border-radius: 1px 3px 3px 1px; box-shadow: inset 3px 0 4px -2px rgba(0,0,0,.4), 8px 8px 16px -6px rgba(0,0,0,.5); background: var(--canvas-2); display: block; }
+.club-status { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; padding: 5px 10px 4px; background: var(--barn); color: #fff; }
+html.wes .club-status { background: var(--rasp); } html.wes.sea .club-status { background: var(--wine); color: var(--yellow); }
+.club-book h3 { margin: 10px 0 2px; font-size: clamp(22px, 3vw, 30px); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; line-height: 1.15; }
+.club-book .by { margin: 0 0 10px; font-weight: 500; color: var(--ink-soft); }
+.club-book .blurb { margin: 0 0 18px; font-style: italic; color: var(--ink-soft); }
+.club-note { display: block; text-decoration: none; color: inherit; padding: 14px 16px; margin-top: 10px; border: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent); border-radius: 4px; background: rgba(255,255,255,.55); transition: transform .15s, box-shadow .15s; }
+.club-note:hover { transform: translateY(-2px); box-shadow: 0 10px 16px -12px rgba(0,0,0,.5); }
+html.wes .club-note { border-radius: 0; border-color: var(--rasp); }
+html.dusk .club-note { background: rgba(255,255,255,.05); }
+.club-note .k { font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--barn); }
+html.wes .club-note .k { color: var(--rasp); }
+.club-note b { display: block; font-size: 18px; font-weight: 600; margin: 4px 0; }
+.club-note p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.club-note .go { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-decoration: underline; text-underline-offset: 3px; }
+.club-empty { text-align: center; color: var(--ink-soft); }
+@media (max-width: 620px) { .club-book { grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px; } .club-cover { width: 92px; } .tab { padding: 9px 12px; letter-spacing: .14em; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -701,7 +742,12 @@ html.wes.sea .blindfab::after { background: linear-gradient(90deg, #C99A1E, #F2C
 </header>
 <svg class="lights" viewBox="0 0 1200 54" preserveAspectRatio="none" aria-hidden="true" id="lights"></svg>
 
-<main class="shop">
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button type="button" class="tab" role="tab" id="tab-shelves" aria-selected="true" aria-controls="shelves">The Shelves</button>
+  <button type="button" class="tab" role="tab" id="tab-club" aria-selected="false" aria-controls="club">Book Club<span class="n" id="club-n" hidden></span></button>
+</nav>
+
+<main class="shop" id="shelves">
   <p class="chapter" data-ch="0"><span>Part One</span><b>The Reading Room</b></p>
   <div class="case">
     <div class="roof" aria-hidden="true"></div>
@@ -824,6 +870,11 @@ html.wes.sea .blindfab::after { background: linear-gradient(90deg, #C99A1E, #F2C
     <p class="note-sm" id="share-note"></p>
   </div>
 </div>
+
+<section class="club" id="club" role="tabpanel" aria-labelledby="tab-club" hidden>
+  <div class="club-head"><span id="club-kicker">Now reading</span><b>Book Club</b><p>Summaries, seminars and notes from the BookTok chat, for the books on the nightstand.</p></div>
+  <div id="club-list"><p class="club-empty">Loading the club…</p></div>
+</section>
 
 <div class="coin-wrap">
   <button type="button" class="blindfab" id="blind" title="Blind Date with a Book: one wrapped book from your whole list (shortcut: B)" aria-label="Blind Date with a Book"><span>Blind<br>date</span></button>
@@ -1830,6 +1881,62 @@ html.wes.sea .blindfab::after { background: linear-gradient(90deg, #C99A1E, #F2C
   }
 
   // ---------- wiring ----------
+
+  // ---------- Book Club tab ----------
+  const club = { data: null };
+  function clubDate(d) { try { return new Date(d + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }); } catch (e) { return d; } }
+  function renderClub() {
+    const list = $('club-list'); if (!list) return;
+    const books = (club.data && club.data.books) || [];
+    list.textContent = '';
+    if (!books.length) { list.appendChild(h('p', { class: 'club-empty' }, 'Nothing on the nightstand yet.')); return; }
+    const all = (state && state.base) || [];
+    books.forEach(b => {
+      const match = (state.byKey && state.byKey.get(b.key)) || all.find(x => x.key === b.key) || {};
+      const cover = b.cover || match.cover;
+      const card = h('article', { class: 'club-book' });
+      const img = h('img', { class: 'club-cover', alt: '', loading: 'lazy' });
+      if (cover) img.src = cover;
+      img.addEventListener('error', () => img.replaceWith(h('div', { class: 'club-cover', 'aria-hidden': 'true' })));
+      card.appendChild(img);
+      const body = h('div', {});
+      body.appendChild(h('span', { class: 'club-status' }, b.status || 'Reading'));
+      body.appendChild(h('h3', {}, b.title));
+      body.appendChild(h('p', { class: 'by' }, b.author || match.author || ''));
+      if (b.blurb) body.appendChild(h('p', { class: 'blurb' }, b.blurb));
+      (b.notes || []).forEach(n => {
+        const a = h('a', { class: 'club-note', href: n.url, target: '_blank', rel: 'noopener' });
+        a.appendChild(h('span', { class: 'k' }, [n.part, n.kind].filter(Boolean).join(' · ')));
+        a.appendChild(h('b', {}, n.title));
+        if (n.about) a.appendChild(h('p', {}, n.about));
+        a.appendChild(h('span', { class: 'go' }, 'Open the notes ↗' + (n.added ? '  ·  added ' + clubDate(n.added) : '')));
+        body.appendChild(a);
+      });
+      card.appendChild(body);
+      list.appendChild(card);
+    });
+  }
+  function setTab(which, push) {
+    const on = which === 'club';
+    document.body.classList.toggle('club-on', on);
+    $('club').hidden = !on;
+    $('tab-club').setAttribute('aria-selected', on);
+    $('tab-shelves').setAttribute('aria-selected', !on);
+    if (on) renderClub();
+    if (push !== false) { try { history.replaceState(null, '', on ? '#bookclub' : location.pathname + location.search); } catch (e) {} }
+    const t = document.querySelector('.tabs');
+    if (t && t.getBoundingClientRect().top <= 0) window.scrollTo({ top: t.offsetTop, behavior: 'auto' });
+  }
+  $('tab-shelves').addEventListener('click', () => setTab('shelves'));
+  $('tab-club').addEventListener('click', () => setTab('club'));
+  window.addEventListener('hashchange', () => setTab(location.hash === '#bookclub' ? 'club' : 'shelves', false));
+  fetch('data/bookclub.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).then(d => {
+    club.data = d || { books: [] };
+    const n = (club.data.books || []).length;
+    if (n) { $('club-n').textContent = n; $('club-n').hidden = false; }
+    if (!$('club').hidden) renderClub();
+  }).catch(() => { club.data = { books: [] }; });
+  if (location.hash === '#bookclub') setTab('club', false);
   $('coin').addEventListener('click', pick);
   $('blind').addEventListener('click', blindDate);
   $('minus').addEventListener('click', () => { state.count = Math.max(1, state.count - 1); store.set('count', state.count); syncCount(); if (!state.picks.length) renderWindows(false); });
@@ -1869,6 +1976,7 @@ html.wes.sea .blindfab::after { background: linear-gradient(90deg, #C99A1E, #F2C
   $('look').addEventListener('click', e => { const b = e.target.closest('[data-look]'); if (b) applyLook(b.dataset.look); });
   applyLook(store.get('look', 'ojai'));
   document.addEventListener('keydown', e => {
+    if (document.body.classList.contains('club-on')) return;
     if (e.key === 'Escape' && !$('share-modal').hidden) { closeShare(); return; }
     if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || !$('share-modal').hidden) return;
     if (e.key === 'p' || e.key === 'P') { e.preventDefault(); pick(); }

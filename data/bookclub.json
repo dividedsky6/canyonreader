@@ -1,0 +1,24 @@
+{
+  "note": "Book Club: summaries, seminars and notes from dividedsky's BookTok chats with Claude, for the books he's reading now.",
+  "books": [
+    {
+      "key": "end-of-everything",
+      "title": "The End of Everything",
+      "author": "M. John Harrison",
+      "status": "Reading",
+      "blurb": "Booker Prize 2026. A beachcomber, his aunt Marnie, and something that washed up on the Kent coast that nobody can explain.",
+      "notes": [
+        {
+          "title": "War in Heaven: a seminar",
+          "part": "Part One",
+          "kind": "Seminar",
+          "about": "All of Part One, section by section, through three lenses: what happens, what it means, and what it's talking about. Plus a map of the real and invented coast, the book's lineage, and three discussion questions.",
+          "url": "https://claude.ai/artifact/LB3zfvxzEtsNgzFWRhCDAM",
+          "added": "2026-12-13"
+        }
+      ],
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1777613380l/241835818.jpg",
+      "gr": "241835818"
+    }
+  ]
+}
