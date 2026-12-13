@@ -9,9 +9,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Canyon Reader">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest?v=3">
+<link rel="apple-touch-icon" href="icon-180.png?v=3">
+<link rel="icon" type="image/png" href="icon-192.png?v=3">
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <title>Canyon Reader</title>
 <style>
@@ -509,79 +509,97 @@ html.wes .blindfab::after { background: var(--mustard); width: 8px; margin-left:
 html.dusk .blindfab span { color: #3A2410; }
 /* ==========================================================================
    The Explorers' Club look: the library of an imagined oceanographic society.
-   Built on the symmetrical Wes structure (html.wes), with its own palette.
+   Powder blue and yellow, with a little red; built on the symmetrical
+   Wes structure (html.wes).
    ========================================================================== */
 html.wes.sea {
-  --canvas: #EEF3F2; --canvas-2: #DCE8EA; --ink: #14263D; --ink-soft: #4D6175;
-  --pink: #A9774A; --rasp: #C8382C; --mustard: #D9A93A; --powder: #9CC7DB; --mint: #A8D5C2; --wine: #1F3A5F; --cream: #F4ECD8;
+  --canvas: #E6F0F7; --canvas-2: #D3E4F0; --ink: #16324F; --ink-soft: #4A6480;
+  --pink: #8DB8D8; --rasp: #2E6FA8; --mustard: #F2C230; --powder: #A9CCE3; --mint: #BFD9EA; --wine: #24507A; --cream: #F7F1DC;
+  --red: #D2382B; --yellow: #F2C230;
 }
-html.wes.sea body { background: repeating-linear-gradient(0deg, rgba(31,58,95,.05) 0 1px, transparent 1px 32px), repeating-linear-gradient(90deg, rgba(31,58,95,.05) 0 1px, transparent 1px 32px), linear-gradient(180deg, #EEF3F2, #DCE8EA); }
-html.wes.sea .hero, html.wes.sea .hero-in { background: #EEF3F2; }
-html.wes.sea .hero { background: #1F3A5F; }
-/* teak bookcase under a bunting of signal flags */
+html.wes.sea body {
+  background:
+    repeating-linear-gradient(0deg, rgba(36,80,122,.06) 0 1px, transparent 1px 32px),
+    repeating-linear-gradient(90deg, rgba(36,80,122,.06) 0 1px, transparent 1px 32px),
+    linear-gradient(180deg, #E6F0F7, #D3E4F0);
+}
+html.wes.sea .hero { background: #A9CCE3; }
+html.wes.sea .hero-in { background: #E6F0F7; }
+/* powder-blue bookcase, yellow trim, signal-flag bunting */
 html.wes.sea .roof { background:
     linear-gradient(135deg, transparent 50%, var(--wine) 50%) 0 10px / 20px 20px repeat-x,
     linear-gradient(225deg, transparent 50%, var(--wine) 50%) 0 10px / 20px 20px repeat-x,
-    repeating-linear-gradient(90deg, var(--rasp) 0 40px, var(--mustard) 40px 80px, var(--cream) 80px 120px, var(--powder) 120px 160px) 0 10px / 100% 20px no-repeat,
+    repeating-linear-gradient(90deg, var(--yellow) 0 40px, #FFFFFF 40px 80px, var(--rasp) 80px 120px, var(--yellow) 120px 160px, var(--red) 160px 180px, #FFFFFF 180px 220px) 0 10px / 100% 20px no-repeat,
     linear-gradient(180deg, var(--wine) 0 10px, transparent 10px);
 }
-html.wes.sea .case::before, html.wes.sea .case::after { background: var(--grain-v), linear-gradient(90deg, #7A522F, #A9774A 40%, #7A522F); background-size: 90px 600px, auto; border-color: rgba(20,38,61,.3); }
+html.wes.sea .case::before, html.wes.sea .case::after {
+  background: linear-gradient(90deg, #6F9FC7, #A9CCE3 40%, #8DB8D8 70%, #6F9FC7);
+  border-left: 3px solid var(--yellow); border-right: 3px solid var(--yellow);
+}
 html.wes.sea .bay {
   background:
-    radial-gradient(circle at 50% 50%, transparent 0 46px, rgba(31,58,95,.12) 46px 47px, transparent 48px) 0 0 / 140px 140px,
-    repeating-linear-gradient(0deg, rgba(31,58,95,.1) 0 1px, transparent 1px 28px),
-    repeating-linear-gradient(90deg, rgba(31,58,95,.1) 0 1px, transparent 1px 28px),
-    #E9E1C8;
+    repeating-linear-gradient(0deg, rgba(255,255,255,.55) 0 1px, transparent 1px 22px),
+    radial-gradient(circle at 50% 50%, rgba(242,194,48,.75) 0 2px, transparent 2.5px) 0 0 / 44px 44px,
+    linear-gradient(180deg, #BFD9EA, #A9CCE3);
+  box-shadow: inset 0 18px 22px -14px rgba(22,50,79,.35);
 }
 html.wes.sea .bay::after { background: var(--wine); }
-html.wes.sea .ledge { background: var(--grain-h), linear-gradient(180deg, #C08A57, #A9774A 50%, #7A522F); background-size: 600px 80px, auto; }
-html.wes.sea .ledge::before { background: linear-gradient(180deg, #7A522F, #A9774A); }
+html.wes.sea .ledge { background: linear-gradient(180deg, #FFE07A, var(--yellow) 50%, #D9A520); box-shadow: inset 0 -2px 0 rgba(22,50,79,.25); }
+html.wes.sea .ledge::before { background: linear-gradient(180deg, #D9A520, #F2C230); }
+html.wes.sea .ledge::after { background: linear-gradient(180deg, rgba(22,50,79,.3), transparent); }
+html.wes.sea .book, html.wes.sea .wrap { box-shadow: 6px 4px 0 rgba(22,50,79,.22); }
+html.wes.sea .spine { box-shadow: 2px 0 0 rgba(22,50,79,.18); }
 /* tags: expedition specimen labels */
-html.wes.sea .tag { box-shadow: 0 0 0 1px rgba(20,38,61,.25), inset 0 0 0 6px var(--cream), inset 0 0 0 7.5px var(--wine), 0 12px 20px -14px rgba(20,38,61,.6); }
-html.wes.sea .tag::before { background: var(--wine); box-shadow: 0 0 0 3px var(--mustard); }
-html.wes.sea .tag::after { background: repeating-linear-gradient(180deg, #CBB487 0 3px, #A68B5B 3px 5px); width: 2px; }
-html.wes.sea .tag .label-chip { background: var(--wine) !important; }
+html.wes.sea .tag { box-shadow: 0 0 0 1px rgba(22,50,79,.25), inset 0 0 0 6px var(--cream), inset 0 0 0 8px var(--rasp), 0 12px 20px -14px rgba(22,50,79,.6); }
+html.wes.sea .tag::before { background: var(--wine); box-shadow: 0 0 0 3px var(--yellow); }
+html.wes.sea .tag::after { background: var(--yellow); width: 2px; }
+html.wes.sea .tag .label-chip { background: var(--rasp) !important; }
 html.wes.sea .tag h3 { color: var(--wine); }
-html.wes.sea .tag .links a { color: var(--rasp); }
+html.wes.sea .tag .links a { color: var(--rasp); border-color: rgba(46,111,168,.4); }
 html.wes.sea .holdbtn { border-color: var(--wine); color: var(--wine); }
 html.wes.sea .holdbtn[aria-pressed="true"] { background: var(--wine); color: var(--cream); }
-/* the mystery: a book wrapped in an old sea chart */
+/* the mystery: wrapped in an old sea chart, tied with yellow */
 html.wes.sea .wrap {
   background:
-    radial-gradient(circle at 70% 65%, transparent 0 22px, rgba(31,58,95,.25) 22px 23px, transparent 24px),
-    radial-gradient(circle at 30% 30%, transparent 0 30px, rgba(31,58,95,.2) 30px 31px, transparent 32px),
-    repeating-linear-gradient(0deg, rgba(31,58,95,.12) 0 1px, transparent 1px 16px),
-    repeating-linear-gradient(90deg, rgba(31,58,95,.12) 0 1px, transparent 1px 16px),
-    #EFE3C2;
+    radial-gradient(circle at 70% 65%, transparent 0 22px, rgba(36,80,122,.25) 22px 23px, transparent 24px),
+    radial-gradient(circle at 30% 30%, transparent 0 30px, rgba(36,80,122,.2) 30px 31px, transparent 32px),
+    repeating-linear-gradient(0deg, rgba(36,80,122,.12) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(90deg, rgba(36,80,122,.12) 0 1px, transparent 1px 16px),
+    #F4ECCF;
+  color: var(--wine);
 }
-html.wes.sea .wrap::before, html.wes.sea .wrap::after { background: var(--rasp); }
+html.wes.sea .wrap::before, html.wes.sea .wrap::after { background: var(--yellow); }
 html.wes.sea .wrap .clues { box-shadow: 0 0 0 2px var(--wine); }
-html.wes.sea .wrap .heart { color: var(--rasp); }
-html.wes.sea .blindcard h3 { color: var(--rasp); }
-html.wes.sea .unwrap { border-color: var(--wine); color: var(--wine); }
-/* stack, counter */
-html.wes.sea .stack, html.wes.sea .counter { box-shadow: 0 0 0 2px var(--wine), 0 0 0 7px var(--cream), 0 0 0 8.5px var(--rasp); }
-html.wes.sea .slip::before { content: "Kit bag · dividedsky"; background: var(--wine); color: var(--cream); }
-html.wes.sea .slip .n { background: radial-gradient(circle at 35% 30%, #F6E3A8, #D9A93A 70%); color: var(--wine); border-radius: 50%; }
+html.wes.sea .wrap .heart { color: var(--red); }
+html.wes.sea .blindcard h3 { color: var(--wine); }
+html.wes.sea .unwrap { border-color: var(--wine); color: var(--wine); background: var(--cream); }
+/* stack, counter, chapters */
+html.wes.sea .stack, html.wes.sea .counter { box-shadow: 0 0 0 2px var(--wine), 0 0 0 7px var(--cream), 0 0 0 9px var(--yellow); }
+html.wes.sea .stack h2 { color: var(--wine); }
+html.wes.sea .slip::before { content: "Kit bag · dividedsky"; background: var(--rasp); color: #fff; }
+html.wes.sea .slip .n { background: radial-gradient(circle at 35% 30%, #FFF0B0, var(--yellow) 70%); color: var(--wine); border-radius: 50%; }
 html.wes.sea .slip .n::before { content: "Exp. "; }
 html.wes.sea .chapter b { color: var(--wine); }
 html.wes.sea .chapter span, html.wes.sea .label { color: var(--rasp); }
-html.wes.sea .chapter::after { background: var(--rasp); }
-html.wes.sea .chip[aria-pressed="true"] { background: var(--wine); border-color: var(--wine); }
+html.wes.sea .chapter::after { background: var(--yellow); height: 4px; }
+html.wes.sea .chip { border-color: rgba(36,80,122,.35); }
+html.wes.sea .chip[aria-pressed="true"] { background: var(--rasp); border-color: var(--rasp); color: #fff; }
 html.wes.sea .chip.sec[aria-pressed="true"] { background: var(--c); border-color: var(--c); }
-html.wes.sea .board { border-color: var(--wine); }
+html.wes.sea .btn, html.wes.sea .key { border-color: var(--wine); color: var(--wine); }
+html.wes.sea .board { border-color: var(--rasp); background: var(--cream); }
 html.wes.sea .board span { color: var(--rasp); }
 html.wes.sea .board b, html.wes.sea .dedication { color: var(--wine); }
-/* PICK: a brass compass */
+html.wes.sea .backroom { border-color: var(--rasp); }
+/* PICK: a yellow ship's compass on blue */
 html.wes.sea .coin {
   background:
-    conic-gradient(from 0deg, transparent 0 43deg, rgba(20,38,61,.35) 43deg 47deg, transparent 47deg 133deg, rgba(20,38,61,.35) 133deg 137deg, transparent 137deg 223deg, rgba(20,38,61,.35) 223deg 227deg, transparent 227deg 313deg, rgba(20,38,61,.35) 313deg 317deg, transparent 317deg),
-    radial-gradient(circle, var(--cream) 0 56%, #B88A2E 57% 60%, var(--cream) 61% 64%, #D9A93A 65%);
-  box-shadow: 0 0 0 4px #8C6420, 0 0 0 7px var(--wine), 0 6px 0 5px #0E2038, 0 16px 26px -6px rgba(20,38,61,.5);
-  color: var(--rasp);
+    conic-gradient(from 0deg, transparent 0 43deg, rgba(22,50,79,.4) 43deg 47deg, transparent 47deg 133deg, rgba(22,50,79,.4) 133deg 137deg, transparent 137deg 223deg, rgba(22,50,79,.4) 223deg 227deg, transparent 227deg 313deg, rgba(22,50,79,.4) 313deg 317deg, transparent 317deg),
+    radial-gradient(circle, #FFE07A 0 56%, var(--wine) 57% 60%, #FFE07A 61% 64%, var(--yellow) 65%);
+  box-shadow: 0 0 0 4px var(--wine), 0 0 0 7px #FFFFFF, 0 6px 0 5px #0F2740, 0 16px 26px -6px rgba(22,50,79,.5);
+  color: var(--wine); text-shadow: none;
 }
-html.wes.sea .blindfab { background: repeating-linear-gradient(0deg, rgba(31,58,95,.15) 0 1px, transparent 1px 10px), repeating-linear-gradient(90deg, rgba(31,58,95,.15) 0 1px, transparent 1px 10px), #EFE3C2; color: var(--wine); box-shadow: 0 0 0 3px var(--wine), 0 4px 0 3px #0E2038, 0 12px 18px -8px rgba(20,38,61,.5); }
-html.wes.sea .blindfab::after { background: var(--rasp); }
+html.wes.sea .blindfab { background: repeating-linear-gradient(0deg, rgba(36,80,122,.15) 0 1px, transparent 1px 10px), repeating-linear-gradient(90deg, rgba(36,80,122,.15) 0 1px, transparent 1px 10px), #F4ECCF; color: var(--wine); box-shadow: 0 0 0 3px var(--rasp), 0 4px 0 3px var(--wine), 0 12px 18px -8px rgba(22,50,79,.5); }
+html.wes.sea .blindfab::after { background: var(--yellow); }
 html.wes.sea footer a, html.wes.sea .step a { color: var(--rasp); }
 
 @media (max-width: 720px) {
@@ -1073,7 +1091,7 @@ html.wes.sea footer a, html.wes.sea .step a { color: var(--rasp); }
   // Cloth and paper colors you'd actually see on a shelf
   const SPINE_COLORS = ['#1F2A44', '#7A1F1F', '#E8DCC2', '#262626', '#C9A227', '#335C4A', '#B8462E', '#F1ECE0', '#4A5D73', '#6B2D4F', '#D9772B', '#284B63', '#8C8C7A', '#3C3C3C', '#A83232', '#E6C88A', '#5B7F6E', '#2F2A4A', '#C7BFAE', '#8A5A2B', '#D8D2C4', '#0F3D3E', '#9E2B25', '#EDE3CC'];
   const WES_SPINES = ['#F2C6C2', '#E8A0A8', '#B5455B', '#E1B23A', '#F3D98B', '#A8CFD9', '#6E9FB5', '#BFD8C2', '#7FAE8E', '#FBF3E4', '#C9B6D9', '#7A2E3A', '#E9D5B5', '#D97A5C'];
-  const SEA_SPINES = ['#1F3A5F', '#C8382C', '#D9A93A', '#F4ECD8', '#5E8FB0', '#A8D5C2', '#8C6A44', '#2F6B6B', '#E0C9A0', '#9CC7DB', '#14263D', '#E8E2D0'];
+  const SEA_SPINES = ['#24507A', '#2E6FA8', '#8DB8D8', '#BFD9EA', '#F2C230', '#E8B931', '#F7F1DC', '#FFFFFF', '#5B8FB9', '#16324F', '#F5D76E', '#A9CCE3', '#3F7CB5', '#D2382B'];
   const isWes = () => document.documentElement.classList.contains('wes');
   const currentLook = () => document.documentElement.classList.contains('sea') ? 'sea' : isWes() ? 'wes' : 'ojai';
   function light(hex) { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 150; }
@@ -1376,7 +1394,7 @@ html.wes.sea footer a, html.wes.sea .step a { color: var(--rasp); }
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const x = c.getContext('2d');
     const wes = isWes();
-    x.fillStyle = !wes ? '#F2EBDD' : currentLook() === 'sea' ? '#EEF3F2' : '#FBF1E6'; x.fillRect(0, 0, W, H);
+    x.fillStyle = !wes ? '#F2EBDD' : currentLook() === 'sea' ? '#E6F0F7' : '#FBF1E6'; x.fillRect(0, 0, W, H);
     const photoH = fmt === 'story' ? 560 : 400;
     const photo = wes
       ? await loadImg(URL.createObjectURL(new Blob([currentLook() === 'sea' ? seaSVG(false) : shopfrontSVG(false)], { type: 'image/svg+xml' })), false)
@@ -1390,8 +1408,8 @@ html.wes.sea footer a, html.wes.sea .step a { color: var(--rasp); }
       x.textAlign = 'center';
       const sp = v => { if ('letterSpacing' in x) x.letterSpacing = `${Math.round(v * k)}px`; };
       if (currentLook() === 'sea') {
-        x.fillStyle = '#F4ECD8'; x.font = `600 ${Math.round(19 * k)}px Jost, sans-serif`; sp(6); x.fillText('CANYON READER', W / 2, 112 * k);
-        x.fillStyle = '#D9A93A'; x.font = `500 ${Math.round(10 * k)}px Jost, sans-serif`; sp(5); x.fillText('OCEANOGRAPHIC SOCIETY · LIBRARY', W / 2, 131 * k);
+        x.fillStyle = '#F2C230'; x.font = `600 ${Math.round(20 * k)}px Jost, sans-serif`; sp(7); x.fillText('CANYON READER', W / 2, 116 * k);
+        x.fillStyle = '#FFFFFF'; x.font = `500 ${Math.round(9.5 * k)}px Jost, sans-serif`; sp(5); x.fillText('OCEANOGRAPHIC SOCIETY · LIBRARY', W / 2, 132 * k);
       } else {
         x.fillStyle = '#F3D98B'; x.font = `600 ${Math.round(20 * k)}px Jost, sans-serif`; sp(10); x.fillText('HOTEL CANYON READER', W / 2, 92 * k);
       }
@@ -1405,8 +1423,8 @@ html.wes.sea footer a, html.wes.sea .step a { color: var(--rasp); }
     } else { x.fillStyle = '#6E2614'; x.fillRect(0, 0, W, photoH); }
     if (wes) {
       const sea = currentLook() === 'sea';
-      x.fillStyle = sea ? '#1F3A5F' : '#7A2E3A'; x.fillRect(0, photoH, W, 74);
-      x.fillStyle = sea ? '#F4ECD8' : '#FBF3E4'; x.textAlign = 'center'; x.font = '600 26px Jost, sans-serif';
+      x.fillStyle = sea ? '#24507A' : '#7A2E3A'; x.fillRect(0, photoH, W, 74);
+      x.fillStyle = sea ? '#F2C230' : '#FBF3E4'; x.textAlign = 'center'; x.font = '600 26px Jost, sans-serif';
       x.fillText(sea ? 'PACKED IN THE KIT BAG FOR DIVIDEDSKY' : 'HELD AT THE CONCIERGE FOR DIVIDEDSKY', W / 2, photoH + 47); x.textAlign = 'left';
     } else {
       x.fillStyle = '#9A3A22'; x.fillRect(60, photoH - 120, 640, 150);
@@ -1422,7 +1440,7 @@ html.wes.sea footer a, html.wes.sea .step a { color: var(--rasp); }
       const b = list[i], y = y0 + i * rowH, boxH = rowH - 20;
       x.save(); x.translate(60, y);
       x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W - 120, boxH);
-      if (wes) { x.strokeStyle = currentLook() === 'sea' ? '#1F3A5F' : '#B5455B'; x.lineWidth = 2; x.strokeRect(8, 8, W - 136, boxH - 16); }
+      if (wes) { x.strokeStyle = currentLook() === 'sea' ? '#2E6FA8' : '#B5455B'; x.lineWidth = 2; x.strokeRect(8, 8, W - 136, boxH - 16); }
       else { x.fillStyle = '#3F6A2E'; x.fillRect(0, 0, 8, boxH); }
       const cy = (boxH - coverH) / 2;
       const img = withCovers ? await firstCover(b) : null;
@@ -1586,64 +1604,65 @@ html.wes.sea footer a, html.wes.sea .step a { color: var(--rasp); }
   // ---------- the Explorers' Club look: library of an imagined oceanographic society ----------
   function seaSVG(withText) {
     const W = 1200, cx = 600, mx = x => W - x;
-    const P = ['#1F3A5F', '#C8382C', '#D9A93A', '#F4ECD8', '#5E8FB0', '#A8D5C2', '#8C6A44', '#2F6B6B', '#E0C9A0', '#9CC7DB'];
+    const NAVY = '#24507A', BLUE = '#2E6FA8', POWDER = '#A9CCE3', PALE = '#BFD9EA', YEL = '#F2C230', YEL2 = '#D9A520', CREAM = '#F7F1DC', RED = '#D2382B';
+    const P = [NAVY, BLUE, '#8DB8D8', PALE, YEL, '#E8B931', CREAM, '#FFFFFF', '#5B8FB9', '#16324F', '#F5D76E', '#3F7CB5'];
     let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 0 1800 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">`;
-    s += `<defs><clipPath id="pl"><circle cx="150" cy="200" r="58"/></clipPath><clipPath id="pr"><circle cx="1050" cy="200" r="58"/></clipPath>`;
-    s += `<linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E9FBE"/><stop offset="1" stop-color="#1F4E6E"/></linearGradient></defs>`;
-    // navy wall, teak wainscot
-    s += `<rect x="-300" width="1800" height="560" fill="#1F3A5F"/>`;
-    for (let x = -300; x < W + 300; x += 24) s += `<rect x="${x}" y="0" width="1" height="420" fill="#2A4B73"/>`;
-    s += `<rect x="-300" y="0" width="1800" height="44" fill="#14263D"/>`;
+    s += `<defs><clipPath id="pl"><circle cx="150" cy="196" r="56"/></clipPath><clipPath id="pr"><circle cx="1050" cy="196" r="56"/></clipPath>`;
+    s += `<linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FB0D6"/><stop offset="1" stop-color="#24507A"/></linearGradient></defs>`;
+    // powder-blue tongue-and-groove panelling, navy ceiling with yellow trim
+    s += `<rect x="-300" width="1800" height="560" fill="${POWDER}"/>`;
+    for (let y = 58; y < 430; y += 18) s += `<rect x="-300" y="${y}" width="1800" height="1.5" fill="#8DB8D8"/>`;
+    s += `<rect x="-300" y="0" width="1800" height="42" fill="${NAVY}"/><rect x="-300" y="42" width="1800" height="5" fill="${YEL}"/>`;
     // signal-flag bunting
-    const flags = ['#C8382C', '#D9A93A', '#F4ECD8', '#9CC7DB'];
-    const sag = x => { const t = (((x % 600) + 600) % 600) / 600; return 46 + 4 * 32 * t * (1 - t) / 2; };
-    let line = 'M-300 46';
+    const flags = [YEL, '#FFFFFF', BLUE, YEL, RED, '#FFFFFF'];
+    const sag = x => { const t = (((x % 600) + 600) % 600) / 600; return 50 + 4 * 16 * t * (1 - t); };
+    let line = 'M-300 50';
     for (let x = -290; x <= W + 300; x += 10) line += ` L${x} ${sag(x).toFixed(1)}`;
-    s += `<path d="${line}" fill="none" stroke="#F4ECD8" stroke-width="1.5"/>`;
-    for (let i = 0, x = -280; x < W + 300; i++, x += 40) {
-      const y = sag(x);
-      s += `<polygon points="${x - 12},${y} ${x + 12},${y} ${x},${y + 22}" fill="${flags[i % 4]}"/>`;
-    }
-    // society name on a brass-edged board
-    s += `<rect x="360" y="84" width="480" height="58" fill="#14263D" stroke="#D9A93A" stroke-width="3"/>`;
+    s += `<path d="${line}" fill="none" stroke="${NAVY}" stroke-width="1.5"/>`;
+    for (let i = 0, x = -280; x < W + 300; i++, x += 40) { const y = sag(x); s += `<polygon points="${x - 12},${y} ${x + 12},${y} ${x},${y + 22}" fill="${flags[i % flags.length]}"/>`; }
+    // the society's board
+    s += `<rect x="370" y="86" width="460" height="60" fill="${NAVY}"/><rect x="378" y="94" width="444" height="44" fill="none" stroke="${YEL}" stroke-width="2.5"/>`;
     if (withText) {
-      s += `<text x="${cx}" y="112" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="600" font-size="19" letter-spacing="6" fill="#F4ECD8">CANYON READER</text>`;
-      s += `<text x="${cx}" y="131" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="500" font-size="10" letter-spacing="5" fill="#D9A93A">OCEANOGRAPHIC SOCIETY · LIBRARY</text>`;
+      s += `<text x="${cx}" y="116" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="600" font-size="20" letter-spacing="7" fill="${YEL}">CANYON READER</text>`;
+      s += `<text x="${cx}" y="132" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="500" font-size="9.5" letter-spacing="5" fill="#FFFFFF">OCEANOGRAPHIC SOCIETY · LIBRARY</text>`;
     }
-    // the great chart, centred: coastline, compass rose, a dashed route to a red X
-    s += `<rect x="430" y="160" width="340" height="230" fill="#8C6A44"/><rect x="440" y="170" width="320" height="210" fill="#EFE3C2"/>`;
-    for (let x = 460; x < 760; x += 40) s += `<rect x="${x}" y="170" width="1" height="210" fill="#C9B88E"/>`;
-    for (let y = 190; y < 380; y += 40) s += `<rect x="440" y="${y}" width="320" height="1" fill="#C9B88E"/>`;
-    s += `<path d="M440 250 q30 -10 50 5 t40 -5 q20 20 0 45 t-30 40 q-20 15 -60 10 Z" fill="#CBB98F"/>`;
-    s += `<path d="M760 215 q-40 5 -55 30 t-10 50 q15 30 65 25 Z" fill="#CBB98F"/>`;
-    s += `<path d="M505 330 C 560 300, 600 340, 640 290 S 700 250, 720 270" fill="none" stroke="#1F3A5F" stroke-width="2.5" stroke-dasharray="7 6"/>`;
-    s += `<path d="M712 262 l16 16 M728 262 l-16 16" stroke="#C8382C" stroke-width="5" stroke-linecap="round"/>`;
-    s += `<g transform="translate(600 240)"><circle r="26" fill="none" stroke="#1F3A5F" stroke-width="1.5"/><polygon points="0,-34 6,-6 0,0 -6,-6" fill="#C8382C"/><polygon points="0,34 6,6 0,0 -6,6" fill="#1F3A5F"/><polygon points="-34,0 -6,6 0,0 -6,-6" fill="#1F3A5F"/><polygon points="34,0 6,6 0,0 6,-6" fill="#1F3A5F"/></g>`;
-    // portholes onto the deep, one each side, mirrored
+    // the great chart: blue coastlines, yellow compass rose, a dashed route to a small red X
+    s += `<rect x="432" y="162" width="336" height="226" fill="${NAVY}"/><rect x="440" y="170" width="320" height="210" fill="${CREAM}"/>`;
+    for (let x = 460; x < 760; x += 40) s += `<rect x="${x}" y="170" width="1" height="210" fill="#C9D9E4"/>`;
+    for (let y = 190; y < 380; y += 40) s += `<rect x="440" y="${y}" width="320" height="1" fill="#C9D9E4"/>`;
+    s += `<path d="M440 250 q30 -10 50 5 t40 -5 q20 20 0 45 t-30 40 q-20 15 -60 10 Z" fill="${PALE}" stroke="#8DB8D8" stroke-width="2"/>`;
+    s += `<path d="M760 215 q-40 5 -55 30 t-10 50 q15 30 65 25 Z" fill="${PALE}" stroke="#8DB8D8" stroke-width="2"/>`;
+    s += `<path d="M505 330 C 560 300, 600 340, 640 290 S 700 250, 720 270" fill="none" stroke="${BLUE}" stroke-width="2.5" stroke-dasharray="7 6"/>`;
+    s += `<path d="M713 263 l14 14 M727 263 l-14 14" stroke="${RED}" stroke-width="4" stroke-linecap="round"/>`;
+    s += `<g transform="translate(600 240)"><circle r="28" fill="none" stroke="${NAVY}" stroke-width="1.5"/><polygon points="0,-36 7,-7 0,0 -7,-7" fill="${YEL}" stroke="${NAVY}" stroke-width="1"/><polygon points="0,36 7,7 0,0 -7,7" fill="${NAVY}"/><polygon points="-36,0 -7,7 0,0 -7,-7" fill="${NAVY}"/><polygon points="36,0 7,7 0,0 7,-7" fill="${YEL}" stroke="${NAVY}" stroke-width="1"/><circle r="3" fill="${RED}"/></g>`;
+    // yellow-rimmed portholes onto the deep, mirrored
     for (const [px, clip] of [[150, 'pl'], [1050, 'pr']]) {
-      s += `<circle cx="${px}" cy="200" r="74" fill="#B88A2E"/><circle cx="${px}" cy="200" r="66" fill="#8C6420"/>`;
-      for (let a = 0; a < 360; a += 45) { const r = a * Math.PI / 180; s += `<circle cx="${px + Math.cos(r) * 70}" cy="${200 + Math.sin(r) * 70}" r="3.5" fill="#F6E3A8"/>`; }
-      s += `<g clip-path="url(#${clip})"><rect x="${px - 60}" y="140" width="120" height="120" fill="url(#deep)"/>`;
+      s += `<circle cx="${px}" cy="196" r="74" fill="${YEL}"/><circle cx="${px}" cy="196" r="74" fill="none" stroke="${YEL2}" stroke-width="3"/><circle cx="${px}" cy="196" r="62" fill="${NAVY}"/>`;
+      for (let a = 0; a < 360; a += 45) { const r = a * Math.PI / 180; s += `<circle cx="${px + Math.cos(r) * 68}" cy="${196 + Math.sin(r) * 68}" r="3.5" fill="#FFFFFF"/>`; }
+      s += `<g clip-path="url(#${clip})"><rect x="${px - 60}" y="136" width="120" height="120" fill="url(#deep)"/>`;
       const dir = px < cx ? 1 : -1;
-      for (const [fx, fy, sz, c] of [[-22, -18, 1, '#D9A93A'], [18, 8, .8, '#F4ECD8'], [-6, 26, .7, '#C8382C']]) {
-        const x0 = px + fx * dir, y0 = 200 + fy;
-        s += `<g transform="translate(${x0} ${y0}) scale(${dir * sz} ${sz})"><ellipse cx="0" cy="0" rx="14" ry="7" fill="${c}"/><polygon points="12,0 22,-7 22,7" fill="${c}"/><circle cx="-7" cy="-2" r="1.6" fill="#14263D"/></g>`;
+      for (const [fx, fy, sz, c] of [[-22, -18, 1, YEL], [18, 8, .8, '#FFFFFF'], [-6, 26, .7, YEL]]) {
+        const x0 = px + fx * dir, y0 = 196 + fy;
+        s += `<g transform="translate(${x0} ${y0}) scale(${dir * sz} ${sz})"><ellipse cx="0" cy="0" rx="14" ry="7" fill="${c}"/><polygon points="12,0 22,-7 22,7" fill="${c}"/><circle cx="-7" cy="-2" r="1.6" fill="${NAVY}"/></g>`;
       }
-      for (const [bx, by, r] of [[30, -30, 3], [34, -42, 2], [27, -50, 1.6]]) s += `<circle cx="${px + bx * dir}" cy="${200 + by}" r="${r}" fill="none" stroke="#D6EEF5" stroke-width="1.2"/>`;
-      s += `<path d="M${px - 60} 262 q15 -40 5 -70 M${px - 42} 262 q-10 -30 4 -55" stroke="#2F6B4F" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
-      s += `<circle cx="${px}" cy="200" r="58" fill="none" stroke="#F6E3A8" stroke-width="2" opacity=".5"/>`;
+      for (const [bx, by, r] of [[30, -30, 3], [34, -42, 2], [27, -50, 1.6]]) s += `<circle cx="${px + bx * dir}" cy="${196 + by}" r="${r}" fill="none" stroke="#E6F3FA" stroke-width="1.2"/>`;
+      s += `</g><circle cx="${px}" cy="196" r="56" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".45"/>`;
+      // a life ring hangs below each porthole
+      s += `<circle cx="${px}" cy="338" r="40" fill="none" stroke="#FFFFFF" stroke-width="18"/>`;
+      for (const a of [0, 90, 180, 270]) { const r = a * Math.PI / 180; s += `<circle cx="${px}" cy="338" r="40" fill="none" stroke="${YEL}" stroke-width="18" stroke-dasharray="20 231.3" stroke-dashoffset="${-a / 360 * 251.3 + 10}"/>`; }
+      s += `<path d="M${px - 46} 300 q46 -18 92 0" fill="none" stroke="${NAVY}" stroke-width="2.5"/>`;
     }
-    // bookcases, mirrored book for book
+    // white-painted bookcases, mirrored book for book
     for (const side of [0, 1]) {
       const bx = side ? mx(240 + 150) : 240, w = 150;
-      s += `<rect x="${bx - 8}" y="150" width="${w + 16}" height="282" fill="#7A522F"/><rect x="${bx}" y="158" width="${w}" height="270" fill="#14263D"/>`;
+      s += `<rect x="${bx - 9}" y="148" width="${w + 18}" height="284" fill="${CREAM}"/><rect x="${bx - 9}" y="148" width="${w + 18}" height="8" fill="${YEL}"/><rect x="${bx}" y="160" width="${w}" height="268" fill="${NAVY}"/>`;
       for (const [row, base] of [[0, 240], [1, 330], [2, 424]]) {
-        s += `<rect x="${bx}" y="${base}" width="${w}" height="6" fill="#A9774A"/>`;
+        s += `<rect x="${bx}" y="${base}" width="${w}" height="6" fill="${YEL}"/>`;
         let used = 5, i = 0; const books = [];
         while (true) {
           const bw = 9 + ((row * 13 + i * 5) % 7), bh = 44 + ((row * 11 + i * 17) % 22);
           if (used + bw > w - 5) break;
-          books.push([used, bw, bh, P[(row * 3 + i * 7) % P.length]]); used += bw + 1; i++;
+          books.push([used, bw, bh, P[(row * 5 + i * 7) % P.length]]); used += bw + 1; i++;
         }
         const off = (w - used) / 2;
         for (const [u, bw, bh, c] of books) {
@@ -1652,23 +1671,24 @@ html.wes.sea footer a, html.wes.sea .step a { color: var(--rasp); }
         }
       }
     }
-    // teak wainscot and deck floor
-    s += `<rect x="-300" y="430" width="1800" height="50" fill="#8C6A44"/><rect x="-300" y="430" width="1800" height="4" fill="#D9A93A"/>`;
-    for (let x = -300; x < W + 300; x += 80) s += `<rect x="${x}" y="440" width="70" height="32" fill="none" stroke="#6E5030" stroke-width="2"/>`;
-    s += `<rect x="-300" y="480" width="1800" height="80" fill="#B8875A"/>`;
-    for (let y = 492; y < 560; y += 14) s += `<rect x="-300" y="${y}" width="1800" height="2" fill="#7A522F"/>`;
-    // a brass diving helmet on a plinth, dead centre
-    s += `<rect x="560" y="440" width="80" height="62" fill="#14263D"/><rect x="552" y="434" width="96" height="10" fill="#D9A93A"/>`;
-    s += `<rect x="572" y="420" width="56" height="16" rx="3" fill="#8C6420"/><circle cx="600" cy="392" r="40" fill="#D9A93A"/><circle cx="600" cy="392" r="40" fill="none" stroke="#8C6420" stroke-width="3"/>`;
-    s += `<circle cx="600" cy="394" r="17" fill="#5E9FBE" stroke="#8C6420" stroke-width="5"/><path d="M590 394 h20 M600 384 v20" stroke="#8C6420" stroke-width="2"/>`;
-    for (const sx of [-1, 1]) s += `<circle cx="${600 + sx * 31}" cy="392" r="8" fill="#5E9FBE" stroke="#8C6420" stroke-width="3"/>`;
-    s += `<circle cx="600" cy="356" r="6" fill="#8C6420"/>`;
-    // globes on stands either side
+    // navy wainscot with a yellow cap, yellow deck
+    s += `<rect x="-300" y="430" width="1800" height="50" fill="${NAVY}"/><rect x="-300" y="430" width="1800" height="5" fill="${YEL}"/>`;
+    for (let x = -300; x < W + 300; x += 80) s += `<rect x="${x + 6}" y="442" width="68" height="30" fill="none" stroke="#3B6A96" stroke-width="2"/>`;
+    s += `<rect x="-300" y="480" width="1800" height="80" fill="#E8B931"/>`;
+    for (let y = 492; y < 560; y += 14) s += `<rect x="-300" y="${y}" width="1800" height="2" fill="#C99A1E"/>`;
+    s += `<rect x="-300" y="480" width="1800" height="4" fill="${NAVY}"/>`;
+    // a yellow diving helmet on a navy plinth, dead centre
+    s += `<rect x="560" y="440" width="80" height="62" fill="${NAVY}"/><rect x="552" y="434" width="96" height="10" fill="${YEL}"/>`;
+    s += `<rect x="572" y="420" width="56" height="16" rx="3" fill="${YEL2}"/><circle cx="600" cy="392" r="40" fill="${YEL}"/><circle cx="600" cy="392" r="40" fill="none" stroke="${YEL2}" stroke-width="3"/>`;
+    s += `<circle cx="600" cy="394" r="17" fill="#6FB0D6" stroke="${NAVY}" stroke-width="5"/><path d="M590 394 h20 M600 384 v20" stroke="${NAVY}" stroke-width="2"/>`;
+    for (const sx of [-1, 1]) s += `<circle cx="${600 + sx * 31}" cy="392" r="8" fill="#6FB0D6" stroke="${NAVY}" stroke-width="3"/>`;
+    s += `<circle cx="600" cy="356" r="6" fill="${NAVY}"/>`;
+    // globes either side: blue seas, yellow lands
     for (const side of [0, 1]) {
       const gx = side ? mx(470) : 470;
-      s += `<path d="M${gx} 470 v40 M${gx - 22} 512 h44" stroke="#7A522F" stroke-width="6" stroke-linecap="round"/>`;
-      s += `<circle cx="${gx}" cy="440" r="30" fill="#9CC7DB"/><path d="M${gx - 18} 428 q10 -8 20 2 t14 10 q-6 12 -20 8 Z M${gx + 4} 452 q8 -4 14 4 q-6 6 -12 4 Z" fill="#7FAE8E"/>`;
-      s += `<path d="M${gx - 36} 440 a36 36 0 0 1 72 0" fill="none" stroke="#D9A93A" stroke-width="4"/>`;
+      s += `<path d="M${gx} 470 v40 M${gx - 22} 512 h44" stroke="${NAVY}" stroke-width="6" stroke-linecap="round"/>`;
+      s += `<circle cx="${gx}" cy="440" r="30" fill="${BLUE}"/><path d="M${gx - 18} 428 q10 -8 20 2 t14 10 q-6 12 -20 8 Z M${gx + 4} 452 q8 -4 14 4 q-6 6 -12 4 Z" fill="${YEL}"/>`;
+      s += `<path d="M${gx - 36} 440 a36 36 0 0 1 72 0" fill="none" stroke="${YEL}" stroke-width="4"/>`;
     }
     return s + '</svg>';
   }
@@ -1677,7 +1697,7 @@ html.wes.sea footer a, html.wes.sea .step a { color: var(--rasp); }
     ojai: { color: '#F2EBDD', chapters: [], dedication: '' },
     wes: { color: '#A8CFD9', chapters: [['Part One', 'The Reading Room'], ['Part Two', 'Held at the Concierge'], ['Part Three', 'The Front Desk']],
       dedication: 'In memory of Stefan Zweig, 1881–1942', credit: 'A fan-made picker in the style of Wes Anderson’s films, with a bow to Stefan Zweig; not affiliated.' },
-    sea: { color: '#1F3A5F', chapters: [['Expedition One', 'The Library'], ['Expedition Two', 'The Kit Bag'], ['Expedition Three', 'Mission Control']],
+    sea: { color: '#A9CCE3', chapters: [['Expedition One', 'The Library'], ['Expedition Two', 'The Kit Bag'], ['Expedition Three', 'Mission Control']],
       dedication: 'For every expedition still waiting on the shelf', credit: 'A fan-made picker in the style of Wes Anderson’s films; not affiliated.' },
   };
   function applyLook(look) {
