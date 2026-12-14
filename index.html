@@ -908,6 +908,60 @@ html.wes.castle .hall-sign b { display: block; font-family: "Harry P", "Grenze G
   filter: drop-shadow(0 1px 0 #3A2210) drop-shadow(0 3px 0 #24140A) drop-shadow(0 8px 18px rgba(0,0,0,.75)); }
 html.wes.castle .hall-sign span { display: block; margin-top: .3em; font-family: "Harry P", "Grenze Gotisch", Georgia, serif; font-size: clamp(15px, 2.2vw, 28px); color: #F3DCC0; letter-spacing: .03em; text-shadow: 0 2px 8px rgba(0,0,0,.9); }
 
+
+/* ---------- Castle: leather-bound stand-in covers ---------- */
+html.wes.castle {
+  --leather: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 -.35'/%3E%3C/filter%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .75  0 0 0 1.3 -.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23s)' opacity='.35'/%3E%3C/svg%3E");
+}
+html.wes.castle .gen {
+  grid-template-rows: auto 1fr auto; gap: 4px; padding: 17% 15% 15%; text-align: center; color: #E8B98A;
+  background:
+    radial-gradient(120% 90% at 32% 22%, rgba(255,222,170,.16), transparent 55%),
+    radial-gradient(110% 80% at 70% 105%, rgba(0,0,0,.5), transparent 70%),
+    var(--leather) 0 0 / 200px 200px,
+    color-mix(in srgb, var(--c) 42%, #24130A);
+  box-shadow: inset 7px 0 9px -5px rgba(0,0,0,.7), inset 0 0 0 1px rgba(0,0,0,.45), inset 0 0 14px rgba(0,0,0,.45);
+}
+html.wes.castle .gen::before { inset: 7% 8% 7% 11%; background: none; border: 1.5px solid rgba(217,153,90,.8); border-radius: 2px;
+  box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 4.5px rgba(217,153,90,.55), 0 1px 0 rgba(0,0,0,.5); }
+html.wes.castle .gen::after { content: ""; position: absolute; top: 0; bottom: 0; left: 3.5%; width: 4%; pointer-events: none;
+  background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(255,220,170,.14) 50%, rgba(0,0,0,.35)); }
+html.wes.castle .gen .gs { position: relative; font-size: 7px; letter-spacing: .24em; color: #D9995A; opacity: .9; }
+html.wes.castle .gen .gt { position: relative; font-family: "Harry P", "Grenze Gotisch", Georgia, serif; font-weight: 400; text-transform: none; letter-spacing: .01em;
+  font-size: clamp(13px, 17cqi, 30px); line-height: 1; overflow-wrap: anywhere;
+  background: linear-gradient(180deg, #FBE2C0, #D9995A 40%, #8C5A2B 60%, #E6AE6E); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(0,0,0,.7)); }
+html.wes.castle .gen.long .gt { font-size: clamp(11px, 13cqi, 23px); }
+html.wes.castle .gen .ga { position: relative; color: #D9995A; border-top: 1px solid rgba(217,153,90,.55); font-size: clamp(7px, 7.5cqi, 11px); letter-spacing: .06em; }
+
+/* ---------- Castle: the Sealed Tome, in place of the blind date ---------- */
+html.wes.castle .wrap.tome {
+  border-radius: 2px 6px 6px 2px; color: #E8B98A;
+  background: radial-gradient(120% 90% at 30% 20%, rgba(255,220,170,.14), transparent 55%), radial-gradient(100% 80% at 70% 105%, rgba(0,0,0,.55), transparent 70%), var(--leather) 0 0 / 200px 200px, #2A1A12;
+  box-shadow: inset 8px 0 10px -5px rgba(0,0,0,.75), inset 0 0 0 1px rgba(0,0,0,.5), 0 0 0 0 rgba(120,160,255,0), 10px 2px 14px -4px rgba(0,0,0,.8);
+  animation: tomeglow 3.2s ease-in-out infinite;
+}
+html.wes.castle .wrap.tome::before { left: 8%; right: 8%; top: 7%; bottom: 7%; height: auto; width: auto; background: none; border: 1.5px solid rgba(217,153,90,.75);
+  box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 4.5px rgba(217,153,90,.45); border-radius: 2px; }
+html.wes.castle .wrap.tome::after { left: auto; right: -3%; top: 44%; bottom: auto; width: 22%; height: 13%; border-radius: 2px 4px 4px 2px;
+  background: linear-gradient(180deg, #FBE2C0, #D9995A 35%, #8C5A2B 65%, #E6AE6E); box-shadow: 0 2px 4px rgba(0,0,0,.6), inset 0 0 0 1px rgba(60,30,10,.6); }
+html.wes.castle .wrap.tome .clues { transform: none; background: none; box-shadow: none; padding: 0 12%; gap: 6px; font-family: "Harry P", "Grenze Gotisch", Georgia, serif; font-weight: 400; text-transform: none;
+  font-size: clamp(13px, 2vw, 17px); letter-spacing: .02em; color: #F3DCC0; text-shadow: 0 0 6px rgba(140,180,255,.9), 0 0 14px rgba(120,160,255,.6); animation: inkglow 3.2s ease-in-out infinite; }
+html.wes.castle .wrap.tome .heart { font-size: 26px; color: #E8B98A; text-shadow: 0 0 10px rgba(255,210,140,.9); font-family: inherit; }
+@keyframes tomeglow { 0%, 100% { box-shadow: inset 8px 0 10px -5px rgba(0,0,0,.75), inset 0 0 0 1px rgba(0,0,0,.5), 0 0 18px 2px rgba(110,150,255,.18), 10px 2px 14px -4px rgba(0,0,0,.8); }
+  50% { box-shadow: inset 8px 0 10px -5px rgba(0,0,0,.75), inset 0 0 0 1px rgba(0,0,0,.5), 0 0 30px 6px rgba(110,150,255,.36), 10px 2px 14px -4px rgba(0,0,0,.8); } }
+@keyframes inkglow { 0%, 100% { opacity: .85; } 50% { opacity: 1; } }
+html.wes.castle .blindfab span { font-family: "Harry P", "Grenze Gotisch", Georgia, serif; font-weight: 400; text-transform: none; font-size: 17px; letter-spacing: .02em; line-height: .95; }
+/* the book arrives in a flash of gold when the seal breaks */
+html.wes.castle .slot.conjured .book { animation: conjure 1.5s cubic-bezier(.2,.8,.2,1) both; }
+html.wes.castle .slot.conjured .stand { position: relative; }
+html.wes.castle .slot.conjured .stand::after { content: ""; position: absolute; left: 50%; top: 50%; width: 360px; height: 120%; transform: translate(-50%, -50%); pointer-events: none; z-index: 3;
+  background: radial-gradient(circle at 37% 54%, #BFD0FF 0 2.5px, transparent 4.0px), radial-gradient(circle at 56% 14%, #BFD0FF 0 1.5px, transparent 3.0px), radial-gradient(circle at 38% 28%, #BFD0FF 0 3px, transparent 4.5px), radial-gradient(circle at 45% 80%, #FFFFFF 0 2px, transparent 3.5px), radial-gradient(circle at 68% 52%, #FFE7A8 0 1.5px, transparent 3.0px), radial-gradient(circle at 33% 88%, #F3DCC0 0 1.5px, transparent 3.0px), radial-gradient(circle at 64% 77%, #BFD0FF 0 2.5px, transparent 4.0px), radial-gradient(circle at 55% 85%, #BFD0FF 0 3px, transparent 4.5px), radial-gradient(circle at 45% 75%, #FFFFFF 0 3px, transparent 4.5px), radial-gradient(circle at 69% 16%, #BFD0FF 0 2px, transparent 3.5px), radial-gradient(circle at 36% 89%, #F3DCC0 0 3px, transparent 4.5px), radial-gradient(circle at 46% 78%, #BFD0FF 0 2.5px, transparent 4.0px), radial-gradient(circle at 54% 84%, #F3DCC0 0 1.5px, transparent 3.0px), radial-gradient(circle at 75% 64%, #F3DCC0 0 2px, transparent 3.5px), radial-gradient(circle at 73% 84%, #FFFFFF 0 1.5px, transparent 3.0px), radial-gradient(circle at 57% 91%, #F3DCC0 0 2.5px, transparent 4.0px), radial-gradient(circle at 31% 48%, #FFE7A8 0 3px, transparent 4.5px), radial-gradient(circle at 42% 14%, #FFE7A8 0 2px, transparent 3.5px), radial-gradient(circle at 40% 73%, #FFE7A8 0 1.5px, transparent 3.0px), radial-gradient(circle at 55% 72%, #F3DCC0 0 3px, transparent 4.5px), radial-gradient(circle at 53% 85%, #FFFFFF 0 2.5px, transparent 4.0px), radial-gradient(circle at 75% 34%, #FFE7A8 0 1.5px, transparent 3.0px), radial-gradient(circle at 55% 11%, #BFD0FF 0 2px, transparent 3.5px), radial-gradient(circle at 40% 30%, #F3DCC0 0 1.5px, transparent 3.0px), radial-gradient(circle at 41% 89%, #BFD0FF 0 3px, transparent 4.5px), radial-gradient(circle at 48% 52%, #F3DCC0 0 1.5px, transparent 3.0px), radial-gradient(ellipse at 50% 50%, rgba(255,226,160,.7) 0 8%, rgba(255,200,120,.25) 30%, transparent 60%);
+  animation: sparkle 1.6s ease-out both; }
+@keyframes conjure { 0% { opacity: 0; transform: scale(.86) translateY(10px); filter: brightness(2.4) blur(5px); } 55% { opacity: 1; filter: brightness(1.4) blur(0); } 100% { transform: none; filter: none; } }
+@keyframes sparkle { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.6); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -58%) scale(1.2); } }
+@media (prefers-reduced-motion: reduce) { html.wes.castle .wrap.tome, html.wes.castle .wrap.tome .clues, html.wes.castle .slot.conjured .book, html.wes.castle .slot.conjured .stand::after { animation: none; } }
+
 /* ---------- tabs: The Shelves / Book Club ---------- */
 .tabs { --acc: var(--barn); --hi: var(--bulb); position: sticky; top: 0; z-index: 30; display: flex; justify-content: center; gap: 6px; padding: 10px 12px calc(10px); padding-top: max(10px, env(safe-area-inset-top)); background: color-mix(in srgb, var(--canvas) 88%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
 .tab { font: 600 13px/1 var(--futura); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); background: none; border: 1.5px solid transparent; border-radius: 999px; padding: 10px 18px; cursor: pointer; }
@@ -1555,21 +1609,22 @@ body.reading { overflow: hidden; }
     const stand = h('div', { class: 'stand' });
     const ledge = h('div', { class: 'ledge', style: `--i:${i}` });
     if (pick.blind && !pick.open) {
-      const c = clues(b);
+      const c = clues(b), mg = currentLook() === 'castle';
       stand.append(h('div', { class: 'fill l' }),
-        h('div', { class: 'wrap', role: 'img', 'aria-label': 'A book wrapped in brown paper. Clues: ' + c.join(', ') },
-          h('div', { class: 'clues' }, h('span', { class: 'heart' }, '♥'), c.map(x => h('span', null, x)))),
+        h('div', { class: 'wrap' + (mg ? ' tome' : ''), role: 'img', 'aria-label': (mg ? 'A leather-bound tome, clasped and sealed. Clues glow on its cover: ' : 'A book wrapped in brown paper. Clues: ') + c.join(', ') },
+          h('div', { class: 'clues' }, h('span', { class: 'heart' }, mg ? '✦' : '♥'), c.map(x => h('span', null, x)))),
         h('div', { class: 'fill r' }));
       const card = h('div', { class: 'tag blindcard' },
-        h('span', { class: 'label-chip', style: '--c:#A3361F' }, 'Blind date'),
-        h('h3', null, 'Judge it by its wrapping'),
-        h('p', { class: 'note' }, 'Something from your list, chosen at random. The clues are on the paper.'),
+        h('span', { class: 'label-chip', style: '--c:#A3361F' }, mg ? 'Sealed tome' : 'Blind date'),
+        h('h3', null, mg ? 'Judge it by its binding' : 'Judge it by its wrapping'),
+        h('p', { class: 'note' }, mg ? 'A book from your list, sealed by an enchantment. Its clues glow on the cover.' : 'Something from your list, chosen at random. The clues are on the paper.'),
         h('div', { class: 'actions' },
-          h('button', { type: 'button', class: 'unwrap', onclick: () => { pick.open = true; savePicks(); renderWindows(false, i); } }, 'Unwrap'),
-          h('button', { type: 'button', class: 'holdbtn', onclick: () => blindDate() }, 'Different date')));
+          h('button', { type: 'button', class: 'unwrap', onclick: () => { pick.open = true; pick.conjured = Date.now(); savePicks(); renderWindows(false, i); } }, mg ? 'Break the seal' : 'Unwrap'),
+          h('button', { type: 'button', class: 'holdbtn', onclick: () => blindDate() }, mg ? 'Another tome' : 'Different date')));
       slot.append(stand, ledge, card);
       return slot;
     }
+    if (pick.conjured) { if (currentLook() === 'castle' && Date.now() - pick.conjured < 5000) slot.classList.add('conjured'); delete pick.conjured; }
     const L = links(b);
     const book = h('a', { class: 'book', href: L.goodreads, target: '_blank', rel: 'noopener', 'aria-label': `${b.title} on Goodreads` });
     coverInto(book, b, 'L');
@@ -1580,7 +1635,7 @@ body.reading { overflow: hidden; }
     const card = h('div', { class: 'tag' },
       currentLook() === 'castle' ? houseBadge(b, anim) : null,
       h('span', { class: 'label-chip', style: '--c:' + color(sec) }, sec),
-      pick.blind ? h('span', { class: 'label-chip', style: '--c:#A3361F;margin-left:5px' }, 'Blind date') : null,
+      pick.blind ? h('span', { class: 'label-chip', style: '--c:#A3361F;margin-left:5px' }, currentLook() === 'castle' ? 'Sealed tome' : 'Blind date') : null,
       h('button', { type: 'button', class: 'reroll', title: 'Swap this book', 'aria-label': `Swap ${main} for another book` }),
       h('h3', null, main),
       sub ? h('p', { class: 'subt' }, sub.length > 90 ? sub.slice(0, 88).replace(/\s+\S*$/, '') + '…' : sub) : null,
@@ -1790,7 +1845,6 @@ body.reading { overflow: hidden; }
       x.fillStyle = gr; x.fillRect(0, 0, W, photoH);
       x.textAlign = 'center'; x.shadowColor = 'rgba(0,0,0,.7)'; x.shadowBlur = 14; x.shadowOffsetY = 3;
       x.fillStyle = '#E8B98A'; x.font = `400 ${Math.round(photoH * .2)}px 'Harry P', 'Grenze Gotisch', Georgia, serif`; x.fillText('Shelf Life', W / 2, photoH * .25);
-      x.fillStyle = '#F3DCC0'; x.font = `400 ${Math.round(photoH * .065)}px 'Harry P', 'Grenze Gotisch', Georgia, serif`; x.fillText('The Old Library · by Candlelight', W / 2, photoH * .34);
       x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetY = 0; x.textAlign = 'left';
     } else if (photo && wes) {
       // draw the shopfront, then letter the sign ourselves so it uses Jost
@@ -2137,7 +2191,7 @@ body.reading { overflow: hidden; }
   // reading desks with brass lamps, a candle chandelier, banners, an open book in front. Original design.
   function castleHall() {
     return `<img class="hall" src="img/great-hall.jpg" srcset="img/great-hall-900.jpg 900w, img/great-hall.jpg 1344w" sizes="100vw" alt="A great hall by candlelight: long tables, a tall stained-glass window, floating candles and house banners">
-      <div class="hall-sign"><b>Shelf Life</b><span>The Old Library · by Candlelight</span></div>`;
+      <div class="hall-sign"><b>Shelf Life</b></div>`;
   }
   function castleSVG(withText) {
     const VX = 600, VY = 250, F = 360;
@@ -2444,6 +2498,9 @@ body.reading { overflow: hidden; }
     root.classList.toggle('wes', look !== 'ojai');
     root.classList.toggle('sea', look === 'sea');
     root.classList.toggle('castle', look === 'castle');
+    { const bf = $('blind'); if (bf) { const mg = look === 'castle'; bf.querySelector('span').innerHTML = mg ? 'Sealed<br>tome' : 'Blind<br>date';
+        bf.title = mg ? 'A sealed tome: one enchanted book from your whole list (shortcut: B)' : 'Blind Date with a Book: one wrapped book from your whole list (shortcut: B)';
+        bf.setAttribute('aria-label', mg ? 'A sealed tome' : 'Blind Date with a Book'); } }
     $('front').innerHTML = look === 'sea' ? seaSVG(true) : look === 'castle' ? castleHall() : look === 'wes' ? shopfrontSVG(true) : '';
     document.querySelectorAll('.chapter[data-ch]').forEach(p => { const c = L.chapters[+p.dataset.ch]; if (c) { p.querySelector('span').textContent = c[0]; p.querySelector('b').textContent = c[1]; } });
     $('dedication').textContent = L.dedication;
