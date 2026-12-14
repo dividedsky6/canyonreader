@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Boy Who Lived: a reading companion</title>
+<!-- Canyon Reader Book Club: a spoiler-shielded companion to Harry Potter and the Philosopher's Stone,
+     in the Castle library look. Summaries and readings are original; no text from the novel is reproduced. -->
+<style>
+@font-face { font-family: "Harry P"; src: url(../fonts/harry-p.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Grenze Gotisch"; src: url(../fonts/grenze-gotisch-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Jost"; src: url(../fonts/jost.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Jost"; src: url(../fonts/jost-italic.woff2) format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+:root{
+  --ink:#EDE2C8; --ink-dim:#BBA984; --void:#120D0A; --void-2:#1C1410;
+  --parch:#F3E8CC; --parch-ink:#2A1A12; --parch-dim:#6B5440;
+  --gold:#D9AE52; --gold-bright:#F2D27A; --crimson:#8E1C22; --blue:#2C4A8C;
+  --line:rgba(217,174,82,.22);
+  --display:"Harry P","Grenze Gotisch",Georgia,serif;
+  --sans:"Jost","Futura","Avenir Next",sans-serif;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{
+  margin:0; background:var(--void); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+::selection{ background:var(--gold); color:var(--void); }
+#sky{ position:fixed; inset:0; z-index:0; pointer-events:none; }
+.glow{ position:fixed; inset:0; z-index:1; pointer-events:none;
+  background: radial-gradient(ellipse at 50% -10%, rgba(255,190,100,.16), transparent 55%), radial-gradient(ellipse at 50% 120%, rgba(0,0,0,.7), transparent 60%); }
+.wrap{ position:relative; z-index:2; max-width:780px; margin:0 auto; padding:0 0 7rem; }
+
+.gold{
+  font-family:var(--display); font-weight:400;
+  background:linear-gradient(180deg,#FFF1B8 0%,#F2C94C 28%,#B8861E 52%,#F7D774 70%,#8C6414 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter: drop-shadow(0 1px 0 #5A3E08) drop-shadow(0 2px 0 #3A2804) drop-shadow(0 6px 14px rgba(0,0,0,.6));
+}
+header.hero{ padding:3.2rem 0 2.6rem; text-align:center; border-bottom:1px solid var(--line); margin-bottom:2rem; }
+.kicker{ font-size:.72rem; font-weight:600; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); margin-bottom:.9rem; }
+h1.title{ font-size:clamp(3rem,11vw,5.2rem); line-height:.95; margin:0 0 .8rem; }
+.subtitle{ font-size:1.05rem; color:var(--ink-dim); max-width:540px; margin:0 auto 1.2rem; text-wrap:balance; }
+.seal{ display:inline-flex; align-items:center; gap:.5rem; font-size:.72rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-bright); border:1px solid var(--line); padding:.4rem .9rem; border-radius:99px; background:rgba(217,174,82,.07); }
+
+/* sticky bar: lenses + where I'm up to */
+.bar{ position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.6rem 1rem; padding:.75rem 0;
+  background:rgba(18,13,10,.9); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line); margin-bottom:2.2rem; }
+.lenses{ display:flex; gap:.25rem; background:var(--void-2); border:1px solid var(--line); border-radius:99px; padding:.25rem; }
+.lens-btn{ font:600 .7rem/1 var(--sans); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-dim); background:none; border:0; border-radius:99px; padding:.55rem .9rem; cursor:pointer; white-space:nowrap; }
+.lens-btn.active{ background:var(--crimson); color:#F6E6C0; box-shadow:inset 0 0 0 1px var(--gold); }
+.upto{ display:flex; align-items:center; gap:.5rem; font-size:.78rem; color:var(--ink-dim); }
+.upto select{ font:600 .85rem var(--sans); color:var(--parch-ink); background:var(--parch); border:1px solid var(--gold); border-radius:4px; padding:.3rem .4rem; }
+
+section.block{ margin-bottom:3.6rem; }
+.eyebrow{ font-size:.72rem; font-weight:600; letter-spacing:.26em; text-transform:uppercase; color:var(--gold); margin-bottom:.4rem; }
+h2{ font-size:clamp(2.1rem,6vw,2.9rem); line-height:1; margin:0 0 .9rem; }
+p{ color:var(--ink-dim); margin:0 0 1rem; }
+p.lead{ color:var(--ink); font-size:1.08rem; }
+strong{ color:var(--ink); font-weight:600; }
+a{ color:var(--gold-bright); }
+
+/* reading log on parchment */
+.log{ background:linear-gradient(180deg,#F6ECD2,#EBDCB6); color:var(--parch-ink); border-radius:3px; padding:.4rem 1.2rem;
+  box-shadow: inset 0 0 0 6px transparent, inset 0 0 0 7.5px var(--gold), 0 18px 30px -18px rgba(0,0,0,.8); }
+.entry{ border-bottom:1px solid rgba(42,26,18,.15); }
+.entry:last-child{ border-bottom:0; }
+.entry summary{ list-style:none; display:grid; grid-template-columns:2.6rem 1fr auto; gap:.9rem; align-items:center; padding:1rem 0; cursor:pointer; }
+.entry summary::-webkit-details-marker{ display:none; }
+.num{ width:2.3rem; height:2.3rem; border-radius:50%; display:flex; align-items:center; justify-content:center; font:700 .9rem var(--sans); color:#F6E6C0;
+  background:radial-gradient(circle at 35% 30%,#C33A3E,#7E1C20 60%,#4A0F12); box-shadow:0 2px 4px rgba(0,0,0,.35); }
+.etitle{ font-family:var(--display); font-size:1.45rem; line-height:1.05; color:#4A1416; }
+.esub{ display:block; font-size:.84rem; font-style:italic; color:var(--parch-dim); margin-top:.15rem; }
+.chev{ color:#8C6414; transition:transform .25s; }
+.entry[open] .chev{ transform:rotate(90deg); }
+.ebody{ padding:0 0 1.3rem 3.5rem; }
+.lens-text{ display:none; } .lens-text.active{ display:block; animation:fade .3s ease; }
+@keyframes fade{ from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none} }
+.lens-text p{ color:var(--parch-ink); font-size:.97rem; margin:0; }
+.tags{ display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.8rem; }
+.tag{ font-size:.64rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#6B5440; border:1px solid rgba(42,26,18,.25); border-radius:3px; padding:.15rem .45rem; }
+.tag.key{ color:#7E1C20; border-color:rgba(126,28,32,.4); }
+.entry.sealed summary{ cursor:default; opacity:.75; }
+.entry.sealed .num{ background:radial-gradient(circle at 35% 30%,#9A8A6A,#5A4A32); }
+.entry.sealed .etitle{ color:#7A6A50; font-family:var(--sans); font-size:1rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+.wax{ display:block; font-size:.75rem; color:#7E1C20; font-weight:600; letter-spacing:.06em; }
+
+/* cards */
+.grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:1.4rem; }
+.card{ background:linear-gradient(180deg,#F6ECD2,#EBDCB6); color:var(--parch-ink); padding:1.1rem 1.15rem; border-radius:2px; box-shadow:inset 0 0 0 1px rgba(140,100,20,.5), 0 12px 20px -14px rgba(0,0,0,.8); }
+.card .role{ display:block; font-size:.64rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:#7E1C20; margin-bottom:.4rem; }
+.card h4{ font-family:var(--display); font-weight:400; font-size:1.45rem; line-height:1.05; margin:0 0 .45rem; color:#4A1416; }
+.card p{ color:var(--parch-ink); font-size:.9rem; margin:0; }
+.card.sealed{ background:rgba(243,232,204,.08); color:var(--ink-dim); box-shadow:inset 0 0 0 1px var(--line); display:flex; align-items:center; justify-content:center; text-align:center; min-height:120px; }
+.card.sealed p{ color:var(--ink-dim); font-style:italic; }
+
+/* map */
+.map-wrap{ background:var(--void-2); border:1px solid var(--line); border-radius:3px; padding:1.1rem; margin-top:1.2rem; display:grid; grid-template-columns:minmax(0,340px) minmax(0,1fr); gap:1.2rem; align-items:start; }
+.legend{ display:flex; flex-wrap:wrap; gap:1rem; margin-bottom:.8rem; grid-column:1/-1; }
+.legend span{ display:flex; align-items:center; gap:.4rem; font-size:.68rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-dim); }
+.dot{ width:10px; height:10px; border-radius:50%; display:inline-block; }
+.dot.real{ background:var(--gold); box-shadow:0 0 6px var(--gold); } .dot.fict{ background:#E0484E; box-shadow:0 0 6px #E0484E; } .dot.film{ background:#8FB4FF; box-shadow:0 0 6px #8FB4FF; }
+svg#map{ width:100%; height:auto; display:block; }
+.pt{ cursor:pointer; outline:none; } .pt circle{ transition:r .15s; } .pt:hover circle, .pt.on circle{ r:6.5; }
+#cap .n{ font-family:var(--display); font-size:1.7rem; line-height:1; display:block; margin-bottom:.3rem; color:var(--gold-bright); }
+#cap .k{ display:block; font-size:.66rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; margin-bottom:.5rem; }
+#cap .k.real{ color:var(--gold); } #cap .k.fict{ color:#E0484E; } #cap .k.film{ color:#8FB4FF; }
+#cap p{ font-size:.92rem; }
+
+/* discussion */
+.prompt{ border:1px solid var(--line); border-left:3px solid var(--crimson); background:linear-gradient(90deg,rgba(217,174,82,.07),transparent 60%); padding:1.1rem 1.3rem; border-radius:2px; margin:1.2rem 0; }
+.prompt .pl{ font-size:.66rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:.4rem; }
+.prompt p{ color:var(--ink); margin:0; }
+.reveal-btn{ margin-top:.9rem; font:600 .72rem var(--sans); letter-spacing:.08em; text-transform:uppercase; color:var(--void); background:var(--gold); border:0; border-radius:3px; padding:.55rem .95rem; cursor:pointer; }
+.reveal-body{ display:none; margin-top:.9rem; padding-top:.9rem; border-top:1px dashed var(--line); }
+.reveal-body.shown{ display:block; animation:fade .3s ease; }
+.reveal-body p{ color:var(--ink-dim); margin:0; }
+.prompt.sealed{ border-left-color:#5A4A32; opacity:.7; }
+.prompt.sealed p{ font-style:italic; color:var(--ink-dim); }
+
+blockquote.pull{ font-family:var(--display); font-size:1.9rem; line-height:1.1; color:var(--gold-bright); border-left:3px solid var(--crimson); padding-left:1.1rem; margin:2rem 0; }
+blockquote.pull cite{ display:block; font:600 .68rem var(--sans); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-dim); margin-top:.6rem; }
+
+footer{ border-top:1px solid var(--line); padding-top:2rem; margin-top:3rem; text-align:center; }
+footer p{ font-size:.8rem; max-width:520px; margin:0 auto; }
+.src{ display:flex; flex-direction:column; gap:.3rem; margin-top:1rem; font-size:.76rem; }
+
+@media (max-width:620px){
+  .map-wrap{ grid-template-columns:1fr; }
+  .entry summary{ grid-template-columns:2.2rem 1fr auto; gap:.7rem; }
+  .ebody{ padding-left:2.9rem; }
+  .lenses{ width:100%; justify-content:space-between; }
+  .lens-btn{ flex:1; padding:.55rem .35rem; font-size:.6rem; letter-spacing:.04em; }
+}
+@media (prefers-reduced-motion: reduce){ .lens-text.active, .reveal-body.shown{ animation:none; } }
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="glow"></div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">Book Club · Book One · A reading companion</div>
+    <h1 class="title gold">The Boy Who Lived</h1>
+    <p class="subtitle">A chapter-by-chapter companion to <em>Harry Potter and the Philosopher's Stone</em>: recapped, read closely, and set beside the real world it grew out of.</p>
+    <div class="seal">Spoiler shield on · nothing past your chapter is shown</div>
+  </header>
+
+  <div class="bar">
+    <div class="lenses">
+      <button class="lens-btn active" data-lens="happens">What Happens</button>
+      <button class="lens-btn" data-lens="means">What It Means</button>
+      <button class="lens-btn" data-lens="talking">What It's Talking About</button>
+    </div>
+    <label class="upto">I've read up to
+      <select id="upto"></select>
+    </label>
+  </div>
+
+  <section class="block">
+    <div class="eyebrow">Before We Start</div>
+    <h2 class="gold">The shape of the thing</h2>
+    <p class="lead">Seventeen chapters. The first six happen in the ordinary world: a tidy, hostile house in Surrey, a zoo, a hut on a rock, a hidden street in London, a railway platform that shouldn't exist. The other eleven happen in a castle, over one school year, from the first feast to the last.</p>
+    <p>It's a school story and a mystery at once. The school story runs on lessons, rivals, sport and house points. The mystery is something hidden in the castle, and who is trying to get it. Rowling plays fair with the clues and is just as good at misdirection, so this companion keeps everything past your chapter under wax.</p>
+    <p>Pick a lens above. <strong>What Happens</strong> is the plot, to check your footing. <strong>What It Means</strong> is the close reading: structure, foreshadowing, what a scene is doing. <strong>What It's Talking About</strong> is the real world next to the fiction: British schools, alchemy, folklore, the places it borrows. Set <strong>I've read up to</strong> as you go, and the log, the cards and the questions open with you.</p>
+  </section>
+
+  <section class="block">
+    <div class="eyebrow">Reading Log</div>
+    <h2 class="gold">Seventeen chapters, in order</h2>
+    <p>Open any chapter you've finished; it shows whichever lens is chosen above. Sealed chapters stay sealed, titles included, since some titles give things away.</p>
+    <div class="log" id="log"></div>
+  </section>
+
+  <section class="block">
+    <div class="eyebrow">Where Is This, Actually</div>
+    <h2 class="gold">The map of Book One</h2>
+    <p>The novel's places are invented, but they sit on a real map: commuter-belt Surrey, a real London station, and a long train ride north to a castle usually placed in the Scottish Highlands. The 2001 film then borrowed real buildings across England to stand in for the castle. Tap a point.</p>
+    <div class="map-wrap">
+      <div class="legend"><span><i class="dot real"></i> Real place</span><span><i class="dot fict"></i> In the novel</span><span><i class="dot film"></i> Film location</span></div>
+      <svg id="map" viewBox="0 0 372 560" aria-label="Schematic map of Great Britain with the book's places"></svg>
+      <div id="cap"><span class="n">Tap a point</span><p>Gold for real places, red for the novel's inventions, blue for where the film was shot.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="eyebrow">Lineage</div>
+    <h2 class="gold">What the book is standing next to</h2>
+    <p>Where it came from and what it's in conversation with. Cards tied to later chapters stay sealed until you get there.</p>
+    <div class="grid" id="lineage"></div>
+    <blockquote class="pull">"I wanted Harry to go to Hogwarts by train."<cite>J.K. Rowling, on why it had to be King's Cross</cite></blockquote>
+  </section>
+
+  <section class="block">
+    <div class="eyebrow">For Discussion</div>
+    <h2 class="gold">Questions worth sitting with</h2>
+    <p>Not a quiz. Think about your own answer first, then open one way of reading it. Each question waits until you've reached the chapter it needs.</p>
+    <div id="prompts"></div>
+  </section>
+
+  <footer>
+    <p>Chapter summaries and readings are written for Canyon Reader's Book Club and quote nothing from the novel beyond chapter titles. Background facts come from the sources below. A fan-made companion; not affiliated with the author, publishers or film studio.</p>
+    <div class="src">
+      <a href="https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher%27s_Stone" target="_blank" rel="noopener">Wikipedia: Harry Potter and the Philosopher's Stone</a>
+      <a href="https://www.jkrowling.com/about/" target="_blank" rel="noopener">J.K. Rowling: About</a>
+      <a href="https://www.sothebys.com/en/articles/the-very-first-appearance-of-harry-potter" target="_blank" rel="noopener">Sotheby's: The very first appearance of Harry Potter</a>
+      <a href="https://stylist.co.uk/books/20-unknown-facts-about-j-k-rowling-harry-potter/127501" target="_blank" rel="noopener">Stylist: facts about J.K. Rowling (King's Cross)</a>
+      <a href="https://en.wikipedia.org/wiki/Nicolas_Flamel" target="_blank" rel="noopener">Wikipedia: Nicolas Flamel</a>
+      <a href="https://www.harrypotter.com/features/the-real-nicolas-flamel-and-the-philosophers-stone" target="_blank" rel="noopener">Wizarding World: the real Nicolas Flamel</a>
+      <a href="https://www.movie-locations.com/movies/h/Harry-Potter-1.php" target="_blank" rel="noopener">The Worldwide Guide to Movie Locations: Harry Potter 1</a>
+      <a href="https://www.visitengland.com/muggles-guide-harry-potter-filming-locations" target="_blank" rel="noopener">VisitEngland: Harry Potter filming locations</a>
+      <a href="https://ricksteves.com/watch-read-listen/read/articles/harry-potter-sites" target="_blank" rel="noopener">Rick Steves: where Harry Potter was filmed</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var KEY = "cr_hp1_upto";
+function getUpto(){ try { var v = parseInt(localStorage.getItem(KEY), 10); return isNaN(v) ? 0 : v; } catch(e){ return 0; } }
+function setUpto(v){ try { localStorage.setItem(KEY, String(v)); } catch(e){} }
+
+/* ===================== CHAPTERS ===================== */
+var CH = [
+ { n:1, title:"The Boy Who Lived", sub:"An odd day on Privet Drive",
+   happens:"On an ordinary Tuesday in Surrey, Vernon Dursley keeps noticing things he'd rather not: a cat reading a map, people in cloaks celebrating in the street, owls flying in daylight. That night three strangers meet at his gate: Albus Dumbledore, Professor McGonagall (who was the cat) and the giant Hagrid, on a flying motorbike. They leave a baby, Harry, on the doorstep with a letter. A dark wizard has vanished after failing to kill him, and Harry's parents are dead.",
+   means:"The book opens through the eyes of the people who least want Harry, and plays their dread of anything unusual for comedy. The lightning-shaped scar is the first mark of the story: Harry is famous for something he can't remember. The wizarding world is drunk with relief, while the baby at the centre of it is handed to a family that will resent him. That gap between his public story and his private life runs through the whole series.",
+   talking:"Privet Drive is the British commuter suburb at its most respectable: neat hedges, company cars, a fear of what the neighbours think. Rowling's comic awful adults sit in a line of British children's books, Roald Dahl's above all, where grown-ups are petty and the child is the only clear-sighted person in the room.",
+   tags:["opening","key"] },
+ { n:2, title:"The Vanishing Glass", sub:"Ten years in the cupboard",
+   happens:"Almost ten years on, Harry sleeps in the cupboard under the stairs and gets his cousin Dudley's cast-offs. For Dudley's birthday the family takes Harry to the zoo because nobody else will mind him. In the reptile house Harry finds he can talk to a boa constrictor. The glass of its tank vanishes, the snake slithers off, and Harry is punished for something he didn't know he did.",
+   means:"Magic leaks out of Harry when he's upset or cornered, before he has words for it. The chapter sets up a pattern: strange things happen around him, and the adults blame his character. The snake scene is played light, but it's a seed: hold on to the fact that Harry can talk to snakes.",
+   talking:"The neglected orphan in a cruel household is one of the oldest shapes in English fiction, from Jane Eyre's Reed relatives to Oliver Twist. The cupboard under the stairs makes it domestic and small, a child stored like the hoover.",
+   tags:["foreshadowing"] },
+ { n:3, title:"The Letters from No One", sub:"Mail the Dursleys can't stop",
+   happens:"A letter arrives addressed to Harry in the cupboard under the stairs. Uncle Vernon destroys it, so more come, then dozens, through the letterbox, in the eggs, down the chimney. Vernon flees with the family, ending up in a damp hut on a rock out at sea. Harry counts down to midnight and his eleventh birthday.",
+   means:"A runaway comic escalation, but the address is the chilling part: whoever is writing knows exactly where Harry sleeps. For a boy nobody writes to, the flood of letters is the first sign that he matters to someone outside that house.",
+   talking:"Harry's birthday is 31 July, the same as Rowling's own. The siege by post is pure farce in the tradition of British stage comedy: one stubborn man against an ever-growing problem.",
+   tags:["comedy"] },
+ { n:4, title:"The Keeper of the Keys", sub:"Hagrid breaks down the door",
+   happens:"At midnight Hagrid smashes the door in, gives Harry a squashed birthday cake and tells him he's a wizard. He tells the truth about his parents: they didn't die in a car crash; they were murdered by the dark wizard Voldemort, whose curse failed on baby Harry. He hands over the letter from Hogwarts School of Witchcraft and Wizardry, and when Vernon insults Dumbledore, Hagrid gives Dudley a pig's tail.",
+   means:"This is the revelation scene, the moment a hidden identity is handed back. The car-crash lie matters: the Dursleys stole his history as well as his comfort. Note how Hagrid speaks the dark wizard's name only with great reluctance; fear is built into the language of this world.",
+   talking:"The messenger arriving to tell the hero who he really is runs from folktale to Joseph Campbell's 'call to adventure'. A giant bringing it, with cake, is Rowling's twist: the call comes warm, scruffy and kind.",
+   tags:["key","revelation"] },
+ { n:5, title:"Diagon Alley", sub:"Shopping for a new life",
+   happens:"Hagrid takes Harry to London, through the Leaky Cauldron into Diagon Alley. At Gringotts, the goblin-run bank, Harry finds his parents left him gold; Hagrid also collects a small, mysterious package from vault seven hundred and thirteen. Harry buys robes (and meets a pale, snobbish boy), books, a cauldron and an owl, Hedwig. At Ollivanders the wand that chooses him has a twin: its brother made his scar.",
+   means:"The school-supply list becomes an initiation: every purchase is a door into the new world. Money is suddenly not a problem, which changes Harry's place in the pecking order overnight. Two details are planted for later: the little package from the vault, and the boy in the robe shop.",
+   talking:"Diagon Alley feels like a Dickensian London lane of crooked shopfronts. For the 2001 film, Leadenhall Market in the City of London stood in for it, and the Leaky Cauldron's door is an optician's in Bull's Head Passage. The uniform-and-equipment list is pure British boarding school.",
+   tags:["key","place","foreshadowing"] },
+ { n:6, title:"The Journey from Platform Nine and Three-Quarters", sub:"King's Cross, and the train north",
+   happens:"The Dursleys dump Harry at King's Cross, where there's no Platform Nine and Three-Quarters. A red-haired family, the Weasleys, show him how to walk through the barrier. On the Hogwarts Express he shares a compartment, and his sweets, with Ron Weasley. He meets the bossy, know-everything Hermione Granger and the forgetful Neville. The pale boy from the robe shop, Draco Malfoy, offers to show him the right sort of friends; Harry refuses.",
+   means:"The chapter is about choosing your people. Harry picks Ron, with his hand-me-down robes and squashed sandwiches, over Draco's offer of status. Ron's family is warm and poor; Harry has money and no family. Their friendship balances what each one is missing.",
+   talking:"King's Cross is a real station, and personal: Rowling's parents met on a train leaving from there. She has said that is why Harry had to go to Hogwarts by train, and from King's Cross. The station now has a Platform 9¾ sign and a luggage trolley disappearing into the wall.",
+   tags:["key","place"] },
+ { n:7, title:"The Sorting Hat", sub:"Four houses, one choice",
+   happens:"The first-years cross the lake by boat to the castle and walk into the Great Hall, whose ceiling looks like the night sky. An old hat sings, then sorts each student into one of four houses. Hermione, Ron and Neville land in Gryffindor; Draco goes straight to Slytherin. The Hat considers Slytherin for Harry, but Harry silently pleads 'not Slytherin', and it puts him in Gryffindor. After the feast, Dumbledore warns everyone away from the third-floor corridor. Harry's scar stings as a hook-nosed teacher looks at him.",
+   means:"The Sorting asks a question the whole series keeps asking: are you what you are, or what you choose? The Hat listens to Harry's wish. The forbidden corridor is the mystery's first clue, and the stinging scar is the first time the reader is invited to suspect someone. Watch whom you suspect, and why.",
+   talking:"Houses that compete for points are a real feature of British schools, from boarding schools to ordinary state ones. The four houses each prize a virtue, which turns a school's admin into a system of character.",
+   tags:["key","foreshadowing"] },
+ { n:8, title:"The Potions Master", sub:"Snape, and a break-in",
+   happens:"Lessons begin, and the castle's staircases and doors keep moving. In Potions, Professor Snape singles Harry out with questions he can't answer and takes points from Gryffindor. Harry has tea with Hagrid and reads a newspaper story: someone broke into vault seven hundred and thirteen at Gringotts the very day Harry and Hagrid were there. Nothing was taken; it had been emptied that morning.",
+   means:"Snape's hostility is personal and unexplained, which makes him a natural suspect. The newspaper is the second clue: the small package Hagrid collected is what someone wanted. The mystery now has a shape: something precious, moved into the castle.",
+   talking:"Potions is chemistry as a medieval apothecary would have done it, with roots, powders and careful brewing. The hidden object in a guarded place is the classic engine of a whodunnit, in a school.",
+   tags:["mystery"] },
+ { n:9, title:"The Midnight Duel", sub:"A broomstick, a Seeker, a dog",
+   happens:"At the first flying lesson, Neville falls and Draco steals his Remembrall. Harry chases him on a broom and makes a spectacular catch, and instead of being expelled he's made Seeker for the Gryffindor Quidditch team, the youngest in a century. Draco challenges Harry to a midnight duel and doesn't show up. Running from the caretaker Filch, Harry, Ron, Hermione and Neville stumble into the forbidden corridor and a huge three-headed dog standing on a trapdoor.",
+   means:"Harry's gift for flying is a gift for instinct, and it makes him a star. Breaking a rule gets him rewarded, which the book doesn't quite resolve. The dog answers the clue: whatever left vault seven hundred and thirteen is under that trapdoor.",
+   talking:"A three-headed dog guarding an underworld is straight out of Greek myth: Cerberus at the gates of Hades. Keep that myth in mind.",
+   tags:["mystery","key"] },
+ { n:10, title:"Hallowe'en", sub:"A troll, and a friendship",
+   happens:"Harry gets a top racing broom and learns Quidditch: three balls, seven players, and the tiny golden Snitch the Seeker must catch. In Charms, Hermione shows Ron up, and he mocks her where she can hear; she hides in the girls' bathroom crying. At the Hallowe'en feast a troll is loose in the dungeons. Harry and Ron go to warn Hermione, knock the troll out together, and Hermione lies to the teachers to protect them. They're friends from then on. Harry notices Snape limping.",
+   means:"The trio is formed in action, not in conversation; facing something huge together does what being nice couldn't. Hermione's lie is the first time she chooses friends over rules. Snape's injured leg is another clue to file: how did he get hurt, and where?",
+   talking:"Trolls come from Scandinavian folklore, big, dim and dangerous. Hallowe'en, with its feast and pumpkins, is the old turning point of the year, when strange things are allowed in.",
+   tags:["key"] },
+ { n:11, title:"Quidditch", sub:"The first match",
+   happens:"Before the match Harry overhears Snape complaining about a bite from the three-headed dog. In the game against Slytherin, Harry's broom bucks and tries to throw him off. Hermione spots Snape staring and muttering, sets his robes alight, and in the rush another teacher is knocked over. The broom steadies, and Harry catches the Snitch in his mouth to win. Afterward Hagrid lets slip a name connected to the hidden object: Nicolas Flamel.",
+   means:"The evidence against Snape piles up very neatly: a bitten leg, a stare, a muttered spell. Neat evidence is worth a second look. The name Hagrid lets slip gives the trio a research project for the next chapters.",
+   talking:"Quidditch is invented, but it borrows from rugby, basketball and the British love of school sport. That the Seeker can end the game single-handed makes it a sport built for a hero.",
+   tags:["mystery","key"] },
+ { n:12, title:"The Mirror of Erised", sub:"Christmas, a cloak, a mirror",
+   happens:"Harry spends Christmas at Hogwarts with Ron. Among his presents is an Invisibility Cloak that belonged to his father, from an anonymous giver. Using it at night to search the Restricted Section, he nearly gets caught and hides in an empty classroom with a tall, old mirror. In it he sees his parents and his family standing with him. He goes back night after night until Dumbledore finds him and explains that the mirror shows the deepest desire of your heart, and that people have wasted away in front of it.",
+   means:"The emotional centre of the book. For the first time Harry sees his family, and the mirror's danger is how much he wants to stay. Dumbledore's warning is about living in a longing. The mirror's name is 'desire' written backwards, the way it would read in a mirror.",
+   talking:"Rowling's mother died in 1990, six months after she began writing the book, and she has said losing her deepened Harry's longing for his parents. She wrote this chapter, her favourite in the book, in her first week after moving to Portugal.",
+   tags:["key","emotion"] },
+ { n:13, title:"Nicolas Flamel", sub:"The answer on a Chocolate Frog card",
+   happens:"Neville stumbles in, jinxed by Draco, and Harry gives him a Chocolate Frog. The card in it, Dumbledore's, mentions his work with Nicolas Flamel on alchemy. Hermione finds the rest: Flamel is the only known maker of the Philosopher's Stone, which turns metal into gold and makes the Elixir of Life. Snape is suddenly refereeing the next match. Afterwards Harry overhears Snape cornering Professor Quirrell in the forest, pressing him about getting past the three-headed dog.",
+   means:"The mystery is solved, or seems to be: the hidden thing is the Stone, and Snape is after it, with nervous Quirrell as his victim. The book has now given you a theory that fits every clue. That is exactly when a good mystery is most dangerous.",
+   talking:"Nicolas Flamel was a real person: a scribe and manuscript seller in fourteenth-century Paris, who died in 1418. His reputation as an alchemist who made the Philosopher's Stone was invented after his death; historians find no sign the real Flamel practised alchemy.",
+   tags:["mystery","key","real"] },
+ { n:14, title:"Norbert the Norwegian Ridgeback", sub:"Hagrid's dragon",
+   happens:"Hagrid has won a dragon's egg in a card game with a hooded stranger at a pub, and it hatches in his wooden hut: Norbert. The baby dragon bites Ron. Ron's brother Charlie, who works with dragons in Romania, agrees to take it, and Harry and Hermione carry the crate to the top of the tallest tower at midnight. On the way down they're caught. Gryffindor loses a hundred and fifty points, and the school turns on them.",
+   means:"A comic caper with a cost: the three learn what the rest of the school thinks of them when they slip up. And notice what Hagrid told the stranger who gave him the egg, about how to get past a certain dog.",
+   talking:"Dragons hoarding gold and burning things down are the oldest monsters in English literature, from Beowulf to Tolkien's Smaug. Rowling makes one a beloved, impractical pet.",
+   tags:["mystery"] },
+ { n:15, title:"The Forbidden Forest", sub:"Detention, a unicorn, a centaur",
+   happens:"Their detention is a night in the Forbidden Forest with Hagrid, tracking a wounded unicorn. Harry, with Draco and Hagrid's dog Fang, finds the unicorn dead and a hooded figure drinking its blood. The figure comes for Harry, and the centaur Firenze rescues him. Firenze explains: unicorn blood keeps you alive, at a terrible price, for someone waiting for something better. Harry works out who is in the forest, and what he wants.",
+   means:"The stakes change from school mystery to life and death: the dark wizard isn't gone, he's waiting, and the Stone would give him a body again. The centaurs read the future in the stars and refuse to meddle, which is its own kind of choice.",
+   talking:"In medieval lore unicorns stand for purity and can't be caught by force; their horns were said to cure poison. Centaurs as stargazers recall Chiron, the wise centaur teacher of Greek myth.",
+   tags:["key"] },
+ { n:16, title:"Through the Trapdoor", sub:"Seven protections",
+   happens:"Exams end, and Harry realises the hooded stranger got Hagrid to explain how to calm the dog: play it music. Dumbledore has been called away to London. The three decide to go through the trapdoor themselves; Neville tries to stop them and Hermione has to freeze him. Below the trapdoor they get past a strangling plant, a room of flying keys, a giant game of chess in which Ron sacrifices himself, an already-beaten troll, and a logic puzzle of potions that Hermione solves. Harry goes on alone.",
+   means:"Each obstacle is a teacher's protection, and each one is beaten by a different friend's gift: Hermione's knowledge, Harry's flying, Ron's strategy and courage. The chapter is a test of the trio, and it's built so that none of them could do it alone.",
+   talking:"Music lulling a guard dog is Orpheus playing his lyre to send Cerberus to sleep. The life-size chess game recalls Lewis Carroll's Through the Looking-Glass, where Alice moves across a chessboard country.",
+   tags:["key"] },
+ { n:17, title:"The Man with Two Faces", sub:"Who was after the Stone",
+   happens:"In the last chamber stands the mirror, and in front of it is not Snape but Quirrell. Snape had been trying to protect Harry all along. Quirrell unwinds his turban: Voldemort's face is on the back of his head. Because Harry wants to find the Stone without using it, it appears in his pocket. Quirrell's hands burn when he touches Harry, and Harry passes out. In the hospital wing Dumbledore explains: Harry's mother died to save him, and that love leaves a protection in the skin. The Stone is destroyed. At the end-of-year feast, last-minute points, Neville's included, win Gryffindor the House Cup.",
+   means:"The great misdirection pays off: the book led you to suspect the sneering teacher and overlook the stammering one. The magic that wins is love, not power. And the final points go to Neville, for the courage to stand up to his friends, which says what the book thinks bravery is.",
+   talking:"The philosopher's stone of alchemy promised gold and endless life, the two things Voldemort wants. Choosing to destroy it says something about mortality that stays central to the series. In the US the book was retitled Harry Potter and the Sorcerer's Stone when Scholastic published it in 1998.",
+   tags:["key","ending"] }
+];
+
+/* ===================== LINEAGE (unlock = chapter needed) ===================== */
+var LINEAGE = [
+ { unlock:0, role:"Origin", h:"A delayed train, 1990", p:"Rowling has said the idea arrived on a delayed train from Manchester to London King's Cross in 1990. Over the next five years she mapped out all seven books." },
+ { unlock:0, role:"Publication", h:"Twelve noes, then 500 copies", p:"Twelve publishers rejected the manuscript before Bloomsbury published it on 26 June 1997. The first printing was 500 hardbacks, most of them sent to libraries, plus 5,150 paperbacks." },
+ { unlock:0, role:"Genre", h:"The school story", p:"Boarding-school novels, from Tom Brown's School Days (1857) to Enid Blyton's Malory Towers, gave Rowling her houses, prefects, feasts, rivalries and school sport. She added magic and a murder plot." },
+ { unlock:0, role:"Ancestor", h:"Earlier witch schools", p:"Jill Murphy's The Worst Witch (1974) had already sent a clumsy girl to a school for witches. Harry's boarding-school magic belongs to a long British habit of mixing the everyday and the enchanted." },
+ { unlock:0, role:"Spiritual ancestor", h:"T. H. White's Wart", p:"Rowling has called Wart, the boy who becomes Arthur in The Once and Future King, Harry's spiritual ancestor: an overlooked boy, a wise old wizard, and a destiny he doesn't know about yet." },
+ { unlock:0, role:"Real science, old style", h:"Alchemy and the Stone", p:"In medieval and early-modern alchemy, the philosopher's stone was the substance that would turn base metal into gold and grant long life. Serious thinkers chased it for centuries; Isaac Newton wrote at length on alchemy." },
+ { unlock:6, role:"Personal", h:"Why King's Cross", p:"Rowling's parents met on a train leaving King's Cross. She has called it a very romantic place for that reason, part of her childhood folklore, so Harry had to leave for school from there." },
+ { unlock:12, role:"Personal", h:"The mirror chapter", p:"Rowling's mother died in 1990, six months into the writing. She has said the loss made Harry's grief deeper and more real, and she wrote the Mirror of Erised chapter in her first week in Portugal." },
+ { unlock:13, role:"Real person", h:"The historical Flamel", p:"Nicolas Flamel was a Parisian scribe who married Perenelle in 1368 and died in 1418. The legend that he made the Stone grew up in the seventeenth century; the real man left no sign of alchemy." }
+];
+
+/* ===================== DISCUSSION ===================== */
+var PROMPTS = [
+ { unlock:1, q:"The novel opens with the Dursleys, not with Harry, and lets us see the magical world through the eyes of a man who hates it. Why start there?",
+   a:"Starting with Vernon makes the ordinary world the strange one. We learn the rules of magic by watching someone refuse to see them, which is funny and also sad: the boy at the centre will be raised by people who can't bear the thing he is. It also lets the book show you Harry's fame before Harry knows about it, so the reader is always one step ahead of him in the early chapters." },
+ { unlock:5, q:"Harry goes from sleeping in a cupboard to owning a vault of gold in one day. What does money do to the story, and to him?",
+   a:"Harry's inheritance means he never has to think about cost the way Ron does, and the book quietly notices it: on the train, sharing sweets is the first thing he does with his money. Rowling gives her hero wealth and then makes him generous with it, which keeps him likeable. It's worth watching how the series treats the Weasleys' poverty and the Malfoys' riches as signs of character." },
+ { unlock:7, q:"The Sorting Hat wanted to put Harry in Slytherin and listened when he asked not to be. Is the Hat reading who you are, or what you want?",
+   a:"One way to read it: the book believes choices show character as much as talents do. Harry's plea is itself a Gryffindor act, brave and a bit impulsive, so the Hat may be reading the choice as the evidence. The scene leaves a small doubt in Harry that the series keeps returning to, so it's worth remembering exactly what the Hat said." },
+ { unlock:12, q:"The Mirror of Erised shows Harry the one thing he can never have. Why does Dumbledore move it rather than just tell him to stop?",
+   a:"Dumbledore treats desire as something you can't argue a person out of; you can only change what's in front of them. His warning, that dwelling on dreams can mean forgetting to live, is the book's most adult idea, slipped into a children's Christmas. It also sets up the ending: the mirror becomes the final test, and only someone who doesn't want to use the Stone can get it." },
+ { unlock:17, q:"Almost every clue pointed at Snape, and the culprit was the teacher everyone pitied. How did the book make you suspect the wrong man?",
+   a:"Rowling uses the reader's instincts against them: we trust the people Harry likes and suspect the one who's cruel to him. Every clue about Snape is real, but explained differently once you know he was protecting Harry. Quirrell's stammer and nerves made him seem harmless, which was the point. The lesson the series builds on: being unpleasant and being evil are not the same thing." }
+];
+
+/* ===================== MAP (rough outline of Great Britain, lon/lat) ===================== */
+var GB = [[-5.7,50.06],[-5.2,49.96],[-4.1,50.33],[-3.5,50.6],[-2.45,50.55],[-1.3,50.77],[-0.14,50.8],[1.0,50.95],[1.38,51.13],[1.43,51.38],[0.6,51.48],[0.95,51.62],[1.15,51.79],[1.35,51.95],[1.75,52.48],[1.73,52.66],[1.3,52.93],[0.5,52.97],[0.25,52.8],[0.34,53.14],[0.12,53.58],[-0.08,54.12],[-0.61,54.49],[-1.2,54.69],[-1.42,55.02],[-1.65,55.6],[-2.0,55.78],[-2.13,55.91],[-2.5,56.0],[-3.2,55.98],[-3.55,56.04],[-2.85,56.2],[-2.58,56.28],[-2.95,56.45],[-2.58,56.56],[-2.46,56.72],[-2.07,57.15],[-1.78,57.5],[-2.0,57.69],[-2.52,57.67],[-3.5,57.68],[-4.2,57.5],[-3.77,57.86],[-3.4,58.2],[-3.08,58.44],[-3.03,58.64],[-3.52,58.6],[-4.4,58.55],[-5.0,58.62],[-5.3,58.2],[-5.16,57.9],[-5.8,57.6],[-5.7,57.28],[-5.83,57.0],[-6.2,56.73],[-5.6,56.5],[-5.47,56.41],[-5.6,56.0],[-5.8,55.3],[-5.45,55.65],[-4.9,55.75],[-4.63,55.46],[-5.0,55.0],[-4.86,54.63],[-4.2,54.8],[-3.6,54.95],[-3.4,54.65],[-3.64,54.49],[-3.1,54.15],[-2.85,54.0],[-3.05,53.82],[-3.05,53.45],[-3.3,53.35],[-4.2,53.3],[-4.6,53.4],[-4.55,53.1],[-4.75,52.8],[-4.1,52.55],[-4.1,52.3],[-4.7,52.1],[-5.3,51.88],[-5.05,51.7],[-4.3,51.57],[-3.6,51.45],[-3.17,51.45],[-2.7,51.6],[-2.95,51.42],[-3.4,51.2],[-4.2,51.18],[-4.53,51.02],[-4.95,50.55],[-5.4,50.2]];
+var LON0 = -6.6, LAT1 = 59.0, KX = 36, KY = 60, PAD = 8;
+function px(lon){ return PAD + (lon - LON0) * KX; }
+function py(lat){ return PAD + (LAT1 - lat) * KY; }
+var PLACES = [
+ { lon:-0.6, lat:51.38, name:"Privet Drive", kind:"fict", dx:0, dy:15, anchor:"middle", note:"Number Four, Privet Drive, Little Whinging, Surrey: the Dursleys' house. Invented, but pure Surrey commuter belt, an easy drive or train into London. The film used a modern close in Bracknell, Berkshire." },
+ { lon:-0.124, lat:51.53, name:"King's Cross", kind:"real", dx:10, anchor:"start", note:"A real London terminus for trains north. The Hogwarts Express leaves from the invisible Platform Nine and Three-Quarters between platforms nine and ten. Rowling's parents met on a train leaving this station." },
+ { lon:-0.09, lat:51.48, name:"Diagon Alley", kind:"fict", dx:10, dy:14, anchor:"start", note:"The hidden shopping street behind the Leaky Cauldron pub on Charing Cross Road. Invented. In the 2001 film, Leadenhall Market in the City of London played it." },
+ { lon:-0.083, lat:51.513, name:"Leadenhall Market", kind:"film", dx:10, dy:28, anchor:"start", note:"A Victorian covered market in the City of London, used as Diagon Alley in the first film; the Leaky Cauldron's entrance was an optician's in Bull's Head Passage." },
+ { lon:-1.255, lat:51.754, name:"Oxford", kind:"film", dx:9, dy:-3, anchor:"start", note:"Christ Church's staircase is where the first-years arrive in the film, and its hall inspired the studio's Great Hall. Duke Humfrey's Library, in the Bodleian, played the Hogwarts library, and the Divinity School the hospital wing." },
+ { lon:-2.246, lat:51.867, name:"Gloucester Cathedral", kind:"film", dx:-10, anchor:"end", note:"Its fan-vaulted cloisters became Hogwarts corridors in the first film and later ones." },
+ { lon:-2.117, lat:51.414, name:"Lacock Abbey", kind:"film", dx:-10, dy:8, anchor:"end", note:"A medieval abbey in Wiltshire whose cloisters and rooms became Hogwarts classrooms and corridors in the first film." },
+ { lon:-0.716, lat:54.40, name:"Goathland", kind:"film", dx:10, anchor:"start", note:"The station on the North York Moors heritage railway played the castle's local station in the first film." },
+ { lon:-1.576, lat:54.773, name:"Durham Cathedral", kind:"film", dx:-10, anchor:"end", note:"Its cloisters and Norman interior stood in for parts of Hogwarts in the first film." },
+ { lon:-1.706, lat:55.416, name:"Alnwick Castle", kind:"film", dx:-10, anchor:"end", note:"A real castle in Northumberland. Its Outer Bailey was where the first flying lesson was filmed, and it supplied exterior shots of Hogwarts in the first two films." },
+ { lon:-4.6, lat:56.95, name:"Hogwarts", kind:"fict", dx:10, anchor:"start", note:"The castle school, a long train ride north of London and reached by boat across a lake. Invented and never pinned down; it's usually placed in the Scottish Highlands." }
+];
+
+/* ===================== BUILD ===================== */
+var lens = "happens";
+var upto = getUpto();
+
+var sel = document.getElementById("upto");
+var o0 = document.createElement("option"); o0.value = 0; o0.textContent = "Not started"; sel.appendChild(o0);
+for (var i = 1; i <= 17; i++){ var o = document.createElement("option"); o.value = i; o.textContent = "Chapter " + i + (i === 17 ? " (finished)" : ""); sel.appendChild(o); }
+sel.value = String(upto);
+sel.addEventListener("change", function(){ upto = parseInt(sel.value, 10) || 0; setUpto(upto); render(); });
+
+document.querySelectorAll(".lens-btn").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll(".lens-btn").forEach(function(x){ x.classList.remove("active"); });
+    b.classList.add("active"); lens = b.getAttribute("data-lens");
+    document.querySelectorAll(".lens-text").forEach(function(el){ el.classList.toggle("active", el.getAttribute("data-lens") === lens); });
+  });
+});
+
+var TAGNAME = { opening:"opening", key:"turning point", foreshadowing:"plant for later", comedy:"comedy", revelation:"revelation", place:"place", mystery:"the mystery", emotion:"heart of the book", real:"real history", ending:"ending" };
+var CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>';
+
+function render(){
+  var log = document.getElementById("log"); log.innerHTML = "";
+  CH.forEach(function(c){
+    var d = document.createElement("details"); d.className = "entry";
+    var s = document.createElement("summary");
+    if (c.n > upto){
+      d.classList.add("sealed");
+      s.innerHTML = '<span class="num">' + c.n + '</span><span><span class="etitle">Chapter ' + c.n + '</span><span class="wax">Sealed until you get there</span></span><span></span>';
+      s.addEventListener("click", function(e){ e.preventDefault(); });
+      d.appendChild(s); log.appendChild(d); return;
+    }
+    s.innerHTML = '<span class="num">' + c.n + '</span><span><span class="etitle">' + c.title + '</span><span class="esub">' + c.sub + '</span></span>' + CHEV;
+    d.appendChild(s);
+    var body = document.createElement("div"); body.className = "ebody";
+    ["happens","means","talking"].forEach(function(l){
+      var t = document.createElement("div"); t.className = "lens-text" + (l === lens ? " active" : ""); t.setAttribute("data-lens", l);
+      var p = document.createElement("p"); p.textContent = c[l]; t.appendChild(p); body.appendChild(t);
+    });
+    var tr = document.createElement("div"); tr.className = "tags";
+    c.tags.forEach(function(g){ var sp = document.createElement("span"); sp.className = "tag" + (g === "key" ? " key" : ""); sp.textContent = TAGNAME[g] || g; tr.appendChild(sp); });
+    body.appendChild(tr); d.appendChild(body); log.appendChild(d);
+  });
+
+  var lin = document.getElementById("lineage"); lin.innerHTML = "";
+  LINEAGE.forEach(function(L){
+    var c = document.createElement("div");
+    if (L.unlock > upto){ c.className = "card sealed"; c.innerHTML = "<p>Sealed until chapter " + L.unlock + "</p>"; }
+    else {
+      c.className = "card";
+      var r = document.createElement("span"); r.className = "role"; r.textContent = L.role;
+      var h = document.createElement("h4"); h.textContent = L.h;
+      var p = document.createElement("p"); p.textContent = L.p;
+      c.appendChild(r); c.appendChild(h); c.appendChild(p);
+    }
+    lin.appendChild(c);
+  });
+
+  var pr = document.getElementById("prompts"); pr.innerHTML = "";
+  PROMPTS.forEach(function(Q, i){
+    var c = document.createElement("div"); c.className = "prompt";
+    var lab = document.createElement("div"); lab.className = "pl"; lab.textContent = "Question " + (i + 1) + " · after chapter " + Q.unlock;
+    c.appendChild(lab);
+    if (Q.unlock > upto){ c.classList.add("sealed"); var sp = document.createElement("p"); sp.textContent = "Sealed until you've read chapter " + Q.unlock + "."; c.appendChild(sp); pr.appendChild(c); return; }
+    var q = document.createElement("p"); q.textContent = Q.q; c.appendChild(q);
+    var b = document.createElement("button"); b.className = "reveal-btn"; b.textContent = "One way to read it";
+    var a = document.createElement("div"); a.className = "reveal-body"; var ap = document.createElement("p"); ap.textContent = Q.a; a.appendChild(ap);
+    b.addEventListener("click", function(){ var on = a.classList.toggle("shown"); b.textContent = on ? "Hide it" : "One way to read it"; });
+    c.appendChild(b); c.appendChild(a); pr.appendChild(c);
+  });
+}
+render();
+
+/* map */
+var NS = "http://www.w3.org/2000/svg", map = document.getElementById("map"), cap = document.getElementById("cap");
+var outline = document.createElementNS(NS, "path");
+outline.setAttribute("d", "M" + GB.map(function(p){ return px(p[0]).toFixed(1) + "," + py(p[1]).toFixed(1); }).join(" L") + " Z");
+outline.setAttribute("fill", "rgba(217,174,82,.07)"); outline.setAttribute("stroke", "rgba(217,174,82,.55)"); outline.setAttribute("stroke-width", "1.2"); outline.setAttribute("stroke-linejoin", "round");
+map.appendChild(outline);
+// the train north
+var rail = document.createElementNS(NS, "path");
+rail.setAttribute("d", "M" + px(-0.124) + "," + py(51.53) + " C" + px(-1.2) + "," + py(53.5) + " " + px(-2.6) + "," + py(55.3) + " " + px(-4.6) + "," + py(56.95));
+rail.setAttribute("fill", "none"); rail.setAttribute("stroke", "#E0484E"); rail.setAttribute("stroke-width", "1.4"); rail.setAttribute("stroke-dasharray", "4 4"); rail.setAttribute("opacity", ".7");
+map.appendChild(rail);
+var tl = document.createElementNS(NS, "text"); tl.setAttribute("x", px(-3.4)); tl.setAttribute("y", py(54.4)); tl.setAttribute("fill", "#E0484E"); tl.setAttribute("font-size", "9"); tl.setAttribute("font-family", "Jost, sans-serif"); tl.setAttribute("letter-spacing", ".08em"); tl.setAttribute("opacity", ".85"); tl.textContent = "THE TRAIN NORTH"; tl.setAttribute("transform", "rotate(-58 " + px(-3.4) + " " + py(54.4) + ")");
+map.appendChild(tl);
+var COL = { real:"#D9AE52", fict:"#E0484E", film:"#8FB4FF" };
+PLACES.forEach(function(P){
+  var g = document.createElementNS(NS, "g"); g.setAttribute("class", "pt"); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", P.name);
+  var c = document.createElementNS(NS, "circle"); c.setAttribute("cx", px(P.lon)); c.setAttribute("cy", py(P.lat)); c.setAttribute("r", "4.5"); c.setAttribute("fill", COL[P.kind]); c.setAttribute("stroke", "#120D0A"); c.setAttribute("stroke-width", "1");
+  var t = document.createElementNS(NS, "text"); t.setAttribute("x", px(P.lon) + (P.dx || 8)); t.setAttribute("y", py(P.lat) + 3 + (P.dy || 0)); t.setAttribute("fill", COL[P.kind]); t.setAttribute("font-size", "10.5"); t.setAttribute("font-family", "Jost, sans-serif"); t.setAttribute("font-weight", "600"); t.setAttribute("text-anchor", P.anchor || "start"); if (P.kind === "fict") t.setAttribute("font-style", "italic"); t.textContent = P.name;
+  g.appendChild(c); g.appendChild(t);
+  function on(){
+    map.querySelectorAll(".pt").forEach(function(x){ x.classList.remove("on"); }); g.classList.add("on");
+    cap.innerHTML = ""; var n = document.createElement("span"); n.className = "n"; n.textContent = P.name;
+    var k = document.createElement("span"); k.className = "k " + P.kind; k.textContent = { real:"Real place", fict:"In the novel", film:"Film location" }[P.kind];
+    var p = document.createElement("p"); p.textContent = P.note; cap.appendChild(n); cap.appendChild(k); cap.appendChild(p);
+  }
+  g.addEventListener("click", on); g.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); on(); } });
+  map.appendChild(g);
+});
+
+/* background: a still night sky with a few drifting candles */
+var cv = document.getElementById("sky"), ctx = cv.getContext("2d"), W, H, dpr;
+function size(){ dpr = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px"; ctx.setTransform(dpr,0,0,dpr,0,0); }
+addEventListener("resize", size); size();
+function rng(a){ return function(){ a |= 0; a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+var r = rng(1997), STARS = [], CAND = [];
+for (var s2 = 0; s2 < 160; s2++) STARS.push([r(), r(), r() * 1.1 + .2, r()]);
+for (var k2 = 0; k2 < 14; k2++) CAND.push([r(), .08 + r() * .8, .6 + r() * .6, r() * 6.28]);
+var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, t0 = performance.now();
+function draw(now){
+  var t = still ? 0 : (now - t0) / 1000;
+  var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#0A0D22"); g.addColorStop(.55, "#120D0A"); g.addColorStop(1, "#0B0806");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  STARS.forEach(function(S){ ctx.globalAlpha = (.25 + .5 * S[3]) * (1 - S[1] * .8) * (.8 + .2 * Math.sin(t * .8 + S[3] * 9)); ctx.fillStyle = "#FFF6DA"; ctx.beginPath(); ctx.arc(S[0] * W, S[1] * H * .7, S[2], 0, 6.28); ctx.fill(); });
+  CAND.forEach(function(C){
+    var x = C[0] * W, y = C[1] * H + Math.sin(t * .7 + C[3]) * 6, k = C[2];
+    ctx.globalAlpha = .1; var gl = ctx.createRadialGradient(x, y - 4 * k, 0, x, y - 4 * k, 26 * k); gl.addColorStop(0, "#FFC870"); gl.addColorStop(1, "rgba(255,180,90,0)"); ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(x, y - 4 * k, 26 * k, 0, 6.28); ctx.fill();
+    ctx.globalAlpha = .28; ctx.fillStyle = "#EFE5CC"; ctx.fillRect(x - 2.5 * k, y, 5 * k, 18 * k);
+    ctx.globalAlpha = .45; ctx.fillStyle = "#FFE39A"; ctx.beginPath(); ctx.ellipse(x, y - 4 * k, 2 * k, 4 * k, 0, 0, 6.28); ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+  if (!still) requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

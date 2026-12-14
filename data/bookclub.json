@@ -7,7 +7,17 @@
       "author": "J.K. Rowling",
       "status": "Reading",
       "blurb": "Book one. A boy who lives in the cupboard under the stairs gets a letter, and a whole castle opens up.",
-      "notes": [],
+      "notes": [
+        {
+          "id": "philosophers-stone-companion",
+          "title": "The Boy Who Lived: a reading companion",
+          "part": "Whole book",
+          "kind": "Companion",
+          "about": "All seventeen chapters through three lenses: what happens, what it means, and what it's talking about. Plus a map of real places, invented ones and film locations, the book's lineage, and discussion questions. Spoiler shield: set the chapter you're on and everything past it stays sealed.",
+          "page": "bookclub/philosophers-stone.html",
+          "added": "2026-12-13"
+        }
+      ],
       "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1474154022l/3.jpg"
     },
     {
