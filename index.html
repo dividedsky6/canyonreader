@@ -9,6 +9,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Canyon Reader">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest?v=8">
 <link rel="apple-touch-icon" href="icon-180.png?v=8">
 <link rel="icon" type="image/png" href="icon-192.png?v=8">
@@ -804,6 +806,40 @@ html.wes.castle .club-book { background: var(--fine-grain), linear-gradient(180d
 html.wes.castle .club-status { background: var(--rasp); color: #F6E6C0; }
 html.wes.castle .club-note { border-color: var(--rasp); }
 html.wes.castle .reader-bar { --acc: var(--gold); }
+
+
+/* ---------- Castle library at night: dark stone page, gold capitals, floating candles ---------- */
+html.wes.castle body { background:
+    radial-gradient(ellipse at 50% 0, rgba(255,180,90,.10), transparent 60%),
+    var(--fine-grain),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.35) 0 2px, transparent 2px 46px),
+    linear-gradient(180deg, #1C1410, #120D0A) fixed; color: #E9DCC0; }
+html.wes.castle .hero-in { background: transparent; }
+html.wes.castle .dedication { color: #D9B860; }
+html.wes.castle .chapter b, html.wes.castle .club-head b { font-family: Cinzel, Georgia, serif; font-weight: 700; letter-spacing: .08em; color: #F1D58A; text-shadow: 0 2px 12px rgba(255,180,90,.25); }
+html.wes.castle .chapter span, html.wes.castle .club-head span { color: #C9A043; }
+html.wes.castle .club-head p, html.wes.castle .club-empty, html.wes.castle footer, html.wes.castle footer a { color: #BFAE8E; }
+html.wes.castle .tag h3, html.wes.castle .stack h2, html.wes.castle .club-book h3, html.wes.castle .blindcard h3 { font-family: Cinzel, Georgia, serif; font-weight: 700; letter-spacing: .03em; }
+html.wes.castle .board b { font-family: Cinzel, Georgia, serif; font-weight: 700; }
+html.wes.castle .tabs { background: rgba(18,13,10,.9); border-bottom: 2px solid #C9A043; }
+html.wes.castle .tab { font-family: Cinzel, Georgia, serif; font-weight: 700; letter-spacing: .14em; color: #BFAE8E; }
+html.wes.castle .tab[aria-selected="true"] { color: #F6E6C0; background: var(--rasp); border-color: #C9A043; }
+html.wes.castle .coin { font-family: Cinzel, Georgia, serif; font-weight: 700; letter-spacing: .12em; }
+html.wes.castle .reader-bar { background: #120D0A; color: #F1D58A; } html.wes.castle .reader-back { color: #F1D58A; border-color: #C9A043; }
+html.wes.castle .reader-title { font-family: Cinzel, Georgia, serif; }
+html.wes.castle .club-soon { color: var(--ink-soft); }
+html.wes.castle .tag, html.wes.castle .stack, html.wes.castle .counter, html.wes.castle .board, html.wes.castle .club-book, html.wes.castle .slip, html.wes.castle .wrap, html.wes.castle .backroom, html.wes.castle .blindcard { color: var(--ink); }
+html.wes.castle .tag h3 { font-size: 15.5px; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
+/* candles floating over the bookcase */
+html.wes.castle .case { margin-top: 74px; }
+html.wes.castle .roof::before { content: ""; position: absolute; left: 6%; right: 6%; bottom: calc(100% + 4px); height: 80px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='80'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23FFC870' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%23FFB547' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='w' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23CDBF9F'/%3E%3Cstop offset='.4' stop-color='%23F6EEDA'/%3E%3Cstop offset='1' stop-color='%23B8A886'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='35' cy='22' r='22' fill='url(%23g)'/%3E%3Crect x='31' y='26' width='8' height='30' rx='1' fill='url(%23w)'/%3E%3Cpath d='M35 12 q4 7 0 12 q-4 -5 0 -12Z' fill='%23FFE39A'/%3E%3Ccircle cx='108' cy='40' r='18' fill='url(%23g)'/%3E%3Crect x='105' y='43' width='6.5' height='24' rx='1' fill='url(%23w)'/%3E%3Cpath d='M108 31 q3.4 6 0 10 q-3.4 -4 0 -10Z' fill='%23FFE39A'/%3E%3C/svg%3E") 0 0 / 150px 80px repeat-x; animation: fcbob 6s ease-in-out infinite; }
+html.wes.castle .roof::after { content: ""; position: absolute; left: 14%; right: 14%; bottom: calc(100% + 18px); height: 80px; pointer-events: none; display: block; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='80'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23FFC870' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%23FFB547' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='w' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23CDBF9F'/%3E%3Cstop offset='.4' stop-color='%23F6EEDA'/%3E%3Cstop offset='1' stop-color='%23B8A886'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='35' cy='22' r='22' fill='url(%23g)'/%3E%3Crect x='31' y='26' width='8' height='30' rx='1' fill='url(%23w)'/%3E%3Cpath d='M35 12 q4 7 0 12 q-4 -5 0 -12Z' fill='%23FFE39A'/%3E%3Ccircle cx='108' cy='40' r='18' fill='url(%23g)'/%3E%3Crect x='105' y='43' width='6.5' height='24' rx='1' fill='url(%23w)'/%3E%3Cpath d='M108 31 q3.4 6 0 10 q-3.4 -4 0 -10Z' fill='%23FFE39A'/%3E%3C/svg%3E") 60px 0 / 120px 64px repeat-x; opacity: .7; animation: fcbob 7.5s ease-in-out -3s infinite; }
+html.wes.castle .front .fc { animation: fcbob 6s ease-in-out infinite; }
+html.wes.castle .front .fl { animation: fcfl 1.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes fcbob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes fcfl { from { opacity: .85; transform: scaleY(.92); } to { opacity: 1; transform: scaleY(1.06); } }
+@media (prefers-reduced-motion: reduce) { html.wes.castle .front .fc, html.wes.castle .front .fl, html.wes.castle .roof::before, html.wes.castle .roof::after { animation: none; } }
 
 /* ---------- tabs: The Shelves / Book Club ---------- */
 .tabs { --acc: var(--barn); --hi: var(--bulb); position: sticky; top: 0; z-index: 30; display: flex; justify-content: center; gap: 6px; padding: 10px 12px calc(10px); padding-top: max(10px, env(safe-area-inset-top)); background: color-mix(in srgb, var(--canvas) 88%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
@@ -2018,22 +2054,24 @@ body.reading { overflow: hidden; }
       <filter id="kSoft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.2"/></filter>
       <filter id="kDrop" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="3" dy="7" stdDeviation="6" flood-color="#000" flood-opacity=".6"/></filter>
       <linearGradient id="kGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE7A6"/><stop offset=".3" stop-color="#D9AE52"/><stop offset=".7" stop-color="#9C7326"/><stop offset="1" stop-color="#D9AE52"/></linearGradient>
-      <linearGradient id="kWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3D2"/><stop offset=".6" stop-color="#F2D9A4"/><stop offset="1" stop-color="#C9A574"/></linearGradient>
+      <linearGradient id="kWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1638"/><stop offset=".65" stop-color="#2C3A78"/><stop offset="1" stop-color="#4A5A9A"/></linearGradient>
       <linearGradient id="kFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2616"/><stop offset="1" stop-color="#6E4A2A"/></linearGradient>
       <linearGradient id="kPage" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9DCB8"/><stop offset=".85" stop-color="#F6EDD4"/><stop offset="1" stop-color="#C9B486"/></linearGradient>
       <linearGradient id="kPageR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#E9DCB8"/><stop offset=".85" stop-color="#F6EDD4"/><stop offset="1" stop-color="#C9B486"/></linearGradient>
+      <linearGradient id="kSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070B22"/><stop offset=".6" stop-color="#16204A"/><stop offset="1" stop-color="#2A3466"/></linearGradient>
+      <linearGradient id="kNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1638"/><stop offset=".65" stop-color="#2C3A78"/><stop offset="1" stop-color="#4A5A9A"/></linearGradient>
+      <radialGradient id="kPotG" cx=".4" cy=".6" r=".6"><stop offset="0" stop-color="#9CFFB0"/><stop offset="1" stop-color="#1E8A44"/></radialGradient>
+      <radialGradient id="kPotR" cx=".4" cy=".6" r=".6"><stop offset="0" stop-color="#FF9AA0"/><stop offset="1" stop-color="#9A1E2A"/></radialGradient>
+      <radialGradient id="kPotP" cx=".4" cy=".6" r=".6"><stop offset="0" stop-color="#D6B0FF"/><stop offset="1" stop-color="#4A2A8C"/></radialGradient>
       <radialGradient id="kLamp"><stop offset="0" stop-color="#FFD58A" stop-opacity=".9"/><stop offset=".4" stop-color="#FFB45A" stop-opacity=".35"/><stop offset="1" stop-color="#FF9A3A" stop-opacity="0"/></radialGradient>
       <radialGradient id="kVig" cx="600" cy="270" r="920" gradientUnits="userSpaceOnUse"><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
       <radialGradient id="kWarm" cx="600" cy="300" r="700" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFB45A" stop-opacity=".16"/><stop offset="1" stop-color="#FFB45A" stop-opacity="0"/></radialGradient>
     </defs>`;
     s += `<rect x="-300" width="1800" height="560" fill="#140B06"/>`;
-    // ceiling: painted oak panels with gilt bosses
-    const zs = [NEAR, 1.6, 2.2, 3.0, 4.0, 5.2, 6.5, BACK];
-    for (let i = 0; i < zs.length - 1; i++) for (let j = 0; j < 6; j++) {
-      const x0 = -WX + j, x1 = x0 + 1, z0 = zs[i], z1 = zs[i + 1];
-      s += poly([[x0, CEIL, z0], [x1, CEIL, z0], [x1, CEIL, z1], [x0, CEIL, z1]], fog((i + j) % 2 ? '#3A2416' : '#2C2A3C', (z0 + z1) / 2), ' stroke="#120A05" stroke-width="2"');
-      const [bx, by] = P(x0 + .5, CEIL, (z0 + z1) / 2); s += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${(16 / ((z0 + z1) / 2)).toFixed(1)}" fill="url(#kGold)" opacity="${(.9 - (z0 + z1) / 22).toFixed(2)}"/>`;
-    }
+    // the enchanted ceiling: open night sky, stars, a drift of cloud
+    s += `<rect x="-300" width="1800" height="330" fill="url(#kSky)"/>`;
+    for (let i = 0; i < 170; i++) { const x = -300 + rnd() * 1800, y = rnd() * 220, r = rnd() < .08 ? 1.6 : rnd() * 1.1 + .3; s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#FFF6DA" opacity="${(.35 + rnd() * .65).toFixed(2)}"/>`; }
+    for (const [x, y, w] of [[60, 40, 260], [880, 26, 300], [420, 90, 200], [1180, 110, 220]]) s += `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w * .12}" fill="#8C9ACC" opacity=".09" filter="url(#kGlow)"/>`;
     // back wall: warm plaster, and the leaded gothic window letting the light in
     s += poly([[-WX, FLOOR, BACK], [WX, FLOOR, BACK], [WX, CEIL, BACK], [-WX, CEIL, BACK]], '#2A1C12');
     for (const sd of [-1, 1]) for (let r = 0; r < 5; r++) {
@@ -2044,21 +2082,38 @@ body.reading { overflow: hidden; }
     }
     const win = (x0, x1, yb, yt, zz) => { const [a, b] = P(x0, yb, zz), [c] = P(x1, yb, zz), [, d] = P(0, yt, zz), [, e] = P(0, yt + (x1 - x0) * .55, zz); return `M${a.toFixed(1)} ${b.toFixed(1)} V${d.toFixed(1)} Q${a.toFixed(1)} ${(e + 6).toFixed(1)} ${((a + c) / 2).toFixed(1)} ${e.toFixed(1)} Q${c.toFixed(1)} ${(e + 6).toFixed(1)} ${c.toFixed(1)} ${d.toFixed(1)} V${b.toFixed(1)} Z`; };
     const [wcx, wcy] = P(0, .7, BACK);
-    s += `<ellipse cx="${wcx}" cy="${wcy}" rx="130" ry="150" fill="#FFE2A8" opacity=".35" filter="url(#kGlow)"/>`;
+    s += `<ellipse cx="${wcx}" cy="${wcy}" rx="130" ry="150" fill="#9CB0FF" opacity=".22" filter="url(#kGlow)"/>`;
     s += `<path d="${win(-1.3, 1.3, -.75, 1.6, BACK)}" fill="#4A3A2A"/>`;
+    // what the window looks out on: a moon over a castle of towers and lit windows, and a lake
+    const [W0] = P(-1.3, 0, BACK), [W1] = P(1.3, 0, BACK), Wt = P(0, 1.9, BACK)[1], Wb = P(0, -.75, BACK)[1], WW = W1 - W0, WH = Wb - Wt;
+    const wx = f => (W0 + WW * f).toFixed(1), wy = f => (Wt + WH * f).toFixed(1);
+    let castleView = `<rect x="${wx(0)}" y="${wy(0)}" width="${WW.toFixed(1)}" height="${WH.toFixed(1)}" fill="url(#kNight)"/>`;
+    for (let i = 0; i < 30; i++) castleView += `<circle cx="${wx(rnd())}" cy="${wy(rnd() * .45)}" r="${(rnd() * .9 + .3).toFixed(2)}" fill="#FFF6DA" opacity=".9"/>`;
+    castleView += `<circle cx="${wx(.72)}" cy="${wy(.2)}" r="${(WW * .1).toFixed(1)}" fill="#FFF3C4" opacity=".3" filter="url(#kGlowS)"/><circle cx="${wx(.72)}" cy="${wy(.2)}" r="${(WW * .065).toFixed(1)}" fill="#FFF6DA"/>`;
+    castleView += `<path d="M${wx(0)} ${wy(.66)} L${wx(.12)} ${wy(.6)} L${wx(.22)} ${wy(.64)} L${wx(.9)} ${wy(.6)} L${wx(1)} ${wy(.63)} V${wy(.7)} H${wx(0)} Z" fill="#0A0F26"/>`;
+    // towers: [x, width, top, spire]
+    for (const [x, w, t, sp] of [[.14, .07, .42, .1], [.24, .05, .5, .07], [.3, .12, .56, 0], [.42, .06, .36, .12], [.5, .1, .5, 0], [.6, .05, .3, .14], [.66, .08, .46, .08], [.76, .06, .52, .06], [.84, .04, .44, .09]]) {
+      castleView += `<rect x="${wx(x - w / 2)}" y="${wy(t)}" width="${(WW * w).toFixed(1)}" height="${(WH * (.66 - t)).toFixed(1)}" fill="#0A0F26"/>`;
+      if (sp) castleView += `<path d="M${wx(x - w / 2 - .005)} ${wy(t)} L${wx(x)} ${wy(t - sp)} L${wx(x + w / 2 + .005)} ${wy(t)} Z" fill="#0A0F26"/>`;
+      for (let k = 0; k < 4; k++) if (rnd() < .7) castleView += `<rect x="${wx(x - w * .2 + rnd() * w * .3)}" y="${wy(t + .03 + rnd() * (.6 - t - .05))}" width="${(WW * .008).toFixed(1)}" height="${(WH * .014).toFixed(1)}" fill="#FFCF6A"/>`;
+    }
+    castleView += `<rect x="${wx(0)}" y="${wy(.66)}" width="${WW.toFixed(1)}" height="${(WH * .34).toFixed(1)}" fill="#141E46"/>`;
+    for (let i = 0; i < 9; i++) castleView += `<rect x="${wx(.3 + rnd() * .5)}" y="${wy(.69 + i * .03)}" width="${(WW * (.01 + rnd() * .03)).toFixed(1)}" height="1.2" fill="#FFCF6A" opacity=".5"/>`;
+    castleView += `<rect x="${wx(.705)}" y="${wy(.68)}" width="${(WW * .03).toFixed(1)}" height="${(WH * .25).toFixed(1)}" fill="#FFF6DA" opacity=".18"/>`;
     for (const [a, b] of [[-1.18, -.06], [.06, 1.18]]) {
-      s += `<clipPath id="kW${a < 0 ? 'l' : 'r'}"><path d="${win(a, b, -.65, 1.58, BACK)}"/></clipPath><path d="${win(a, b, -.65, 1.58, BACK)}" fill="url(#kWin)"/>`;
-      s += `<g clip-path="url(#kW${a < 0 ? 'l' : 'r'})" stroke="#6B5A44" stroke-width="1.2" opacity=".85">`;
+      s += `<clipPath id="kW${a < 0 ? 'l' : 'r'}"><path d="${win(a, b, -.65, 1.58, BACK)}"/></clipPath><path d="${win(a, b, -.65, 1.58, BACK)}" fill="#0E1638"/>`;
       const [lx] = P(a, 0, BACK), [rx] = P(b, 0, BACK);
+      s += `<g clip-path="url(#kW${a < 0 ? 'l' : 'r'})">${castleView}</g>`;
+      s += `<g clip-path="url(#kW${a < 0 ? 'l' : 'r'})" stroke="#2A2018" stroke-width="1.2" opacity=".9">`;
       for (let k = -16; k < 18; k++) { const x = lx + k * 9; s += `<path d="M${x} 120 l170 170 M${x + 170} 120 l-170 170"/>`; }
       s += `</g><path d="M${((lx + rx) / 2).toFixed(1)} 130 V${P(0, -.65, BACK)[1].toFixed(1)}" stroke="#3A2C1E" stroke-width="1.5"/><path d="M${lx.toFixed(1)} ${P(0, .5, BACK)[1].toFixed(1)} H${rx.toFixed(1)}" stroke="#3A2C1E" stroke-width="2.5"/>`;
     }
-    // shafts of window light falling down the aisle
-    s += `<polygon points="${pt(P(-.8, 1.6, BACK))} ${pt(P(.8, 1.6, BACK))} ${pt(P(1.4, FLOOR, 3.2))} ${pt(P(-.6, FLOOR, 2.8))}" fill="#FFE7B0" opacity=".07"/>`;
+    // moonlight falling down the aisle
+    s += `<polygon points="${pt(P(-.8, 1.6, BACK))} ${pt(P(.8, 1.6, BACK))} ${pt(P(1.4, FLOOR, 3.2))} ${pt(P(-.6, FLOOR, 2.8))}" fill="#B8C8FF" opacity=".05"/>`;
     // floor: long oak boards to the window
     s += poly([[-WX, FLOOR, NEAR], [WX, FLOOR, NEAR], [WX, FLOOR, BACK], [-WX, FLOOR, BACK]], 'url(#kFloor)');
     for (let x = -WX; x <= WX; x += .28) s += `<path d="M${pt(P(x, FLOOR, NEAR))} L${pt(P(x, FLOOR, BACK))}" stroke="#1E130A" stroke-width="1.4" opacity=".7"/>`;
-    s += `<polygon points="${pt(P(-.5, FLOOR, BACK))} ${pt(P(.5, FLOOR, BACK))} ${pt(P(.9, FLOOR, 2.4))} ${pt(P(-.9, FLOOR, 2.4))}" fill="#FFE2A8" opacity=".12" filter="url(#kSoft)"/>`;
+    s += `<polygon points="${pt(P(-.5, FLOOR, BACK))} ${pt(P(.5, FLOOR, BACK))} ${pt(P(.9, FLOOR, 2.4))} ${pt(P(-.9, FLOOR, 2.4))}" fill="#B8C8FF" opacity=".08" filter="url(#kSoft)"/>`;
     // the two walls of bays: oak posts, shelves of vellum and calf, a cornice, desks with brass lamps
     const posts = [1.25, 2.3, 3.4, 4.5, 5.6, 6.7, 7.85];
     const shelves = [-.35, .18, .7, 1.22, 1.74, 2.26];
@@ -2119,29 +2174,34 @@ body.reading { overflow: hidden; }
         s += `<path d="M${(tx - 40 * k).toFixed(1)} ${(ty + 20 * k).toFixed(1)} L${(tx - 12 * k).toFixed(1)} ${(ty - 8 * k).toFixed(1)} H${(tx + 12 * k).toFixed(1)} L${(tx + 40 * k).toFixed(1)} ${(ty + 20 * k).toFixed(1)} Z" fill="#1F3A2A"/><path d="M${(tx - 40 * k).toFixed(1)} ${(ty + 20 * k).toFixed(1)} H${(tx + 40 * k).toFixed(1)}" stroke="#FFD58A" stroke-width="${(4 * k).toFixed(2)}"/>`;
       }
     }
-    // the four banners, hung from the ceiling: crimson and gold, blue and bronze, gold and black, green and silver
-    const banners = [[-2.55, '#7E1C20', '#D9AE52'], [-1.85, '#1E3A6E', '#B08A5A'], [1.85, '#D9AE3A', '#1A1612'], [2.55, '#1F4A2E', '#C9CCD0']];
-    for (const [bx, c, t] of banners) {
-      const z = 4.3, w = .26, top = CEIL - .05, bot = 1.0;
-      const pts = [[bx - w, top, z], [bx + w, top, z], [bx + w, bot, z], [bx, bot + .2, z], [bx - w, bot, z]];
-      s += poly(pts, fog(c, 3), ' filter="url(#kDrop)"');
-      const ins = [[bx - w + .05, top - .05, z], [bx + w - .05, top - .05, z], [bx + w - .05, bot + .05, z], [bx, bot + .24, z], [bx - w + .05, bot + .05, z]];
-      s += `<polygon points="${ins.map(p => pt(P(...p))).join(' ')}" fill="none" stroke="${t}" stroke-width="2.4"/>`;
-      s += poly([[bx - w, top, z], [bx + w, top, z], [bx + w, top - .09, z], [bx - w, top - .09, z]], '#1A1410');
-      s += poly([[bx - w, top, z], [bx - w * .2, top, z], [bx - w * .2, bot + .05, z], [bx - w, bot, z]], '#000', ' opacity=".15"');
+    // the four banners: crimson and gold, blue and bronze, gold and black, green and silver, each with a simple charge
+    const banners = [[-2.5, '#8E1C22', '#E0B44E', 'star'], [-1.75, '#1E3A7A', '#C09A64', 'moon'], [1.75, '#E0B23A', '#1A1612', 'key'], [2.5, '#1F5A34', '#D4D8DC', 'book']];
+    for (const [bx, c, t, charge] of banners) {
+      const z = 4.0, w = .32, top = CEIL - .05, bot = .75;
+      const pts = [[bx - w, top, z], [bx + w, top, z], [bx + w, bot, z], [bx, bot + .26, z], [bx - w, bot, z]];
+      s += poly(pts, mix(c, '#140B06', .2), ' filter="url(#kDrop)"');
+      const ins = [[bx - w + .05, top - .08, z], [bx + w - .05, top - .08, z], [bx + w - .05, bot + .05, z], [bx, bot + .3, z], [bx - w + .05, bot + .05, z]];
+      s += `<polygon points="${ins.map(p => pt(P(...p))).join(' ')}" fill="none" stroke="${t}" stroke-width="2.6"/>`;
+      s += poly([[bx - w - .03, top, z], [bx + w + .03, top, z], [bx + w + .03, top - .07, z], [bx - w - .03, top - .07, z]], '#2A1E12');
+      s += poly([[bx - w, top, z], [bx - w * .25, top, z], [bx - w * .25, bot + .07, z], [bx - w, bot, z]], '#000', ' opacity=".18"');
+      const [ex, ey] = P(bx, 1.32, z), k = F / z * .16;
+      if (charge === 'star') s += `<path d="M${ex} ${ey - k} L${ex + k * .29} ${ey - k * .31} L${ex + k * .95} ${ey - k * .31} L${ex + k * .43} ${ey + k * .12} L${ex + k * .6} ${ey + k * .8} L${ex} ${ey + k * .38} L${ex - k * .6} ${ey + k * .8} L${ex - k * .43} ${ey + k * .12} L${ex - k * .95} ${ey - k * .31} L${ex - k * .29} ${ey - k * .31} Z" fill="${t}"/>`;
+      if (charge === 'moon') s += `<path d="M${ex + k * .3} ${ey - k * .9} A${k * .9} ${k * .9} 0 1 0 ${ex + k * .3} ${ey + k * .9} A${k * .7} ${k * .7} 0 1 1 ${ex + k * .3} ${ey - k * .9} Z" fill="${t}"/>`;
+      if (charge === 'key') s += `<g fill="none" stroke="${t}" stroke-width="${(k * .22).toFixed(1)}"><circle cx="${ex}" cy="${ey - k * .5}" r="${k * .35}"/><path d="M${ex} ${ey - k * .15} V${ey + k} M${ex} ${ey + k * .55} h${k * .35} M${ex} ${ey + k * .85} h${k * .25}"/></g>`;
+      if (charge === 'book') s += `<path d="M${ex} ${ey - k * .5} Q${ex - k * .5} ${ey - k * .8} ${ex - k} ${ey - k * .55} V${ey + k * .6} Q${ex - k * .5} ${ey + k * .35} ${ex} ${ey + k * .65} Q${ex + k * .5} ${ey + k * .35} ${ex + k} ${ey + k * .6} V${ey - k * .55} Q${ex + k * .5} ${ey - k * .8} ${ex} ${ey - k * .5} Z" fill="${t}"/><path d="M${ex} ${ey - k * .5} V${ey + k * .65}" stroke="${mix(c, '#000000', .3)}" stroke-width="${(k * .08).toFixed(1)}"/>`;
     }
-    // candle chandelier over the aisle, its candles lit
-    {
-      const z = 5.0, ry = 1.35, [hx, hy] = P(0, CEIL, z), [cx2, cy2] = P(0, ry, z), r = .55 * F / z;
-      s += `<path d="M${hx} ${hy} V${cy2}" stroke="#2A1E12" stroke-width="2"/>`;
-      s += `<circle cx="${cx2}" cy="${cy2 - 10}" r="70" fill="#FFB45A" opacity=".3" filter="url(#kGlow)"/>`;
-      s += `<ellipse cx="${cx2}" cy="${cy2}" rx="${r}" ry="${r * .22}" fill="none" stroke="#6E5428" stroke-width="3"/><ellipse cx="${cx2}" cy="${cy2 + 7}" rx="${r * .5}" ry="${r * .1}" fill="none" stroke="#6E5428" stroke-width="2"/>`;
-      for (let i = 0; i < 10; i++) {
-        const a = i / 10 * Math.PI * 2, x = cx2 + Math.cos(a) * r, y = cy2 + Math.sin(a) * r * .22, h = 14;
-        s += `<rect x="${(x - 1.8).toFixed(1)}" y="${(y - h).toFixed(1)}" width="3.6" height="${h}" fill="#EFE5CC"/>`;
-        s += `<path d="M${x.toFixed(1)} ${(y - h - 8).toFixed(1)} q2.4 4.5 0 7.5 q-2.4 -3 0 -7.5 Z" fill="#FFE39A"/><circle cx="${x.toFixed(1)}" cy="${(y - h - 4).toFixed(1)}" r="7" fill="#FFC870" opacity=".5" filter="url(#kGlowS)"/>`;
-      }
-    }
+    // floating candles drifting above the aisle, far to near
+    const fc = [];
+    for (let i = 0; i < 46; i++) fc.push([-2.3 + rnd() * 4.6, 1.15 + rnd() * .95, 1.9 + rnd() * 5.8]);
+    fc.sort((a, b) => b[2] - a[2]);
+    fc.forEach(([x, y, z], i) => {
+      const [cx3, cy3] = P(x, y, z), k = F / z, h = .2 * k, w = .045 * k;
+      s += `<g class="fc" style="animation-delay:-${(i * .37 % 6).toFixed(2)}s">`;
+      s += `<circle cx="${cx3.toFixed(1)}" cy="${(cy3 - h * .2).toFixed(1)}" r="${(h * 1.3).toFixed(1)}" fill="#FFB547" opacity=".28" filter="url(#kGlowS)"/>`;
+      s += `<rect x="${(cx3 - w / 2).toFixed(1)}" y="${cy3.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${mix('#F2E8CF', '#140B06', Math.min(.5, (z - 2) / 12))}"/>`;
+      s += `<path d="M${cx3.toFixed(1)} ${(cy3 - h * .45).toFixed(1)} q${(w * .45).toFixed(1)} ${(h * .26).toFixed(1)} 0 ${(h * .42).toFixed(1)} q${(-w * .45).toFixed(1)} ${(-h * .16).toFixed(1)} 0 ${(-h * .42).toFixed(1)} Z" fill="#FFE39A" class="fl"/>`;
+      s += `</g>`;
+    });
     // the hanging board with the library's name
     {
       const z = 3.2, [l, t] = P(-1.1, 2.06, z), [r2, b] = P(1.1, 1.46, z), [ha] = P(-.8, 0, z), [hb] = P(.8, 0, z), top = P(0, CEIL, z)[1];
@@ -2149,9 +2209,15 @@ body.reading { overflow: hidden; }
       s += `<g filter="url(#kDrop)"><rect x="${l.toFixed(1)}" y="${t.toFixed(1)}" width="${(r2 - l).toFixed(1)}" height="${(b - t).toFixed(1)}" fill="#2E1C10"/><rect x="${l.toFixed(1)}" y="${t.toFixed(1)}" width="${(r2 - l).toFixed(1)}" height="${(b - t).toFixed(1)}" fill="#000" filter="url(#kWood)" opacity=".6"/>`;
       s += `<rect x="${(l + 5).toFixed(1)}" y="${(t + 5).toFixed(1)}" width="${(r2 - l - 10).toFixed(1)}" height="${(b - t - 10).toFixed(1)}" fill="none" stroke="url(#kGold)" stroke-width="1.6"/></g>`;
     }
+    {
+      const ox = 712, oy = 15;
+      s += `<g filter="url(#kDrop)"><ellipse cx="${ox}" cy="${oy}" rx="11" ry="14" fill="#B8A88E"/><path d="M${ox - 10} ${oy - 8} l3 -9 l5 6 Z M${ox + 10} ${oy - 8} l-3 -9 l-5 6 Z" fill="#B8A88E"/><ellipse cx="${ox}" cy="${oy + 4}" rx="7" ry="8" fill="#F2EAD8"/>`;
+      s += `<circle cx="${ox - 4.5}" cy="${oy - 5}" r="3.8" fill="#F1C24A"/><circle cx="${ox + 4.5}" cy="${oy - 5}" r="3.8" fill="#F1C24A"/><circle cx="${ox - 4.5}" cy="${oy - 5}" r="1.7" fill="#120C08"/><circle cx="${ox + 4.5}" cy="${oy - 5}" r="1.7" fill="#120C08"/><path d="M${ox} ${oy - 3} l-2 4 h4 Z" fill="#5A4632"/>`;
+      s += `<rect x="${ox - 14}" y="${oy + 2}" width="12" height="8" fill="#F6EDD4" transform="rotate(-14 ${ox - 8} ${oy + 6})"/><circle cx="${ox - 8}" cy="${oy + 6}" r="2" fill="#9E1E24"/></g>`;
+    }
     if (withText) {
-      s += `<text x="600" y="55" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="600" font-size="20" letter-spacing="7" fill="#F1D58A">CANYON READER</text>`;
-      s += `<text x="600" y="72" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="500" font-size="8" letter-spacing="4.5" fill="#E9D6A8" opacity=".9">THE OLD LIBRARY · BY LAMPLIGHT</text>`;
+      s += `<text x="600" y="55" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="20" letter-spacing="5" fill="#F1D58A">CANYON READER</text>`;
+      s += `<text x="600" y="72" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="600" font-size="8" letter-spacing="3.5" fill="#E9D6A8" opacity=".9">THE OLD LIBRARY · BY CANDLELIGHT</text>`;
     }
     // the near reading table, an open book, a quill and ink
     {
@@ -2187,6 +2253,22 @@ body.reading { overflow: hidden; }
       s += `<ellipse cx="${ix.toFixed(1)}" cy="${iy.toFixed(1)}" rx="15" ry="4" fill="#000" opacity=".5"/><path d="M${(ix - 13).toFixed(1)} ${iy.toFixed(1)} q0 -20 13 -22 q13 2 13 22 Z" fill="#141414"/><rect x="${(ix - 6).toFixed(1)}" y="${(iy - 28).toFixed(1)}" width="12" height="7" fill="#1E1E1E"/><path d="M${(ix - 8).toFixed(1)} ${(iy - 16).toFixed(1)} q4 -4 7 -1" stroke="#fff" stroke-width="1.5" opacity=".35" fill="none"/>`;
       s += `<path d="M${(ix + 1).toFixed(1)} ${(iy - 26).toFixed(1)} C ${(ix + 30).toFixed(1)} ${(iy - 70).toFixed(1)}, ${(ix + 70).toFixed(1)} ${(iy - 110).toFixed(1)}, ${(ix + 120).toFixed(1)} ${(iy - 150).toFixed(1)} C ${(ix + 95).toFixed(1)} ${(iy - 95).toFixed(1)}, ${(ix + 55).toFixed(1)} ${(iy - 60).toFixed(1)}, ${(ix + 3).toFixed(1)} ${(iy - 25).toFixed(1)} Z" fill="#EDE6D6" opacity=".95"/>`;
       s += `<path d="M${(ix + 1).toFixed(1)} ${(iy - 26).toFixed(1)} C ${(ix + 40).toFixed(1)} ${(iy - 70).toFixed(1)}, ${(ix + 80).toFixed(1)} ${(iy - 115).toFixed(1)}, ${(ix + 118).toFixed(1)} ${(iy - 148).toFixed(1)}" stroke="#9C8E74" stroke-width="1.2" fill="none"/>`;
+      // potion bottles, glowing
+      for (const [px, pz, g, hh] of [[-.62, 2.1, 'kPotG', 34], [-.5, 2.16, 'kPotR', 26], [-.38, 2.12, 'kPotP', 30]]) {
+        const [qx, qy] = P(px, y, pz);
+        s += `<circle cx="${qx.toFixed(1)}" cy="${(qy - hh * .4).toFixed(1)}" r="${hh * .9}" fill="url(#${g})" opacity=".35" filter="url(#kGlowS)"/>`;
+        s += `<path d="M${(qx - 3).toFixed(1)} ${(qy - hh).toFixed(1)} v${(hh * .3).toFixed(1)} q-9 4 -9 ${(hh * .4).toFixed(1)} q0 ${(hh * .3).toFixed(1)} 12 ${(hh * .3).toFixed(1)} q12 0 12 ${(-hh * .3).toFixed(1)} q0 ${(-hh * .36).toFixed(1)} -9 ${(-hh * .4).toFixed(1)} v${(-hh * .3).toFixed(1)} Z" fill="url(#${g})" opacity=".95"/>`;
+        s += `<rect x="${(qx - 4).toFixed(1)}" y="${(qy - hh - 6).toFixed(1)}" width="8" height="6" fill="#8C6A44"/><path d="M${(qx - 6).toFixed(1)} ${(qy - hh * .5).toFixed(1)} q2 -5 5 -6" stroke="#fff" stroke-width="1.4" opacity=".5" fill="none"/>`;
+      }
+      // a letter sealed in red wax, and a wand laid across the table
+      s += poly([[.12, y + .002, 1.5], [.5, y + .002, 1.47], [.52, y + .002, 1.62], [.14, y + .002, 1.65]], '#EFE3C4');
+      s += `<path d="M${pt(P(.12, y + .003, 1.5))} L${pt(P(.32, y + .003, 1.57))} L${pt(P(.5, y + .003, 1.47))}" stroke="#B8A27A" stroke-width="1.2" fill="none"/>`;
+      { const [sx, sy] = P(.32, y + .004, 1.57); s += `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="7" fill="#9E1E24"/><circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="4.5" fill="none" stroke="#6E1218" stroke-width="1.2"/>`; }
+      s += `<path d="M${pt(P(-.25, y + .01, 1.48))} L${pt(P(.18, y + .01, 1.43))}" stroke="#3A2414" stroke-width="5" stroke-linecap="round"/><path d="M${pt(P(-.25, y + .01, 1.48))} L${pt(P(-.12, y + .01, 1.465))}" stroke="#6E4A2C" stroke-width="7" stroke-linecap="round"/>`;
+      // gold dust rising out of the open book and curling up the aisle
+      { const [ox2, oy2] = P(0, by + .08, 1.75);
+        for (let i = 0; i < 70; i++) { const t = i / 70, x = ox2 + Math.sin(t * 7) * 60 * t + t * 40, yy = oy2 - t * 230 - Math.cos(t * 5) * 18; s += `<circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="${(rnd() * 1.8 + .4).toFixed(2)}" fill="#FFE39A" opacity="${(.9 - t * .6).toFixed(2)}"/>`; }
+        s += `<ellipse cx="${ox2}" cy="${oy2 - 6}" rx="60" ry="16" fill="#FFD27A" opacity=".35" filter="url(#kGlowS)"/>`; }
       // a candle on the table, lit
       const [kx, ky] = P(.5, y, 2.05);
       s += `<circle cx="${kx.toFixed(1)}" cy="${(ky - 40).toFixed(1)}" r="60" fill="#FFB45A" opacity=".35" filter="url(#kGlow)"/><ellipse cx="${kx.toFixed(1)}" cy="${ky.toFixed(1)}" rx="16" ry="4" fill="#B08A3E"/><rect x="${(kx - 5).toFixed(1)}" y="${(ky - 34).toFixed(1)}" width="10" height="34" fill="#EFE5CC"/><path d="M${kx.toFixed(1)} ${(ky - 50).toFixed(1)} q5 9 0 15 q-5 -6 0 -15 Z" fill="#FFE39A"/>`;
