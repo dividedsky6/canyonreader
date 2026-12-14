@@ -2,6 +2,15 @@
   "note": "Book Club: summaries, seminars and notes from dividedsky's BookTok chats with Claude, for the books he's reading now.",
   "books": [
     {
+      "key": "harry-potter-and-the-sorcerers-stone",
+      "title": "Harry Potter and the Philosopher's Stone",
+      "author": "J.K. Rowling",
+      "status": "Reading",
+      "blurb": "Book one. A boy who lives in the cupboard under the stairs gets a letter, and a whole castle opens up.",
+      "notes": [],
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1474154022l/3.jpg"
+    },
+    {
       "key": "end-of-everything",
       "title": "The End of Everything",
       "author": "M. John Harrison",

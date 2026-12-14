@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2EBDD">
-<script>try{var d=document.documentElement,lk=JSON.parse(localStorage.getItem('cr_look')||'"ojai"'),w=lk==='wes'||lk==='sea',l=JSON.parse(localStorage.getItem('cr_light')||'"auto"'),h=new Date().getHours();if(w)d.classList.add('wes');if(lk==='sea')d.classList.add('sea');else if(l==='dusk'||(l==='auto'&&(h>=18||h<6)))d.classList.add('dusk');}catch(e){}</script>
+<script>try{var d=document.documentElement,lk=JSON.parse(localStorage.getItem('cr_look')||'"ojai"'),w=lk==='wes'||lk==='sea'||lk==='castle',l=JSON.parse(localStorage.getItem('cr_light')||'"auto"'),h=new Date().getHours();if(w)d.classList.add('wes');if(lk==='sea')d.classList.add('sea');else if(lk==='castle')d.classList.add('castle');else if(l==='dusk'||(l==='auto'&&(h>=18||h<6)))d.classList.add('dusk');}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -604,7 +604,7 @@ html.wes.sea footer a, html.wes.sea .step a { color: var(--rasp); }
 
 /* --- Explorers' club, made physical: painted wood, real shadows, paper, brass --- */
 html.wes.sea {
-  --paper-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.045' numOctaves='4' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.35  0 0 0 0 0.18  0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  --paper-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.045' numOctaves='4' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.35  0 0 0 0 0.18  0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
   --fine-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .3  0 0 0 0 .35  0 0 0 .35 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 html.wes.sea body { background: var(--fine-grain), linear-gradient(180deg, #E4EEF5, #D0E1EC); }
@@ -684,6 +684,126 @@ html.wes.sea .blindfab::after { background: linear-gradient(90deg, #C99A1E, #F2C
   .pill { font-size: 11px; padding: 5px 8px; }
 }
 
+/* ==========================================================================
+   The Castle library look: a candlelit library tower in an imagined school
+   of magic. Parchment, dark oak, oxblood leather, crimson and old gold.
+   Built on the symmetrical Wes structure (html.wes). Original design.
+   ========================================================================== */
+html.wes.castle {
+  --canvas: #EFE3C6; --canvas-2: #E2D1AA; --ink: #2A1A12; --ink-soft: #6B5440;
+  --pink: #C9A97A; --rasp: #7E1C20; --mustard: #C9A043; --powder: #2A211C; --mint: #E7D9B8; --wine: #4A1416; --cream: #F7EEDA;
+  --red: #8E1B1F; --yellow: #D9AE52; --gold: #C9A043;
+  --paper-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05' numOctaves='4' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.32  0 0 0 0 0.15  0 0 0 .7 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  --fine-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .2  0 0 0 .35 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+html.wes.castle body { background: var(--fine-grain), radial-gradient(ellipse at 50% 0, #F5EBD2, #E2D1AA 75%) fixed; }
+html.wes.castle .hero { background: #1A1410; }
+html.wes.castle .hero-in { background: var(--fine-grain), #EFE3C6; }
+html.wes.castle .board { border: 3px double var(--rasp); background: var(--paper-tex), var(--cream); box-shadow: 0 12px 22px -12px rgba(42,26,18,.7); }
+html.wes.castle .board span { color: var(--rasp); }
+html.wes.castle .board b, html.wes.castle .dedication { color: var(--wine); }
+/* battlements over a dark oak bookcase */
+html.wes.castle .roof {
+  height: 44px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.12), transparent 30%, rgba(0,0,0,.3)) 0 0 / 100% 100%,
+    linear-gradient(90deg, #7A6D62 0 34px, transparent 34px 56px) 0 0 / 56px 18px repeat-x,
+    linear-gradient(180deg, transparent 18px, #6A5E55 18px 40px, #3A2418 40px);
+  filter: drop-shadow(0 10px 8px rgba(0,0,0,.45));
+}
+html.wes.castle .roof::before { content: ""; position: absolute; inset: 18px 0 4px; background: repeating-linear-gradient(90deg, transparent 0 46px, rgba(0,0,0,.35) 46px 48px), linear-gradient(180deg, transparent 10px, rgba(0,0,0,.35) 10px 11px, transparent 11px); }
+html.wes.castle .case::before, html.wes.castle .case::after {
+  background: var(--grain-v), linear-gradient(90deg, #2A170D, #5A3A22 35%, #4A2E1C 70%, #24140B);
+  background-size: 90px 600px, auto; border: 0; box-shadow: 0 10px 18px -8px rgba(0,0,0,.6), inset 0 0 0 1px rgba(217,174,82,.25);
+}
+html.wes.castle .bay {
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.6) 0, rgba(0,0,0,.15) 70px, rgba(0,0,0,0) 140px),
+    radial-gradient(ellipse at 50% 30%, rgba(255,170,70,.16), transparent 70%),
+    var(--grain-v),
+    linear-gradient(180deg, #2B190F, #1E110A);
+  background-size: auto, auto, 90px 600px, auto;
+  box-shadow: inset 14px 0 18px -12px rgba(0,0,0,.7), inset -14px 0 18px -12px rgba(0,0,0,.7);
+}
+html.wes.castle .bay::after { background: #120A06; }
+html.wes.castle .ledge {
+  height: 22px;
+  background: var(--wear), var(--grain-h), linear-gradient(180deg, #7A5232 0, #5A3A22 45%, #3A2418 100%);
+  background-size: 420px 160px, 600px 80px, auto;
+  box-shadow: inset 0 1px 0 rgba(255,220,170,.25), inset 0 -2px 0 rgba(0,0,0,.4), inset 0 -5px 0 -3px rgba(217,174,82,.5);
+}
+html.wes.castle .ledge::before { background: var(--grain-h), linear-gradient(180deg, #4A2E1C, #6E4A2C); background-size: 600px 80px, auto; }
+html.wes.castle .ledge::after { height: 24px; background: linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,0)); }
+html.wes.castle .book { border-radius: 1px 3px 3px 1px; box-shadow: inset 3px 0 4px -2px rgba(0,0,0,.45), 10px 2px 14px -4px rgba(0,0,0,.8), -3px 0 6px -2px rgba(0,0,0,.5); }
+html.wes.castle .book::after { background: linear-gradient(90deg, rgba(0,0,0,.25) 0, rgba(255,255,255,.16) 2.5%, transparent 7%, transparent 93%, rgba(0,0,0,.1)), linear-gradient(180deg, rgba(255,210,150,.08), transparent 30%, rgba(0,0,0,.15)); }
+html.wes.castle .spine {
+  border-radius: 2px 2px 1px 1px;
+  background:
+    linear-gradient(180deg, transparent 8%, rgba(217,174,82,.75) 8% 9.5%, transparent 9.5% 12%, rgba(217,174,82,.6) 12% 13%, transparent 13% 87%, rgba(217,174,82,.6) 87% 88%, transparent 88%),
+    linear-gradient(90deg, rgba(0,0,0,.5) 0, rgba(0,0,0,.1) 9%, rgba(255,255,255,.14) 22%, rgba(255,255,255,.03) 45%, rgba(0,0,0,.08) 70%, rgba(0,0,0,.5) 100%),
+    var(--c);
+  box-shadow: 3px 0 5px -1px rgba(0,0,0,.6);
+}
+html.wes.castle .spine.faded::after { display: block; }
+/* labels: parchment with a gilt double rule and a crimson wax dot */
+html.wes.castle .tag {
+  background: var(--paper-tex), linear-gradient(180deg, #FBF4E2, #EFE1C1);
+  box-shadow: 0 0 0 1px rgba(42,26,18,.2), inset 0 0 0 6px rgba(0,0,0,0), inset 0 0 0 7.5px var(--gold), inset 0 0 0 10px rgba(0,0,0,0), inset 0 0 0 11px rgba(201,160,67,.55),
+    0 14px 18px -12px rgba(0,0,0,.7), inset 0 -18px 30px -24px rgba(120,80,30,.5);
+}
+html.wes.castle .tag::before { background: radial-gradient(circle at 35% 30%, #C33A3E, #7E1C20 60%, #4A0F12); box-shadow: 0 0 0 2px rgba(74,20,22,.5); }
+html.wes.castle .tag::after { background: repeating-linear-gradient(180deg, #C9A043 0 3px, #8C6A28 3px 5px); width: 2px; }
+html.wes.castle .tag .label-chip { background: var(--rasp) !important; }
+html.wes.castle .tag h3 { color: var(--wine); }
+html.wes.castle .tag .links a { color: var(--rasp); border-color: rgba(126,28,32,.4); }
+html.wes.castle .holdbtn { border-color: var(--wine); color: var(--wine); }
+html.wes.castle .holdbtn[aria-pressed="true"] { background: var(--wine); color: var(--cream); }
+/* the mystery: wrapped in brown parcel paper, crimson ribbon */
+html.wes.castle .wrap {
+  background: var(--paper-tex), repeating-linear-gradient(35deg, rgba(0,0,0,.03) 0 2px, transparent 2px 7px), #B58B5A;
+  background-size: 220px 220px, auto, auto;
+  color: var(--wine); box-shadow: 10px 2px 14px -4px rgba(0,0,0,.75), inset 0 0 26px rgba(60,30,10,.35);
+}
+html.wes.castle .wrap::before, html.wes.castle .wrap::after { background: linear-gradient(90deg, #5A1014, #9E262B 50%, #5A1014); box-shadow: 0 1px 2px rgba(0,0,0,.4); }
+html.wes.castle .wrap::before { background: linear-gradient(180deg, #A8303A, #7E1C20 50%, #5A1014); }
+html.wes.castle .wrap .clues { background: var(--paper-tex), var(--cream); box-shadow: 0 0 0 2px var(--wine); }
+html.wes.castle .wrap .heart { color: var(--red); }
+html.wes.castle .blindcard h3 { color: var(--wine); }
+html.wes.castle .unwrap { border-color: var(--wine); color: var(--wine); background: var(--cream); }
+/* stack, counter, chapters */
+html.wes.castle .stack, html.wes.castle .counter { background: var(--fine-grain), linear-gradient(180deg, #FBF4E2, #F1E5C8); box-shadow: 0 0 0 2px var(--wine), 0 0 0 7px var(--cream), 0 0 0 9px var(--gold), 0 18px 28px -18px rgba(0,0,0,.5); }
+html.wes.castle .stack h2 { color: var(--wine); }
+html.wes.castle .slip { background: var(--paper-tex), #FFFAF0; box-shadow: 0 6px 12px -8px rgba(0,0,0,.5); }
+html.wes.castle .slip::before { content: "Owl post · dividedsky"; background: var(--rasp); color: #F6E6C0; }
+html.wes.castle .slip .n { background: radial-gradient(circle at 35% 30%, #C33A3E, #7E1C20 60%, #4A0F12); color: #F6E6C0; border-radius: 50%; }
+html.wes.castle .slip .n::before { content: "Nº "; }
+html.wes.castle .chapter b { color: var(--wine); }
+html.wes.castle .chapter span, html.wes.castle .label { color: var(--rasp); }
+html.wes.castle .chapter::after { background: linear-gradient(90deg, transparent, var(--gold) 20% 80%, transparent); height: 3px; }
+html.wes.castle .chip { border-color: rgba(74,20,22,.35); }
+html.wes.castle .chip[aria-pressed="true"] { background: var(--rasp); border-color: var(--rasp); color: #F6E6C0; }
+html.wes.castle .chip.sec[aria-pressed="true"] { background: var(--c); border-color: var(--c); }
+html.wes.castle .btn, html.wes.castle .key { border-color: var(--wine); color: var(--wine); }
+html.wes.castle .backroom { border-color: var(--rasp); }
+/* PICK: a crimson wax seal pressed with a ring */
+html.wes.castle .coin {
+  border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 35px, rgba(40,4,6,.55) 36px 38px, rgba(255,160,150,.18) 39px 40px, transparent 41px),
+    radial-gradient(circle at 34% 28%, #E0565A 0 6%, #B3262B 32%, #7E1C20 64%, #4A0F12 100%);
+  box-shadow: inset 0 0 0 4px rgba(90,10,14,.6), inset 0 -6px 10px rgba(40,4,6,.5), inset 0 5px 8px rgba(255,150,140,.25), 0 3px 0 2px #4A0F12, 0 16px 26px -6px rgba(0,0,0,.6);
+  color: #F6E2B0; text-shadow: 0 -1px 0 rgba(40,4,6,.8), 0 1px 0 rgba(255,170,160,.35);
+}
+html.wes.castle .blindfab { background: var(--paper-tex), #EFE1C1; color: var(--wine); box-shadow: 0 0 0 2px rgba(74,20,22,.5), 0 5px 0 2px #4A2E1C, 0 14px 20px -8px rgba(0,0,0,.55); }
+html.wes.castle .blindfab::after { background: linear-gradient(90deg, #5A1014, #9E262B 50%, #5A1014); }
+/* tabs, Book Club, reader */
+html.wes.castle .tabs { --acc: var(--rasp); --hi: var(--gold); background: color-mix(in srgb, #EFE3C6 94%, transparent); border-bottom: 3px solid var(--gold); }
+html.wes.castle .tab[aria-selected="true"] { color: #F6E6C0; }
+html.wes.castle .club-book { background: var(--fine-grain), linear-gradient(180deg, #FBF4E2, #EFE1C1); box-shadow: inset 0 0 0 6px transparent, inset 0 0 0 7.5px var(--gold), 0 14px 22px -16px rgba(0,0,0,.6); }
+html.wes.castle .club-status { background: var(--rasp); color: #F6E6C0; }
+html.wes.castle .club-note { border-color: var(--rasp); }
+html.wes.castle .reader-bar { --acc: var(--gold); }
+
 /* ---------- tabs: The Shelves / Book Club ---------- */
 .tabs { --acc: var(--barn); --hi: var(--bulb); position: sticky; top: 0; z-index: 30; display: flex; justify-content: center; gap: 6px; padding: 10px 12px calc(10px); padding-top: max(10px, env(safe-area-inset-top)); background: color-mix(in srgb, var(--canvas) 88%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
 .tab { font: 600 13px/1 var(--futura); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); background: none; border: 1.5px solid transparent; border-radius: 999px; padding: 10px 18px; cursor: pointer; }
@@ -723,6 +843,7 @@ html.wes .club-note .k { color: var(--rasp); }
 .club-note p { margin: 0; font-size: 14px; color: var(--ink-soft); }
 .club-note .go { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-decoration: underline; text-underline-offset: 3px; }
 .club-empty { text-align: center; color: var(--ink-soft); }
+.club-soon { margin: 0; padding: 12px 14px; border: 1.5px dashed color-mix(in srgb, var(--ink) 25%, transparent); font-style: italic; color: var(--ink-soft); }
 @media (max-width: 620px) { .club-book { grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px; } .club-cover { width: 92px; } .tab { padding: 9px 12px; letter-spacing: .14em; } }
 
 /* ---------- in-app reader for Book Club notes ---------- */
@@ -833,6 +954,7 @@ body.reading { overflow: hidden; }
           <button type="button" class="chip" data-look="ojai">Ojai, open air</button>
           <button type="button" class="chip" data-look="wes">Hotel reading room</button>
           <button type="button" class="chip" data-look="sea">Explorers' club</button>
+          <button type="button" class="chip" data-look="castle">Castle library</button>
         </div>
       </div>
       <div class="step" id="light-step">
@@ -1117,9 +1239,9 @@ body.reading { overflow: hidden; }
     const n = pool().length, all = state.books.length, f = activeFilters();
     $('register').textContent = `${n} book${n === 1 ? '' : 's'}`;
     const lk = currentLook();
-    $('board-head').textContent = f ? 'Matching' : lk === 'wes' ? 'In the reading room' : lk === 'sea' ? 'In the archive' : 'On the shelves';
+    $('board-head').textContent = f ? 'Matching' : lk === 'wes' ? 'In the reading room' : lk === 'sea' ? 'In the archive' : lk === 'castle' ? 'In the tower' : 'On the shelves';
     const fresh = state.norepeat ? pool().filter(b => !state.seen.has(b.key)).length : n;
-    $('board-sub').textContent = f ? `of ${all} on your list` : (state.norepeat && fresh < n ? `${fresh} not shown yet` : lk === 'wes' ? 'guests always welcome' : lk === 'sea' ? 'expeditions waiting' : 'open 24 hours');
+    $('board-sub').textContent = f ? `of ${all} on your list` : (state.norepeat && fresh < n ? `${fresh} not shown yet` : lk === 'wes' ? 'guests always welcome' : lk === 'sea' ? 'expeditions waiting' : lk === 'castle' ? 'candles lit' : 'open 24 hours');
     $('coin').disabled = n === 0;
     $('reset-filters').disabled = !f;
     $('filter-note').textContent = f ? `${f} filter${f === 1 ? '' : 's'} on` : '';
@@ -1225,8 +1347,9 @@ body.reading { overflow: hidden; }
   const SPINE_COLORS = ['#1F2A44', '#7A1F1F', '#E8DCC2', '#262626', '#C9A227', '#335C4A', '#B8462E', '#F1ECE0', '#4A5D73', '#6B2D4F', '#D9772B', '#284B63', '#8C8C7A', '#3C3C3C', '#A83232', '#E6C88A', '#5B7F6E', '#2F2A4A', '#C7BFAE', '#8A5A2B', '#D8D2C4', '#0F3D3E', '#9E2B25', '#EDE3CC'];
   const WES_SPINES = ['#F2C6C2', '#E8A0A8', '#B5455B', '#E1B23A', '#F3D98B', '#A8CFD9', '#6E9FB5', '#BFD8C2', '#7FAE8E', '#FBF3E4', '#C9B6D9', '#7A2E3A', '#E9D5B5', '#D97A5C'];
   const SEA_SPINES = ['#24507A', '#2E6FA8', '#8DB8D8', '#BFD9EA', '#F2C230', '#E8B931', '#F7F1DC', '#FFFFFF', '#5B8FB9', '#16324F', '#F5D76E', '#A9CCE3', '#3F7CB5', '#D2382B'];
+  const CASTLE_SPINES = ['#6E1A1D', '#2F4A2C', '#1F2C47', '#7A5420', '#3A2418', '#4A2A4E', '#8C3A1E', '#23351F', '#5A1414', '#2B2B2B', '#7D6A3A', '#163246', '#A07A3A', '#C9B48A'];
   const isWes = () => document.documentElement.classList.contains('wes');
-  const currentLook = () => document.documentElement.classList.contains('sea') ? 'sea' : isWes() ? 'wes' : 'ojai';
+  const currentLook = () => { const c = document.documentElement.classList; return c.contains('sea') ? 'sea' : c.contains('castle') ? 'castle' : isWes() ? 'wes' : 'ojai'; };
   function light(hex) { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 150; }
   function spineSize(b, H) {
     const r = hash(b.key);
@@ -1236,7 +1359,7 @@ body.reading { overflow: hidden; }
   }
   function spineEl(b, H, slotIndex) {
     const r = hash(b.key), { w, hgt } = spineSize(b, H);
-    const pal = currentLook() === 'sea' ? SEA_SPINES : isWes() ? WES_SPINES : SPINE_COLORS;
+    const lk = currentLook(), pal = lk === 'sea' ? SEA_SPINES : lk === 'castle' ? CASTLE_SPINES : isWes() ? WES_SPINES : SPINE_COLORS;
     const c = pal[r % pal.length];
     const t = light(c) ? '#2A1E17' : '#F6EEDC';
     const cls = ['spine', (r >> 3) % 3 === 0 ? 'faded' : '', (r >> 7) % 4 === 0 ? 'band' : '', (r >> 9) % 3 === 0 ? 'serifish' : ''].filter(Boolean).join(' ');
@@ -1527,10 +1650,10 @@ body.reading { overflow: hidden; }
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const x = c.getContext('2d');
     const wes = isWes();
-    x.fillStyle = !wes ? '#F2EBDD' : currentLook() === 'sea' ? '#E6F0F7' : '#FBF1E6'; x.fillRect(0, 0, W, H);
+    x.fillStyle = !wes ? '#F2EBDD' : currentLook() === 'sea' ? '#E6F0F7' : currentLook() === 'castle' ? '#EFE3C6' : '#FBF1E6'; x.fillRect(0, 0, W, H);
     const photoH = fmt === 'story' ? 560 : 400;
     const photo = wes
-      ? await loadImg(URL.createObjectURL(new Blob([currentLook() === 'sea' ? seaSVG(false) : shopfrontSVG(false)], { type: 'image/svg+xml' })), false)
+      ? await loadImg(URL.createObjectURL(new Blob([currentLook() === 'sea' ? seaSVG(false) : currentLook() === 'castle' ? castleSVG(false) : shopfrontSVG(false)], { type: 'image/svg+xml' })), false)
       : await loadImg('img/film-2000.jpg', false);
     if (photo && wes) {
       // draw the shopfront, then letter the sign ourselves so it uses Jost
@@ -1543,6 +1666,9 @@ body.reading { overflow: hidden; }
       if (currentLook() === 'sea') {
         x.fillStyle = '#F2C230'; x.font = `600 ${Math.round(20 * k)}px Jost, sans-serif`; sp(7); x.fillText('CANYON READER', W / 2, 116 * k);
         x.fillStyle = '#FFFFFF'; x.font = `500 ${Math.round(9.5 * k)}px Jost, sans-serif`; sp(5); x.fillText('OCEANOGRAPHIC SOCIETY · LIBRARY', W / 2, 132 * k);
+      } else if (currentLook() === 'castle') {
+        x.fillStyle = '#F1D58A'; x.font = `600 ${Math.round(21 * k)}px Jost, sans-serif`; sp(8); x.fillText('CANYON READER', W / 2, 457 * k);
+        x.fillStyle = '#F6E6C0'; x.font = `500 ${Math.round(8.5 * k)}px Jost, sans-serif`; sp(5); x.fillText('THE LIBRARY TOWER · BY CANDLELIGHT', W / 2, 473 * k);
       } else {
         x.fillStyle = '#F3D98B'; x.font = `600 ${Math.round(20 * k)}px Jost, sans-serif`; sp(10); x.fillText('HOTEL CANYON READER', W / 2, 92 * k);
       }
@@ -1555,10 +1681,10 @@ body.reading { overflow: hidden; }
       x.fillStyle = gr; x.fillRect(0, 0, W, photoH);
     } else { x.fillStyle = '#6E2614'; x.fillRect(0, 0, W, photoH); }
     if (wes) {
-      const sea = currentLook() === 'sea';
-      x.fillStyle = sea ? '#24507A' : '#7A2E3A'; x.fillRect(0, photoH, W, 74);
-      x.fillStyle = sea ? '#F2C230' : '#FBF3E4'; x.textAlign = 'center'; x.font = '600 26px Jost, sans-serif';
-      x.fillText(sea ? 'PACKED IN THE KIT BAG FOR DIVIDEDSKY' : 'HELD AT THE CONCIERGE FOR DIVIDEDSKY', W / 2, photoH + 47); x.textAlign = 'left';
+      const sea = currentLook() === 'sea', cas = currentLook() === 'castle';
+      x.fillStyle = sea ? '#24507A' : cas ? '#6E1A1D' : '#7A2E3A'; x.fillRect(0, photoH, W, 74);
+      x.fillStyle = sea ? '#F2C230' : cas ? '#F1D58A' : '#FBF3E4'; x.textAlign = 'center'; x.font = '600 26px Jost, sans-serif';
+      x.fillText(sea ? 'PACKED IN THE KIT BAG FOR DIVIDEDSKY' : cas ? 'SENT BY OWL TO DIVIDEDSKY' : 'HELD AT THE CONCIERGE FOR DIVIDEDSKY', W / 2, photoH + 47); x.textAlign = 'left';
     } else {
       x.fillStyle = '#9A3A22'; x.fillRect(60, photoH - 120, 640, 150);
       x.fillStyle = '#FBF8F0'; x.font = '600 64px Jost, sans-serif'; x.fillText('CANYON READER', 92, photoH - 42);
@@ -1573,7 +1699,7 @@ body.reading { overflow: hidden; }
       const b = list[i], y = y0 + i * rowH, boxH = rowH - 20;
       x.save(); x.translate(60, y);
       x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W - 120, boxH);
-      if (wes) { x.strokeStyle = currentLook() === 'sea' ? '#2E6FA8' : '#B5455B'; x.lineWidth = 2; x.strokeRect(8, 8, W - 136, boxH - 16); }
+      if (wes) { x.strokeStyle = currentLook() === 'sea' ? '#2E6FA8' : currentLook() === 'castle' ? '#B08A3E' : '#B5455B'; x.lineWidth = 2; x.strokeRect(8, 8, W - 136, boxH - 16); }
       else { x.fillStyle = '#3F6A2E'; x.fillRect(0, 0, 8, boxH); }
       const cy = (boxH - coverH) / 2;
       const img = withCovers ? await firstCover(b) : null;
@@ -1597,7 +1723,7 @@ body.reading { overflow: hidden; }
       x.restore();
     }
     x.fillStyle = '#64544A'; x.font = '500 20px Jost, sans-serif'; x.textAlign = 'center';
-    x.fillText(new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).toUpperCase() + (wes ? (currentLook() === 'sea' ? '  ·  CANYON READER OCEANOGRAPHIC SOCIETY' : '  ·  HOTEL CANYON READER, THE READING ROOM') : '  ·  OPEN 24 HOURS ON THE HONOR SYSTEM'), W / 2, H - 56);
+    x.fillText(new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).toUpperCase() + (wes ? (currentLook() === 'sea' ? '  ·  CANYON READER OCEANOGRAPHIC SOCIETY' : currentLook() === 'castle' ? '  ·  CANYON READER, THE LIBRARY TOWER' : '  ·  HOTEL CANYON READER, THE READING ROOM') : '  ·  OPEN 24 HOURS ON THE HONOR SYSTEM'), W / 2, H - 56);
     return c;
   }
   let shareFmt = 'post', shareBlob = null;
@@ -1869,12 +1995,135 @@ body.reading { overflow: hidden; }
     return s + '</svg>';
   }
 
+  // ---------- the Castle library look: a candlelit library tower in an old school of magic ----------
+  // Original drawing: stone, oak, leather spines, a tall leaded window on a starry night, floating candles.
+  function castleSVG(withText) {
+    const W = 1200, cx = 600, mx = x => W - x;
+    let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    const LEATHER = ['#6E1A1D', '#2F4A2C', '#1F2C47', '#7A5420', '#3A2418', '#4A2A4E', '#8C3A1E', '#23351F', '#5A1414', '#2B2B2B', '#7D6A3A', '#163246'];
+    let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 0 1800 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">`;
+    s += `<defs>
+      <filter id="cStone" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="4" seed="12"/><feColorMatrix values="0 0 0 0 0.75  0 0 0 0 0.7  0 0 0 0 0.62  0 0 0 1 -0.45"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+      <filter id="cOak" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.3 0.006" numOctaves="3" seed="5"/><feColorMatrix values="0 0 0 0 0.05  0 0 0 0 0.02  0 0 0 0 0.0  0 0 0 1.3 -0.4"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+      <filter id="cOakH" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.3" numOctaves="3" seed="8"/><feColorMatrix values="0 0 0 0 0.05  0 0 0 0 0.02  0 0 0 0 0.0  0 0 0 1.3 -0.4"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+      <filter id="cGrain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .4  0 0 0 .6 -.2"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+      <filter id="cGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
+      <filter id="cGlowS" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.5"/></filter>
+      <filter id="cDrop" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="4" dy="8" stdDeviation="7" flood-color="#000" flood-opacity=".55"/></filter>
+      <filter id="cBlur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+      <linearGradient id="cGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE7A6"/><stop offset=".3" stop-color="#D9AE52"/><stop offset=".7" stop-color="#9C7326"/><stop offset="1" stop-color="#D9AE52"/></linearGradient>
+      <linearGradient id="cSpine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".15" stop-color="#fff" stop-opacity=".14"/><stop offset=".4" stop-color="#fff" stop-opacity=".03"/><stop offset=".8" stop-color="#000" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+      <linearGradient id="cNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0C1230"/><stop offset=".6" stop-color="#26346A"/><stop offset="1" stop-color="#4F5A8C"/></linearGradient>
+      <linearGradient id="cVault" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#090B1E"/><stop offset="1" stop-color="#1C1A2C"/></linearGradient>
+      <linearGradient id="cWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3338"/><stop offset="1" stop-color="#4E4440"/></linearGradient>
+      <linearGradient id="cFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A3E35"/><stop offset="1" stop-color="#231C17"/></linearGradient>
+      <linearGradient id="cWax" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#CDBF9F"/><stop offset=".35" stop-color="#F6EEDA"/><stop offset="1" stop-color="#B8A886"/></linearGradient>
+      <linearGradient id="cBanner" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4E0F12"/><stop offset=".5" stop-color="#7E1C20"/><stop offset="1" stop-color="#4E0F12"/></linearGradient>
+      <radialGradient id="cWarm" cx="600" cy="230" r="820" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFB45A" stop-opacity=".28"/><stop offset=".55" stop-color="#FF9A3A" stop-opacity=".06"/><stop offset="1" stop-color="#FF9A3A" stop-opacity="0"/></radialGradient>
+      <radialGradient id="cVig" cx="600" cy="280" r="900" gradientUnits="userSpaceOnUse"><stop offset=".4" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
+      <radialGradient id="cMoon" cx=".4" cy=".4" r=".7"><stop offset="0" stop-color="#FFFBEA"/><stop offset=".7" stop-color="#F3E6BE"/><stop offset="1" stop-color="#D9C894"/></radialGradient>
+      <clipPath id="cWin"><path d="M478 400 V200 Q478 120 600 64 Q722 120 722 200 V400 Z"/></clipPath>
+    </defs>`;
+    // stone wall, coursed blocks
+    s += `<rect x="-300" width="1800" height="560" fill="url(#cWall)"/>`;
+    for (let y = 60, r = 0; y < 480; y += 34, r++) {
+      s += `<rect x="-300" y="${y}" width="1800" height="2" fill="#1E1A1C" opacity=".7"/>`;
+      for (let x = -300 + (r % 2) * 46; x < 1500; x += 92) s += `<rect x="${x}" y="${y}" width="2" height="34" fill="#1E1A1C" opacity=".6"/><rect x="${x + 2}" y="${y + 2}" width="88" height="3" fill="#fff" opacity=".04"/>`;
+    }
+    s += `<rect x="-300" width="1800" height="480" fill="#000" filter="url(#cStone)" opacity=".45"/>`;
+    // vaulted ceiling with a night sky and stars, stone ribs
+    s += `<path d="M-300 0 H1500 V70 Q1200 30 900 70 Q750 20 600 64 Q450 20 300 70 Q0 30 -300 70 Z" fill="url(#cVault)"/>`;
+    for (let i = 0; i < 90; i++) { const x = -300 + rnd() * 1800, y = 4 + rnd() * 50, r = rnd() * 1.3 + .3; s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#FFF6DA" opacity="${(.4 + rnd() * .6).toFixed(2)}"/>`; }
+    s += `<path d="M-300 70 Q0 30 300 70 Q450 20 600 64 Q750 20 900 70 Q1200 30 1500 70" fill="none" stroke="#6A5E55" stroke-width="10"/><path d="M-300 66 Q0 26 300 66 Q450 16 600 60 Q750 16 900 66 Q1200 26 1500 66" fill="none" stroke="#9A8B7C" stroke-width="2" opacity=".6"/>`;
+    // the great window: pointed arch, leaded panes, a moon over the hills and the lake
+    s += `<g filter="url(#cDrop)"><path d="M462 416 V198 Q462 108 600 46 Q738 108 738 198 V416 Z" fill="#6A5E55"/><path d="M462 416 V198 Q462 108 600 46 Q738 108 738 198 V416 Z" fill="#000" filter="url(#cStone)" opacity=".5"/></g>`;
+    s += `<g clip-path="url(#cWin)"><rect x="470" y="50" width="260" height="360" fill="url(#cNight)"/>`;
+    for (let i = 0; i < 26; i++) s += `<circle cx="${(480 + rnd() * 240).toFixed(1)}" cy="${(70 + rnd() * 170).toFixed(1)}" r="${(rnd() * 1.2 + .4).toFixed(2)}" fill="#FFF6DA" opacity=".85"/>`;
+    s += `<circle cx="652" cy="150" r="40" fill="#FFF3C4" opacity=".25" filter="url(#cGlow)"/><circle cx="652" cy="150" r="24" fill="url(#cMoon)"/><circle cx="662" cy="144" r="21" fill="#26346A" opacity=".0"/>`;
+    s += `<path d="M470 330 L520 290 L560 312 L610 270 L660 300 L700 280 L730 300 V410 H470 Z" fill="#141A36"/>`;
+    s += `<path d="M470 352 Q600 340 730 352 V410 H470 Z" fill="#1F2B55"/><path d="M600 352 l-6 58 h12 Z" fill="#FFF3C4" opacity=".25"/>`;
+    // leaded diamond lattice
+    for (let k = -14; k < 20; k++) { const x = 470 + k * 26; s += `<path d="M${x} 50 l360 360 M${x + 360} 50 l-360 360" stroke="#1A1610" stroke-width="2" opacity=".75"/>`; }
+    s += `<rect x="470" y="50" width="260" height="360" fill="#fff" opacity=".03"/></g>`;
+    s += `<path d="M600 52 V410 M478 236 H722" stroke="#4A4038" stroke-width="7"/><path d="M478 400 V200 Q478 120 600 64 Q722 120 722 200 V400 Z" fill="none" stroke="#2A231E" stroke-width="5"/>`;
+    s += `<rect x="452" y="408" width="296" height="16" fill="#7A6D62"/><rect x="452" y="408" width="296" height="3" fill="#A6978A"/>`;
+    // bookcases left and right, dark oak, leather spines with gilt bands, mirrored
+    for (const side of [0, 1]) {
+      const x0 = side ? mx(80 + 340) : 80, w = 340;
+      s += `<g filter="url(#cDrop)"><rect x="${x0 - 14}" y="96" width="${w + 28}" height="392" fill="#3B2416"/><rect x="${x0 - 14}" y="96" width="${w + 28}" height="392" fill="#000" filter="url(#cOak)" opacity=".7"/>`;
+      s += `<path d="M${x0 - 22} 96 H${x0 + w + 22} L${x0 + w + 10} 80 H${x0 - 10} Z" fill="#4A2E1C"/><rect x="${x0 - 22}" y="94" width="${w + 44}" height="6" fill="url(#cGold)" opacity=".7"/>`;
+      s += `<rect x="${x0}" y="110" width="${w}" height="368" fill="#1A0F09"/></g>`;
+      for (const base of [190, 272, 354, 436]) {
+        let used = 4, i = 0; const books = [];
+        while (true) {
+          const bw = 11 + Math.floor(rnd() * 10), bh = 52 + Math.floor(rnd() * 22);
+          if (used + bw > w - 4) break;
+          const lean = rnd() < .06 && used > 30 && used < w - 60;
+          books.push([used, bw, bh, LEATHER[Math.floor(rnd() * LEATHER.length)], lean]); used += bw + 1; i++;
+        }
+        const off = (w - used) / 2;
+        for (const [u, bw, bh, c, lean] of books) {
+          const lx = side ? x0 + w - (u + off) - bw : x0 + u + off;
+          const tr = lean ? ` transform="rotate(${side ? 7 : -7} ${lx + bw / 2} ${base})"` : '';
+          s += `<g${tr}><rect x="${lx}" y="${base - bh}" width="${bw}" height="${bh}" fill="${c}"/><rect x="${lx}" y="${base - bh}" width="${bw}" height="${bh}" fill="url(#cSpine)"/>`;
+          s += `<rect x="${lx + 1}" y="${base - bh + 7}" width="${bw - 2}" height="1.6" fill="#D9AE52" opacity=".7"/><rect x="${lx + 1}" y="${base - 11}" width="${bw - 2}" height="1.6" fill="#D9AE52" opacity=".7"/>`;
+          if (bw > 15) s += `<rect x="${lx + 3}" y="${base - bh + 16}" width="${bw - 6}" height="9" fill="#1A0F09" opacity=".45"/>`;
+          s += `</g>`;
+        }
+        s += `<rect x="${x0 - 6}" y="${base}" width="${w + 12}" height="10" fill="#4A2E1C"/><rect x="${x0 - 6}" y="${base}" width="${w + 12}" height="10" fill="#000" filter="url(#cOakH)" opacity=".6"/><rect x="${x0 - 6}" y="${base}" width="${w + 12}" height="1.5" fill="#8A6040" opacity=".7"/><rect x="${x0}" y="${base + 10}" width="${w}" height="10" fill="#000" opacity=".5" filter="url(#cBlur)"/>`;
+      }
+      // candlelight catching the case from the middle
+      s += `<rect x="${x0}" y="110" width="${w}" height="368" fill="url(#cWarm)" opacity=".7"/>`;
+    }
+    // a rolling ladder on the left case
+    s += `<g opacity=".95"><path d="M300 470 L346 112 M334 470 L380 112" stroke="#5A3A22" stroke-width="7" stroke-linecap="round"/>`;
+    for (let y = 140; y < 470; y += 40) { const t = (470 - y) / 358; s += `<path d="M${300 + t * 46} ${y} H${334 + t * 46}" stroke="#6E4A2C" stroke-width="5"/>`; }
+    s += `<path d="M342 110 H386" stroke="url(#cGold)" stroke-width="4"/></g>`;
+    // an owl on top of the right case
+    const ox = mx(180), oy = 72;
+    s += `<g filter="url(#cDrop)"><ellipse cx="${ox}" cy="${oy}" rx="17" ry="22" fill="#5B4A3A"/><path d="M${ox - 16} ${oy - 14} l4 -14 l8 9 Z M${ox + 16} ${oy - 14} l-4 -14 l-8 9 Z" fill="#5B4A3A"/>`;
+    s += `<ellipse cx="${ox}" cy="${oy + 6}" rx="11" ry="13" fill="#8C7660"/><circle cx="${ox - 7}" cy="${oy - 8}" r="6" fill="#E9C46A"/><circle cx="${ox + 7}" cy="${oy - 8}" r="6" fill="#E9C46A"/><circle cx="${ox - 7}" cy="${oy - 8}" r="2.6" fill="#120C08"/><circle cx="${ox + 7}" cy="${oy - 8}" r="2.6" fill="#120C08"/><path d="M${ox} ${oy - 5} l-3 6 h6 Z" fill="#3A2A1E"/></g>`;
+    // flagstone floor
+    s += `<rect x="-300" y="478" width="1800" height="82" fill="url(#cFloor)"/>`;
+    for (let x = -300; x < 1500; x += 120) s += `<path d="M${x} 478 L${cx + (x - cx) * 1.5} 560" stroke="#14100D" stroke-width="2" opacity=".6"/>`;
+    for (const y of [498, 524]) s += `<rect x="-300" y="${y}" width="1800" height="2" fill="#14100D" opacity=".6"/>`;
+    s += `<rect x="-300" y="478" width="1800" height="82" fill="#000" filter="url(#cStone)" opacity=".35"/><rect x="-300" y="478" width="1800" height="14" fill="#000" opacity=".4" filter="url(#cBlur)"/>`;
+    // the house banner: crimson cloth on a gilt rod, carrying the sign
+    s += `<g filter="url(#cDrop)"><rect x="404" y="420" width="392" height="6" rx="3" fill="url(#cGold)"/><circle cx="402" cy="423" r="7" fill="url(#cGold)"/><circle cx="798" cy="423" r="7" fill="url(#cGold)"/>`;
+    s += `<path d="M418 426 H782 V478 L600 494 L418 478 Z" fill="url(#cBanner)"/><path d="M426 432 H774 V472 L600 487 L426 472 Z" fill="none" stroke="#D9AE52" stroke-width="1.6" opacity=".85"/></g>`;
+    if (withText) {
+      s += `<text x="${cx}" y="457" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="600" font-size="21" letter-spacing="8" fill="#F1D58A">CANYON READER</text>`;
+      s += `<text x="${cx}" y="473" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="500" font-size="8.5" letter-spacing="5" fill="#F6E6C0" opacity=".9">THE LIBRARY TOWER · BY CANDLELIGHT</text>`;
+    }
+    // floating candles, drifting in two loose rows, each with its own glow
+    const candles = [];
+    for (let i = 0; i < 26; i++) {
+      const x = -260 + (i + .5) * (1720 / 26) + (rnd() - .5) * 40, y = 108 + rnd() * 150 + (Math.abs(x - cx) < 140 ? 30 : 0);
+      candles.push([x, y, 22 + rnd() * 18, .7 + rnd() * .5]);
+    }
+    for (const [x, y, hgt, k] of candles) {
+      const w = 7 * k;
+      s += `<circle cx="${x.toFixed(1)}" cy="${(y - 8 * k).toFixed(1)}" r="${(22 * k).toFixed(1)}" fill="#FFB547" opacity=".35" filter="url(#cGlow)"/>`;
+      s += `<rect x="${(x - w / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${(hgt * k).toFixed(1)}" rx="1.5" fill="url(#cWax)"/>`;
+      s += `<path d="M${(x - w / 2).toFixed(1)} ${(y + 1).toFixed(1)} q${(w * .3).toFixed(1)} ${(6 * k).toFixed(1)} ${(w * .4).toFixed(1)} 0" fill="#F6EEDA"/>`;
+      s += `<path d="M${x.toFixed(1)} ${(y - 15 * k).toFixed(1)} q${(4 * k).toFixed(1)} ${(8 * k).toFixed(1)} 0 ${(13 * k).toFixed(1)} q${(-4 * k).toFixed(1)} ${(-5 * k).toFixed(1)} 0 ${(-13 * k).toFixed(1)} Z" fill="#FFD27A"/>`;
+      s += `<path d="M${x.toFixed(1)} ${(y - 9 * k).toFixed(1)} q${(2 * k).toFixed(1)} ${(4 * k).toFixed(1)} 0 ${(7 * k).toFixed(1)} q${(-2 * k).toFixed(1)} ${(-3 * k).toFixed(1)} 0 ${(-7 * k).toFixed(1)} Z" fill="#FFF7E0"/>`;
+    }
+    // warm light, deep corners, grain
+    s += `<rect x="-300" width="1800" height="560" fill="url(#cWarm)"/>`;
+    s += `<rect x="-300" width="1800" height="560" fill="url(#cVig)"/>`;
+    s += `<rect x="-300" width="1800" height="560" fill="#000" filter="url(#cGrain)" opacity=".3"/>`;
+    return s + '</svg>';
+  }
+
   const LOOKS = {
     ojai: { color: '#F2EBDD', chapters: [], dedication: '' },
     wes: { color: '#A8CFD9', chapters: [['Part One', 'The Reading Room'], ['Part Two', 'Held at the Concierge'], ['Part Three', 'The Front Desk']],
       dedication: 'In memory of Stefan Zweig, 1881–1942', credit: 'A fan-made picker in the style of Wes Anderson’s films, with a bow to Stefan Zweig; not affiliated.' },
     sea: { color: '#A9CCE3', chapters: [['Expedition One', 'The Library'], ['Expedition Two', 'The Kit Bag'], ['Expedition Three', 'Mission Control']],
       dedication: 'For every expedition still waiting on the shelf', credit: 'A fan-made picker in the style of Wes Anderson’s films; not affiliated.' },
+    castle: { color: '#2A1A14', chapters: [['Chapter One', 'The Library Tower'], ['Chapter Two', 'By Owl Post'], ['Chapter Three', 'The Common Room']],
+      dedication: 'For every spell still waiting on the shelf', credit: 'A fan-made picker in the style of a candlelit castle library; an original design, not affiliated with any book or film.' },
   };
   function applyLook(look) {
     look = LOOKS[look] ? look : 'ojai';
@@ -1882,7 +2131,8 @@ body.reading { overflow: hidden; }
     const root = document.documentElement, L = LOOKS[look];
     root.classList.toggle('wes', look !== 'ojai');
     root.classList.toggle('sea', look === 'sea');
-    $('front').innerHTML = look === 'sea' ? seaSVG(true) : look === 'wes' ? shopfrontSVG(true) : '';
+    root.classList.toggle('castle', look === 'castle');
+    $('front').innerHTML = look === 'sea' ? seaSVG(true) : look === 'castle' ? castleSVG(true) : look === 'wes' ? shopfrontSVG(true) : '';
     document.querySelectorAll('.chapter[data-ch]').forEach(p => { const c = L.chapters[+p.dataset.ch]; if (c) { p.querySelector('span').textContent = c[0]; p.querySelector('b').textContent = c[1]; } });
     $('dedication').textContent = L.dedication;
     $('look').querySelectorAll('[data-look]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.look === look)));
@@ -1921,6 +2171,7 @@ body.reading { overflow: hidden; }
       body.appendChild(h('h3', {}, b.title));
       body.appendChild(h('p', { class: 'by' }, b.author || match.author || ''));
       if (b.blurb) body.appendChild(h('p', { class: 'blurb' }, b.blurb));
+      if (!(b.notes || []).length) body.appendChild(h('p', { class: 'club-soon' }, 'Just started. Notes from the BookTok chat will land here.'));
       (b.notes || []).forEach(n => {
         const inApp = !!(n.page && n.id);
         const a = h('a', inApp ? { class: 'club-note', href: '#bookclub/' + n.id } : { class: 'club-note', href: n.url, target: '_blank', rel: 'noopener' });
