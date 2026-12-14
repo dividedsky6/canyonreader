@@ -38,7 +38,7 @@ Goodreads retired its RSS feeds in October 2026. The sync now reads the shelf wi
 
 ### Spotify: audiobook checks and your saved library
 
-Open **[spotify.html](https://dividedsky6.github.io/canyonreader/spotify.html)** on the live site and follow it: make a free Spotify app (Premium account needed), sign in once, and add the three values it shows as repository secrets: `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_REFRESH_TOKEN`.
+Open **[spotify.html](https://dividedsky6.github.io/shelflife/spotify.html)** on the live site and follow it: make a free Spotify app (Premium account needed), sign in once, and add the three values it shows as repository secrets: `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_REFRESH_TOKEN`.
 
 With those, every sync:
 - checks Spotify for an audiobook of each book on the list;

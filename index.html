@@ -1339,7 +1339,7 @@ body.reading { overflow: hidden; }
   }
 
   async function getJSON(name) {
-    const tries = [name, 'https://raw.githubusercontent.com/dividedsky6/canyonreader/main/' + name];
+    const tries = [name, 'https://raw.githubusercontent.com/dividedsky6/shelflife/main/' + name];
     for (const url of tries) {
       try {
         const r = await fetch(url + '?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });

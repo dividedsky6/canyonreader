@@ -50,7 +50,7 @@ DEFAULT_GR_USER = "150078292"
 RECHECK_DAYS = 14
 OUT = os.path.join(ROOT, "books.json")
 STATUS = os.path.join(ROOT, "sync-status.json")
-UA = "CanyonReader/1.0 (+https://github.com/dividedsky6/canyonreader)"
+UA = "ShelfLife/1.0 (+https://github.com/dividedsky6/shelflife)"
 
 
 def now():
