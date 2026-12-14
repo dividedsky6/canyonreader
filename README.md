@@ -14,7 +14,7 @@ Sibling of [Movie Matrix](https://github.com/dividedsky6/movie-matrix).
 - **The spines** around each pick are other books from your to-read list, thick or thin by page count. Tap one to pull it off the shelf.
 - **Your Stack:** set aside up to 6 picks, reorder them, and share them as a 4:5 or 9:16 image.
 - **No repeats:** you won't see a book again until you've seen everything that matches.
-- **Four looks**, switched in the Back room like Movie Matrix: *Ojai, open air* (the Bart's Books shelves, with Afternoon and Dusk light), *Hotel reading room* (an Alpine grand hotel's library, for Stefan Zweig), *Explorers' club* (the library of an oceanographic society) and *Castle library* (a candlelit library tower in an old school of magic: stone, oak, leather, floating candles, a wax-seal PICK). The hotel and the explorers' club are in the style of Wes Anderson; the castle is an original design.
+- **Four looks**, switched in the Back room like Movie Matrix: *Ojai, open air* (the Bart's Books shelves, with Afternoon and Dusk light), *Hotel reading room* (an Alpine grand hotel's library, for Stefan Zweig), *Explorers' club* (the library of an oceanographic society) and *Castle library* (an old college library at a school of magic: oak bays of vellum and calf, a leaded window, brass reading lamps, a candle chandelier, banners, a wax-seal PICK). The hotel and the explorers' club are in the style of Wes Anderson; the castle is an original design.
 - Installable to a home screen.
 
 ## How the list stays current
