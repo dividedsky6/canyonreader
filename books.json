@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-12T19:58:21Z",
- "count": 207,
+ "generated": "2026-12-14T14:38:56Z",
+ "count": 206,
  "checks": {
   "audible": true,
   "spotify": true,
@@ -801,6 +801,7 @@
     "storygraph"
    ],
    "audio": false,
+   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1393681882l/20940011.jpg",
    "sections": [
     "Fiction",
     "In Translation",
@@ -3536,35 +3537,6 @@
    "spotify": false
   },
   {
-   "key": "end-of-everything",
-   "title": "The End of Everything",
-   "author": "M. John Harrison",
-   "isbn": "9781800812963",
-   "gr": "241835818",
-   "pages": 208,
-   "year": 2026,
-   "added": "2026-11-09",
-   "on": [
-    "goodreads",
-    "spotify"
-   ],
-   "audio": true,
-   "spotify": {
-    "url": "https://open.spotify.com/show/6TjSbZRuL6ytsnR5j9wA78",
-    "saved": true
-   },
-   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1777613380l/241835818.jpg",
-   "sections": [
-    "Sci-Fi & Strange"
-   ],
-   "note": "New M. John Harrison. Expect strange, slippery, and beautifully written.",
-   "audible": {
-    "mins": 230,
-    "narrator": "Russ Bain",
-    "url": "https://www.audible.com/pd/B0HDH4ZFV1"
-   }
-  },
-  {
    "key": "columnist",
    "title": "The Columnist: A Play",
    "author": "David Auburn",
@@ -3668,9 +3640,9 @@
    ],
    "jacket": "Hollywood's script guru teaches you how to write a screenplay in \"the 'bible' of screenwriting\" (The New York Times)—now celebrating forty years of screenwriting success!Syd Field's books on the essential structure of emotionally…",
    "audible": {
-    "url": "https://www.audible.com/pd/B0D4ZVR5V6",
     "mins": 667,
-    "narrator": "Eric Michael Summerer"
+    "narrator": "Eric Michael Summerer",
+    "url": "https://www.audible.com/pd/B0D4ZVR5V6"
    }
   },
   {
