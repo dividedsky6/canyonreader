@@ -337,7 +337,7 @@ footer a { color: var(--barn); }
 
 /* ---------- The coin (PICK) ---------- */
 .coin-wrap { /* floating PICK, always in reach, like Movie Matrix */
-  position: fixed; z-index: 20; right: max(22px, env(safe-area-inset-right)); bottom: calc(22px + env(safe-area-inset-bottom));
+  position: fixed; z-index: 60; right: max(22px, env(safe-area-inset-right)); bottom: calc(22px + env(safe-area-inset-bottom));
   display: grid; justify-items: end; gap: 8px; pointer-events: none;
 }
 .coin {
@@ -694,8 +694,8 @@ html.wes.sea .blindfab::after { background: linear-gradient(90deg, #C99A1E, #F2C
    ========================================================================== */
 html.wes.castle {
   --canvas: #EFE3C6; --canvas-2: #E2D1AA; --ink: #2A1A12; --ink-soft: #6B5440;
-  --pink: #C9A97A; --rasp: #7E1C20; --mustard: #C9A043; --powder: #2A211C; --mint: #E7D9B8; --wine: #4A1416; --cream: #F7EEDA;
-  --red: #8E1B1F; --yellow: #D9AE52; --gold: #C9A043;
+  --pink: #C9A97A; --rasp: #1E2F5E; --mustard: #B87A3E; --powder: #2A211C; --mint: #E7D9B8; --wine: #14213F; --cream: #F7EEDA;
+  --red: #1E2F5E; --yellow: #C98A4B; --gold: #B87A3E;
   --paper-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05' numOctaves='4' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.32  0 0 0 0 0.15  0 0 0 .7 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
   --fine-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .2  0 0 0 .35 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
@@ -708,7 +708,7 @@ html.wes.castle .board b, html.wes.castle .dedication { color: var(--wine); }
 html.wes.castle .roof {
   height: 40px;
   background:
-    linear-gradient(180deg, rgba(255,230,180,.18) 0 2px, transparent 2px 9px, #C9A043 9px 11px, transparent 11px 30px, rgba(0,0,0,.35) 30px 32px, transparent 32px),
+    linear-gradient(180deg, rgba(255,230,180,.18) 0 2px, transparent 2px 9px, #B87A3E 9px 11px, transparent 11px 30px, rgba(0,0,0,.35) 30px 32px, transparent 32px),
     radial-gradient(circle at 12px 21px, #6E4A2C 0 5px, #3A2414 5.5px 6.5px, transparent 7px) 0 0 / 24px 40px repeat-x,
     var(--grain-h),
     linear-gradient(180deg, #5A3A22, #3A2414 70%, #24140B);
@@ -717,7 +717,7 @@ html.wes.castle .roof {
 }
 html.wes.castle .case::before, html.wes.castle .case::after {
   background: var(--grain-v), linear-gradient(90deg, #2A170D, #5A3A22 35%, #4A2E1C 70%, #24140B);
-  background-size: 90px 600px, auto; border: 0; box-shadow: 0 10px 18px -8px rgba(0,0,0,.6), inset 0 0 0 1px rgba(217,174,82,.25);
+  background-size: 90px 600px, auto; border: 0; box-shadow: 0 10px 18px -8px rgba(0,0,0,.6), inset 0 0 0 1px rgba(201,138,75,.25);
 }
 html.wes.castle .bay {
   background:
@@ -733,7 +733,7 @@ html.wes.castle .ledge {
   height: 22px;
   background: var(--wear), var(--grain-h), linear-gradient(180deg, #7A5232 0, #5A3A22 45%, #3A2418 100%);
   background-size: 420px 160px, 600px 80px, auto;
-  box-shadow: inset 0 1px 0 rgba(255,220,170,.25), inset 0 -2px 0 rgba(0,0,0,.4), inset 0 -5px 0 -3px rgba(217,174,82,.5);
+  box-shadow: inset 0 1px 0 rgba(255,220,170,.25), inset 0 -2px 0 rgba(0,0,0,.4), inset 0 -5px 0 -3px rgba(201,138,75,.5);
 }
 html.wes.castle .ledge::before { background: var(--grain-h), linear-gradient(180deg, #4A2E1C, #6E4A2C); background-size: 600px 80px, auto; }
 html.wes.castle .ledge::after { height: 24px; background: linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,0)); }
@@ -751,14 +751,14 @@ html.wes.castle .spine.faded::after { display: block; }
 /* labels: parchment with a gilt double rule and a crimson wax dot */
 html.wes.castle .tag {
   background: var(--paper-tex), linear-gradient(180deg, #FBF4E2, #EFE1C1);
-  box-shadow: 0 0 0 1px rgba(42,26,18,.2), inset 0 0 0 6px rgba(0,0,0,0), inset 0 0 0 7.5px var(--gold), inset 0 0 0 10px rgba(0,0,0,0), inset 0 0 0 11px rgba(201,160,67,.55),
+  box-shadow: 0 0 0 1px rgba(42,26,18,.2), inset 0 0 0 6px rgba(0,0,0,0), inset 0 0 0 7.5px var(--gold), inset 0 0 0 10px rgba(0,0,0,0), inset 0 0 0 11px rgba(184,122,62,.55),
     0 14px 18px -12px rgba(0,0,0,.7), inset 0 -18px 30px -24px rgba(120,80,30,.5);
 }
-html.wes.castle .tag::before { background: radial-gradient(circle at 35% 30%, #C33A3E, #7E1C20 60%, #4A0F12); box-shadow: 0 0 0 2px rgba(74,20,22,.5); }
-html.wes.castle .tag::after { background: repeating-linear-gradient(180deg, #C9A043 0 3px, #8C6A28 3px 5px); width: 2px; }
+html.wes.castle .tag::before { background: radial-gradient(circle at 35% 30%, #3E5A9E, #1E2F5E 60%, #0E1630); box-shadow: 0 0 0 2px rgba(20,33,63,.5); }
+html.wes.castle .tag::after { background: repeating-linear-gradient(180deg, #B87A3E 0 3px, #8C6A28 3px 5px); width: 2px; }
 html.wes.castle .tag .label-chip { background: var(--rasp) !important; }
 html.wes.castle .tag h3 { color: var(--wine); }
-html.wes.castle .tag .links a { color: var(--rasp); border-color: rgba(126,28,32,.4); }
+html.wes.castle .tag .links a { color: var(--rasp); border-color: rgba(30,47,94,.4); }
 html.wes.castle .holdbtn { border-color: var(--wine); color: var(--wine); }
 html.wes.castle .holdbtn[aria-pressed="true"] { background: var(--wine); color: var(--cream); }
 /* the mystery: wrapped in brown parcel paper, crimson ribbon */
@@ -767,8 +767,8 @@ html.wes.castle .wrap {
   background-size: 220px 220px, auto, auto;
   color: var(--wine); box-shadow: 10px 2px 14px -4px rgba(0,0,0,.75), inset 0 0 26px rgba(60,30,10,.35);
 }
-html.wes.castle .wrap::before, html.wes.castle .wrap::after { background: linear-gradient(90deg, #5A1014, #9E262B 50%, #5A1014); box-shadow: 0 1px 2px rgba(0,0,0,.4); }
-html.wes.castle .wrap::before { background: linear-gradient(180deg, #A8303A, #7E1C20 50%, #5A1014); }
+html.wes.castle .wrap::before, html.wes.castle .wrap::after { background: linear-gradient(90deg, #14204A, #2E4A8A 50%, #14204A); box-shadow: 0 1px 2px rgba(0,0,0,.4); }
+html.wes.castle .wrap::before { background: linear-gradient(180deg, #3A5694, #1E2F5E 50%, #14204A); }
 html.wes.castle .wrap .clues { background: var(--paper-tex), var(--cream); box-shadow: 0 0 0 2px var(--wine); }
 html.wes.castle .wrap .heart { color: var(--red); }
 html.wes.castle .blindcard h3 { color: var(--wine); }
@@ -777,14 +777,14 @@ html.wes.castle .unwrap { border-color: var(--wine); color: var(--wine); backgro
 html.wes.castle .stack, html.wes.castle .counter { background: var(--fine-grain), linear-gradient(180deg, #FBF4E2, #F1E5C8); box-shadow: 0 0 0 2px var(--wine), 0 0 0 7px var(--cream), 0 0 0 9px var(--gold), 0 18px 28px -18px rgba(0,0,0,.5); }
 html.wes.castle .stack h2 { color: var(--wine); }
 html.wes.castle .slip { background: var(--paper-tex), #FFFAF0; box-shadow: 0 6px 12px -8px rgba(0,0,0,.5); }
-html.wes.castle .slip::before { content: "Owl post · dividedsky"; background: var(--rasp); color: #F6E6C0; }
-html.wes.castle .slip .n { background: radial-gradient(circle at 35% 30%, #C33A3E, #7E1C20 60%, #4A0F12); color: #F6E6C0; border-radius: 50%; }
+html.wes.castle .slip::before { content: "Owl post · dividedsky"; background: var(--rasp); color: #F3DCC0; }
+html.wes.castle .slip .n { background: radial-gradient(circle at 35% 30%, #3E5A9E, #1E2F5E 60%, #0E1630); color: #F3DCC0; border-radius: 50%; }
 html.wes.castle .slip .n::before { content: "Nº "; }
 html.wes.castle .chapter b { color: var(--wine); }
 html.wes.castle .chapter span, html.wes.castle .label { color: var(--rasp); }
 html.wes.castle .chapter::after { background: linear-gradient(90deg, transparent, var(--gold) 20% 80%, transparent); height: 3px; }
-html.wes.castle .chip { border-color: rgba(74,20,22,.35); }
-html.wes.castle .chip[aria-pressed="true"] { background: var(--rasp); border-color: var(--rasp); color: #F6E6C0; }
+html.wes.castle .chip { border-color: rgba(20,33,63,.35); }
+html.wes.castle .chip[aria-pressed="true"] { background: var(--rasp); border-color: var(--rasp); color: #F3DCC0; }
 html.wes.castle .chip.sec[aria-pressed="true"] { background: var(--c); border-color: var(--c); }
 html.wes.castle .btn, html.wes.castle .key { border-color: var(--wine); color: var(--wine); }
 html.wes.castle .backroom { border-color: var(--rasp); }
@@ -792,18 +792,18 @@ html.wes.castle .backroom { border-color: var(--rasp); }
 html.wes.castle .coin {
   border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%;
   background:
-    radial-gradient(circle at 50% 50%, transparent 0 35px, rgba(40,4,6,.55) 36px 38px, rgba(255,160,150,.18) 39px 40px, transparent 41px),
-    radial-gradient(circle at 34% 28%, #E0565A 0 6%, #B3262B 32%, #7E1C20 64%, #4A0F12 100%);
-  box-shadow: inset 0 0 0 4px rgba(90,10,14,.6), inset 0 -6px 10px rgba(40,4,6,.5), inset 0 5px 8px rgba(255,150,140,.25), 0 3px 0 2px #4A0F12, 0 16px 26px -6px rgba(0,0,0,.6);
-  color: #F6E2B0; text-shadow: 0 -1px 0 rgba(40,4,6,.8), 0 1px 0 rgba(255,170,160,.35);
+    radial-gradient(circle at 50% 50%, transparent 0 35px, rgba(4,8,24,.55) 36px 38px, rgba(150,180,255,.18) 39px 40px, transparent 41px),
+    radial-gradient(circle at 34% 28%, #5A7AC0 0 6%, #2B4482 32%, #1E2F5E 64%, #0E1630 100%);
+  box-shadow: inset 0 0 0 4px rgba(10,20,50,.6), inset 0 -6px 10px rgba(4,8,24,.5), inset 0 5px 8px rgba(150,175,255,.25), 0 3px 0 2px #0E1630, 0 16px 26px -6px rgba(0,0,0,.6);
+  color: #F3DCC0; text-shadow: 0 -1px 0 rgba(4,8,24,.8), 0 1px 0 rgba(170,190,255,.35);
 }
-html.wes.castle .blindfab { background: var(--paper-tex), #EFE1C1; color: var(--wine); box-shadow: 0 0 0 2px rgba(74,20,22,.5), 0 5px 0 2px #4A2E1C, 0 14px 20px -8px rgba(0,0,0,.55); }
-html.wes.castle .blindfab::after { background: linear-gradient(90deg, #5A1014, #9E262B 50%, #5A1014); }
+html.wes.castle .blindfab { background: var(--paper-tex), #EFE1C1; color: var(--wine); box-shadow: 0 0 0 2px rgba(20,33,63,.5), 0 5px 0 2px #4A2E1C, 0 14px 20px -8px rgba(0,0,0,.55); }
+html.wes.castle .blindfab::after { background: linear-gradient(90deg, #14204A, #2E4A8A 50%, #14204A); }
 /* tabs, Book Club, reader */
 html.wes.castle .tabs { --acc: var(--rasp); --hi: var(--gold); background: color-mix(in srgb, #EFE3C6 94%, transparent); border-bottom: 3px solid var(--gold); }
-html.wes.castle .tab[aria-selected="true"] { color: #F6E6C0; }
+html.wes.castle .tab[aria-selected="true"] { color: #F3DCC0; }
 html.wes.castle .club-book { background: var(--fine-grain), linear-gradient(180deg, #FBF4E2, #EFE1C1); box-shadow: inset 0 0 0 6px transparent, inset 0 0 0 7.5px var(--gold), 0 14px 22px -16px rgba(0,0,0,.6); }
-html.wes.castle .club-status { background: var(--rasp); color: #F6E6C0; }
+html.wes.castle .club-status { background: var(--rasp); color: #F3DCC0; }
 html.wes.castle .club-note { border-color: var(--rasp); }
 html.wes.castle .reader-bar { --acc: var(--gold); }
 
@@ -811,20 +811,20 @@ html.wes.castle .reader-bar { --acc: var(--gold); }
 /* ---------- Castle library at night: dark stone page, gold capitals, floating candles ---------- */
 html.wes.castle body { color: #E9DCC0; }
 html.wes.castle .hero-in { background: transparent; }
-html.wes.castle .dedication { color: #D9B860; }
+html.wes.castle .dedication { color: #D9A070; }
 html.wes.castle .chapter b, html.wes.castle .club-head b {
   font-family: "Harry P", "Grenze Gotisch", Georgia, serif; font-weight: 700; text-transform: none; letter-spacing: .02em; font-size: clamp(40px, 6.4vw, 64px); line-height: 1;
-  background: linear-gradient(180deg, #FFF1B8 0%, #F2C94C 28%, #B8861E 52%, #F7D774 70%, #8C6414 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 1px 0 #5A3E08) drop-shadow(0 2px 0 #3A2804) drop-shadow(0 6px 14px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(255,190,90,.18)); }
-html.wes.castle .chapter span, html.wes.castle .club-head span { color: #C9A043; }
-html.wes.castle .club-head p, html.wes.castle .club-empty, html.wes.castle footer, html.wes.castle footer a { color: #BFAE8E; }
+  background: linear-gradient(180deg, #FBE2C0 0%, #D9995A 28%, #8C5A2B 52%, #E6AE6E 70%, #5E3A1A 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 1px 0 #3A2210) drop-shadow(0 2px 0 #24140A) drop-shadow(0 6px 14px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(255,190,90,.18)); }
+html.wes.castle .chapter span, html.wes.castle .club-head span { color: #B87A3E; }
+html.wes.castle .club-head p, html.wes.castle .club-empty, html.wes.castle footer, html.wes.castle footer a { color: #B8A894; }
 html.wes.castle .tag h3, html.wes.castle .stack h2, html.wes.castle .club-book h3, html.wes.castle .blindcard h3 { font-family: "Harry P", "Grenze Gotisch", Georgia, serif; font-weight: 700; letter-spacing: .03em; }
 html.wes.castle .board b { font-family: "Harry P", "Grenze Gotisch", Georgia, serif; font-weight: 700; font-size: 44px; line-height: 1.05; }
-html.wes.castle .tabs { background: rgba(18,13,10,.9); border-bottom: 2px solid #C9A043; }
-html.wes.castle .tab { font-family: "Harry P", "Grenze Gotisch", Georgia, serif; font-weight: 400; font-size: 23px; text-transform: none; letter-spacing: .03em; color: #BFAE8E; padding: 7px 18px 8px; }
-html.wes.castle .tab[aria-selected="true"] { color: #F6E6C0; background: var(--rasp); border-color: #C9A043; }
+html.wes.castle .tabs { background: rgba(18,13,10,.9); border-bottom: 2px solid #B87A3E; }
+html.wes.castle .tab { font-family: "Harry P", "Grenze Gotisch", Georgia, serif; font-weight: 400; font-size: 23px; text-transform: none; letter-spacing: .03em; color: #B8A894; padding: 7px 18px 8px; }
+html.wes.castle .tab[aria-selected="true"] { color: #F3DCC0; background: var(--rasp); border-color: #B87A3E; }
 html.wes.castle .coin { font-family: "Harry P", "Grenze Gotisch", Georgia, serif; font-weight: 700; font-size: 27px; text-transform: none; letter-spacing: .06em; text-indent: .06em; }
-html.wes.castle .reader-bar { background: #120D0A; color: #F1D58A; } html.wes.castle .reader-back { color: #F1D58A; border-color: #C9A043; }
+html.wes.castle .reader-bar { background: #120D0A; color: #E8B98A; } html.wes.castle .reader-back { color: #E8B98A; border-color: #B87A3E; }
 html.wes.castle .reader-title { font-family: "Harry P", "Grenze Gotisch", Georgia, serif; }
 html.wes.castle .club-soon { color: var(--ink-soft); }
 html.wes.castle .tag, html.wes.castle .stack, html.wes.castle .counter, html.wes.castle .board, html.wes.castle .club-book, html.wes.castle .slip, html.wes.castle .wrap, html.wes.castle .backroom, html.wes.castle .blindcard { color: var(--ink); }
@@ -858,7 +858,7 @@ html.wes.castle .stack, html.wes.castle .counter, html.wes.castle .backroom {
   box-shadow: inset 0 0 0 6px transparent, inset 0 0 0 7.5px var(--gold), 0 18px 30px -18px rgba(0,0,0,.8); }
 html.wes.castle .backroom { padding: 14px 20px; }
 html.wes.castle .backroom summary, html.wes.castle .backroom > * { color: var(--ink); }
-html.wes.castle .label { color: #7E1C20; }
+html.wes.castle .label { color: #1E2F5E; }
 html.wes.castle .chapter span { letter-spacing: .3em; }
 html.wes.castle .slip { background: #FFFAF0; border: 0; box-shadow: inset 0 0 0 1px rgba(140,100,20,.5), 0 10px 16px -12px rgba(0,0,0,.6); }
 html.wes.castle .club-book { background: linear-gradient(180deg, #F6ECD2, #EBDCB6); box-shadow: inset 0 0 0 6px transparent, inset 0 0 0 7.5px var(--gold), 0 18px 30px -18px rgba(0,0,0,.8); }
@@ -890,6 +890,23 @@ html.wes.castle .front .eyes { transform-box: fill-box; transform-origin: center
 @keyframes drift { from { transform: translateX(-6px); } to { transform: translateX(10px); } }
 @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
 @media (prefers-reduced-motion: reduce) { html.wes.castle .front .sit, html.wes.castle .front .eyes, html.wes.castle .house.sorting, html.wes.castle .house.sorting::after { animation: none; } }
+
+
+/* ---------- Castle header: the Great Hall, by candlelight ---------- */
+html.wes.castle .front { position: relative; height: clamp(250px, 44vw, 600px); background: #0E0B08; overflow: hidden; }
+html.wes.castle .front .hall { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+html.wes.castle .front::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(8,10,24,.72) 0%, rgba(8,10,24,.25) 30%, rgba(8,10,24,0) 50%, rgba(11,8,6,.15) 80%, rgba(11,8,6,.75) 100%); }
+html.wes.castle .front::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(ellipse at 50% 30%, rgba(255,190,110,.10), transparent 60%); animation: hallflicker 5s ease-in-out infinite alternate; }
+@keyframes hallflicker { 0% { opacity: .6; } 40% { opacity: 1; } 55% { opacity: .75; } 100% { opacity: .95; } }
+@media (prefers-reduced-motion: reduce) { html.wes.castle .front::after { animation: none; } }
+.hall-sign { display: none; }
+html.wes.castle .hall-sign { display: block; position: absolute; z-index: 2; left: 0; right: 0; top: clamp(10px, 3.2vw, 40px); text-align: center; pointer-events: none; }
+html.wes.castle .hall-sign b { display: block; font-family: "Harry P", "Grenze Gotisch", Georgia, serif; font-weight: 400; font-size: clamp(46px, 9vw, 120px); line-height: .9;
+  background: linear-gradient(180deg, #FBE2C0 0%, #D9995A 30%, #8C5A2B 52%, #E6AE6E 72%, #5E3A1A 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 1px 0 #3A2210) drop-shadow(0 3px 0 #24140A) drop-shadow(0 8px 18px rgba(0,0,0,.75)); }
+html.wes.castle .hall-sign span { display: block; margin-top: .3em; font-family: "Harry P", "Grenze Gotisch", Georgia, serif; font-size: clamp(15px, 2.2vw, 28px); color: #F3DCC0; letter-spacing: .03em; text-shadow: 0 2px 8px rgba(0,0,0,.9); }
 
 /* ---------- tabs: The Shelves / Book Club ---------- */
 .tabs { --acc: var(--barn); --hi: var(--bulb); position: sticky; top: 0; z-index: 30; display: flex; justify-content: center; gap: 6px; padding: 10px 12px calc(10px); padding-top: max(10px, env(safe-area-inset-top)); background: color-mix(in srgb, var(--canvas) 88%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
@@ -1763,10 +1780,19 @@ body.reading { overflow: hidden; }
     const wes = isWes();
     x.fillStyle = !wes ? '#F2EBDD' : currentLook() === 'sea' ? '#E6F0F7' : currentLook() === 'castle' ? '#EFE3C6' : '#FBF1E6'; x.fillRect(0, 0, W, H);
     const photoH = fmt === 'story' ? 560 : 400;
-    const photo = wes
-      ? await loadImg(URL.createObjectURL(new Blob([currentLook() === 'sea' ? seaSVG(false) : currentLook() === 'castle' ? castleSVG(false) : shopfrontSVG(false)], { type: 'image/svg+xml' })), false)
+    const photo = currentLook() === 'castle' ? await loadImg('img/great-hall.jpg', false)
+      : wes ? await loadImg(URL.createObjectURL(new Blob([currentLook() === 'sea' ? seaSVG(false) : shopfrontSVG(false)], { type: 'image/svg+xml' })), false)
       : await loadImg('img/film-2000.jpg', false);
-    if (photo && wes) {
+    if (photo && currentLook() === 'castle') {
+      const iw = photo.naturalWidth, ih = photo.naturalHeight, sc = Math.max(W / iw, photoH / ih);
+      x.drawImage(photo, (W - iw * sc) / 2, (photoH - ih * sc) * .45, iw * sc, ih * sc);
+      const gr = x.createLinearGradient(0, 0, 0, photoH * .5); gr.addColorStop(0, 'rgba(8,10,24,.75)'); gr.addColorStop(1, 'rgba(8,10,24,0)');
+      x.fillStyle = gr; x.fillRect(0, 0, W, photoH);
+      x.textAlign = 'center'; x.shadowColor = 'rgba(0,0,0,.7)'; x.shadowBlur = 14; x.shadowOffsetY = 3;
+      x.fillStyle = '#E8B98A'; x.font = `400 ${Math.round(photoH * .2)}px 'Harry P', 'Grenze Gotisch', Georgia, serif`; x.fillText('Shelf Life', W / 2, photoH * .25);
+      x.fillStyle = '#F3DCC0'; x.font = `400 ${Math.round(photoH * .065)}px 'Harry P', 'Grenze Gotisch', Georgia, serif`; x.fillText('The Old Library · by Candlelight', W / 2, photoH * .34);
+      x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetY = 0; x.textAlign = 'left';
+    } else if (photo && wes) {
       // draw the shopfront, then letter the sign ourselves so it uses Jost
       const sh = photoH, sw = sh * 1800 / 560;
       x.fillStyle = '#A8CFD9'; x.fillRect(0, 0, W, photoH);
@@ -1793,8 +1819,8 @@ body.reading { overflow: hidden; }
     } else { x.fillStyle = '#6E2614'; x.fillRect(0, 0, W, photoH); }
     if (wes) {
       const sea = currentLook() === 'sea', cas = currentLook() === 'castle';
-      x.fillStyle = sea ? '#24507A' : cas ? '#6E1A1D' : '#7A2E3A'; x.fillRect(0, photoH, W, 74);
-      x.fillStyle = sea ? '#F2C230' : cas ? '#F1D58A' : '#FBF3E4'; x.textAlign = 'center'; x.font = '600 26px Jost, sans-serif';
+      x.fillStyle = sea ? '#24507A' : cas ? '#1E2F5E' : '#7A2E3A'; x.fillRect(0, photoH, W, 74);
+      x.fillStyle = sea ? '#F2C230' : cas ? '#E8B98A' : '#FBF3E4'; x.textAlign = 'center'; x.font = '600 26px Jost, sans-serif';
       x.fillText(sea ? 'PACKED IN THE KIT BAG FOR DIVIDEDSKY' : cas ? 'SENT BY OWL TO DIVIDEDSKY' : 'HELD AT THE CONCIERGE FOR DIVIDEDSKY', W / 2, photoH + 47); x.textAlign = 'left';
     } else {
       x.fillStyle = '#9A3A22'; x.fillRect(60, photoH - 120, 640, 150);
@@ -1810,7 +1836,7 @@ body.reading { overflow: hidden; }
       const b = list[i], y = y0 + i * rowH, boxH = rowH - 20;
       x.save(); x.translate(60, y);
       x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W - 120, boxH);
-      if (wes) { x.strokeStyle = currentLook() === 'sea' ? '#2E6FA8' : currentLook() === 'castle' ? '#B08A3E' : '#B5455B'; x.lineWidth = 2; x.strokeRect(8, 8, W - 136, boxH - 16); }
+      if (wes) { x.strokeStyle = currentLook() === 'sea' ? '#2E6FA8' : currentLook() === 'castle' ? '#B87A3E' : '#B5455B'; x.lineWidth = 2; x.strokeRect(8, 8, W - 136, boxH - 16); }
       else { x.fillStyle = '#3F6A2E'; x.fillRect(0, 0, 8, boxH); }
       const cy = (boxH - coverH) / 2;
       const img = withCovers ? await firstCover(b) : null;
@@ -2109,6 +2135,10 @@ body.reading { overflow: hidden; }
   // ---------- the Castle library look: an old college library aisle, by candle and lamplight ----------
   // Drawn in one-point perspective: oak bays of vellum and calf, a leaded window at the end,
   // reading desks with brass lamps, a candle chandelier, banners, an open book in front. Original design.
+  function castleHall() {
+    return `<img class="hall" src="img/great-hall.jpg" srcset="img/great-hall-900.jpg 900w, img/great-hall.jpg 1344w" sizes="100vw" alt="A great hall by candlelight: long tables, a tall stained-glass window, floating candles and house banners">
+      <div class="hall-sign"><b>Shelf Life</b><span>The Old Library · by Candlelight</span></div>`;
+  }
   function castleSVG(withText) {
     const VX = 600, VY = 250, F = 360;
     const P = (x, y, z) => [VX + F * x / z, VY - F * y / z];
@@ -2404,7 +2434,7 @@ body.reading { overflow: hidden; }
       dedication: 'In memory of Stefan Zweig, 1881–1942', credit: 'A fan-made picker in the style of Wes Anderson’s films, with a bow to Stefan Zweig; not affiliated.' },
     sea: { color: '#A9CCE3', chapters: [['Expedition One', 'The Library'], ['Expedition Two', 'The Kit Bag'], ['Expedition Three', 'Mission Control']],
       dedication: 'For every expedition still waiting on the shelf', credit: 'A fan-made picker in the style of Wes Anderson’s films; not affiliated.' },
-    castle: { color: '#2A1A14', chapters: [['Chapter One', 'The Old Library'], ['Chapter Two', 'By Owl Post'], ['Chapter Three', 'The Common Room']],
+    castle: { color: '#0E1630', chapters: [['Chapter One', 'The Old Library'], ['Chapter Two', 'By Owl Post'], ['Chapter Three', 'The Common Room']],
       dedication: 'For every spell still waiting on the shelf', credit: 'A fan-made picker in the style of a candlelit castle library; an original design, not affiliated with any book or film.' },
   };
   function applyLook(look) {
@@ -2414,7 +2444,7 @@ body.reading { overflow: hidden; }
     root.classList.toggle('wes', look !== 'ojai');
     root.classList.toggle('sea', look === 'sea');
     root.classList.toggle('castle', look === 'castle');
-    $('front').innerHTML = look === 'sea' ? seaSVG(true) : look === 'castle' ? castleSVG(true) : look === 'wes' ? shopfrontSVG(true) : '';
+    $('front').innerHTML = look === 'sea' ? seaSVG(true) : look === 'castle' ? castleHall() : look === 'wes' ? shopfrontSVG(true) : '';
     document.querySelectorAll('.chapter[data-ch]').forEach(p => { const c = L.chapters[+p.dataset.ch]; if (c) { p.querySelector('span').textContent = c[0]; p.querySelector('b').textContent = c[1]; } });
     $('dedication').textContent = L.dedication;
     $('look').querySelectorAll('[data-look]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.look === look)));
