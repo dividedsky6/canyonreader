@@ -48,7 +48,7 @@ With those, every sync:
 
 GitHub Pages: Settings → Pages → Deploy from branch → `main` / root. Plain HTML, no build step.
 
-Fan-made; not affiliated with Bart's Books. Jost is under the SIL Open Font License (`fonts/Jost-OFL.txt`).
+Fan-made; not affiliated with Bart's Books. Jost and Grenze Gotisch are under the SIL Open Font License (`fonts/Jost-OFL.txt`, `fonts/GrenzeGotisch-OFL.txt`).
 
 ## Book Club tab
 

@@ -9,8 +9,6 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Canyon Reader">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest?v=8">
 <link rel="apple-touch-icon" href="icon-180.png?v=8">
 <link rel="icon" type="image/png" href="icon-192.png?v=8">
@@ -19,6 +17,8 @@
 <style>
 /* Jost by indestructible type*, a Futura-style geometric sans (SIL OFL, see fonts/Jost-OFL.txt) */
 @font-face { font-family: "Jost"; src: url(fonts/jost.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Grenze Gotisch"; src: url(fonts/grenze-gotisch-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Grenze Gotisch"; src: url(fonts/grenze-gotisch-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Jost"; src: url(fonts/jost-italic.woff2) format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
 :root {
   --canvas: #F2EBDD;
@@ -816,20 +816,25 @@ html.wes.castle body { background:
     linear-gradient(180deg, #1C1410, #120D0A) fixed; color: #E9DCC0; }
 html.wes.castle .hero-in { background: transparent; }
 html.wes.castle .dedication { color: #D9B860; }
-html.wes.castle .chapter b, html.wes.castle .club-head b { font-family: Cinzel, Georgia, serif; font-weight: 700; letter-spacing: .08em; color: #F1D58A; text-shadow: 0 2px 12px rgba(255,180,90,.25); }
+html.wes.castle .chapter b, html.wes.castle .club-head b {
+  font-family: "Grenze Gotisch", Georgia, serif; font-weight: 700; text-transform: none; letter-spacing: .02em; font-size: clamp(40px, 6.4vw, 64px); line-height: 1;
+  background: linear-gradient(180deg, #FFF1B8 0%, #F2C94C 28%, #B8861E 52%, #F7D774 70%, #8C6414 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 1px 0 #5A3E08) drop-shadow(0 2px 0 #3A2804) drop-shadow(0 6px 14px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(255,190,90,.18)); }
 html.wes.castle .chapter span, html.wes.castle .club-head span { color: #C9A043; }
 html.wes.castle .club-head p, html.wes.castle .club-empty, html.wes.castle footer, html.wes.castle footer a { color: #BFAE8E; }
-html.wes.castle .tag h3, html.wes.castle .stack h2, html.wes.castle .club-book h3, html.wes.castle .blindcard h3 { font-family: Cinzel, Georgia, serif; font-weight: 700; letter-spacing: .03em; }
-html.wes.castle .board b { font-family: Cinzel, Georgia, serif; font-weight: 700; }
+html.wes.castle .tag h3, html.wes.castle .stack h2, html.wes.castle .club-book h3, html.wes.castle .blindcard h3 { font-family: "Grenze Gotisch", Georgia, serif; font-weight: 700; letter-spacing: .03em; }
+html.wes.castle .board b { font-family: "Grenze Gotisch", Georgia, serif; font-weight: 700; font-size: 44px; line-height: 1.05; }
 html.wes.castle .tabs { background: rgba(18,13,10,.9); border-bottom: 2px solid #C9A043; }
-html.wes.castle .tab { font-family: Cinzel, Georgia, serif; font-weight: 700; letter-spacing: .14em; color: #BFAE8E; }
+html.wes.castle .tab { font-family: "Grenze Gotisch", Georgia, serif; font-weight: 700; font-size: 19px; text-transform: none; letter-spacing: .03em; color: #BFAE8E; padding: 7px 18px 8px; }
 html.wes.castle .tab[aria-selected="true"] { color: #F6E6C0; background: var(--rasp); border-color: #C9A043; }
-html.wes.castle .coin { font-family: Cinzel, Georgia, serif; font-weight: 700; letter-spacing: .12em; }
+html.wes.castle .coin { font-family: "Grenze Gotisch", Georgia, serif; font-weight: 700; font-size: 27px; text-transform: none; letter-spacing: .06em; text-indent: .06em; }
 html.wes.castle .reader-bar { background: #120D0A; color: #F1D58A; } html.wes.castle .reader-back { color: #F1D58A; border-color: #C9A043; }
-html.wes.castle .reader-title { font-family: Cinzel, Georgia, serif; }
+html.wes.castle .reader-title { font-family: "Grenze Gotisch", Georgia, serif; }
 html.wes.castle .club-soon { color: var(--ink-soft); }
 html.wes.castle .tag, html.wes.castle .stack, html.wes.castle .counter, html.wes.castle .board, html.wes.castle .club-book, html.wes.castle .slip, html.wes.castle .wrap, html.wes.castle .backroom, html.wes.castle .blindcard { color: var(--ink); }
-html.wes.castle .tag h3 { font-size: 15.5px; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
+html.wes.castle .tag h3 { font-size: 21px; line-height: 1.05; text-transform: none; letter-spacing: .01em; overflow-wrap: anywhere; hyphens: auto; }
+html.wes.castle .stack h2, html.wes.castle .club-book h3, html.wes.castle .blindcard h3 { text-transform: none; letter-spacing: .01em; }
+html.wes.castle .club-book h3 { font-size: clamp(28px, 3.6vw, 38px); line-height: 1.05; }
 /* candles floating over the bookcase */
 html.wes.castle .case { margin-top: 74px; }
 html.wes.castle .roof::before { content: ""; position: absolute; left: 6%; right: 6%; bottom: calc(100% + 4px); height: 80px; pointer-events: none;
@@ -1682,7 +1687,7 @@ body.reading { overflow: hidden; }
     wrapText(x, t, px + w * .12, py + hgt * .4, w * .76, fs * 1.12, 4);
   }
   async function drawShare(fmt, withCovers) {
-    await Promise.all(['600 60px Jost', 'italic 400 30px Jost', '500 24px Jost'].map(f => document.fonts.load(f).catch(() => {})));
+    await Promise.all(['600 60px Jost', 'italic 400 30px Jost', '500 24px Jost', "700 30px 'Grenze Gotisch'", "600 12px 'Grenze Gotisch'"].map(f => document.fonts.load(f).catch(() => {})));
     const W = 1080, H = fmt === 'story' ? 1920 : 1350;
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const x = c.getContext('2d');
@@ -1704,8 +1709,8 @@ body.reading { overflow: hidden; }
         x.fillStyle = '#F2C230'; x.font = `600 ${Math.round(20 * k)}px Jost, sans-serif`; sp(7); x.fillText('CANYON READER', W / 2, 116 * k);
         x.fillStyle = '#FFFFFF'; x.font = `500 ${Math.round(9.5 * k)}px Jost, sans-serif`; sp(5); x.fillText('OCEANOGRAPHIC SOCIETY · LIBRARY', W / 2, 132 * k);
       } else if (currentLook() === 'castle') {
-        x.fillStyle = '#F1D58A'; x.font = `600 ${Math.round(20 * k)}px Jost, sans-serif`; sp(7); x.fillText('CANYON READER', W / 2, 55 * k);
-        x.fillStyle = '#F6E6C0'; x.font = `500 ${Math.round(8 * k)}px Jost, sans-serif`; sp(4.5); x.fillText('THE OLD LIBRARY · BY LAMPLIGHT', W / 2, 72 * k);
+        x.fillStyle = '#F1D58A'; x.font = `700 ${Math.round(29 * k)}px 'Grenze Gotisch', Georgia, serif`; sp(.5); x.fillText('Canyon Reader', W / 2, 58 * k);
+        x.fillStyle = '#F6E6C0'; x.font = `600 ${Math.round(11 * k)}px 'Grenze Gotisch', Georgia, serif`; sp(.6); x.fillText('The Old Library · by Candlelight', W / 2, 72 * k);
       } else {
         x.fillStyle = '#F3D98B'; x.font = `600 ${Math.round(20 * k)}px Jost, sans-serif`; sp(10); x.fillText('HOTEL CANYON READER', W / 2, 92 * k);
       }
@@ -2058,6 +2063,7 @@ body.reading { overflow: hidden; }
       <linearGradient id="kFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2616"/><stop offset="1" stop-color="#6E4A2A"/></linearGradient>
       <linearGradient id="kPage" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9DCB8"/><stop offset=".85" stop-color="#F6EDD4"/><stop offset="1" stop-color="#C9B486"/></linearGradient>
       <linearGradient id="kPageR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#E9DCB8"/><stop offset=".85" stop-color="#F6EDD4"/><stop offset="1" stop-color="#C9B486"/></linearGradient>
+      <linearGradient id="kGoldT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1B8"/><stop offset=".3" stop-color="#F2C94C"/><stop offset=".55" stop-color="#B8861E"/><stop offset=".72" stop-color="#F7D774"/><stop offset="1" stop-color="#8C6414"/></linearGradient>
       <linearGradient id="kSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070B22"/><stop offset=".6" stop-color="#16204A"/><stop offset="1" stop-color="#2A3466"/></linearGradient>
       <linearGradient id="kNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1638"/><stop offset=".65" stop-color="#2C3A78"/><stop offset="1" stop-color="#4A5A9A"/></linearGradient>
       <radialGradient id="kPotG" cx=".4" cy=".6" r=".6"><stop offset="0" stop-color="#9CFFB0"/><stop offset="1" stop-color="#1E8A44"/></radialGradient>
@@ -2216,8 +2222,8 @@ body.reading { overflow: hidden; }
       s += `<rect x="${ox - 14}" y="${oy + 2}" width="12" height="8" fill="#F6EDD4" transform="rotate(-14 ${ox - 8} ${oy + 6})"/><circle cx="${ox - 8}" cy="${oy + 6}" r="2" fill="#9E1E24"/></g>`;
     }
     if (withText) {
-      s += `<text x="600" y="55" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="20" letter-spacing="5" fill="#F1D58A">CANYON READER</text>`;
-      s += `<text x="600" y="72" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="600" font-size="8" letter-spacing="3.5" fill="#E9D6A8" opacity=".9">THE OLD LIBRARY · BY CANDLELIGHT</text>`;
+      s += `<text x="600" y="58" text-anchor="middle" font-family="'Grenze Gotisch', Georgia, serif" font-weight="700" font-size="29" letter-spacing=".5" fill="url(#kGoldT)" stroke="#3A2804" stroke-width=".6" paint-order="stroke">Canyon Reader</text>`;
+      s += `<text x="600" y="72" text-anchor="middle" font-family="'Grenze Gotisch', Georgia, serif" font-weight="600" font-size="11" letter-spacing=".6" fill="#E9D6A8" opacity=".92">The Old Library · by Candlelight</text>`;
     }
     // the near reading table, an open book, a quill and ink
     {
