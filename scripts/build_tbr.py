@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build books.json for Canyon Reader from Goodreads + StoryGraph.
+"""Build books.json for Shelf Life from Goodreads + StoryGraph.
 
 Sources, all optional except that at least one must give books:
   data/goodreads_library_export.csv   Goodreads  > My Books > Import/Export

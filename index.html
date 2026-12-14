@@ -8,12 +8,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Canyon Reader">
-<link rel="manifest" href="manifest.webmanifest?v=8">
-<link rel="apple-touch-icon" href="icon-180.png?v=8">
-<link rel="icon" type="image/png" href="icon-192.png?v=8">
+<meta name="apple-mobile-web-app-title" content="Shelf Life">
+<link rel="manifest" href="manifest.webmanifest?v=9">
+<link rel="apple-touch-icon" href="icon-180.png?v=9">
+<link rel="icon" type="image/png" href="icon-192.png?v=9">
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<title>Canyon Reader</title>
+<title>Shelf Life</title>
 <style>
 /* Jost by indestructible type*, a Futura-style geometric sans (SIL OFL, see fonts/Jost-OFL.txt) */
 @font-face { font-family: "Jost"; src: url(fonts/jost.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
@@ -953,7 +953,7 @@ body.reading { overflow: hidden; }
   <img src="img/film-2000.jpg" srcset="img/film-1000.jpg 1000w, img/film-2000.jpg 2000w" sizes="100vw" alt="Barn-red outdoor bookshelves under a tin roof, a white sail shade and string lights, with green trees behind">
   <div class="hero-in">
     <div class="sign">
-      <h1>Canyon Reader</h1>
+      <h1>Shelf Life</h1>
       <p>Open-air picks from <a href="https://www.goodreads.com/review/list/150078292?shelf=to-read" target="_blank" rel="noopener">dividedsky's Goodreads to-read shelf</a></p>
     </div>
     <p class="dedication" id="dedication">In memory of Stefan Zweig, 1881–1942</p>
@@ -1775,13 +1775,13 @@ body.reading { overflow: hidden; }
       x.textAlign = 'center';
       const sp = v => { if ('letterSpacing' in x) x.letterSpacing = `${Math.round(v * k)}px`; };
       if (currentLook() === 'sea') {
-        x.fillStyle = '#F2C230'; x.font = `600 ${Math.round(20 * k)}px Jost, sans-serif`; sp(7); x.fillText('CANYON READER', W / 2, 116 * k);
+        x.fillStyle = '#F2C230'; x.font = `600 ${Math.round(20 * k)}px Jost, sans-serif`; sp(7); x.fillText('SHELF LIFE', W / 2, 116 * k);
         x.fillStyle = '#FFFFFF'; x.font = `500 ${Math.round(9.5 * k)}px Jost, sans-serif`; sp(5); x.fillText('OCEANOGRAPHIC SOCIETY · LIBRARY', W / 2, 132 * k);
       } else if (currentLook() === 'castle') {
-        x.fillStyle = '#F1D58A'; x.font = `400 ${Math.round(34 * k)}px 'Harry P', 'Grenze Gotisch', Georgia, serif`; sp(.5); x.fillText('Canyon Reader', W / 2, 58 * k);
+        x.fillStyle = '#F1D58A'; x.font = `400 ${Math.round(34 * k)}px 'Harry P', 'Grenze Gotisch', Georgia, serif`; sp(.5); x.fillText('Shelf Life', W / 2, 58 * k);
         x.fillStyle = '#F6E6C0'; x.font = `400 ${Math.round(12.5 * k)}px 'Harry P', 'Grenze Gotisch', Georgia, serif`; sp(.6); x.fillText('The Old Library · by Candlelight', W / 2, 72 * k);
       } else {
-        x.fillStyle = '#F3D98B'; x.font = `600 ${Math.round(20 * k)}px Jost, sans-serif`; sp(10); x.fillText('HOTEL CANYON READER', W / 2, 92 * k);
+        x.fillStyle = '#F3D98B'; x.font = `600 ${Math.round(20 * k)}px Jost, sans-serif`; sp(10); x.fillText('HOTEL SHELF LIFE', W / 2, 92 * k);
       }
       sp(0);
       x.textAlign = 'left';
@@ -1798,7 +1798,7 @@ body.reading { overflow: hidden; }
       x.fillText(sea ? 'PACKED IN THE KIT BAG FOR DIVIDEDSKY' : cas ? 'SENT BY OWL TO DIVIDEDSKY' : 'HELD AT THE CONCIERGE FOR DIVIDEDSKY', W / 2, photoH + 47); x.textAlign = 'left';
     } else {
       x.fillStyle = '#9A3A22'; x.fillRect(60, photoH - 120, 640, 150);
-      x.fillStyle = '#FBF8F0'; x.font = '600 64px Jost, sans-serif'; x.fillText('CANYON READER', 92, photoH - 42);
+      x.fillStyle = '#FBF8F0'; x.font = '600 64px Jost, sans-serif'; x.fillText('SHELF LIFE', 92, photoH - 42);
       x.fillStyle = '#F8DCC8'; x.font = '500 22px Jost, sans-serif'; x.fillText('MY STACK · DIVIDEDSKY', 94, photoH + 2);
     }
     const list = state.holds.map(k => state.byKey.get(k)).filter(Boolean);
@@ -1834,7 +1834,7 @@ body.reading { overflow: hidden; }
       x.restore();
     }
     x.fillStyle = '#64544A'; x.font = '500 20px Jost, sans-serif'; x.textAlign = 'center';
-    x.fillText(new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).toUpperCase() + (wes ? (currentLook() === 'sea' ? '  ·  CANYON READER OCEANOGRAPHIC SOCIETY' : currentLook() === 'castle' ? '  ·  CANYON READER, THE OLD LIBRARY' : '  ·  HOTEL CANYON READER, THE READING ROOM') : '  ·  OPEN 24 HOURS ON THE HONOR SYSTEM'), W / 2, H - 56);
+    x.fillText(new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).toUpperCase() + (wes ? (currentLook() === 'sea' ? '  ·  SHELF LIFE OCEANOGRAPHIC SOCIETY' : currentLook() === 'castle' ? '  ·  SHELF LIFE, THE OLD LIBRARY' : '  ·  HOTEL SHELF LIFE, THE READING ROOM') : '  ·  OPEN 24 HOURS ON THE HONOR SYSTEM'), W / 2, H - 56);
     return c;
   }
   let shareFmt = 'post', shareBlob = null;
@@ -1910,7 +1910,7 @@ body.reading { overflow: hidden; }
     s += `<rect x="-300" width="1800" height="104" fill="#FBF3E4"/>`;
     for (let x = -300; x < W + 300; x += 80) s += `<rect x="${x}" y="12" width="60" height="44" fill="none" stroke="#E9C6C2" stroke-width="3"/>`;
     s += `<rect x="-300" y="66" width="1800" height="38" fill="#7A2E3A"/><rect x="-300" y="66" width="1800" height="4" fill="#E1B23A"/><rect x="-300" y="100" width="1800" height="4" fill="#E1B23A"/>`;
-    if (withText) s += `<text x="${cx}" y="92" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="600" font-size="20" letter-spacing="10" fill="#F3D98B">HOTEL CANYON READER</text>`;
+    if (withText) s += `<text x="${cx}" y="92" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="600" font-size="20" letter-spacing="10" fill="#F3D98B">HOTEL SHELF LIFE</text>`;
     // walls and wainscot
     s += `<rect x="-300" y="104" width="1800" height="330" fill="#F2C6C2"/>`;
     s += `<rect x="-300" y="430" width="1800" height="44" fill="#5B2A4E"/><rect x="-300" y="430" width="1800" height="4" fill="#E1B23A"/>`;
@@ -2019,7 +2019,7 @@ body.reading { overflow: hidden; }
     // the society's board: lacquered navy, brass frame
     s += `<g filter="url(#drop)"><rect x="368" y="84" width="464" height="64" fill="url(#brass)"/><rect x="374" y="90" width="452" height="52" fill="#1B3D60"/><rect x="374" y="90" width="452" height="52" fill="#000" filter="url(#woodH)" opacity=".4"/><rect x="374" y="90" width="452" height="18" fill="#fff" opacity=".06"/></g>`;
     if (withText) {
-      s += `<text x="${cx}" y="117" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="600" font-size="20" letter-spacing="7" fill="#F2C230">CANYON READER</text>`;
+      s += `<text x="${cx}" y="117" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="600" font-size="20" letter-spacing="7" fill="#F2C230">SHELF LIFE</text>`;
       s += `<text x="${cx}" y="133" text-anchor="middle" font-family="Jost, Futura, sans-serif" font-weight="500" font-size="9.5" letter-spacing="5" fill="#F4F1E8" opacity=".92">OCEANOGRAPHIC SOCIETY · LIBRARY</text>`;
     }
     // the great chart, framed under glass
@@ -2331,7 +2331,7 @@ body.reading { overflow: hidden; }
       s += `<rect x="${ox - 14}" y="${oy + 2}" width="12" height="8" fill="#F6EDD4" transform="rotate(-14 ${ox - 8} ${oy + 6})"/><circle cx="${ox - 8}" cy="${oy + 6}" r="2" fill="#9E1E24"/></g>`;
     }
     if (withText) {
-      s += `<text x="600" y="58" text-anchor="middle" font-family="'Harry P', 'Grenze Gotisch', Georgia, serif" font-weight="400" font-size="34" letter-spacing=".5" fill="url(#kGoldT)" stroke="#3A2804" stroke-width=".6" paint-order="stroke">Canyon Reader</text>`;
+      s += `<text x="600" y="58" text-anchor="middle" font-family="'Harry P', 'Grenze Gotisch', Georgia, serif" font-weight="400" font-size="34" letter-spacing=".5" fill="url(#kGoldT)" stroke="#3A2804" stroke-width=".6" paint-order="stroke">Shelf Life</text>`;
       s += `<text x="600" y="72" text-anchor="middle" font-family="'Harry P', 'Grenze Gotisch', Georgia, serif" font-weight="400" font-size="12.5" letter-spacing=".6" fill="#E9D6A8" opacity=".92">The Old Library · by Candlelight</text>`;
     }
     // the near reading table, an open book, a quill and ink

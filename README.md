@@ -1,4 +1,4 @@
-# Canyon Reader
+# Shelf Life
 
 A to-be-read picker for dividedsky's [Goodreads to-read shelf](https://www.goodreads.com/review/list/150078292?shelf=to-read), styled after the open-air shelves at Bart's Books in Ojai: barn-red bookcases under a tin roof, string lights, books on the honor system. The header photo is dividedsky's own film shot of the store. Set in Jost, a Futura-style sans.
 
