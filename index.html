@@ -893,6 +893,7 @@ html.wes.castle .front .eyes { transform-box: fill-box; transform-origin: center
 
 
 /* ---------- Castle header: the Great Hall, by candlelight ---------- */
+html.wes.castle .dedication { display: none; }
 html.wes.castle .front { position: relative; height: clamp(250px, 44vw, 600px); background: #0E0B08; overflow: hidden; }
 html.wes.castle .front .hall { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
 html.wes.castle .front::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
@@ -902,8 +903,8 @@ html.wes.castle .front::after { content: ""; position: absolute; inset: 0; z-ind
 @keyframes hallflicker { 0% { opacity: .6; } 40% { opacity: 1; } 55% { opacity: .75; } 100% { opacity: .95; } }
 @media (prefers-reduced-motion: reduce) { html.wes.castle .front::after { animation: none; } }
 .hall-sign { display: none; }
-html.wes.castle .hall-sign { display: block; position: absolute; z-index: 2; left: 0; right: 0; top: clamp(10px, 3.2vw, 40px); text-align: center; pointer-events: none; }
-html.wes.castle .hall-sign b { display: block; font-family: "Harry P", "Grenze Gotisch", Georgia, serif; font-weight: 400; font-size: clamp(46px, 9vw, 120px); line-height: .9;
+html.wes.castle .hall-sign { display: block; position: absolute; z-index: 2; left: 0; right: 0; top: clamp(8px, 2.4vw, 34px); text-align: center; pointer-events: none; }
+html.wes.castle .hall-sign b { display: block; font-family: "Harry P", "Grenze Gotisch", Georgia, serif; font-weight: 400; font-size: clamp(70px, 14vw, 190px); line-height: .9;
   background: linear-gradient(180deg, #FBE2C0 0%, #D9995A 30%, #8C5A2B 52%, #E6AE6E 72%, #5E3A1A 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 1px 0 #3A2210) drop-shadow(0 3px 0 #24140A) drop-shadow(0 8px 18px rgba(0,0,0,.75)); }
 html.wes.castle .hall-sign span { display: block; margin-top: .3em; font-family: "Harry P", "Grenze Gotisch", Georgia, serif; font-size: clamp(15px, 2.2vw, 28px); color: #F3DCC0; letter-spacing: .03em; text-shadow: 0 2px 8px rgba(0,0,0,.9); }
