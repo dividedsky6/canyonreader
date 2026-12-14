@@ -865,6 +865,32 @@ html.wes.castle .club-book { background: linear-gradient(180deg, #F6ECD2, #EBDCB
 html.wes.castle .tabs { background: rgba(18,13,10,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 html.wes.castle footer { position: relative; }
 
+
+/* ---------- Castle: house ribbons from the sorting, and portraits that stir ---------- */
+.house { display: none; }
+html.wes.castle .house { display: flex; align-items: center; justify-content: center; gap: 8px; margin: -14px -6px 12px; padding: 9px 10px 14px; color: var(--h2);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--h1) 85%, #fff), var(--h1) 40%, color-mix(in srgb, var(--h1) 80%, #000));
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 50% 100%, 0 calc(100% - 8px)); box-shadow: inset 0 0 0 2px var(--h2); }
+html.wes.castle .tag:has(.house) .reroll { top: 66px; }
+html.wes.castle .house svg { width: 22px; height: 22px; flex: none; filter: drop-shadow(0 1px 1px rgba(0,0,0,.4)); }
+html.wes.castle .house span { font-family: "Harry P", "Grenze Gotisch", Georgia, serif; font-size: 24px; line-height: .9; text-align: left; }
+html.wes.castle .house small { display: block; font-family: var(--futura); font-size: 8.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .85; margin-bottom: 2px; }
+html.wes.castle .house.sorting { animation: sorted 1.1s cubic-bezier(.2,.9,.3,1.2) both; }
+html.wes.castle .house.sorting::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, rgba(255,230,160,.7), transparent 60%); animation: sortglow 1.1s ease-out both; pointer-events: none; }
+html.wes.castle .house { position: relative; }
+@keyframes sorted { 0% { transform: scale(.6) translateY(-8px); opacity: 0; filter: blur(3px); } 60% { transform: scale(1.06); opacity: 1; filter: none; } 100% { transform: none; } }
+@keyframes sortglow { from { opacity: 1; } to { opacity: 0; } }
+html.wes.castle .front .sit { transform-box: fill-box; transform-origin: 50% 100%; }
+html.wes.castle .front .sway { animation: sway 7s ease-in-out infinite; }
+html.wes.castle .front .nod { animation: nod 9s ease-in-out infinite; }
+html.wes.castle .front .cloud { animation: drift 14s ease-in-out infinite alternate; }
+html.wes.castle .front .eyes { transform-box: fill-box; transform-origin: center; animation: blink 6s infinite; }
+@keyframes sway { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-2.2deg); } }
+@keyframes nod { 0%, 70%, 100% { transform: translateY(0); } 78% { transform: translateY(2px) rotate(1.5deg); } 86% { transform: translateY(0); } }
+@keyframes drift { from { transform: translateX(-6px); } to { transform: translateX(10px); } }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@media (prefers-reduced-motion: reduce) { html.wes.castle .front .sit, html.wes.castle .front .eyes, html.wes.castle .house.sorting, html.wes.castle .house.sorting::after { animation: none; } }
+
 /* ---------- tabs: The Shelves / Book Club ---------- */
 .tabs { --acc: var(--barn); --hi: var(--bulb); position: sticky; top: 0; z-index: 30; display: flex; justify-content: center; gap: 6px; padding: 10px 12px calc(10px); padding-top: max(10px, env(safe-area-inset-top)); background: color-mix(in srgb, var(--canvas) 88%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
 .tab { font: 600 13px/1 var(--futura); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); background: none; border: 1.5px solid transparent; border-radius: 999px; padding: 10px 18px; cursor: pointer; }
@@ -1116,6 +1142,29 @@ body.reading { overflow: hidden; }
     'Miscellany': '#77706A',
   };
   const SECTION_ORDER = Object.keys(SECTION_COLORS);
+  // Castle look: every pick is sorted into one of four houses of the library (an original set, matching the banners)
+  const HOUSES = {
+    starward:  { name: 'Starward',  c1: '#8E1C22', c2: '#E0B44E', motto: 'for the bold',      emblem: 'star', secs: ['Fiction', 'Sports', 'Film & TV', 'Los Angeles', 'Music', 'New York'] },
+    moonhollow:{ name: 'Moonhollow',c1: '#1E3A7A', c2: '#C9A774', motto: 'for the curious',   emblem: 'moon', secs: ['Art & Ideas', 'Sci-Fi & Strange', 'In Translation', 'Drama'] },
+    keystone:  { name: 'Keystone',  c1: '#D9AE3A', c2: '#1A1612', motto: 'for the steadfast', emblem: 'key',  secs: ['Memoir & Lives', 'Ireland', 'Business & Media', 'Miscellany'] },
+    folio:     { name: 'Folio',     c1: '#1F5A34', c2: '#D4D8DC', motto: 'for the cunning',   emblem: 'book', secs: ['Mystery & Crime', 'History & Politics', 'Reportage & Travel', 'Stefan Zweig'] },
+  };
+  const EMBLEMS = {
+    star: '<path d="M12 2.5l2.7 6.1 6.6.6-5 4.4 1.5 6.5L12 16.7 6.2 20.1l1.5-6.5-5-4.4 6.6-.6z" fill="currentColor"/>',
+    moon: '<path d="M15 3a9 9 0 1 0 6 15.5A7.2 7.2 0 0 1 15 3z" fill="currentColor"/>',
+    key: '<g fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="6.5" r="3.8"/><path d="M12 10.3V22M12 16.5h4M12 20h3"/></g>',
+    book: '<path d="M12 6c-2-1.6-5-2.2-9-1.6v14c4-.6 7 0 9 1.6 2-1.6 5-2.2 9-1.6v-14c-4-.6-7 0-9 1.6z" fill="currentColor"/><path d="M12 6v14" stroke="rgba(0,0,0,.35)" stroke-width="1.2"/>',
+  };
+  function houseOf(b) {
+    for (const sec of (b.sections || [])) for (const [k, H] of Object.entries(HOUSES)) if (H.secs.includes(sec)) return k;
+    return Object.keys(HOUSES)[hash(b.key) % 4];
+  }
+  function houseBadge(b, anim) {
+    const H = HOUSES[houseOf(b)];
+    const el = h('div', { class: 'house' + (anim ? ' sorting' : ''), style: `--h1:${H.c1};--h2:${H.c2}`, title: `Sorted into ${H.name}, ${H.motto}` });
+    el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${EMBLEMS[H.emblem]}</svg><span><small>Sorted into</small>${H.name}</span>`;
+    return el;
+  }
   const color = s => SECTION_COLORS[s] || '#77706A';
   const LENGTHS = [
     { id: 'any', label: 'Any length', ok: () => true },
@@ -1512,6 +1561,7 @@ body.reading { overflow: hidden; }
     const sec = b.sections[0] || 'Miscellany';
     const held = state.holds.includes(b.key);
     const card = h('div', { class: 'tag' },
+      currentLook() === 'castle' ? houseBadge(b, anim) : null,
       h('span', { class: 'label-chip', style: '--c:' + color(sec) }, sec),
       pick.blind ? h('span', { class: 'label-chip', style: '--c:#A3361F;margin-left:5px' }, 'Blind date') : null,
       h('button', { type: 'button', class: 'reroll', title: 'Swap this book', 'aria-label': `Swap ${main} for another book` }),
@@ -2083,6 +2133,11 @@ body.reading { overflow: hidden; }
       <linearGradient id="kPage" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9DCB8"/><stop offset=".85" stop-color="#F6EDD4"/><stop offset="1" stop-color="#C9B486"/></linearGradient>
       <linearGradient id="kPageR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#E9DCB8"/><stop offset=".85" stop-color="#F6EDD4"/><stop offset="1" stop-color="#C9B486"/></linearGradient>
       <linearGradient id="kGoldT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1B8"/><stop offset=".3" stop-color="#F2C94C"/><stop offset=".55" stop-color="#B8861E"/><stop offset=".72" stop-color="#F7D774"/><stop offset="1" stop-color="#8C6414"/></linearGradient>
+      <linearGradient id="kVarnish" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE7B0" stop-opacity=".18"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+      <filter id="kHaze" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.012" numOctaves="3" seed="21"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .78  0 0 0 0 .5  0 0 0 1.4 -.55"/><feGaussianBlur stdDeviation="6"/></filter>
+      <linearGradient id="kHazeMask" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity=".9"/><stop offset=".7" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <mask id="kHM"><rect x="-300" width="1800" height="560" fill="url(#kHazeMask)"/></mask>
+      <radialGradient id="kShade" cx="600" cy="250" r="760" gradientUnits="userSpaceOnUse"><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".75" stop-color="#05030A" stop-opacity=".35"/><stop offset="1" stop-color="#05030A" stop-opacity=".8"/></radialGradient>
       <linearGradient id="kSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070B22"/><stop offset=".6" stop-color="#16204A"/><stop offset="1" stop-color="#2A3466"/></linearGradient>
       <linearGradient id="kNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1638"/><stop offset=".65" stop-color="#2C3A78"/><stop offset="1" stop-color="#4A5A9A"/></linearGradient>
       <radialGradient id="kPotG" cx=".4" cy=".6" r=".6"><stop offset="0" stop-color="#9CFFB0"/><stop offset="1" stop-color="#1E8A44"/></radialGradient>
@@ -2199,6 +2254,41 @@ body.reading { overflow: hidden; }
         s += `<path d="M${(tx - 40 * k).toFixed(1)} ${(ty + 20 * k).toFixed(1)} L${(tx - 12 * k).toFixed(1)} ${(ty - 8 * k).toFixed(1)} H${(tx + 12 * k).toFixed(1)} L${(tx + 40 * k).toFixed(1)} ${(ty + 20 * k).toFixed(1)} Z" fill="#1F3A2A"/><path d="M${(tx - 40 * k).toFixed(1)} ${(ty + 20 * k).toFixed(1)} H${(tx + 40 * k).toFixed(1)}" stroke="#FFD58A" stroke-width="${(4 * k).toFixed(2)}"/>`;
       }
     }
+    // gilt-framed portraits hung on the nearest bays; their sitters stir now and then
+    {
+      const aff = (q0, q1, q3) => { const [a, b] = P(...q0), [c, d] = P(...q1), [e, f] = P(...q3); return `matrix(${((c - a) / 100).toFixed(4)} ${((d - b) / 100).toFixed(4)} ${((e - a) / 130).toFixed(4)} ${((f - b) / 130).toFixed(4)} ${a.toFixed(1)} ${b.toFixed(1)})`; };
+      const sitters = [
+        // a witch in a tall hat, holding a candle
+        `<rect width="100" height="130" fill="#2A2418"/><ellipse cx="50" cy="40" rx="42" ry="34" fill="#4A3A22" opacity=".55"/>
+         <g class="sit sway"><path d="M18 130 Q22 78 50 70 Q78 78 82 130 Z" fill="#1E2A24"/><ellipse cx="50" cy="56" rx="11" ry="13" fill="#D8B48C"/><path d="M30 46 L50 6 L72 46 Z" fill="#14181A"/><ellipse cx="50" cy="46" rx="26" ry="5" fill="#14181A"/>
+         <g class="eyes"><ellipse cx="45.5" cy="56" rx="1.6" ry="1.4" fill="#2A1A10"/><ellipse cx="54.5" cy="56" rx="1.6" ry="1.4" fill="#2A1A10"/></g>
+         <rect x="72" y="88" width="5" height="16" fill="#EFE5CC"/><path d="M74.5 80 q3 5 0 8 q-3 -3 0 -8Z" fill="#FFD27A"/><circle cx="74.5" cy="84" r="10" fill="#FFC870" opacity=".25"/></g>`,
+        // an old wizard with a long beard and half-moon spectacles
+        `<rect width="100" height="130" fill="#221C2A"/><ellipse cx="50" cy="45" rx="44" ry="36" fill="#3A2A4A" opacity=".5"/>
+         <g class="sit nod"><path d="M14 130 Q18 76 50 70 Q82 76 86 130 Z" fill="#3A1E2E"/><ellipse cx="50" cy="52" rx="12" ry="14" fill="#D8B48C"/><path d="M38 56 Q50 112 62 56 Q56 70 50 70 Q44 70 38 56Z" fill="#E8E2D6"/><path d="M36 44 Q50 30 64 44 Q58 38 50 38 Q42 38 36 44Z" fill="#E8E2D6"/>
+         <g class="eyes"><ellipse cx="45.5" cy="51" rx="1.6" ry="1.4" fill="#2A1A10"/><ellipse cx="54.5" cy="51" rx="1.6" ry="1.4" fill="#2A1A10"/></g><path d="M41 54 h7 M52 54 h7" stroke="#B08A3E" stroke-width="1"/></g>`,
+        // a stern scholar in a ruff, book in hand
+        `<rect width="100" height="130" fill="#1E2420"/><ellipse cx="50" cy="44" rx="40" ry="34" fill="#2E3A30" opacity=".55"/>
+         <g class="sit sway"><path d="M16 130 Q20 80 50 74 Q80 80 84 130 Z" fill="#141414"/><ellipse cx="50" cy="72" rx="22" ry="6" fill="#EFE8DA"/><ellipse cx="50" cy="56" rx="11" ry="13" fill="#CFA884"/><path d="M38 50 Q50 34 62 50 Q60 40 50 39 Q40 40 38 50Z" fill="#3A2A1A"/>
+         <g class="eyes"><ellipse cx="45.5" cy="56" rx="1.6" ry="1.4" fill="#2A1A10"/><ellipse cx="54.5" cy="56" rx="1.6" ry="1.4" fill="#2A1A10"/></g><rect x="26" y="98" width="20" height="14" fill="#7A2A1E"/></g>`,
+        // a castle on a crag at dusk
+        `<rect width="100" height="130" fill="#2A3450"/><rect y="70" width="100" height="60" fill="#1A2234"/><circle cx="70" cy="30" r="9" fill="#F2E6BE"/>
+         <path d="M10 90 L30 60 L44 70 L60 40 L76 66 L92 56 L100 70 V130 H0 V96Z" fill="#141A28"/><path d="M48 52 h6 v-10 l3 -6 l3 6 v10 h6 v14 h-18Z" fill="#0E1220"/><rect x="55" y="54" width="2" height="3" fill="#FFCF6A"/><rect x="61" y="58" width="2" height="3" fill="#FFCF6A"/>
+         <g class="sit cloud"><ellipse cx="30" cy="34" rx="18" ry="4" fill="#8C9ACC" opacity=".35"/></g>`
+      ];
+      let k = 0;
+      for (const sd of [-1, 1]) for (const [z0, z1] of [[2.15, 2.85], [3.5, 4.05]]) {
+        const X = sd * (WX - .02), y0 = 1.55, y1 = .45;
+        const q0 = [X, y0, z0], q1 = [X, y0, z1], q3 = [X, y1, z0], q2 = [X, y1, z1];
+        // frame (thick gilt), then the painting inside it
+        const fz = (z1 - z0) * .1, fy = (y0 - y1) * .08;
+        s += poly([[X, y0 + fy, z0 - fz], [X, y0 + fy, z1 + fz], [X, y1 - fy, z1 + fz], [X, y1 - fy, z0 - fz]], 'url(#kGold)', ' filter="url(#kDrop)"');
+        s += poly([[X, y0 + fy * .45, z0 - fz * .45], [X, y0 + fy * .45, z1 + fz * .45], [X, y1 - fy * .45, z1 + fz * .45], [X, y1 - fy * .45, z0 - fz * .45]], '#6E5428');
+        const m = sd < 0 ? aff(q0, q1, q3) : aff(q1, q0, q2);
+        s += `<g transform="${m}">${sitters[k % sitters.length]}<rect width="100" height="130" fill="url(#kVarnish)"/></g>`;
+        k++;
+      }
+    }
     // the four banners: crimson and gold, blue and bronze, gold and black, green and silver, each with a simple charge
     const banners = [[-2.5, '#8E1C22', '#E0B44E', 'star'], [-1.75, '#1E3A7A', '#C09A64', 'moon'], [1.75, '#E0B23A', '#1A1612', 'key'], [2.5, '#1F5A34', '#D4D8DC', 'book']];
     for (const [bx, c, t, charge] of banners) {
@@ -2298,6 +2388,9 @@ body.reading { overflow: hidden; }
       const [kx, ky] = P(.5, y, 2.05);
       s += `<circle cx="${kx.toFixed(1)}" cy="${(ky - 40).toFixed(1)}" r="60" fill="#FFB45A" opacity=".35" filter="url(#kGlow)"/><ellipse cx="${kx.toFixed(1)}" cy="${ky.toFixed(1)}" rx="16" ry="4" fill="#B08A3E"/><rect x="${(kx - 5).toFixed(1)}" y="${(ky - 34).toFixed(1)}" width="10" height="34" fill="#EFE5CC"/><path d="M${kx.toFixed(1)} ${(ky - 50).toFixed(1)} q5 9 0 15 q-5 -6 0 -15 Z" fill="#FFE39A"/>`;
     }
+    // candle haze hanging in the aisle, and deeper painterly shadow
+    s += `<rect x="-300" width="1800" height="560" fill="#FFD8A0" filter="url(#kHaze)" mask="url(#kHM)" opacity=".22"/>`;
+    s += `<rect x="-300" width="1800" height="560" fill="url(#kShade)"/>`;
     // warmth, deep corners, film grain
     s += `<rect x="-300" width="1800" height="560" fill="url(#kWarm)"/>`;
     s += `<rect x="-300" width="1800" height="560" fill="url(#kVig)"/>`;
