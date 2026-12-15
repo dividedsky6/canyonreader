@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-14T14:38:56Z",
- "count": 206,
+ "generated": "2026-12-15T02:21:35Z",
+ "count": 205,
  "checks": {
   "audible": true,
   "spotify": true,
@@ -831,7 +831,7 @@
     "url": "https://open.spotify.com/show/2bAjh3VuDyiq4CqQiqLgZx",
     "saved": true
    },
-   "cover": "https://i.scdn.co/image/ab676663000022a8116ae751803baab7f7de59f5",
+   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1388195001l/38501.jpg",
    "sections": [
     "Fiction",
     "Los Angeles"
@@ -3586,34 +3586,6 @@
    "note": "Harry Crews's Georgia Gothic: a rattlesnake roundup that goes very wrong. Brutal, wild, short.",
    "audible": false,
    "spotify": false
-  },
-  {
-   "key": "harry-potter-and-the-sorcerers-stone",
-   "title": "Harry Potter and the Sorcerer's Stone",
-   "author": "J.K. Rowling",
-   "isbn": "",
-   "gr": "3",
-   "pages": 16,
-   "year": 2000,
-   "added": "2026-12-09",
-   "on": [
-    "goodreads"
-   ],
-   "audio": false,
-   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1474154022l/3.jpg",
-   "ol": 276518,
-   "sections": [
-    "Sci-Fi & Strange",
-    "Fiction"
-   ],
-   "audible": {
-    "mins": 521,
-    "narrator": "Hugh Laurie",
-    "url": "https://www.audible.com/pd/B0F14RPXHR"
-   },
-   "spotify": {
-    "url": "https://open.spotify.com/show/2IEBhnu61ieYGFRPEJIO40"
-   }
   },
   {
    "key": "screenplay",
