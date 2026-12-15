@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Marnie's Holiday: a seminar</title>
+<!-- Copied into Shelf Life from dividedsky's BookTok chat with Claude:
+     Part One's seminar, continued for Part Two and the whole book. -->
+<style>
+:root{
+  /* layout: vertical reading-log scroll — ripple-textured black ground throughout,
+     a sticky lens toggle, section "plates" that expand in place rather than paginate */
+  --ink:#eef3f5;
+  --ink-dim:#aebcc2;
+  --void:#05080a;
+  --void-2:#0b1318;
+  --ice:#9fd4e8;
+  --ice-dim:#5d8a9c;
+  --gold:#c9a24a;
+  --gold-bright:#e4c06a;
+  --crimson:#8a2f3a;
+  --line:rgba(159,212,232,0.16);
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --display: 'Fraunces', var(--serif);
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+
+*{box-sizing:border-box;}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;
+  background:var(--void);
+  color:var(--ink);
+  font-family:var(--serif);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  padding-left:max(16px, env(safe-area-inset-left,0px));
+  padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+img{max-width:100%}
+::selection{ background:var(--gold); color:var(--void); }
+
+/* ---------- ripple ground, fixed behind everything ---------- */
+#ripple{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:var(--void);
+}
+.vignette{
+  position:fixed; inset:0; z-index:1; pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(159,212,232,0.10), transparent 55%),
+    radial-gradient(ellipse at 50% 110%, rgba(0,0,0,0.6), transparent 60%);
+}
+
+.wrap{ position:relative; z-index:2; max-width:760px; margin:0 auto; padding:0 0 8rem; }
+
+/* ---------- header / hero ---------- */
+header.hero{
+  padding-top: 3.5rem;
+  padding-bottom:3rem;
+  text-align:center;
+  border-bottom:1px solid var(--line);
+  margin-bottom:2.5rem;
+}
+.kicker{
+  font-family:var(--mono); font-size:0.72rem; letter-spacing:0.22em;
+  text-transform:uppercase; color:var(--ice-dim); margin-bottom:1rem;
+}
+.kicker .dot{ color:var(--gold); }
+h1.title{
+  font-family:var(--display); font-weight:600; font-style:italic;
+  font-size:clamp(2.1rem, 7vw, 3.4rem);
+  letter-spacing:-0.01em;
+  margin:0 0 0.5rem;
+  background:linear-gradient(180deg, var(--ink) 20%, var(--ice) 75%, var(--ice-dim));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  text-shadow:0 0 40px rgba(159,212,232,0.15);
+  text-wrap:balance;
+}
+.subtitle{
+  font-family:var(--serif); font-size:1.05rem; color:var(--ink-dim);
+  max-width:520px; margin:0 auto 1.25rem; text-wrap:balance;
+}
+.medal{
+  display:inline-flex; align-items:center; gap:0.5rem;
+  font-family:var(--mono); font-size:0.68rem; letter-spacing:0.08em;
+  color:var(--gold-bright); border:1px solid rgba(201,162,74,0.4);
+  padding:0.35rem 0.8rem; border-radius:100px; background:rgba(201,162,74,0.07);
+}
+.medal svg{ width:14px; height:14px; }
+
+/* ---------- sticky lens toggle ---------- */
+.lensbar{
+  position:sticky; top:0; z-index:5;
+  display:flex; justify-content:center; gap:0; padding:0.85rem 0;
+  background:rgba(5,8,10,0.86); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line); margin-bottom:2.5rem;
+}
+.lens-inner{ display:flex; gap:0.25rem; background:var(--void-2); border:1px solid var(--line); border-radius:100px; padding:0.25rem; }
+.lens-btn{
+  font-family:var(--mono); font-size:0.68rem; letter-spacing:0.05em; text-transform:uppercase;
+  color:var(--ink-dim); background:transparent; border:none; border-radius:100px;
+  padding:0.5rem 0.9rem; cursor:pointer; transition:color .2s, background .2s;
+  white-space:nowrap;
+}
+.lens-btn.active{ color:var(--void); background:var(--ice); font-weight:600; }
+.lens-btn:hover:not(.active){ color:var(--ink); }
+
+/* ---------- section intros ---------- */
+section.block{ margin-bottom:4rem; }
+.block-head{ margin-bottom:1.5rem; }
+.eyebrow{
+  font-family:var(--mono); font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:0.6rem;
+}
+h2{
+  font-family:var(--display); font-weight:600; font-size:clamp(1.5rem,4.5vw,2rem);
+  color:var(--ink); margin:0 0 0.75rem; text-wrap:balance;
+}
+h3{ font-family:var(--display); font-weight:600; font-size:1.2rem; color:var(--ice); margin:0 0 0.5rem; }
+p{ color:var(--ink-dim); margin:0 0 1rem; }
+p.lead{ color:var(--ink); font-size:1.08rem; }
+a{ color:var(--ice); }
+strong{ color:var(--ink); font-weight:600; }
+em.title-ital{ font-style:italic; color:var(--ink); }
+
+/* ---------- reading log (27 sections) ---------- */
+.log{ border-top:1px solid var(--line); }
+.entry{ border-bottom:1px solid var(--line); }
+.entry-head{
+  width:100%; text-align:left; background:transparent; border:none; cursor:pointer;
+  display:grid; grid-template-columns:2.6rem 1fr auto; align-items:center; gap:1rem;
+  padding:1rem 0; color:inherit; font-family:inherit;
+}
+.entry-num{
+  font-family:var(--mono); font-size:0.85rem; color:var(--gold);
+  border:1px solid rgba(201,162,74,0.35); border-radius:50%;
+  width:2.2rem; height:2.2rem; display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+}
+.entry-title{ font-family:var(--display); font-weight:500; font-size:1rem; color:var(--ink); }
+.entry-sub{ display:block; font-family:var(--serif); font-size:0.82rem; color:var(--ink-dim); font-style:italic; margin-top:0.15rem; }
+.chev{ color:var(--ice-dim); transition:transform .25s; flex-shrink:0; }
+.entry[open] .chev{ transform:rotate(90deg); }
+.entry-head::-webkit-details-marker{ display:none; }
+.entry summary{ list-style:none; }
+.entry-body{ padding:0 0 1.5rem 3.6rem; }
+.lens-text{ display:none; }
+.lens-text.active{ display:block; animation:fadein .3s ease; }
+@keyframes fadein{ from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);} }
+.lens-text p{ font-size:0.95rem; margin-bottom:0.8rem; }
+.lens-text p:last-child{ margin-bottom:0; }
+.tag-row{ display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.9rem; }
+.tag{
+  font-family:var(--mono); font-size:0.65rem; letter-spacing:0.04em; text-transform:uppercase;
+  color:var(--ice-dim); border:1px solid var(--line); border-radius:4px; padding:0.2rem 0.5rem;
+}
+.tag.ref{ color:var(--gold); border-color:rgba(201,162,74,0.3); }
+
+/* ---------- discourse / seminar prompt cards ---------- */
+.prompt-card{
+  border:1px solid var(--line); border-left:2px solid var(--ice);
+  background:linear-gradient(90deg, rgba(159,212,232,0.05), transparent 60%);
+  padding:1.1rem 1.3rem; border-radius:2px; margin:1.5rem 0;
+}
+.prompt-card .pc-label{ font-family:var(--mono); font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--ice); margin-bottom:0.5rem; }
+.prompt-card p{ margin-bottom:0; font-size:0.95rem; }
+.reveal-wrap{ margin-top:1rem; }
+.reveal-btn{
+  font-family:var(--mono); font-size:0.72rem; letter-spacing:0.05em; text-transform:uppercase;
+  color:var(--void); background:var(--gold); border:none; border-radius:3px;
+  padding:0.5rem 0.9rem; cursor:pointer;
+}
+.reveal-btn:hover{ background:var(--gold-bright); }
+.reveal-body{ display:none; margin-top:0.9rem; padding-top:0.9rem; border-top:1px dashed var(--line); font-size:0.93rem; color:var(--ink-dim); }
+.reveal-body.shown{ display:block; animation:fadein .3s ease; }
+.reveal-body p:last-child{ margin-bottom:0; }
+
+/* ---------- lineage / references grid ---------- */
+.grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:1.5rem;}
+.card{ background:var(--void); padding:1.2rem; }
+.card h4{ font-family:var(--display); font-size:1rem; color:var(--ink); margin:0 0 0.4rem; }
+.card .role{ font-family:var(--mono); font-size:0.65rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); margin-bottom:0.6rem; display:block; }
+.card p{ font-size:0.88rem; margin-bottom:0; }
+
+/* ---------- map ---------- */
+.map-wrap{ border:1px solid var(--line); background:var(--void-2); padding:1.2rem; margin-top:1.5rem; border-radius:3px; }
+.map-legend{ display:flex; gap:1.3rem; margin-bottom:0.9rem; flex-wrap:wrap; }
+.legend-item{ display:flex; align-items:center; gap:0.4rem; font-family:var(--mono); font-size:0.68rem; color:var(--ink-dim); text-transform:uppercase; letter-spacing:0.04em; }
+.legend-dot{ width:9px; height:9px; border-radius:50%; flex-shrink:0; }
+.legend-dot.real{ background:var(--ice); box-shadow:0 0 6px var(--ice); }
+.legend-dot.fict{ background:var(--gold); box-shadow:0 0 6px var(--gold); }
+svg#coastmap{ width:100%; height:auto; display:block; }
+.map-pt{ cursor:pointer; outline:none; }
+.map-pt circle{ transition:r .15s; }
+.map-pt:hover circle{ r:7; }
+#mapCaption{ margin-top:0.9rem; padding-top:0.9rem; border-top:1px solid var(--line); min-height:3.5rem; }
+#mapCaption .mc-name{ font-family:var(--display); color:var(--ink); font-size:1rem; display:block; margin-bottom:0.3rem; }
+#mapCaption .mc-kind{ font-family:var(--mono); font-size:0.65rem; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.4rem; display:block; }
+#mapCaption .mc-kind.real{ color:var(--ice); }
+#mapCaption .mc-kind.fict{ color:var(--gold); }
+#mapCaption p{ font-size:0.88rem; margin:0; }
+
+/* ---------- pull quote ---------- */
+blockquote.pull{
+  font-family:var(--display); font-style:italic; font-size:1.25rem; color:var(--ice);
+  border-left:2px solid var(--gold); padding-left:1.2rem; margin:2rem 0; text-wrap:balance;
+}
+blockquote.pull cite{ display:block; font-family:var(--mono); font-style:normal; font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-dim); margin-top:0.6rem; }
+
+/* ---------- footer ---------- */
+footer{ border-top:1px solid var(--line); padding-top:2rem; margin-top:3rem; text-align:center; }
+footer p{ font-size:0.78rem; color:var(--ink-dim); max-width:460px; margin:0 auto; }
+footer .srclist{ font-family:var(--mono); font-size:0.68rem; margin-top:1rem; display:flex; flex-direction:column; gap:0.3rem; }
+
+@media (max-width:520px){
+  .entry-head{ grid-template-columns:2rem 1fr auto; gap:0.7rem; }
+  .entry-body{ padding-left:2.7rem; }
+  .lens-inner{ width:100%; justify-content:space-between; }
+  .lens-btn{ padding:0.5rem 0.5rem; font-size:0.62rem; flex:1; text-align:center; }
+}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<canvas id="ripple"></canvas>
+<div class="vignette"></div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="kicker">A SEMINAR <span class="dot">·</span> PART TWO <span class="dot">·</span> &ldquo;MARNIE&rsquo;S HOLIDAY&rdquo; <span class="dot">·</span> AND THE WHOLE BOOK</div>
+    <h1 class="title">You Aren&rsquo;t Him</h1>
+    <p class="subtitle">The second half of M. John Harrison's <em class="title-ital">The End of Everything</em>: the drive north, the auberge, the ashes, and what the whole thing adds up to once you've closed it.</p>
+    <div class="medal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg>
+      WINNER, BOOKER PRIZE 2026
+    </div>
+  </header>
+
+  <div class="lensbar">
+    <div class="lens-inner">
+      <button class="lens-btn active" data-lens="happens">What Happens</button>
+      <button class="lens-btn" data-lens="means">What It Means</button>
+      <button class="lens-btn" data-lens="talking">What It's Talking About</button>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="block-head">
+      <div class="eyebrow">Before We Start</div>
+      <h2>The shape of the thing</h2>
+    </div>
+    <p class="lead">Part Two is called &ldquo;Marnie&rsquo;s Holiday&rdquo;, the title Part One promised back in its third section. It's much shorter: eleven sections against Part One's twenty-eight. It's also a road novel. Phillip is ashes in a biscuit tin on the passenger seat, and the thing that washed up on the tideline is behind the wheel of his Lancia.</p>
+    <p><strong>Marnie</strong> travels north along a coast that is England and isn't: endless summer, resort towns with jazz and estate agents, balconies selling a view of a continent that has gone missing. <strong>The driver</strong>, the artefact grown up, learns fast, brings her presents, and starts to look like someone she knew. Then they stop at an old inn, and someone serves her fruit.</p>
+    <p>Use the lenses above as before. Below the log there's a map of the drive and a section that looks back over the <strong>whole book</strong>: its themes, what critics made of the ending, and where the guides disagree.</p>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <div class="eyebrow">Reading Log</div>
+      <h2>Eleven sections, in order</h2>
+      <p>Tap any entry to open it in whichever lens is selected above.</p>
+    </div>
+    <div class="log" id="log"></div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <div class="eyebrow">Where Is This, Actually</div>
+      <h2>The drive north</h2>
+    </div>
+    <p>Part One stayed on the Kent coast. Part Two drives away from it: up off the chalk, along a &ldquo;forgotten coast&rdquo; of resort towns, to an inn, and finally to a hill looking down into the London Basin. The waypoints are invented and the destination is real. The book ends over real South London streets.</p>
+    <div class="map-wrap">
+      <div class="map-legend">
+        <div class="legend-item"><span class="legend-dot real"></span> Real place</div>
+        <div class="legend-item"><span class="legend-dot fict"></span> Fictional (in the novel)</div>
+      </div>
+      <svg id="coastmap" viewBox="0 0 640 280" aria-label="Schematic map of Marnie's drive from the coast to London"></svg>
+      <div id="mapCaption">
+        <span class="mc-name">Tap a point on the route</span>
+        <p>Marnie's holiday, from the coast to the city, in the order she drives it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <div class="eyebrow">Looking Back</div>
+      <h2>What the whole book adds up to</h2>
+    </div>
+    <p>Now that you've finished it, here's how readers, guides and Harrison himself have described it. These are the arguments being made about the book, not a verdict.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="role">Harrison, in his own words</span>
+        <h4>Getting used to it</h4>
+        <p>Asked about the novel, Harrison put its view of disaster in one line: what you do with a disaster is get used to it. Part Two is that idea at full length. The holiday goes on, the hotels stay open and nobody looks up.</p>
+      </div>
+      <div class="card">
+        <span class="role">Theme</span>
+        <h4>Capitalism as slow catastrophe</h4>
+        <p>One study guide's headline theme. The iGhetti arrive first in the City of London, and the coast was hollowed out before anything fell. In Part Two the decline is sold back as leisure: estate agents, light shows, a view of a missing continent.</p>
+      </div>
+      <div class="card">
+        <span class="role">Theme</span>
+        <h4>Insularity and the myth of the past</h4>
+        <p>The same guide reads the book as a warning about a country mythologizing itself. Heritage inns, saint-king names and seaside nostalgia keep turning up as places to hide from what's actually happening.</p>
+      </div>
+      <div class="card">
+        <span class="role">Theme</span>
+        <h4>The end of a hegemony</h4>
+        <p>Read this way, the &ldquo;end of everything&rdquo; is really the end of one kind of everything: an order that assumed it would last. The old men lifting off their memorial benches and blowing out to sea are its clearest image.</p>
+      </div>
+      <div class="card">
+        <span class="role">Critical reading</span>
+        <h4>The real disaster is not knowing</h4>
+        <p>A Strange Horizons review argues the catastrophe is epistemic: self-deception and the failure to see other people as fully real. Everyone, Marnie included, keeps preferring the version of things they can bear.</p>
+      </div>
+      <div class="card">
+        <span class="role">Booker reading guide</span>
+        <h4>Imitation and intelligence</h4>
+        <p>The prize's own guide asks how the artefact explores artificial intelligence: whether an imitation can be told apart from the real thing. Part Two makes it personal. The driver is a Phillip built from Marnie's memories and wishes.</p>
+      </div>
+      <div class="card">
+        <span class="role">Where the guides disagree</span>
+        <h4>How Phillip died</h4>
+        <p>One chapter-by-chapter guide says Marnie's gun goes off by accident during their quarrel. Another summary says she shoots him after he tells her he plans to leave with the artefact. It's worth rereading the end of Part One yourself. The book's refusal to settle things may extend to this too.</p>
+      </div>
+    </div>
+    <blockquote class="pull">
+      &ldquo;What you do with a disaster is to get used to it.&rdquo;
+      <cite>&mdash; M. John Harrison, interviewed in Minor Literatures, 2026</cite>
+    </blockquote>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <div class="eyebrow">For Discussion</div>
+      <h2>Four questions for after the last page</h2>
+      <p>Nothing is scored. Answer for yourself first, then open the angle.</p>
+    </div>
+
+    <div class="prompt-card">
+      <div class="pc-label">Question One</div>
+      <p>Marnie tells the driver it isn't Phillip, then shoots it, then eats it, and seems to gain what it knew. Why refuse the substitute but take its knowledge?</p>
+      <div class="reveal-wrap">
+        <button class="reveal-btn" data-target="r1">Reveal an angle</button>
+        <div class="reveal-body" id="r1">
+          <p>One reading: she refuses the comfort, not the knowledge. The driver offers her Phillip rebuilt from her own memories and desires, a family made to order, and accepting it would mean living inside her own longing. Eating it turns that around. She takes what it learned (she can drive now) without pretending it's him. It's grim, and very Harrison: the only honest way through grief here is to swallow it.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="pc-label">Question Two</div>
+      <p>The wind won't take Phillip's ashes. They blow back onto Marnie, and she licks the last of them from her palm. What does the book do with grief, in the end?</p>
+      <div class="reveal-wrap">
+        <button class="reveal-btn" data-target="r2">Reveal an angle</button>
+        <div class="reveal-body" id="r2">
+          <p>Scattering ashes is supposed to be a letting-go. Here the world refuses the ritual, so Marnie keeps him in the most literal way possible. Set it beside the driver's flesh and the fruit: Part Two is full of things taken inside the body. The novel seems less interested in closure than in carrying things. Then she buries the empty tin and calls once more for her lost dog. It's a small, ordinary goodbye after an extraordinary one.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="pc-label">Question Three</div>
+      <p>Hampson's last saved page says the iGhetti didn't come <em>from</em> somewhere else. They arrived by reconfiguring the plane itself, closer to a mirage than an invasion. Does knowing that change anything?</p>
+      <div class="reveal-wrap">
+        <button class="reveal-btn" data-target="r3">Reveal an angle</button>
+        <div class="reveal-body" id="r3">
+          <p>It's the nearest thing the book offers to an explanation, and it arrives too late to matter. That's the point, and it fits Harrison's stated subject from Part One, the failure of explanation. By the time Marnie remembers the theory, the iGhetti are simply part of the sky, gliding over Catford and Lewisham like chandeliers. Understanding the catastrophe and living with it turn out to be different jobs.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="pc-label">Question Four</div>
+      <p>The book ends with Marnie driving down into London under a calm sky, followed by blank pages. Is it the end of everything, or not?</p>
+      <div class="reveal-wrap">
+        <button class="reveal-btn" data-target="r4">Reveal an angle</button>
+        <div class="reveal-body" id="r4">
+          <p>The Financial Times review notes the ending looks conventional, and the blank pages that follow hand the choice to you. You can accept the title's end, or imagine an ambiguous present that just continues. Locus found a small, ambiguous grain of hope in a remark about another world coming along. Either way, Marnie goes on: older, alone, carrying what she's taken in, driving into the city instead of away from it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Section summaries and readings are written for Shelf Life's Book Club from published plot guides, the Booker Prize reading guide, reviews and interviews. Nothing from the novel is reproduced beyond section titles and one short line. Where sources disagree, this page says so.</p>
+    <div class="srclist">
+      <a href="https://ursummary.com/the-end-of-everything-summary-by-chapter-m-john-harrison/" target="_blank" rel="noopener">ursummary.com &mdash; Summary by Chapter</a>
+      <a href="https://ursummary.com/the-end-of-everything-by-m-john-harrison-summary/" target="_blank" rel="noopener">ursummary.com &mdash; Summary and Ending Explained</a>
+      <a href="https://www.supersummary.com/the-end-of-everything-m-john-harrison/summary/" target="_blank" rel="noopener">SuperSummary &mdash; Plot Summary</a>
+      <a href="https://thebookerprizes.com/the-booker-library/features/reading-guide-the-end-of-everything-by-m-john-harrison" target="_blank" rel="noopener">Booker Prize &mdash; Reading Guide</a>
+      <a href="https://strangehorizons.com/wordpress/non-fiction/the-end-of-everything-by-m-john-harrison/" target="_blank" rel="noopener">Strange Horizons &mdash; Review</a>
+      <a href="https://minorliteratures.com/2026/06/18/the-older-i-get-the-more-i-distrust-discourse-an-interview-with-m-john-harrison-cristina-politano/" target="_blank" rel="noopener">Minor Literatures &mdash; Interview with M. John Harrison</a>
+      <a href="https://www.bookishelf.com/the-end-of-everything-by-m-john-harrison/" target="_blank" rel="noopener">Bookishelf &mdash; Review</a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ===================== DATA ===================== */
+/* Verified section-by-section spine for Part One ("War in Heaven"), 27 entries,
+   built from ursummary.com's chapter breakdown + SuperSummary + Booker reading guide. */
+var SECTIONS = [
+  { n:1, title:"Forgotten coast", sub:"Down off the chalk, the driver at the wheel",
+    happens:"With Phillip cremated, Marnie sets off in his Lancia. The artefact, which she now calls &lsquo;the driver&rsquo;, does the driving. They come down off the chalk into a run of seaside resorts on a coast that feels subtly wrong: perpetual summer, towns advertising their view of the continent that went missing. Marnie's memory slips more often, and the driver's hands have finished forming, with nails that glow like metal.",
+    means:"Part One promised Marnie a holiday, and here it is, inside out: the trip you take after the world has ended. The imitation taking the wheel makes the last image of Part One literal. The thing that copied Phillip now does what he did, and the plot goes where it steers.",
+    talking:"Declining British seaside resorts are a real and much-studied story, and the book's towns live off the view of a continent that's gone. Read as a post-Brexit joke, it's a holiday coast whose main attraction is Europe's absence.",
+    tags:["marnie","driver","place"] },
+  { n:2, title:"The Peppermint Bay Hotel", sub:"Gifts in the night",
+    happens:"Marnie checks into a seafront hotel and hands a child golden snowflakes from her bag. Every night the driver brings her strange presents: chess pieces, tampons, an old man's shirt. At three in the morning she hears something dragging itself up the shingle.",
+    means:"The gifts are the driver's version of care, learned by watching people: affection performed with salvage. And the sea is still delivering. Whatever came ashore in Part One wasn't the last of it.",
+    talking:"Part One's beachcombing economy, where value comes from what washes up, has turned into a gift economy. The same junk is now a love language.",
+    tags:["driver","marnie"] },
+  { n:3, title:"The possibilities of the space", sub:"North on the coast roads",
+    happens:"They wind north toward London through towns with odd names, jazz bars, estate agents and light shows. The driver learns to read in a single day and gets more articulate by the hour, while Marnie struggles to keep hold of who she is.",
+    means:"The two arcs cross here: the copy is gaining a self as the original loses hers. The title is pure property-brochure language, the phrase an agent uses to sell an empty room, applied to the end of the world.",
+    talking:"Regeneration-speak (&lsquo;potential&rsquo;, &lsquo;the possibilities of the space&rsquo;) is a real dialect of coastal gentrification. Harrison satirises it in Part One and lets it run unchecked here.",
+    tags:["driver","key","ref"] },
+  { n:4, title:"Sugar-free jelly", sub:"A pistol at the café table",
+    happens:"In a café, Marnie takes out Phillip's pistol, puts it on the table and asks a group of tourists what she ought to do with it. They laugh it off. She leaves on the driver's arm.",
+    means:"An old woman with a gun asks strangers for moral guidance, and nobody can give it, or even take the question seriously. It's the book's flat affect at its starkest: violence and politeness at the same table, neither changing the other.",
+    talking:"The title is a diet-culture product, the kind of small consumer detail Harrison uses for a society still choosing low-sugar options as everything ends.",
+    tags:["marnie","key"] },
+  { n:5, title:"The auberge", sub:"The fruit",
+    happens:"They reach an old sandstone inn, the Auberge St Edward. The girl who works there serves Marnie a fruit, and Marnie falls violently ill. The driver carries her inside through a thunderstorm.",
+    means:"The start of the book's last transformation: being fed. The forbidden-fruit echo is hard to miss. Marnie takes in something from the other side, and it changes her.",
+    talking:"An &lsquo;auberge&rsquo; named for a saint is heritage hospitality, the old coaching inn repackaged as an experience. The novel keeps finding national nostalgia where people go to hide.",
+    tags:["marnie","fruit","key"] },
+  { n:6, title:"Friends from the sea", sub:"Fever",
+    happens:"Bedridden with fever, Marnie hallucinates sea creatures, and the fruit girl appears to her as a 1930s child star. At night the driver roams the Old Town, where invisible &lsquo;friends&rsquo; from the sea bring it scavenged gifts, like china cups and packs of diazepam.",
+    means:"The driver isn't alone. It has a society, and the arrival is a population, not a single visitor. What the friends bring back says a lot: teacups and tranquillisers, the residue of English life.",
+    talking:"Seeing the girl as a 1930s child star (one guide names Shirley Temple) borrows an image of manufactured, marketable innocence, the cutest thing an industry ever sold.",
+    tags:["driver","fruit","ref"] },
+  { n:7, title:"The murmuration", sub:"The old men leave",
+    happens:"Recovering, Marnie watches thousands of ghostly old men rise at dusk from the memorial benches along the front and swirl out to sea like starlings. She reads the names on the benches, then shares a meal with the driver.",
+    means:"Arguably the most beautiful image in the book, and one of its most pointed: a whole generation, the men who ran the place, lifting off and leaving. If the novel is about the end of one order rather than the world, this is where it says so.",
+    talking:"Memorial benches with brass plaques line real British seafronts, and starling murmurations over piers are a famous winter sight. Harrison fuses the two into a mass departure.",
+    tags:["marnie","key","ref"] },
+  { n:8, title:"You aren't him", sub:"The offer",
+    happens:"Marnie studies the driver's face and sees Phillip at the edge between childhood and adolescence. The driver says it feels Phillip is with them, and she tells it that it isn't him. Then a cabinet in their room opens and the driver and the fruit girl step out. They tell her the driver is a new Phillip made from her memories and desires, that her illness was a pregnancy (she is &lsquo;pregnant with Phillip&rsquo;), and that she should eat the artefact. Her shadow takes the same jaw-like shape she saw before Phillip died.",
+    means:"The book's open question from Part One, whether imitation can become identity, is asked straight out and answered. Marnie's four words are this page's title. What they offer her is family made to order, built from her own longing. She sees it for what it is.",
+    talking:"It reads naturally as a parable about AI: a system that learns from everything you've lost and gives it back shaped to your wishes. The Booker guide asks readers to think about exactly this.",
+    tags:["driver","marnie","key"] },
+  { n:9, title:"The unreliability of the received", sub:"Two shots, two days",
+    happens:"Marnie shoots the driver and the fruit girl. She throws the pistol and Hampson's notebook into the sea. Over two days she eats slices of the driver's flesh, which seems to pass its knowledge to her, and she can now drive the Lancia herself. She heads north alone. Both of them regenerate after she's gone.",
+    means:"Refusal and appetite at once. She won't let the copy be Phillip, but she takes what it learned. And none of it is final: they grow back, which is the novel's view of catastrophe in miniature. Nothing ends cleanly.",
+    talking:"&lsquo;The received&rsquo; is a pun with layers: received wisdom, received pronunciation, and Hampson's &lsquo;receivers&rsquo;, the people wired to iGhetti signals in Part One.",
+    tags:["marnie","driver","key"] },
+  { n:10, title:"Eggs!", sub:"The farmer, and the afterlife",
+    happens:"Outside the inn, the old man who circles his field on a little tractor, never seeming to plant anything, digs up smooth oval stones, calls them eggs and throws them for his dog. Somewhere else, in a light-filled afterlife, the fruit girl and the driver talk about learning to speak and slipping between planes, agree that everything offered is both an offering and a joke, and laugh.",
+    means:"A comic grace note before the end. The farmer is a spirit of the place, working land that yields only stones. The aliens' afterlife is the book's strangest tonal turn: the beings who caused all this find it funny, and maybe even sweet.",
+    talking:"A guide calls the farmer the genius loci, the Roman idea of a place's guardian spirit. The fruit girl's laughter on the &lsquo;Good Ship Lollipop&rsquo; nods to Shirley Temple's song from the 1934 film Bright Eyes.",
+    tags:["fruit","driver","ref"] },
+  { n:11, title:"Scattering the ashes", sub:"Into London",
+    happens:"Marnie drives to a high hill above the London Basin with the biscuit tin. Every handful of ashes she throws blows back onto her, so she licks the last from her palm. She remembers a saved page of Hampson's diary: the iGhetti didn't come from another plane but arrived by reconfiguring it, more mirage than invasion. She buries the empty tin in the woods, calls once more for her lost dog Andrew, and drives down into London under a calm sky while the iGhetti glide over Catford and Lewisham like vast chandeliers. Then the blank pages.",
+    means:"No catastrophe and no rescue. Grief here isn't released, it's taken in, like the ashes, the fruit and the flesh. The explanation arrives and changes nothing. Marnie goes toward the city rather than away from it, which may be the only hope the book allows.",
+    talking:"Catford and Lewisham are real South London districts, and the London Basin is real geology, a bowl ringed by chalk hills. The holiday ends somewhere you could take a bus to.",
+    tags:["marnie","key","ending"] }
+];
+
+var COASTMAP_POINTS = [
+  { x:150, y:142, name:"the forgotten coast", kind:"fict", note:"Invented. The resort coast Marnie and the driver drive along after leaving the chalk: perpetual summer, towns advertising a view of the missing continent (sections 1 to 3)." },
+  { x:215, y:116, name:"Peppermint Bay Hotel", kind:"fict", note:"Invented. The seafront hotel where the driver brings Marnie its nightly gifts and something drags itself up the shingle at 3 a.m. (section 2)." },
+  { x:285, y:92, name:"Auberge St Edward", kind:"fict", note:"Invented. The old sandstone inn and its Old Town: the fruit, the fever, the murmuration of old men off the benches, the shooting, the farmer and his stone eggs (sections 5 to 10)." },
+  { x:372, y:54, name:"above the London Basin", kind:"real", note:"The London Basin is real geology: the bowl London sits in, ringed by chalk hills. From a high hill on its rim Marnie tries to scatter Phillip's ashes (section 11)." },
+  { x:452, y:42, name:"Catford & Lewisham", kind:"real", note:"Real South London districts. The novel's last image has the iGhetti gliding over them like glittering chandeliers as Marnie drives down into the city." },
+  { x:478, y:18, name:"the Square Mile", kind:"real", note:"The City of London, where the Booker guide says the iGhetti first arrived: the place the whole catastrophe started, and where the book's last drive is heading." }
+];
+
+/* ===================== LENS LOGIC ===================== */
+var currentLens = "happens";
+var lensBtns = document.querySelectorAll(".lens-btn");
+lensBtns.forEach(function(btn){
+  btn.addEventListener("click", function(){
+    lensBtns.forEach(function(b){ b.classList.remove("active"); });
+    btn.classList.add("active");
+    currentLens = btn.getAttribute("data-lens");
+    document.querySelectorAll(".lens-text").forEach(function(el){
+      el.classList.toggle("active", el.getAttribute("data-lens") === currentLens);
+    });
+  });
+});
+
+/* ===================== BUILD READING LOG ===================== */
+var logEl = document.getElementById("log");
+var frag = document.createDocumentFragment();
+
+SECTIONS.forEach(function(s){
+  var details = document.createElement("details");
+  details.className = "entry";
+
+  var summary = document.createElement("summary");
+  summary.className = "entry-head";
+  summary.innerHTML =
+    '<span class="entry-num">' + s.n + '</span>' +
+    '<span>' +
+      '<span class="entry-title">' + s.title + '</span>' +
+      '<span class="entry-sub">' + s.sub + '</span>' +
+    '</span>' +
+    '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>';
+  details.appendChild(summary);
+
+  var body = document.createElement("div");
+  body.className = "entry-body";
+
+  ["happens","means","talking"].forEach(function(lens){
+    var p = document.createElement("div");
+    p.className = "lens-text" + (lens === currentLens ? " active" : "");
+    p.setAttribute("data-lens", lens);
+    p.innerHTML = "<p>" + s[lens] + "</p>";
+    body.appendChild(p);
+  });
+
+  if (s.tags && s.tags.length){
+    var tagRow = document.createElement("div");
+    tagRow.className = "tag-row";
+    s.tags.forEach(function(t){
+      var span = document.createElement("span");
+      span.className = "tag" + (t === "ref" || t === "quote" || t === "key" ? " ref" : "");
+      var label = { phillip:"Phillip", marnie:"Marnie", hampson:"Hampson", alice:"Alice", driver:"the driver", fruit:"the fruit girl", ending:"the ending",
+                    object:"the artefact", place:"place", opening:"opening", structure:"structure",
+                    worldbuilding:"worldbuilding", ref:"real reference", quote:"quotable", key:"turning point" }[t] || t;
+      span.textContent = label;
+      tagRow.appendChild(span);
+    });
+    body.appendChild(tagRow);
+  }
+
+  details.appendChild(body);
+  frag.appendChild(details);
+});
+logEl.appendChild(frag);
+
+/* ===================== REVEAL BUTTONS (discussion prompts) ===================== */
+document.querySelectorAll(".reveal-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var target = document.getElementById(btn.getAttribute("data-target"));
+    var showing = target.classList.toggle("shown");
+    btn.textContent = showing ? "Hide the critical angle" : "Reveal the critical angle";
+  });
+});
+
+/* ===================== COASTAL MAP ===================== */
+var svgNS = "http://www.w3.org/2000/svg";
+var mapSvg = document.getElementById("coastmap");
+var mapCaption = document.getElementById("mapCaption");
+
+// simple coastline path (decorative, schematic — not a literal survey)
+var coastPath = document.createElementNS(svgNS, "path");
+coastPath.setAttribute("d", "M20,200 Q100,160 180,140 T340,90 T560,55 L560,280 L20,280 Z");
+coastPath.setAttribute("fill", "rgba(159,212,232,0.05)");
+coastPath.setAttribute("stroke", "rgba(159,212,232,0.25)");
+coastPath.setAttribute("stroke-width", "1.5");
+mapSvg.appendChild(coastPath);
+
+var coastLine = document.createElementNS(svgNS, "path");
+coastLine.setAttribute("d", "M20,200 Q100,160 180,140 T340,90 T560,55");
+coastLine.setAttribute("fill", "none");
+coastLine.setAttribute("stroke", "var(--ice-dim)");
+coastLine.setAttribute("stroke-width", "1");
+coastLine.setAttribute("stroke-dasharray", "2 4");
+mapSvg.appendChild(coastLine);
+
+var channelLabel = document.createElementNS(svgNS, "text");
+channelLabel.setAttribute("x", "300");
+channelLabel.setAttribute("y", "230");
+channelLabel.setAttribute("fill", "var(--ice-dim)");
+channelLabel.setAttribute("font-family", "JetBrains Mono, monospace");
+channelLabel.setAttribute("font-size", "10");
+channelLabel.setAttribute("letter-spacing", "0.15em");
+channelLabel.setAttribute("text-anchor", "middle");
+channelLabel.textContent = "THE SEA";
+mapSvg.appendChild(channelLabel);
+var route = document.createElementNS(svgNS, "path");
+route.setAttribute("d", "M150,142 C185,128 200,122 215,116 S260,98 285,92 S345,62 372,54 S430,44 452,42 S470,26 478,18");
+route.setAttribute("fill", "none"); route.setAttribute("stroke", "var(--gold)"); route.setAttribute("stroke-width", "1.4");
+route.setAttribute("stroke-dasharray", "5 5"); route.setAttribute("opacity", ".75");
+mapSvg.appendChild(route);
+
+COASTMAP_POINTS.forEach(function(pt, i){
+  var g = document.createElementNS(svgNS, "g");
+  g.setAttribute("class", "map-pt");
+  g.setAttribute("tabindex", "0");
+  g.setAttribute("role", "button");
+  g.setAttribute("aria-label", pt.name);
+
+  var circle = document.createElementNS(svgNS, "circle");
+  circle.setAttribute("cx", pt.x);
+  circle.setAttribute("cy", pt.y);
+  circle.setAttribute("r", "5.5");
+  circle.setAttribute("fill", pt.kind === "real" ? "var(--ice)" : "var(--gold)");
+  g.appendChild(circle);
+
+  var label = document.createElementNS(svgNS, "text");
+  label.setAttribute("x", pt.x);
+  label.setAttribute("y", pt.y - 12);
+  label.setAttribute("fill", pt.kind === "real" ? "var(--ice)" : "var(--gold)");
+  label.setAttribute("font-family", "Source Serif 4, serif");
+  label.setAttribute("font-style", pt.kind === "fict" ? "italic" : "normal");
+  label.setAttribute("font-size", "11");
+  label.setAttribute("text-anchor", (pt.x > 440) ? "start" : "middle"); if (pt.x > 440) label.setAttribute("x", pt.x + 10); if (pt.x > 440) label.setAttribute("y", pt.y + 4);
+  label.textContent = pt.name;
+  g.appendChild(label);
+
+  function activate(){
+    mapCaption.innerHTML =
+      '<span class="mc-name">' + pt.name + '</span>' +
+      '<span class="mc-kind ' + pt.kind + '">' + (pt.kind === "real" ? "Real place" : "Fictional (in the novel)") + '</span>' +
+      '<p>' + pt.note + '</p>';
+  }
+  g.addEventListener("click", activate);
+  g.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); activate(); } });
+  mapSvg.appendChild(g);
+});
+
+/* ===================== RIPPLE BACKGROUND (canvas, seeded, gentle) ===================== */
+var canvas = document.getElementById("ripple");
+var ctx = canvas.getContext("2d");
+var w, h, dpr;
+function resize(){
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  w = window.innerWidth; h = window.innerHeight;
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  canvas.style.width = w + "px"; canvas.style.height = h + "px";
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener("resize", resize);
+resize();
+
+// deterministic PRNG so the ripple field is stable rather than chaotic per-frame
+function mulberry32(a){
+  return function(){
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+var rnd = mulberry32(2027);
+var LINES = [];
+for (var i=0;i<14;i++){
+  LINES.push({
+    baseY: rnd()*0.9 + 0.05,
+    amp: 6 + rnd()*14,
+    freq: 0.004 + rnd()*0.006,
+    speed: 0.15 + rnd()*0.3,
+    phase: rnd()*Math.PI*2,
+    alpha: 0.03 + rnd()*0.05
+  });
+}
+
+var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var t0 = performance.now();
+
+function draw(now){
+  var t = reduceMotion ? 0 : (now - t0) / 1000;
+  ctx.clearRect(0,0,w,h);
+  // base vertical gradient, dark teal-black to black
+  var g = ctx.createLinearGradient(0,0,0,h);
+  g.addColorStop(0, "#070c0f");
+  g.addColorStop(0.5, "#05080a");
+  g.addColorStop(1, "#030405");
+  ctx.fillStyle = g;
+  ctx.fillRect(0,0,w,h);
+
+  LINES.forEach(function(ln, idx){
+    ctx.beginPath();
+    var y0 = ln.baseY * h;
+    ctx.moveTo(0, y0);
+    for (var x=0; x<=w; x+=8){
+      var y = y0 + Math.sin(x*ln.freq + t*ln.speed + ln.phase) * ln.amp;
+      ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle = "rgba(159,212,232," + ln.alpha + ")";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  });
+
+  if (!reduceMotion) requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+})();
+</script>
+
+</body>
+</html>
