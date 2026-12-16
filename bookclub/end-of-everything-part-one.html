@@ -221,6 +221,12 @@ footer .srclist{ font-family:var(--mono); font-size:0.68rem; margin-top:1rem; di
   .lens-inner{ width:100%; justify-content:space-between; }
   .lens-btn{ padding:0.5rem 0.5rem; font-size:0.62rem; flex:1; text-align:center; }
 }
+
+.entry-teaser{ color:var(--ink-dim); font-family:var(--serif); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-top:.35rem; font-size:.84rem; line-height:1.45; opacity:.8; }
+.entry[open] .entry-teaser{ display:none; }
+.entry-teaser.swap{ animation:teaser .45s ease; }
+@keyframes teaser{ from{ opacity:0; transform:translateY(3px); } to{ opacity:.8; transform:none; } }
+.lens-text.active.swap{ animation:fadein .35s ease; }
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -572,8 +578,28 @@ lensBtns.forEach(function(btn){
     document.querySelectorAll(".lens-text").forEach(function(el){
       el.classList.toggle("active", el.getAttribute("data-lens") === currentLens);
     });
+    updateTeasers(true);
   });
 });
+var TEASE = {}; SECTIONS.forEach(function(s){ TEASE[s.n] = s; });
+var CUR = function(){ return currentLens; };
+function plainText(html){ var d = document.createElement("div"); d.innerHTML = html; return d.textContent; }
+function updateTeasers(animate){
+  document.querySelectorAll(".entry-teaser").forEach(function(t){
+    var s = TEASE[t.getAttribute("data-n")]; if (!s) return;
+    t.textContent = plainText(s[CUR()]);
+    if (animate){ t.classList.remove("swap"); void t.offsetWidth; t.classList.add("swap"); }
+  });
+  if (animate){
+    var open = document.querySelectorAll(".entry[open]");
+    if (!open.length){
+      var first = document.querySelector(".entry:not(.sealed)");
+      if (first){ first.open = true; first.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    }
+    document.querySelectorAll(".lens-text.active").forEach(function(el){ el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap"); });
+  }
+}
+
 
 /* ===================== BUILD READING LOG ===================== */
 var logEl = document.getElementById("log");
@@ -590,6 +616,7 @@ SECTIONS.forEach(function(s){
     '<span>' +
       '<span class="entry-title">' + s.title + '</span>' +
       '<span class="entry-sub">' + s.sub + '</span>' +
+      '<span class="entry-teaser" data-n="' + s.n + '"></span>' +
     '</span>' +
     '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>';
   details.appendChild(summary);
@@ -624,6 +651,7 @@ SECTIONS.forEach(function(s){
   frag.appendChild(details);
 });
 logEl.appendChild(frag);
+updateTeasers(false);
 
 /* ===================== REVEAL BUTTONS (discussion prompts) ===================== */
 document.querySelectorAll(".reveal-btn").forEach(function(btn){

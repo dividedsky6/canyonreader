@@ -135,6 +135,12 @@ footer p{ font-size:.8rem; max-width:520px; margin:0 auto; }
   .lens-btn{ flex:1; padding:.55rem .35rem; font-size:.6rem; letter-spacing:.04em; }
 }
 @media (prefers-reduced-motion: reduce){ .lens-text.active, .reveal-body.shown{ animation:none; } }
+
+.entry-teaser{ color:var(--parch-dim); font-style:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-top:.35rem; font-size:.84rem; line-height:1.45; opacity:.8; }
+.entry[open] .entry-teaser{ color:var(--parch-dim); font-style:normal; display:none; }
+.entry-teaser.swap{ animation:teaser .45s ease; }
+@keyframes teaser{ from{ opacity:0; transform:translateY(3px); } to{ opacity:.8; transform:none; } }
+.lens-text.active.swap{ animation:fadein .35s ease; }
 </style>
 </head>
 <body>
@@ -374,8 +380,28 @@ document.querySelectorAll(".lens-btn").forEach(function(b){
     document.querySelectorAll(".lens-btn").forEach(function(x){ x.classList.remove("active"); });
     b.classList.add("active"); lens = b.getAttribute("data-lens");
     document.querySelectorAll(".lens-text").forEach(function(el){ el.classList.toggle("active", el.getAttribute("data-lens") === lens); });
+    updateTeasers(true);
   });
 });
+var TEASE = {}; CH.forEach(function(c){ TEASE[c.n] = c; });
+var CUR = function(){ return lens; };
+function plainText(html){ var d = document.createElement("div"); d.innerHTML = html; return d.textContent; }
+function updateTeasers(animate){
+  document.querySelectorAll(".entry-teaser").forEach(function(t){
+    var s = TEASE[t.getAttribute("data-n")]; if (!s) return;
+    t.textContent = plainText(s[CUR()]);
+    if (animate){ t.classList.remove("swap"); void t.offsetWidth; t.classList.add("swap"); }
+  });
+  if (animate){
+    var open = document.querySelectorAll(".entry[open]");
+    if (!open.length){
+      var first = document.querySelector(".entry:not(.sealed)");
+      if (first){ first.open = true; first.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    }
+    document.querySelectorAll(".lens-text.active").forEach(function(el){ el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap"); });
+  }
+}
+
 
 var TAGNAME = { opening:"opening", key:"turning point", foreshadowing:"plant for later", comedy:"comedy", revelation:"revelation", place:"place", mystery:"the mystery", emotion:"heart of the book", real:"real history", ending:"ending" };
 var CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>';
@@ -391,7 +417,7 @@ function render(){
       s.addEventListener("click", function(e){ e.preventDefault(); });
       d.appendChild(s); log.appendChild(d); return;
     }
-    s.innerHTML = '<span class="num">' + c.n + '</span><span><span class="etitle">' + c.title + '</span><span class="esub">' + c.sub + '</span></span>' + CHEV;
+    s.innerHTML = '<span class="num">' + c.n + '</span><span><span class="etitle">' + c.title + '</span><span class="esub">' + c.sub + '</span><span class="entry-teaser" data-n="' + c.n + '"></span></span>' + CHEV;
     d.appendChild(s);
     var body = document.createElement("div"); body.className = "ebody";
     ["happens","means","talking"].forEach(function(l){
@@ -402,6 +428,7 @@ function render(){
     c.tags.forEach(function(g){ var sp = document.createElement("span"); sp.className = "tag" + (g === "key" ? " key" : ""); sp.textContent = TAGNAME[g] || g; tr.appendChild(sp); });
     body.appendChild(tr); d.appendChild(body); log.appendChild(d);
   });
+  if (typeof updateTeasers === "function") updateTeasers(false);
 
   var lin = document.getElementById("lineage"); lin.innerHTML = "";
   LINEAGE.forEach(function(L){
