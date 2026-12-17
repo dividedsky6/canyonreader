@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T13:38:15Z",
+ "generated": "2026-12-17T07:43:17Z",
  "count": 205,
  "checks": {
   "audible": true,
@@ -831,7 +831,7 @@
     "url": "https://open.spotify.com/show/2bAjh3VuDyiq4CqQiqLgZx",
     "saved": true
    },
-   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1388195001l/38501.jpg",
+   "cover": "https://i.scdn.co/image/ab676663000022a8116ae751803baab7f7de59f5",
    "sections": [
     "Fiction",
     "Los Angeles"
@@ -3588,6 +3588,36 @@
    "spotify": false
   },
   {
+   "key": "transcription",
+   "title": "Transcription",
+   "author": "Ben Lerner",
+   "isbn": "",
+   "gr": "231387262",
+   "pages": null,
+   "year": null,
+   "added": "2026-12-17",
+   "on": [
+    "goodreads",
+    "spotify"
+   ],
+   "audio": true,
+   "spotify": {
+    "url": "https://open.spotify.com/show/2vwW9xpBXx40vGURqTcxr6",
+    "saved": true
+   },
+   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1754068063l/231387262.jpg",
+   "ol": 15252595,
+   "sections": [
+    "Fiction"
+   ],
+   "jacket": "\"Actor Seth Numrich is the reader who ably negotiates the multilayered prose, the unusual narrative flourishes (such as Transcription’s breaking of the fourth wall) and teases out the neurotic tendencies of [author Ben] Lerner’s…",
+   "audible": {
+    "mins": 255,
+    "narrator": "Seth Numrich",
+    "url": "https://www.audible.com/pd/B0F6G3Y19K"
+   }
+  },
+  {
    "key": "screenplay",
    "title": "Screenplay: The Foundations of Screenwriting",
    "author": "Syd Field",
@@ -4357,35 +4387,6 @@
     "mins": 586,
     "narrator": "Simon Darwen",
     "url": "https://www.audible.com/pd/B0B1VYFQMY"
-   }
-  },
-  {
-   "key": "transcription",
-   "title": "Transcription",
-   "author": "Ben Lerner",
-   "isbn": "",
-   "gr": "",
-   "pages": null,
-   "year": null,
-   "added": "",
-   "on": [
-    "spotify"
-   ],
-   "audio": true,
-   "spotify": {
-    "url": "https://open.spotify.com/show/2vwW9xpBXx40vGURqTcxr6",
-    "saved": true
-   },
-   "cover": "https://i.scdn.co/image/ab676663000022a86699b0dca6454ad06f0f72a6",
-   "ol": 15252595,
-   "sections": [
-    "Fiction"
-   ],
-   "jacket": "\"Actor Seth Numrich is the reader who ably negotiates the multilayered prose, the unusual narrative flourishes (such as Transcription’s breaking of the fourth wall) and teases out the neurotic tendencies of [author Ben] Lerner’s…",
-   "audible": {
-    "mins": 255,
-    "narrator": "Seth Numrich",
-    "url": "https://www.audible.com/pd/B0F6G3Y19K"
    }
   },
   {
