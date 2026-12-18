@@ -141,11 +141,158 @@ footer p{ font-size:.8rem; max-width:520px; margin:0 auto; }
 .entry-teaser.swap{ animation:teaser .45s ease; }
 @keyframes teaser{ from{ opacity:0; transform:translateY(3px); } to{ opacity:.8; transform:none; } }
 .lens-text.active.swap{ animation:fadein .35s ease; }
+
+/* ================= Magic: effects layer ================= */
+#fx{ position:fixed; inset:0; z-index:40; pointer-events:none; }
+#flash{ position:fixed; inset:0; z-index:39; pointer-events:none; background:radial-gradient(ellipse at 60% 0%, #F4F8FF, #B8C8F0 60%, #6C80B8); opacity:0; mix-blend-mode:screen; }
+h1.title.gold{
+  background-image:linear-gradient(105deg, transparent 38%, rgba(255,246,222,.95) 48%, transparent 58%), linear-gradient(180deg,#FBE2C0 0%,#D9995A 28%,#8C5A2B 52%,#E6AE6E 70%,#5E3A1A 100%);
+  background-size:260% 100%, 100% 100%; background-repeat:no-repeat;
+  animation:gleam 7s ease-in-out infinite 1.2s;
+}
+@keyframes gleam{ 0%{ background-position:140% 0, 0 0; } 35%,100%{ background-position:-60% 0, 0 0; } }
+.wrap.knock{ animation:knock .2s cubic-bezier(.3,.9,.4,1); }
+@keyframes knock{ 0%{ transform:translate(0,0); } 25%{ transform:translate(-5px,3px) rotate(-.25deg); } 55%{ transform:translate(4px,-2px) rotate(.2deg); } 100%{ transform:none; } }
+
+/* ================= Deep dive ================= */
+.news{ display:flex; gap:.75rem; align-items:flex-start; border:1px solid var(--line); border-radius:3px; padding:.85rem 1rem; margin:1.1rem 0 1.6rem;
+  background:linear-gradient(90deg,rgba(44,74,140,.3),rgba(44,74,140,.04) 75%); font-size:.92rem; line-height:1.5; color:var(--ink); }
+.news .star{ color:var(--gold-bright); font-size:1.1rem; line-height:1.3; animation:twinkle 2.4s ease-in-out infinite; }
+@keyframes twinkle{ 50%{ opacity:.35; transform:scale(.8) rotate(20deg); } }
+.news b{ color:var(--gold-bright); font-weight:600; }
+
+.envs{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+@media (max-width:640px){ .envs{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.env{ position:relative; aspect-ratio:1.42; border:0; padding:0; margin:0; cursor:pointer; background:none; font:inherit; color:inherit; text-align:left;
+  transition:transform .3s cubic-bezier(.3,.8,.3,1), filter .3s; -webkit-tap-highlight-color:transparent; }
+.env:hover:not(.locked), .env:focus-visible{ transform:translateY(-4px) rotate(-.8deg); outline:none; }
+.env.active{ transform:translateY(-6px); filter:drop-shadow(0 0 14px rgba(232,185,138,.45)); }
+.env .paper{ position:absolute; inset:0; border-radius:3px; overflow:hidden;
+  background:radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.35), transparent 60%), linear-gradient(160deg,#F4E6C4,#DFC99B);
+  box-shadow:inset 0 0 0 1px rgba(120,80,30,.45), inset 0 0 26px rgba(120,80,30,.22), 0 16px 22px -14px rgba(0,0,0,.95); }
+.env .paper::after{ content:""; position:absolute; inset:0;
+  background:linear-gradient(to top right, transparent calc(50% - 1px), rgba(120,80,30,.22) 50%, transparent calc(50% + 1px)) left bottom/50% 62% no-repeat,
+             linear-gradient(to top left, transparent calc(50% - 1px), rgba(120,80,30,.22) 50%, transparent calc(50% + 1px)) right bottom/50% 62% no-repeat; }
+.env .flap{ position:absolute; left:0; right:0; top:0; height:50%; z-index:2; transform-origin:50% 0; transition:transform .7s cubic-bezier(.3,.7,.2,1);
+  background:linear-gradient(180deg,#EBDAB3,#D8C08C); clip-path:polygon(0 0,100% 0,50% 100%); }
+.env.opened .flap{ transform:scaleY(-.55); background:linear-gradient(0deg,#E6D3A6,#CDB37C); }
+.env .addr{ position:absolute; left:9%; right:9%; bottom:7%; z-index:1; font-family:var(--display); color:#1D5A3C; line-height:1.02; }
+.env .addr .to{ display:block; font-size:clamp(.88rem,2.4vw,1.15rem); text-shadow:0 0 1px rgba(29,90,60,.3); }
+.env .addr .ch{ display:block; font:600 .55rem/1.2 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:#7A5E3E; margin-bottom:.15rem; }
+.sealwax{ position:absolute; left:50%; top:50%; width:36px; height:36px; margin:-18px 0 0 -18px; z-index:3; }
+.sealwax i{ position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 35% 30%,#A04C70,#6A2242 55%,#3A1024);
+  box-shadow:0 2px 3px rgba(0,0,0,.5), inset 0 0 0 3px rgba(0,0,0,.14), inset 0 0 0 5px rgba(255,200,220,.08); transition:transform .7s cubic-bezier(.4,.1,.6,1), opacity .7s; }
+.sealwax i.l{ clip-path:polygon(0 0,52% 0,44% 30%,56% 52%,42% 74%,50% 100%,0 100%); }
+.sealwax i.r{ clip-path:polygon(52% 0,100% 0,100% 100%,50% 100%,42% 74%,56% 52%,44% 30%); }
+.sealwax b{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font:400 1.15rem/1 var(--display); color:#F2C9A0; text-shadow:0 1px 0 #2A0A16; transition:opacity .3s; pointer-events:none; }
+.env.opened .sealwax i.l{ transform:translate(-14px,22px) rotate(-38deg); opacity:0; }
+.env.opened .sealwax i.r{ transform:translate(14px,24px) rotate(34deg); opacity:0; }
+.env.opened .sealwax b{ opacity:0; }
+.env.locked{ cursor:default; }
+.env.locked .paper{ filter:grayscale(.75) brightness(.55); }
+.env.locked .flap{ filter:grayscale(.75) brightness(.55); }
+.env.locked .sealwax i{ background:radial-gradient(circle at 35% 30%,#8A8070,#4E463A 60%,#2C261E); }
+.env.locked .addr .to{ color:#5A5040; }
+.env .lockline{ position:absolute; left:0; right:0; top:8%; text-align:center; z-index:4; font:600 .55rem var(--sans); letter-spacing:.14em; text-transform:uppercase; color:#E8DCC0; }
+.env.newly{ animation:arrive 1s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes arrive{ from{ transform:translateY(-30px) rotate(-8deg) scale(.9); opacity:0; } }
+.env-hint{ text-align:center; font-size:.8rem; color:var(--ink-dim); margin:.9rem 0 0; font-style:italic; }
+
+.tome{ display:none; margin-top:20px; position:relative; color:var(--parch-ink); border-radius:3px; overflow:hidden;
+  background:radial-gradient(ellipse at 20% 0%, rgba(255,255,255,.35), transparent 50%), linear-gradient(180deg,#F6ECD2,#EADAB2);
+  box-shadow:inset 0 0 0 6px transparent, inset 0 0 0 7.5px var(--gold), inset 0 0 40px rgba(120,80,30,.25), 0 24px 40px -22px rgba(0,0,0,.95); }
+.tome.show{ display:block; animation:unfurl .8s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes unfurl{ from{ clip-path:inset(0 0 100% 0); transform:translateY(-10px); } to{ clip-path:inset(0 0 0 0); transform:none; } }
+.stage{ position:relative; height:170px; overflow:hidden; border-bottom:2px solid #8C5A2B; background:linear-gradient(180deg,#0B1030,#162650 70%,#1E2F5E); }
+.stage svg{ position:absolute; inset:0; width:100%; height:100%; }
+.again{ position:absolute; right:10px; top:10px; z-index:5; font:600 .6rem var(--sans); letter-spacing:.12em; text-transform:uppercase; color:#F3DCC0;
+  background:rgba(14,22,48,.65); border:1px solid rgba(232,185,138,.5); border-radius:99px; padding:.4rem .75rem; cursor:pointer; backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); }
+.again:hover{ background:rgba(30,47,94,.9); }
+/* ch1 lamps */
+.lamp{ position:absolute; bottom:28px; width:4px; height:86px; margin-left:-2px; background:linear-gradient(90deg,#1A1A22,#3A3A48,#1A1A22); border-radius:2px; }
+.lamp::before{ content:""; position:absolute; left:-7px; top:-6px; width:18px; height:12px; background:#2C2C38; clip-path:polygon(15% 0,85% 0,100% 100%,0 100%); }
+.lamp .bulb{ position:absolute; left:-5px; top:6px; width:14px; height:12px; border-radius:2px 2px 6px 6px; background:#3A3626; transition:background .25s, box-shadow .25s; }
+.lamp.lit .bulb{ background:#FFE7A8; box-shadow:0 0 10px 3px rgba(255,214,130,.9), 0 0 50px 18px rgba(255,190,90,.28); }
+.lamp.lit::after{ content:""; position:absolute; left:-40px; top:18px; width:84px; height:80px; background:radial-gradient(ellipse at 50% 0%, rgba(255,210,130,.28), transparent 70%); pointer-events:none; }
+.putter{ position:absolute; right:56px; top:46px; width:16px; height:24px; border-radius:3px; background:linear-gradient(90deg,#8C949E,#E6EBF0,#9AA2AC); box-shadow:0 0 12px rgba(220,230,255,.35); }
+.putter::before{ content:""; position:absolute; left:3px; top:-5px; width:10px; height:6px; border-radius:2px 2px 0 0; background:#C8CED6; }
+.putter.glow{ box-shadow:0 0 22px 6px rgba(255,220,150,.8); }
+.cat{ position:absolute; left:14%; bottom:52px; width:26px; height:22px; }
+/* ch2 tank */
+.stage.zoo{ background:linear-gradient(180deg,#0C1A14,#14301F 60%,#0E2418); }
+.tank{ position:absolute; left:8%; top:26px; width:46%; height:112px; border:3px solid #2C3A30; border-radius:3px; background:linear-gradient(180deg,rgba(60,110,70,.35),rgba(20,50,30,.6)); box-shadow:inset 0 -14px 0 rgba(120,90,50,.5); }
+.glass{ position:absolute; inset:0; background:linear-gradient(115deg, rgba(220,255,240,.05) 20%, rgba(220,255,240,.32) 30%, rgba(220,255,240,.06) 38%, rgba(220,255,240,.18) 70%, rgba(220,255,240,.04) 78%); box-shadow:inset 0 0 0 1px rgba(200,255,230,.45); transition:opacity .9s, filter .9s; }
+.glass.gone{ opacity:0; filter:blur(6px); }
+.plaque{ position:absolute; left:8%; top:146px; font:600 .5rem var(--sans); letter-spacing:.14em; text-transform:uppercase; color:#9FC2A8; }
+/* ch3 fireplace */
+.stage.room{ background:linear-gradient(180deg,#2A1A12,#3A2418 70%,#24150E); }
+.stage.room::before{ content:""; position:absolute; inset:0; background:repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 2px, transparent 2px 46px); }
+.hearth{ position:absolute; left:50%; bottom:0; width:150px; height:120px; margin-left:-75px; background:linear-gradient(180deg,#6A5A4C,#4A3E34); border-radius:4px 4px 0 0; box-shadow:0 -4px 0 #7E6C5C; }
+.hearth::after{ content:""; position:absolute; left:28px; right:28px; bottom:0; height:72px; background:radial-gradient(ellipse at 50% 100%, #3A1A0A, #0E0806 70%); border-radius:40px 40px 0 0; }
+.hearth.roar::after{ background:radial-gradient(ellipse at 50% 100%, #FFD27A, #E86A20 30%, #5A1A08 60%, #0E0806 80%); }
+.board{ position:absolute; width:58px; height:9px; background:#6A4A30; box-shadow:0 1px 0 #2A1A10; }
+/* ch4 storm */
+.stage.sea{ background:linear-gradient(180deg,#070A16,#0E1630 55%,#10203A); }
+.stage svg.cake{ inset:auto; right:9%; bottom:16px; width:96px; height:auto; }
+.cake{ position:absolute; right:9%; bottom:18px; width:96px; opacity:0; transform:translateY(12px) scale(.9); transition:opacity .8s, transform .8s cubic-bezier(.2,.9,.3,1.3); }
+.cake.on{ opacity:1; transform:none; }
+.cake .fl{ transform-origin:50% 100%; animation:flick .5s ease-in-out infinite alternate; }
+@keyframes flick{ from{ transform:scale(.85,1) skewX(4deg); opacity:.85; } to{ transform:scale(1.05,1.15) skewX(-4deg); opacity:1; } }
+.hutwin{ transition:fill .4s; }
+.firelit .hutwin{ fill:#FFC870; }
+
+.thead{ padding:1.3rem 1.5rem .3rem; }
+.thead .cn{ font:600 .64rem var(--sans); letter-spacing:.22em; text-transform:uppercase; color:#1E2F5E; }
+.thead h3{ font:400 clamp(2.1rem,6.5vw,2.9rem)/1 var(--display); color:#14213F; margin:.15rem 0 .1rem; }
+.thead .addr2{ font-family:var(--display); color:#1D5A3C; font-size:1.05rem; }
+.ttabs{ display:flex; gap:.15rem; overflow-x:auto; padding:.5rem 1.1rem 0; border-bottom:1px solid rgba(42,26,18,.18); scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.ttabs::-webkit-scrollbar{ display:none; }
+.ttab{ position:relative; flex:none; font:600 .64rem var(--sans); letter-spacing:.1em; text-transform:uppercase; color:#7A5E3E; background:none; border:0; padding:.7rem .7rem; cursor:pointer; }
+.ttab::after{ content:""; position:absolute; left:.5rem; right:.5rem; bottom:-1px; height:2px; background:linear-gradient(90deg,#C98A4B,#E8B98A,#C98A4B); transform:scaleX(0); transition:transform .35s cubic-bezier(.3,.8,.3,1); }
+.ttab.on{ color:#14213F; } .ttab.on::after{ transform:scaleX(1); }
+.tbody{ padding:1.3rem 1.5rem 1.7rem; min-height:220px; }
+.tbody p{ color:var(--parch-ink); font-size:.98rem; line-height:1.65; margin:0 0 1rem; }
+.tbody p.dropcap::first-letter{ float:left; font:400 3.4rem/.8 var(--display); color:#1E2F5E; padding:.35rem .45rem 0 0; }
+.ink{ animation:ink 1s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes ink{ from{ opacity:0; filter:blur(5px); transform:translateY(4px); letter-spacing:.03em; } to{ opacity:1; filter:none; transform:none; } }
+.item{ padding:.85rem 0; border-bottom:1px dashed rgba(42,26,18,.22); }
+.item:last-child{ border-bottom:0; }
+.item h5{ font:400 1.4rem/1.05 var(--display); color:#14213F; margin:0 0 .3rem; }
+.item p{ margin:0; font-size:.94rem; }
+.secret{ position:relative; padding-left:1.7rem; }
+.secret::before{ content:"\2726"; position:absolute; left:0; top:.95rem; color:#C98A4B; font-size:.95rem; }
+.vs{ border:1px solid rgba(42,26,18,.22); border-radius:3px; overflow:hidden; margin-bottom:1.2rem; }
+.vs .row{ display:grid; grid-template-columns:1fr 1fr; }
+.vs .row + .row{ border-top:1px solid rgba(42,26,18,.14); }
+.vs .row > div{ padding:.7rem .85rem; font-size:.9rem; line-height:1.5; }
+.vs .row > div + div{ border-left:1px solid rgba(42,26,18,.14); background:rgba(30,47,94,.05); }
+.vs .hd > div{ font:600 .6rem var(--sans); letter-spacing:.16em; text-transform:uppercase; color:#1E2F5E; background:rgba(201,138,75,.14) !important; }
+.camera h6{ font:600 .62rem var(--sans); letter-spacing:.18em; text-transform:uppercase; color:#1E2F5E; margin:0 0 .5rem; }
+.camera ul{ margin:0; padding-left:1.1rem; } .camera li{ margin:0 0 .55rem; font-size:.92rem; line-height:1.55; }
+.seal2{ margin-top:1.4rem; padding:1.1rem 1.2rem; border-radius:3px; background:linear-gradient(135deg,#14213F,#1E2F5E); color:#E8DCC0; box-shadow:inset 0 0 0 1px rgba(232,185,138,.45); }
+.seal2 .lab{ font:600 .62rem var(--sans); letter-spacing:.18em; text-transform:uppercase; color:#E8B98A; }
+.seal2 p{ color:#CFC2A4 !important; font-size:.9rem !important; margin:.35rem 0 .8rem !important; }
+.seal2 button{ font:600 .68rem var(--sans); letter-spacing:.1em; text-transform:uppercase; color:#14213F; background:linear-gradient(180deg,#F2C9A0,#C98A4B); border:0; border-radius:3px; padding:.6rem 1rem; cursor:pointer; }
+.seal2 button.sure{ background:linear-gradient(180deg,#F0A0A0,#B04848); color:#fff; }
+.seal2 .item h5{ color:#F3DCC0; } .seal2 .item p{ color:#D8CBB0 !important; } .seal2 .item{ border-bottom-color:rgba(232,185,138,.25); }
+@media (max-width:620px){
+  .vs .row{ grid-template-columns:1fr; } .vs .row > div + div{ border-left:0; border-top:1px dashed rgba(42,26,18,.14); }
+  .vs .hd{ display:none; }
+  .vs .row > div::before{ display:block; font:600 .55rem var(--sans); letter-spacing:.16em; text-transform:uppercase; color:#1E2F5E; margin-bottom:.2rem; }
+  .vs .row > div:first-child::before{ content:"On the page"; } .vs .row > div + div::before{ content:"On screen"; }
+  .tbody, .thead{ padding-left:1.15rem; padding-right:1.15rem; }
+  .stage{ height:150px; }
+}
+@media (prefers-reduced-motion: reduce){
+  h1.title.gold, .news .star, .ink, .tome.show, .env.newly, .cake .fl{ animation:none !important; }
+}
 </style>
 </head>
 <body>
 <canvas id="sky"></canvas>
 <div class="glow"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="flash" aria-hidden="true"></div>
 
 <div class="wrap">
   <header class="hero">
@@ -179,6 +326,17 @@ footer p{ font-size:.8rem; max-width:520px; margin:0 auto; }
     <h2 class="gold">Seventeen chapters, in order</h2>
     <p>Open any chapter you've finished; it shows whichever lens is chosen above. Sealed chapters stay sealed, titles included, since some titles give things away.</p>
     <div class="log" id="log"></div>
+  </section>
+
+
+  <section class="block" id="deep">
+    <div class="eyebrow">The Deep Dive · Chapters One to Four</div>
+    <h2 class="gold">Four letters, by owl</h2>
+    <p class="lead">Privet Drive to the Hut-on-the-Rock: the ordinary world, just before it cracks open. Each chapter you've read arrives as a sealed letter. Break the seal for the full recap, a close reading, the secrets hiding in plain sight, how the 2001 film changed it, and the real history behind it.</p>
+    <div class="news" id="news" hidden><span class="star">&#10022;</span><span id="newsText"></span></div>
+    <div class="envs" id="envs"></div>
+    <p class="env-hint" id="envHint">Tap a wax seal to break it.</p>
+    <div class="tome" id="tome" aria-live="polite"></div>
   </section>
 
   <section class="block">
@@ -219,6 +377,35 @@ footer p{ font-size:.8rem; max-width:520px; margin:0 auto; }
       <a href="https://www.movie-locations.com/movies/h/Harry-Potter-1.php" target="_blank" rel="noopener">The Worldwide Guide to Movie Locations: Harry Potter 1</a>
       <a href="https://www.visitengland.com/muggles-guide-harry-potter-filming-locations" target="_blank" rel="noopener">VisitEngland: Harry Potter filming locations</a>
       <a href="https://ricksteves.com/watch-read-listen/read/articles/harry-potter-sites" target="_blank" rel="noopener">Rick Steves: where Harry Potter was filmed</a>
+      <a href="https://www.cbr.com/harry-potter-sorcerers-stone-biggest-changes-book-film/" target="_blank" rel="noopener">CBR: the biggest changes from book to film</a>
+      <a href="https://www.the-leaky-cauldron.org/?p=9985" target="_blank" rel="noopener">The Leaky Cauldron: book to movie differences</a>
+      <a href="https://www.bustle.com/articles/31261-11-harry-potter-and-the-sorcerers-stone-book-to-movie-changes-that-might-ruin-the-film-for-you" target="_blank" rel="noopener">Bustle: book-to-movie changes (snake, hair colour)</a>
+      <a href="https://mugglenet.com/?p=1389605" target="_blank" rel="noopener">MuggleNet: scenes from the film that weren't in the book</a>
+      <a href="https://en.wikiquote.org/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)" target="_blank" rel="noopener">Wikiquote: the film's dialogue (Dudley's presents)</a>
+      <a href="https://tvtropes.org/pmwiki/pmwiki.php/Film/HarryPotterAndTheSorcerersStone" target="_blank" rel="noopener">TV Tropes: the film (python, boatman)</a>
+      <a href="https://tvtropes.org/pmwiki/pmwiki.php/WhatCouldHaveBeen/HarryPotterAndThePhilosophersStone" target="_blank" rel="noopener">TV Tropes: what could have been (the island draft)</a>
+      <a href="https://www.zsl.org/history-of-the-reptile-house" target="_blank" rel="noopener">ZSL: history of the Reptile House</a>
+      <a href="https://londonzoo.org/zoo-stories/news/films-shot-london-zoo" target="_blank" rel="noopener">London Zoo: films shot at the zoo</a>
+      <a href="https://londonist.com/2016/06/harry-potters-london" target="_blank" rel="noopener">Londonist: Harry Potter's London (Guy the Gorilla)</a>
+      <a href="https://harrypotter.fandom.com/wiki/Zoo" target="_blank" rel="noopener">Harry Potter Wiki: the zoo</a>
+      <a href="https://www.cbsnews.com/sanfrancisco/news/harry-potters-privet-drive-home-for-sale" target="_blank" rel="noopener">CBS News: the Privet Drive house in Bracknell</a>
+      <a href="https://www.getreading.co.uk/news/local-news/quiet-street-feels-harry-potter-4276868" target="_blank" rel="noopener">Reading Post: Picket Post Close becomes Privet Drive</a>
+      <a href="https://www.voanews.com/a/house-served-harry-potter-privet-drive-home-sale/3517195.html" target="_blank" rel="noopener">VOA: the cupboard under the stairs</a>
+      <a href="https://www.nationaltrust.org.uk/discover/film-tv/explore-harry-potter-filming-locations" target="_blank" rel="noopener">National Trust: Lacock and Godric's Hollow</a>
+      <a href="https://www.wizardingworld.com/features/minalima-talk-through-the-hogwarts-letter" target="_blank" rel="noopener">Wizarding World: MinaLima on the Hogwarts letter</a>
+      <a href="https://news.yahoo.com/16-details-might-missed-harry-092500102.html" target="_blank" rel="noopener">Insider: details you might have missed in the first film</a>
+      <a href="https://www.potterlex.com/hut-on-the-rock" target="_blank" rel="noopener">PotterLex: the Hut-on-the-Rock</a>
+      <a href="https://www.hp-lexicon.org/2007/01/01/in-search-of-the-hut-on-the-rock/" target="_blank" rel="noopener">Harry Potter Lexicon: in search of the Hut-on-the-Rock</a>
+      <a href="https://www.hp-lexicon.org/?p=10007" target="_blank" rel="noopener">Harry Potter Lexicon: UK and US edition differences</a>
+      <a href="https://cinemablend.com/movies/jk-rowling-revealed-original-first-line-of-harry-potter-books" target="_blank" rel="noopener">CinemaBlend: the first line Rowling wrote</a>
+      <a href="https://www.bustle.com/articles/181069-8-famous-novels-that-had-very-different-first-drafts" target="_blank" rel="noopener">Bustle: the first chapter's early drafts</a>
+      <a href="https://www.harrypotter.com/features/analysing-the-first-chapter-of-harry-potter-and-the-philosophers-stone" target="_blank" rel="noopener">Wizarding World: analysing chapter one</a>
+      <a href="https://www.harrypotter.com/writing-by-jk-rowling/number-four-privet-drive" target="_blank" rel="noopener">J.K. Rowling: Number Four, Privet Drive</a>
+      <a href="https://www.pottermore.com/writing-by-jk-rowling/vernon-and-petunia-dursley" target="_blank" rel="noopener">J.K. Rowling: Vernon and Petunia Dursley</a>
+      <a href="https://wikiwand.com/en/articles/Dursley" target="_blank" rel="noopener">Wikipedia: Dursley, Gloucestershire</a>
+      <a href="https://artsandculture.google.com/story/lwXRRWBwxUB9Ig" target="_blank" rel="noopener">British Library: the journey (June 1990)</a>
+      <a href="https://www.broadwayworld.com/bwwtv/article/How-to-Watch-HARRY-POTTER-AND-THE-PHILOSOPHERS-STONE-on-HBO-and-HBO-Max-Premiere-Time-and-Episode-Schedule-20261215" target="_blank" rel="noopener">BroadwayWorld: HBO series premiere and schedule</a>
+      <a href="https://cosmicbook.news/harry-potter-release-schedule" target="_blank" rel="noopener">Cosmic Book News: HBO episode schedule</a>
     </div>
   </footer>
 </div>
@@ -365,9 +552,557 @@ var PLACES = [
  { lon:-4.6, lat:56.95, name:"Hogwarts", kind:"fict", dx:10, anchor:"start", note:"The castle school, a long train ride north of London and reached by boat across a lake. Invented and never pinned down; it's usually placed in the Scottish Highlands." }
 ];
 
+/* ===================== DEEP DIVE: chapters 1–4 ===================== */
+var BASE_UPTO = 4;
+var DEEP = [
+ { n:1, title:"The Boy Who Lived", addr:"Number Four, Privet Drive", fx:"lamps",
+   recap:[
+    "The Dursleys of number four, Privet Drive, are proud of being normal. Vernon runs Grunnings, a firm that makes drills. Petunia spends her days watching the neighbours over the garden fence. Their baby, Dudley, is in their eyes perfect. They have one secret: Petunia's sister Lily, her husband and their small son, whom they pretend do not exist.",
+    "One grey Tuesday, Vernon's day keeps going slightly wrong. A tabby cat seems to be reading a map, then the street sign. People in cloaks loiter about town. At the bakery he overhears strangers whispering about the Potters and a boy called Harry. Outside his office a tiny old man in a violet cloak hugs him and tells him to celebrate. That evening the news reports owls flying in daylight all over the country and showers of shooting stars. Vernon tries to ask Petunia about her sister's boy, and she snaps at him.",
+    "At midnight a tall old wizard with a silver beard and half-moon glasses, Albus Dumbledore, appears on Privet Drive. With a silver device he pulls the light out of every street lamp. The cat on the wall, which has waited there all day, becomes Professor McGonagall. They talk about the night before. The dark wizard Voldemort, whom Dumbledore insists on calling by his name, went to Godric's Hollow and killed Lily and James Potter. He failed to kill their baby son, and his power broke. The boy has a lightning-shaped scar. McGonagall is horrified that he's going to these people. Dumbledore says Harry must grow up away from his fame, and he has written the Dursleys a letter to explain. Hagrid, an enormous man, lands on a flying motorbike with the baby, who fell asleep over Bristol. They leave Harry on the doorstep with the letter. Across the country, people are raising toasts to him."
+   ],
+   breakdown:[
+    { h:"The view from behind the hedge", p:"The series opens in the head of the man who most wants magic not to exist, and it's the only chapter told largely from Vernon's point of view. You learn the rules of the wizarding world by watching him not see them: every clue arrives, and he files it under nonsense. It's a joke about British respectability and the opening of a very long book about who gets to look away." },
+    { h:"A party and an orphan", p:"The wizarding world is celebrating in the streets. At the centre of the celebration is a one-year-old who has just lost both parents. The chapter holds both at once, and that gap, between Harry's public story and his private life, runs under all seven books." },
+    { h:"Three guardians, three tempers", p:"Dumbledore is calm and odd, with a fondness for sweets and a plan he won't fully explain. McGonagall is stern and protective, and she says what the reader is thinking: these people are awful, and you're leaving him here? Hagrid cries, talks too much and is entirely kind. Between them they cover the three things Harry will need: a plan, a standard and love." },
+    { h:"The name nobody says", p:"Almost everyone avoids saying Voldemort. Dumbledore refuses to: fear of a name, he says, only feeds fear of the thing. Watch who says it and who won't as the series goes on. It works as a quick test of courage." },
+    { h:"A baby on a doorstep", p:"It's a fairy-tale opening, the foundling left with a note, and the book doesn't pretend it's comfortable. Dumbledore's decision is questioned on the first page, by a character we trust. The series keeps asking whether he was right to keep Harry where he did." }
+   ],
+   secrets:[
+    { h:"A Tuesday that wasn't", p:"The chapter calls its day a dull, grey Tuesday. If the attack was on Halloween night in 1981, as the series later fixes, the next day was a Sunday. Tuesday the first of November never happened that year. Fans have argued about it for decades." },
+    { h:"Dumbledore's knee", p:"While waiting, Dumbledore mentions he has a scar above his left knee that is a perfect map of the London Underground. It's a throwaway joke, but it sets him up as the kind of genius who is also completely silly." },
+    { h:"The Put-Outer", p:"The silver gadget that pulls the light from the street lamps looks like a cigarette lighter. In this book it is just a nice piece of stage business. Remember it." },
+    { h:"Sweets, translated", p:"In the British edition Dumbledore offers McGonagall a sherbet lemon, a fizzy boiled sweet. The American edition turns it into a lemon drop. The same chapter's motorbike becomes a motorcycle and the dustbin a trashcan." },
+    { h:"Names with a grudge", p:"Dursley is a real market town in Gloucestershire, near where Rowling was born, and she has joked she's probably not popular there. She has said Vernon was simply a name she never liked, and Petunia was the name she gave the nasty characters in childhood games of make-believe. Little Whinging is named for whinging, British slang for whining." },
+    { h:"The bike's owner", p:"Hagrid mentions in passing that he borrowed the motorbike from someone called young Sirius Black. It's one name in one line of a very busy chapter. Note it." }
+   ],
+   series:[
+    { h:"Sirius Black", p:"The man who lent the bike is the title character of book three: an escaped prisoner, then Harry's godfather, then innocent. The motorbike itself comes back in book seven, when Hagrid flies Harry out of Privet Drive on it." },
+    { h:"The Put-Outer gets a real name", p:"In book seven it's called the Deluminator. Dumbledore leaves it to Ron in his will, and it guides Ron back to his friends when he has walked out on them." },
+    { h:"The letter on the doorstep", p:"Dumbledore's letter explains to Petunia why Harry must live with her: her blood is his protection. In book five he sends her a Howler telling her to remember his last, and she goes white. Rowling has said that's this letter." },
+    { h:"More than a scar", p:"Book seven reveals that a fragment of Voldemort's soul lodged in Harry that night. The scar is a doorway, not just a mark." },
+    { h:"The man in violet", p:"The tiny man who hugs Vernon is Dedalus Diggle. He turns up in the Order of the Phoenix in book five and escorts the Dursleys into hiding in book seven." }
+   ],
+   film:{
+    rows:[
+     ["Vernon's whole strange day: the drill firm, the cloaks, the owls, the map-reading cat, the news.", "Opens at night on Privet Drive with Dumbledore. Vernon's day is cut."],
+     ["Dumbledore and McGonagall talk on the wall at length: sweets, names, the knee, the risks.", "The doorstep talk is trimmed to its essentials, though the cat-to-McGonagall change survives."],
+     ["Hagrid names the man who lent him the bike.", "The lender isn't named."],
+     ["The attack on the Potters is told, never shown.", "The film saves it for a flashback when Hagrid tells the story at the hut."]
+    ],
+    notes:[
+     "Privet Drive was 12 Picket Post Close, in the Martins Heron estate in Bracknell, Berkshire, picked from more than 200 streets and filmed in September 2000. The later films used a studio set at Leavesden.",
+     "Filming ran from September 2000 to March 2001, at Leavesden Studios and historic buildings around Britain. The film opened in November 2001.",
+     "Richard Harris played Dumbledore in the first two films and Maggie Smith played McGonagall. Robbie Coltrane was Rowling's first choice for Hagrid."
+    ]
+   },
+   history:[
+    { h:"The train, 1990", p:"Rowling has said the idea of a boy who doesn't know he's a wizard arrived on a delayed train from Manchester to London King's Cross in June 1990. She spent the next five years planning all seven books." },
+    { h:"Darke's Hollow", p:"Rowling has revealed that the very first sentence she wrote of the story put the Potters in a place called Darke's Hollow. It became Godric's Hollow, which McGonagall names in this chapter." },
+    { h:"The opening she kept rewriting", p:"Rowling drafted this chapter many times. One early version showed Voldemort killing the Potters on the page. Moving the murder offstage and opening on the dullest man in Surrey gave the book its mystery and its comedy." },
+    { h:"A bumblebee for a headmaster", p:"Dumbledore is an old English dialect word for bumblebee. Rowling has said she pictured him humming to himself as he wandered about, and she liked the sound of it." }
+   ]
+ },
+ { n:2, title:"The Vanishing Glass", addr:"The Cupboard under the Stairs", fx:"glass",
+   recap:[
+    "Nearly ten years go by. The photographs on the mantelpiece show Dudley growing from a baby into a large blond boy. Nothing in the house suggests another boy lives there. Harry sleeps in the cupboard under the stairs, with the spiders. He's small and skinny, with untidy black hair, round glasses held together with tape, and the lightning scar. He was told it came from the car crash that killed his parents. The rule of the house is not to ask questions.",
+    "It's Dudley's birthday. Harry cooks breakfast. He mentions he dreamed about a flying motorbike and gets snapped at for it. Dudley counts his presents, finds there are fewer than last year, and is about to throw a tantrum, so Petunia promises him two more. Mrs Figg, the cat-obsessed neighbour who usually minds Harry, has broken her leg, so Harry has to come to the zoo with Dudley and his friend Piers Polkiss. Vernon warns him: no funny business. Strange things have happened around Harry before. His hair grew back overnight after a hated haircut. A horrible jumper shrank until it wouldn't fit over his head. Once, running from Dudley's gang, he found himself on the school kitchens' roof.",
+    "The zoo is the best day Harry has had in ages: an ice lolly, and the rest of Dudley's sundae. In the reptile house, a huge boa constrictor ignores Dudley and winks at Harry. Harry finds he can talk to it. It's from Brazil but was bred in captivity and has never been there. Piers spots them, Dudley shoves Harry aside, and the glass of the tank simply disappears. The snake slides out past them, tells Harry it's off to Brazil and thanks him, and the reptile keeper is left in shock. At home Harry is locked in his cupboard with no meals. Lying in the dark, he half remembers the car crash: a flash of green light and a burning pain in his forehead. He thinks of the strangers who sometimes bowed to him in shops, then vanished when he looked again."
+   ],
+   breakdown:[
+    { h:"Ten years in a photograph", p:"The time-skip happens through pictures on a mantelpiece, and Harry isn't in any of them. Before we see the cupboard, we've already seen him erased from the family record." },
+    { h:"Cinderella under the stairs", p:"He cooks, cleans and gets the cast-offs, and the house treats him like a piece of furniture. The twist is that the drudge is the one with power, and the family's whole regime exists to stop him finding out." },
+    { h:"Magic as a symptom", p:"Harry's magic shows up when he's frightened, humiliated or furious, before he knows the word for it. The Dursleys read it as bad behaviour and punish him for it, which teaches him to doubt himself. It's a recognisable story about any kid whose difference gets treated as a discipline problem." },
+    { h:"The snake is Harry", p:"Captive, bred far from home, never knew its family, stared at by people like Dudley. Harry recognises himself in it. Freeing it is the first thing he wishes for, and it's really a wish for himself." },
+    { h:"Counting presents", p:"Dudley measures love in objects and still comes up short. Harry gets nothing and treats an ice lolly like a feast. The comedy is broad, but the moral isn't." }
+   ],
+   secrets:[
+    { h:"The motorbike dream", p:"Harry's dream of a flying motorbike isn't a dream. It's a buried memory of his ride from Godric's Hollow in chapter one. Vernon's angry insistence that motorbikes don't fly tells you he knows exactly what it is." },
+    { h:"The green light", p:"Harry's memory of the car crash is a flash of green light and a burning pain in his forehead. That doesn't sound like a car crash. Chapter four begins to explain." },
+    { h:"Strangers who bow", p:"One of the people who greet Harry in shops is a tiny man in a violet top hat. Look back at the man who hugged Vernon in chapter one." },
+    { h:"Which zoo?", p:"The book never names it, and it can't be London Zoo: Harry later says he has never been to London. The film shot it at London Zoo anyway." },
+    { h:"Mrs Figg", p:"The dull neighbour with the cats and the photo albums gets two lines here and a broken leg. Rowling rarely wastes two lines." },
+    { h:"Dudley's birthday", p:"Dudley turns eleven on 23 June, which fixes the zoo trip in the early summer, about five weeks before Harry's own birthday." }
+   ],
+   series:[
+    { h:"Snake talk", p:"Talking to snakes has a name, Parseltongue, and in book two it's a rare and feared gift linked to Slytherin and to Voldemort. Book seven explains why Harry has it: the piece of Voldemort inside him." },
+    { h:"Mrs Figg is watching", p:"She's a Squib, born to a wizarding family without magic, living on the street at Dumbledore's request to keep an eye on Harry. In book five she testifies at his hearing, and admits she made his visits dull on purpose so the Dursleys wouldn't stop sending him." },
+    { h:"The green light has a name", p:"Book four names the curse behind the green flash, and shows it." },
+    { h:"Not that snake", p:"A popular fan theory said the zoo snake was Voldemort's snake, Nagini. Rowling has said it isn't." }
+   ],
+   film:{
+    rows:[
+     ["A boa constrictor from Brazil, bred in captivity.", "A Burmese python, also bred in captivity."],
+     ["The glass vanishes and stays gone; nobody is trapped.", "The glass reappears, with Dudley trapped inside the tank."],
+     ["Piers Polkiss comes along and tells on Harry.", "Piers is cut."],
+     ["Dudley counts thirty-six presents, two fewer than last year.", "Thirty-six again, but last year was thirty-seven."],
+     ["Petunia is blonde and Dudley is a big blond boy.", "Both are dark-haired."],
+     ["Harry's earlier accidents: the regrown hair, the shrinking jumper, the roof.", "Cut."]
+    ],
+    notes:[
+     "The scene was shot in the Reptile House at London Zoo, built in the 1920s. The tank Harry talks to normally holds a black mamba, and the python was computer-generated.",
+     "The statue of Guy the Gorilla, one of the zoo's most famous residents, can be seen outside. In the establishing shot, a group of schoolchildren dressed in green walks out of the snake house.",
+     "The Bracknell house used for Privet Drive does have a cupboard under the stairs, but the one on screen was built in the studio."
+    ]
+   },
+   history:[
+    { h:"The orphan in the wrong house", p:"Harry belongs to a long line: Cinderella among her stepsisters, Jane Eyre at Gateshead, Oliver Twist, and Roald Dahl's James, stuck with his monstrous aunts in James and the Giant Peach. Rowling's Dursleys owe a lot to Dahl's comic cruelty." },
+    { h:"Zoos and reptile houses", p:"London Zoo opened the world's first reptile house in 1849. Its current Reptile House dates from 1926. The Victorian idea of the zoo, rare creatures behind glass for the public to gawp at, is exactly what Harry quietly takes apart." },
+    { h:"A very British treat", p:"The leftover pudding Harry gets is a knickerbocker glory, a tall layered sundae in a glass served in British seaside cafés. Harry's day out is made of very ordinary British childhood pleasures, the ones he's usually left out of." }
+   ]
+ },
+ { n:3, title:"The Letters from No One", addr:"The Smallest Bedroom", fx:"letters",
+   recap:[
+    "The snake costs Harry his longest punishment yet. By the time he's let out, the summer holidays have started and Dudley's gang is playing their favourite game, Harry Hunting. In September Dudley is off to Vernon's old school, Smeltings, where the boys wear maroon tailcoats and flat straw boaters and carry knobbly sticks for hitting each other. Harry is headed to Stonewall High, the local comprehensive, in Dudley's old clothes, which Petunia is dyeing a lumpy grey.",
+    "Then a letter comes for Harry, the first he has ever had. It's heavy, yellowish parchment, addressed in emerald ink to him, in the cupboard under the stairs, and sealed with purple wax and a coat of arms: a lion, an eagle, a badger and a snake around a letter H. Vernon snatches it, goes grey and destroys it. Frightened that someone knows where Harry sleeps, the Dursleys move him into Dudley's second bedroom, full of broken toys. The next letter is addressed to the smallest bedroom. Harry tries to reach the post at dawn and steps on Vernon, who is sleeping across the front door. Vernon nails up the letterbox and boards the doors and windows. More letters come anyway, slipped through every gap, then rolled up inside two dozen eggs.",
+    "On Sunday there's no post, and Vernon is triumphant until thirty or forty letters come shooting out of the fireplace. He packs the family into the car and drives. They spend the night at the Railview Hotel in Cokeworth, where about a hundred letters are waiting at the front desk, addressed to Harry's room. Vernon finds a damp, two-room hut on a rock out at sea, buys a long package that turns out to be a rifle, and has a toothless old man row them across in a rising storm. Harry lies on the stone floor watching the glowing face of Dudley's watch, counting down to his eleventh birthday. As midnight arrives, something slams against the door."
+   ],
+   breakdown:[
+    { h:"The address is the scary part", p:"The comedy is the volume of letters, but the dread is the precision. Whoever is writing knows Harry sleeps in a cupboard, and then knows when he's moved. The Dursleys move him partly out of fear and partly out of shame: someone is watching, and their secret is exposed." },
+    { h:"Farce with a madman at the centre", p:"Each defence is met with a bigger answer: a letterbox nailed shut, so eggs; a house boarded up, so the chimney. Vernon unravels as the letters multiply, humming while he hammers and driving in circles. It's a classic stage-comedy build, one stubborn man against an unstoppable problem." },
+    { h:"Being named", p:"A boy nobody has ever written to becomes the most written-to person in Britain. Before he reads a word, the letters tell him he exists to someone. That's the gift." },
+    { h:"Two schools, one class system", p:"Smeltings, with its tailcoats, boaters and sticks, is a parody of the grand English private schools. Stonewall High is the ordinary state school. Harry's future has been sorted by the Dursleys' snobbery before magic gets a say." },
+    { h:"Countdown to a threshold", p:"The chapter ends on a clock, a storm, a birthday nobody remembers and a knock. That's a fairy-tale doorway, and it's placed at the exact moment Harry comes of age for the letter." }
+   ],
+   secrets:[
+    { h:"Four animals on the seal", p:"The coat of arms on the wax has a lion, an eagle, a badger and a snake around an H. Keep those four animals in mind; you'll find out what they stand for once Harry reaches the castle." },
+    { h:"Petunia's reaction", p:"Vernon goes grey, but Petunia nearly faints. People don't react like that to a letter they've never seen before. She recognises it." },
+    { h:"No post on Sundays", p:"The joke depends on a real British habit. Royal Mail doesn't deliver ordinary letters on a Sunday, so the Dursleys get one day of peace before the fireplace goes off." },
+    { h:"How the school knows", p:"Rowling later wrote that the school keeps an enchanted quill that notes the birth of every magical child, and a book where their names appear. That's how the letters find a boy in a cupboard, or on a rock in the sea." },
+    { h:"The birthday", p:"Harry turns eleven on 31 July, Rowling's own birthday. In 1991, the year the story is later fixed to, that was a Wednesday." }
+   ],
+   series:[
+    { h:"Why Petunia knew the envelope", p:"Book seven shows that young Petunia, jealous of her sister's letter, once wrote to Dumbledore asking to go to Hogwarts too, and received a kind refusal. The house's war on the post is partly her old grief." },
+    { h:"The smallest bedroom", p:"Harry keeps it. In book two Vernon fits bars to its window to stop him getting back to school." }
+   ],
+   film:{
+    rows:[
+     ["Letters arrive in waves: under doors, through windows, in two dozen eggs, then thirty or forty from the fireplace.", "The fireplace becomes the set piece: a blizzard of envelopes that fills the room."],
+     ["A night at the Railview Hotel in Cokeworth, with about a hundred letters at the desk.", "Cut. The family goes straight to the hut."],
+     ["A toothless old man rows them out to the rock.", "He appears only in concept art."],
+     ["Harry counts down the minutes on Dudley's watch.", "Harry draws a birthday cake in the dust on the floor and blows out the candles: a film-only moment."],
+     ["A plain, miserable two-room hut.", "The hut gets a small lighthouse tower on its roof."]
+    ],
+    notes:[
+     "The letters were the first prop designed by the graphic designers Miraphora Mina and Eduardo Lima, of MinaLima, on the whole series. They had to make lighter versions so the trained owls could carry them.",
+     "The flood through the fireplace is often read as a nod to the birds pouring down the chimney in Hitchcock's The Birds.",
+     "Petunia dyeing Dudley's old clothes grey, straight from the book, can be glimpsed on screen.",
+     "The hut was a set on a soundstage at Leavesden Studios, not a real rock at sea."
+    ]
+   },
+   history:[
+    { h:"The island that became a rock", p:"In an early discarded plot that Rowling once shared on her website, the story featured a house on an island. The idea survived, shrunk, as the Hut-on-the-Rock." },
+    { h:"Fans with maps", p:"Readers have tried to locate the rock from clues in these chapters: the drive, the coastline, the trains. The Harry Potter Lexicon has a long essay that narrows it to the coast of south-west England or south Wales." },
+    { h:"Uniforms as satire", p:"Tailcoats and straw boaters are real uniforms at old English schools such as Eton and Harrow. Smeltings gives them to Dudley, and adds a stick for hitting people." }
+   ]
+ },
+ { n:4, title:"The Keeper of the Keys", addr:"The Floor, Hut-on-the-Rock", fx:"storm",
+   recap:[
+    "The door comes off its hinges. A giant of a man fills the doorway, with a wild tangle of hair and beard and eyes like black beetles. He fits the door back into its frame, squeezes onto the sofa where Dudley was asleep, and looks at Harry warmly: he last saw him as a baby, and he has his dad's looks and his mum's eyes. Vernon points the rifle at him, and the giant twists it into a knot. He gives Harry a squashed, sticky chocolate cake with his name written on it in green icing. It's his first birthday cake. Then he introduces himself: Rubeus Hagrid, Keeper of Keys and Grounds at Hogwarts. From his coat pockets he produces a kettle, sausages and tea, and gets a fire roaring in the empty grate.",
+    "Hagrid is appalled to find that Harry knows nothing: not about Hogwarts, not about his parents, not about his own fame. Harry is a wizard. The letter at last says so: he has a place at Hogwarts School of Witchcraft and Wizardry, and term starts on 1 September. Hagrid sends his reply off to Dumbledore with an owl from his coat. Vernon says Harry isn't going. Petunia explodes: she always knew. Her sister got the same letter, came home doing tricks, and their parents were proud of having a witch in the family. Petunia called her a freak. Then Lily married Potter, had Harry, and got herself blown up. The Dursleys told Harry it was a car crash.",
+    "That lie is what makes Hagrid truly angry. He tells the story, though he can barely say the name: a dark wizard, Voldemort, who gathered followers and killed anyone who stood up to him. Harry's parents, Head Boy and Head Girl in their day, never joined him. Ten years ago, on Halloween, he came to their village, killed them, then turned his wand on Harry, and the curse failed. It left the scar and broke Voldemort, who vanished. Hagrid doesn't believe he died. Harry remembers the green light, and a high, cold laugh. He can't believe he's a wizard, until he thinks of the hair, the glass, the roof. When Vernon insults Dumbledore, Hagrid points his pink umbrella at Dudley, who sprouts a curly pig's tail. Hagrid admits he isn't really allowed to do magic: he was expelled in his third year. Harry falls asleep under Hagrid's coat."
+   ],
+   breakdown:[
+    { h:"Magic comes through the door anyway", p:"Vernon dragged his family to the edge of the world to escape, and magic arrives at the one minute he couldn't defend: midnight, Harry's birthday. The hut was supposed to be the end of the story. It turns out to be where it starts." },
+    { h:"The first kindness", p:"Before the revelation comes a cake. Hagrid's first act is to treat Harry like a boy who deserves a birthday. That's why the scene works: the call to adventure arrives warm, scruffy and well fed." },
+    { h:"The lie is worse than the cupboard", p:"The Dursleys starved and neglected Harry, but what makes Hagrid explode is the car crash. They took his parents' story as well as his comfort. Getting it back is the point of the chapter." },
+    { h:"Petunia's crack", p:"Her outburst is supposed to be contempt, but listen to it: a girl whose parents were proud of the wrong daughter. The word freak is doing a lot of work. It's the first sign that her hatred has a history." },
+    { h:"Famous for something he can't remember", p:"Harry learns he's a legend for surviving a night he only half remembers. The book is setting up the strange burden of a reputation that arrives before you've earned it, or chosen it." },
+    { h:"The pig's tail", p:"Hagrid's temper is comic, and Dudley already behaves like a pig, so the joke lands. It also shows that Hagrid's magic is shaky, and forbidden. Keep that in mind." }
+   ],
+   secrets:[
+    { h:"The address", p:"The letter Hagrid hands over is addressed to Harry on the floor of the hut on the rock, out at sea. The school knows exactly where he is lying." },
+    { h:"The cake is spelled right", p:"In the book Hagrid's cake reads Happy Birthday Harry in green icing, spelled correctly. The famous misspelling is the film's addition." },
+    { h:"The umbrella", p:"Hagrid isn't supposed to do magic, and he doesn't carry a wand. He does carry a very pink umbrella, which seems to do magic all the same. Ask yourself why." },
+    { h:"Head Boy and Head Girl", p:"James and Lily held the top student jobs in their year, a real British school tradition. It's one more thing about his parents nobody ever told Harry." },
+    { h:"His mother's eyes", p:"Hagrid says it straight away, and so will almost every adult Harry meets who knew Lily. Keep count." },
+    { h:"He can't spell it", p:"Harry suggests Hagrid write the name down, and Hagrid says he can't spell it. It's a joke, but it shows how deep the fear goes: even the letters are frightening." }
+   ],
+   series:[
+    { h:"What's in the umbrella", p:"Hagrid was expelled when Tom Riddle framed him for opening the Chamber of Secrets, as book two reveals. His wand was snapped, and the pieces are hidden in the pink umbrella. Rowling has confirmed it." },
+    { h:"Hagrid was right", p:"Voldemort didn't die. Book four brings him back." },
+    { h:"Lily's eyes", p:"The line every adult repeats becomes Snape's dying request in book seven: he asks Harry to look at him." },
+    { h:"Head Boy without a badge", p:"Book five lets slip that James was never made a prefect, yet still became Head Boy." },
+    { h:"Petunia's freak", p:"A memory in book seven shows Petunia throwing the same word at Lily years earlier, on the platform at King's Cross, the day Lily left for school." }
+   ],
+   film:{
+    rows:[
+     ["A sticky chocolate cake with Happy Birthday Harry in green icing.", "A pink cake with green lettering, misspelled."],
+     ["Hagrid gives Dudley the tail when Vernon insults Dumbledore.", "Same trigger, but Dudley is caught gobbling Harry's cake first."],
+     ["Hagrid tells the story of the attack in words.", "A flashback to the night at Godric's Hollow."],
+     ["Hagrid's big announcement to Harry.", "Survives almost word for word. The film lifts a lot of dialogue straight from the book."]
+    ],
+    notes:[
+     "The Godric's Hollow flashback used a cottage in the National Trust village of Lacock, Wiltshire, for the Potters' house. Lacock Abbey also stands in for parts of Hogwarts.",
+     "Robbie Coltrane was top of Rowling's wish list for Hagrid. For wide shots that needed Hagrid's full size, the former England rugby player Martin Bayfield wore the costume."
+    ]
+   },
+   history:[
+    { h:"Circe's pigs", p:"Turning a greedy man into a pig is as old as the Odyssey, where the witch Circe turns Odysseus's crew into swine. Hagrid's version stops at the tail." },
+    { h:"Keeper of the Keys", p:"Castles really had keepers of the keys, gatekeepers and groundskeepers: humble jobs with real power, since they decided who got in. That fits the man who just came through the Dursleys' door." },
+    { h:"The name", p:"Voldemort reads like French: vol de mort, flight from death, or theft of death. Rowling has said the final t is silent." },
+    { h:"Halloween", p:"The attack happened on the old night of the year when the boundary between the living and the dead is said to be thin. The series keeps returning to that night." }
+   ]
+ }
+];
+var PROMPTS_DEEP = [
+ { unlock:2, q:"Harry tells the snake he knows how it feels. What exactly does he recognise in it, and why is freeing it the first thing his magic does on purpose, or nearly on purpose?",
+   a:"The snake is a captive raised away from where it belongs, watched by people like Dudley who want it to perform. That's Harry's life. His magic, so far, has worked as self-defence: a jumper that won't fit, hair that grows back, an escape to a roof. Here it works for someone else, which is a hint about the kind of wizard he'll be. It's also the first time he gets punished for something he did do, rather than something that just happened around him." },
+ { unlock:3, q:"The Dursleys could just let Harry read the letter. Why do they fight it so hard, all the way to a rock in the sea?",
+   a:"Partly fear: Vernon believes in a world where nothing strange happens, and the letters prove him wrong. Partly control: Harry's ignorance is what keeps him in the cupboard. And partly, from Petunia's side, something older that the book only hints at here: she knows exactly what the envelope means, because she has seen one before." },
+ { unlock:4, q:"Petunia's outburst at the hut is the first time she says what she really thinks about her sister. Is it hatred, envy or grief?",
+   a:"Read it slowly and it sounds like all three. She describes her parents' pride in Lily, her sister coming home with frogspawn and tricks, and then her death, all in one breath, with the word freak as a shield. The book plays her as a villain, but it gives you enough to wonder what it was like to be the ordinary sister in a family with a witch." }
+];
+
+/* ===================== MAGIC: particles, wand trail, chapter spells ===================== */
+var REDUCED = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+var fxc = document.getElementById("fx"), fx = fxc.getContext("2d"), FW = 0, FH = 0, FD = 1;
+function fxSize(){ FD = Math.min(window.devicePixelRatio || 1, 2); FW = innerWidth; FH = innerHeight; fxc.width = FW * FD; fxc.height = FH * FD; fx.setTransform(FD,0,0,FD,0,0); }
+addEventListener("resize", fxSize); fxSize();
+var PARTS = [], HOOKS = [], fxOn = false, fxLast = 0;
+var PAL = { gold:["#FFF1C8","#F2C98E","#E8B98A","#FFD98A"], blue:["#DDE8FF","#A9C1F2","#7EA2E8"], green:["#D8FFE8","#9FE8C0","#6FCF9A"], ember:["#FFE0A0","#FFB060","#FF8A3A"] };
+function pick(a){ return a[(Math.random() * a.length) | 0]; }
+function spark(x, y, o){
+  o = o || {};
+  var a = o.angle != null ? o.angle + (Math.random() - .5) * (o.spread || 6.28) : Math.random() * 6.28, sp = (o.speed || 60) * (.35 + Math.random() * .9);
+  PARTS.push({ x:x, y:y, vx:Math.cos(a) * sp, vy:Math.sin(a) * sp, g:o.g != null ? o.g : 40, life:0, max:(o.life || .9) * (.6 + Math.random() * .7), r:(o.size || 1.6) * (.6 + Math.random() * .8), c:pick(PAL[o.pal || "gold"]), star:Math.random() < (o.stars != null ? o.stars : .25) });
+  kick();
+}
+function burst(x, y, n, o){ if (REDUCED) return; for (var i = 0; i < n; i++) spark(x, y, o); }
+function burstAt(el, n, o){ if (!el) return; var r = el.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, n, o); }
+function hook(fn){ if (REDUCED) return; HOOKS.push({ fn:fn, t:0 }); kick(); }
+function kick(){ if (!fxOn){ fxOn = true; fxLast = performance.now(); requestAnimationFrame(fxLoop); } }
+function drawStar(x, y, r, c, a){
+  fx.globalAlpha = a; fx.fillStyle = c;
+  fx.beginPath(); fx.moveTo(x, y - r * 3.2); fx.quadraticCurveTo(x, y, x + r * 3.2, y); fx.quadraticCurveTo(x, y, x, y + r * 3.2); fx.quadraticCurveTo(x, y, x - r * 3.2, y); fx.quadraticCurveTo(x, y, x, y - r * 3.2); fx.fill();
+}
+function fxLoop(now){
+  var dt = Math.min(.05, (now - fxLast) / 1000); fxLast = now;
+  fx.clearRect(0, 0, FW, FH);
+  fx.globalCompositeOperation = "lighter";
+  for (var i = PARTS.length - 1; i >= 0; i--){
+    var p = PARTS[i]; p.life += dt;
+    if (p.life >= p.max){ PARTS.splice(i, 1); continue; }
+    p.vx *= .985; p.vy = p.vy * .985 + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+    var k = 1 - p.life / p.max, tw = .65 + .35 * Math.sin(p.life * 30 + p.r * 9);
+    fx.globalAlpha = k * .35 * tw; fx.fillStyle = p.c; fx.beginPath(); fx.arc(p.x, p.y, p.r * 3.4, 0, 6.28); fx.fill();
+    if (p.star) drawStar(p.x, p.y, p.r * .9, "#FFFFFF", k * tw);
+    else { fx.globalAlpha = k * tw; fx.beginPath(); fx.arc(p.x, p.y, p.r, 0, 6.28); fx.fill(); }
+  }
+  fx.globalCompositeOperation = "source-over";
+  for (var j = HOOKS.length - 1; j >= 0; j--){ var h = HOOKS[j]; h.t += dt; fx.globalAlpha = 1; if (h.fn(h.t, dt) === false) HOOKS.splice(j, 1); }
+  fx.globalAlpha = 1;
+  if (PARTS.length || HOOKS.length) requestAnimationFrame(fxLoop); else { fx.clearRect(0, 0, FW, FH); fxOn = false; }
+}
+/* wand trail: sparks follow a finger or the pointer */
+var lastTrail = null;
+function trail(x, y){
+  if (REDUCED) return;
+  if (lastTrail){ var dx = x - lastTrail[0], dy = y - lastTrail[1]; if (dx * dx + dy * dy < 49) return; }
+  lastTrail = [x, y];
+  spark(x, y, { speed:22, g:26, life:.75, size:1.3, stars:.35 });
+  if (Math.random() < .5) spark(x, y, { speed:14, g:18, life:.55, size:1, pal:"blue", stars:.2 });
+}
+addEventListener("pointermove", function(e){ trail(e.clientX, e.clientY); }, { passive:true });
+addEventListener("touchmove", function(e){ var t = e.touches[0]; if (t) trail(t.clientX, t.clientY); }, { passive:true });
+addEventListener("pointerdown", function(e){ lastTrail = null; burst(e.clientX, e.clientY, 6, { speed:40, life:.5, size:1.2 }); }, { passive:true });
+
+/* the house shakes */
+function knock(){ if (REDUCED) return; var w = document.querySelector(".wrap"); w.classList.remove("knock"); void w.offsetWidth; w.classList.add("knock"); }
+function lightning(){
+  if (REDUCED) return;
+  var f = document.getElementById("flash");
+  f.animate([{ opacity:0 }, { opacity:.85, offset:.08 }, { opacity:.1, offset:.25 }, { opacity:.6, offset:.35 }, { opacity:0 }], { duration:900, easing:"ease-out" });
+}
+
+/* ---- chapter spells ---- */
+var SPELLS = {
+  lamps: function(stage, done){
+    var lamps = [].slice.call(stage.querySelectorAll(".lamp")), put = stage.querySelector(".putter");
+    if (REDUCED){ lamps.forEach(function(l){ l.classList.remove("lit"); }); setTimeout(function(){ lamps.forEach(function(l){ l.classList.add("lit"); }); done && done(); }, 1200); return; }
+    var orbs = [], target = function(){ var r = put.getBoundingClientRect(); return [r.left + r.width / 2, r.top + 4]; };
+    lamps.forEach(function(l, i){
+      setTimeout(function(){
+        var r = l.querySelector(".bulb").getBoundingClientRect();
+        l.classList.remove("lit");
+        orbs.push({ x0:r.left + r.width / 2, y0:r.top + r.height / 2, t:0, back:false, lamp:l });
+        burst(r.left + r.width / 2, r.top + r.height / 2, 8, { speed:30, g:10, life:.6 });
+      }, 260 + i * 240);
+    });
+    setTimeout(function(){ put.classList.add("glow"); }, 260 + lamps.length * 240);
+    setTimeout(function(){ put.classList.remove("glow"); orbs.forEach(function(o, i){ o.back = true; o.t = -i * .18; }); }, 260 + lamps.length * 240 + 1300);
+    hook(function(T, dt){
+      var tg = target(), alive = 0;
+      orbs.forEach(function(o){
+        if (o.gone) return; alive++;
+        o.t += dt; var u = Math.max(0, Math.min(1, o.t / .9)); if (o.back && o.t < 0) u = 0;
+        var e = u * u * (3 - 2 * u), ax = o.back ? tg[0] : o.x0, ay = o.back ? tg[1] : o.y0, bx = o.back ? o.x0 : tg[0], by = o.back ? o.y0 : tg[1];
+        if (!o.back && u >= 1){ o.parked = true; return; }
+        var x = ax + (bx - ax) * e, y = ay + (by - ay) * e - Math.sin(e * 3.14) * 46;
+        if (o.parked && !o.back) return;
+        var g = fx.createRadialGradient(x, y, 0, x, y, 14); g.addColorStop(0, "rgba(255,240,200,1)"); g.addColorStop(.3, "rgba(255,200,110,.75)"); g.addColorStop(1, "rgba(255,180,80,0)");
+        fx.globalCompositeOperation = "lighter"; fx.fillStyle = g; fx.beginPath(); fx.arc(x, y, 14, 0, 6.28); fx.fill(); fx.globalCompositeOperation = "source-over";
+        if (Math.random() < .6) spark(x, y, { speed:12, g:12, life:.45, size:1 });
+        if (o.back && u >= 1){ o.gone = true; o.lamp.classList.add("lit"); burst(bx, by, 10, { speed:36, g:8, life:.5 }); }
+      });
+      if (T > 1 && !alive){ done && done(); return false; }
+      if (T > 9){ lamps.forEach(function(l){ l.classList.add("lit"); }); return false; }
+    });
+  },
+  glass: function(stage, done){
+    var marks = stage.querySelector(".snakem"), hd = stage.querySelector(".shead"), glass = stage.querySelector(".glass"), path = stage.querySelector(".snake"), eye = stage.querySelector(".eye"), tank = stage.querySelector(".tank");
+    var W = stage.clientWidth, tr = tank.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+    var x0 = tr.left - sr.left + tr.width * .18, yb = tr.top - sr.top + tr.height * .72;
+    function snakeAt(head, ph){
+      var d = "", N = 26, len = 150;
+      for (var i = 0; i <= N; i++){
+        var s = i / N, x = head - s * len, amp = 7 * (1 - s * .4), y = yb + Math.sin(s * 9 - ph) * amp;
+        d += (i ? " L" : "M") + x.toFixed(1) + "," + y.toFixed(1);
+      }
+      path.setAttribute("d", d); marks.setAttribute("d", d);
+      var hy = yb + Math.sin(-ph) * 7; hd.setAttribute("cx", head + 3); hd.setAttribute("cy", hy);
+      eye.setAttribute("cx", head + 6); eye.setAttribute("cy", hy - 2.2);
+    }
+    var startHead = x0 + 150 * .95; snakeAt(startHead, 0);
+    if (REDUCED){ glass.classList.add("gone"); setTimeout(function(){ glass.classList.remove("gone"); done && done(); }, 1500); return; }
+    setTimeout(function(){
+      var r = glass.getBoundingClientRect();
+      for (var i = 0; i < 70; i++) spark(r.left + Math.random() * r.width, r.top + Math.random() * r.height, { speed:18, g:-6, life:1.2, size:1.3, pal:"green", stars:.4 });
+      glass.classList.add("gone");
+    }, 500);
+    hook(function(T){
+      var ph = T * 7, head = startHead;
+      if (T > 1.1) head = startHead + Math.pow(T - 1.1, 1.35) * 150;
+      snakeAt(head, ph);
+      if (head - 160 > W + 20){
+        setTimeout(function(){ glass.classList.remove("gone"); snakeAt(startHead, 0); done && done(); }, 900);
+        return false;
+      }
+    });
+  },
+  letters: function(stage, done){
+    var hearth = stage.querySelector(".hearth");
+    if (REDUCED){ done && done(); return; }
+    hearth.classList.add("roar");
+    var L = [], spawned = 0, total = 90;
+    hook(function(T, dt){
+      var r = hearth.getBoundingClientRect(), ox = r.left + r.width / 2, oy = r.top + r.height - 30;
+      while (spawned < total && spawned < T * 55){
+        spawned++;
+        var side = spawned % 7 === 0, a = -Math.PI / 2 + (Math.random() - .5) * 1.9;
+        var sp = 380 + Math.random() * 380;
+        L.push(side ? { x:Math.random() < .5 ? -20 : FW + 20, y:FH * (.2 + Math.random() * .5), vx:0, vy:-40, rot:Math.random() * 6, vr:(Math.random() - .5) * 6, w:0 }
+                    : { x:ox + (Math.random() - .5) * 40, y:oy, vx:Math.cos(a) * sp * .8, vy:Math.sin(a) * sp, rot:Math.random() * 6, vr:(Math.random() - .5) * 9, w:Math.random() * 6 });
+        if (side) L[L.length - 1].vx = L[L.length - 1].x < 0 ? 260 + Math.random() * 200 : -260 - Math.random() * 200;
+        if (spawned % 6 === 0) burst(ox, oy, 4, { speed:80, g:-20, life:.6, pal:"ember" });
+      }
+      var alive = 0;
+      L.forEach(function(p){
+        if (p.dead) return;
+        p.vy += 260 * dt; p.vx *= .992; p.vy *= .985; p.w += dt * 6;
+        p.x += (p.vx + Math.sin(p.w) * 40) * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+        if (p.y > FH + 40){ p.dead = true; return; }
+        alive++;
+        var flip = Math.cos(p.w * .8);
+        fx.save(); fx.translate(p.x, p.y); fx.rotate(p.rot); fx.scale(1, .35 + .65 * Math.abs(flip));
+        fx.fillStyle = "#EADBB4"; fx.fillRect(-13, -9, 26, 18);
+        fx.strokeStyle = "rgba(120,80,30,.55)"; fx.lineWidth = 1; fx.strokeRect(-13, -9, 26, 18);
+        fx.beginPath(); fx.moveTo(-13, -9); fx.lineTo(0, 2); fx.lineTo(13, -9); fx.stroke();
+        fx.fillStyle = "#1D5A3C"; fx.fillRect(-7, 3, 10, 1.2); fx.fillRect(-7, 5.5, 7, 1.2);
+        fx.fillStyle = "#7A2848"; fx.beginPath(); fx.arc(0, 2, 2.6, 0, 6.28); fx.fill();
+        fx.restore();
+      });
+      if (spawned >= total && !alive){ hearth.classList.remove("roar"); done && done(); return false; }
+    });
+  },
+  storm: function(stage, done){
+    var cake = stage.querySelector(".cake");
+    cake.classList.remove("on"); stage.classList.remove("firelit");
+    if (REDUCED){ cake.classList.add("on"); stage.classList.add("firelit"); done && done(); return; }
+    var bolt = stage.querySelector(".bolt");
+    function strike(){ lightning(); bolt.animate([{ opacity:0 }, { opacity:1, offset:.1 }, { opacity:0, offset:.3 }, { opacity:.8, offset:.4 }, { opacity:0 }], { duration:700 }); }
+    strike();
+    [900, 1350, 1800].forEach(function(t, i){ setTimeout(function(){ knock(); if (i === 2){ var r = stage.getBoundingClientRect(); burst(r.left + r.width * .42, r.top + r.height * .55, 60, { speed:160, g:60, life:1.1, size:1.8 }); } }, t); });
+    setTimeout(function(){ stage.classList.add("firelit"); cake.classList.add("on"); burstAt(cake, 30, { speed:70, g:-10, life:1, pal:"ember" }); }, 2300);
+    setTimeout(function(){ strike(); done && done(); }, 3600);
+  }
+};
+
+/* ===================== DEEP DIVE: letters and the open tome ===================== */
+var OPENED_KEY = "cr_hp1_seals";
+function getOpened(){ try { return JSON.parse(localStorage.getItem(OPENED_KEY) || "[]"); } catch(e){ return []; } }
+function addOpened(n){ var o = getOpened(); if (o.indexOf(n) < 0){ o.push(n); try { localStorage.setItem(OPENED_KEY, JSON.stringify(o)); } catch(e){} } }
+var WORDS = ["One","Two","Three","Four","Five","Six"];
+var STAGES = {
+  lamps: function(){
+    var h = '<svg viewBox="0 0 600 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' +
+      '<g fill="#F4F0FF">' + [[40,20,1],[120,40,.7],[210,14,1.2],[300,34,.8],[380,12,1],[470,30,.7],[540,18,1.1],[90,70,.6],[260,62,.6],[430,66,.7]].map(function(s){ return '<circle cx="'+s[0]+'" cy="'+s[1]+'" r="'+s[2]+'" opacity=".8"/>'; }).join("") + '</g>' +
+      '<path fill="#0A0E22" d="M0,170 L0,118 L30,118 L30,96 L58,78 L86,96 L86,118 L130,118 L130,92 L160,72 L190,92 L190,118 L250,118 L250,98 L280,80 L310,98 L310,118 L360,118 L360,90 L392,70 L424,90 L424,118 L480,118 L480,96 L510,78 L540,96 L540,118 L600,118 L600,170 Z"/>' +
+      '<g fill="#1E2A44">' + [44,70,144,174,264,294,374,408,494,524].map(function(x){ return '<rect x="'+(x-5)+'" y="100" width="10" height="9"/>'; }).join("") + '</g>' +
+      '<rect x="0" y="146" width="600" height="24" fill="#141A2C"/><path d="M0,146 H600" stroke="#2A3450" stroke-width="2"/>' +
+      '<path d="M60,140 q8,-6 16,0 q8,-6 16,0 q8,-6 16,0 q8,-6 16,0 q8,-6 16,0" stroke="#1C3020" stroke-width="10" fill="none" stroke-linecap="round"/>' +
+      '<g transform="translate(96,108)"><path d="M0,10 q2,-10 8,-10 l2,-5 l2,5 l4,0 l2,-5 l2,5 q4,2 4,10 z" fill="#0A0E22"/><circle cx="9" cy="3" r=".9" fill="#E8D27A"/><circle cx="14" cy="3" r=".9" fill="#E8D27A"/><path d="M0,8 q-8,-2 -6,-10" stroke="#0A0E22" stroke-width="2" fill="none"/></g>' +
+      '</svg>';
+    [14,28,42,58,72,86].forEach(function(p){ h += '<div class="lamp lit" style="left:'+p+'%"><span class="bulb"></span></div>'; });
+    return h + '<div class="putter" title="The Put-Outer"></div>';
+  },
+  glass: function(){
+    return '<div class="tank"><div class="glass"></div></div><div class="plaque">Boa constrictor · Brazil · Bred in captivity</div>' +
+      '<svg aria-hidden="true"><path class="snake" d="" fill="none" stroke="#5E8A3A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path class="snakem" d="" fill="none" stroke="#3A5E22" stroke-width="5" stroke-dasharray="6 9" stroke-linecap="round"/><ellipse class="shead" rx="9" ry="6.5" fill="#6A9A42"/>' +
+      '<circle class="eye" r="1.8" fill="#F2E27A"/></svg>' +
+      '<svg aria-hidden="true" viewBox="0 0 600 170" preserveAspectRatio="none"><rect x="0" y="150" width="600" height="20" fill="#0A1610"/></svg>';
+  },
+  letters: function(){
+    return '<div class="board" style="left:8%;top:40px;transform:rotate(-8deg)"></div><div class="board" style="left:9%;top:62px;transform:rotate(6deg)"></div>' +
+      '<div class="board" style="right:8%;top:38px;transform:rotate(7deg)"></div><div class="board" style="right:9%;top:60px;transform:rotate(-5deg)"></div>' +
+      '<div class="hearth"></div>';
+  },
+  storm: function(){
+    return '<svg viewBox="0 0 600 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' +
+      '<path class="bolt" opacity="0" d="M420,0 L404,40 L418,42 L396,92 L430,38 L414,36 L432,0 Z" fill="#EAF0FF"/>' +
+      '<path d="M190,170 L215,112 L260,98 L330,102 L370,120 L395,170 Z" fill="#090C14"/>' +
+      '<path d="M238,104 L238,72 L292,52 L346,72 L346,106 Z" fill="#141824"/><path d="M230,74 L292,46 L354,74" stroke="#20283A" stroke-width="6" fill="none"/>' +
+      '<rect class="hutwin" x="304" y="78" width="16" height="13" fill="#2A3040"/><rect x="264" y="80" width="18" height="24" fill="#0B0E16"/>' +
+      '<path d="M0,140 Q50,126 100,140 T200,140 T300,140 T400,140 T500,140 T600,140 V170 H0 Z" fill="#0E2036" opacity=".95"><animate attributeName="d" dur="3s" repeatCount="indefinite" values="M0,140 Q50,126 100,140 T200,140 T300,140 T400,140 T500,140 T600,140 V170 H0 Z;M0,140 Q50,152 100,140 T200,140 T300,140 T400,140 T500,140 T600,140 V170 H0 Z;M0,140 Q50,126 100,140 T200,140 T300,140 T400,140 T500,140 T600,140 V170 H0 Z"/></path>' +
+      '<path d="M0,154 Q60,144 120,154 T240,154 T360,154 T480,154 T600,154 V170 H0 Z" fill="#132A44"/>' +
+      '</svg>' +
+      '<svg class="cake" viewBox="0 0 100 86" aria-hidden="true">' +
+      '<ellipse cx="50" cy="80" rx="46" ry="5" fill="#000" opacity=".35"/>' +
+      '<path d="M8,46 Q8,40 14,40 L86,40 Q92,40 92,46 L92,74 Q92,80 86,80 L14,80 Q8,80 8,74 Z" fill="#4A2616"/>' +
+      '<path d="M8,50 Q20,58 30,50 T50,52 T70,50 T92,52 L92,44 Q92,40 86,40 L14,40 Q8,40 8,44 Z" fill="#6A3A22"/>' +
+      '<path d="M22,62 q8,-4 16,0 q8,4 16,0 q8,-4 16,0" stroke="#3FA06A" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+      [16,22,28,34,40,46,52,58,64,70,76].map(function(x, i){ var y = 40 - (i % 2) * 2; return '<rect x="'+(x+3)+'" y="'+(y-14)+'" width="3" height="14" rx="1" fill="'+(i % 2 ? '#E8D6F0' : '#BFD8F2')+'"/><path class="fl" style="animation-delay:-'+(i*.13).toFixed(2)+'s" d="M'+(x+4.5)+','+(y-24)+' q4,6 0,9 q-4,-3 0,-9z" fill="#FFD36A"/>'; }).join("") +
+      '</svg>';
+  }
+};
+
+var openN = null, tabNow = "recap", prevUpto = null;
+var envsEl = document.getElementById("envs"), tomeEl = document.getElementById("tome");
+
+function renderDeep(){
+  var opened = getOpened();
+  envsEl.innerHTML = "";
+  DEEP.forEach(function(D){
+    var b = document.createElement("button"); b.type = "button"; b.className = "env"; b.setAttribute("data-n", D.n);
+    var locked = D.n > upto;
+    b.innerHTML = '<span class="paper"></span><span class="flap"></span>' +
+      '<span class="addr"><span class="ch">Chapter ' + WORDS[D.n - 1] + '</span><span class="to"></span></span>' +
+      '<span class="sealwax"><i class="l"></i><i class="r"></i><b>' + D.n + '</b></span>' + (locked ? '<span class="lockline">Sealed until chapter ' + D.n + '</span>' : '');
+    b.querySelector(".to").textContent = locked ? "Not yet delivered" : D.addr;
+    b.setAttribute("aria-label", locked ? "Chapter " + D.n + ", sealed" : "Open chapter " + D.n + ": " + D.title);
+    if (locked){ b.classList.add("locked"); b.disabled = true; }
+    else {
+      if (opened.indexOf(D.n) >= 0) b.classList.add("opened");
+      if (openN === D.n) b.classList.add("active");
+      if (prevUpto !== null && D.n > prevUpto) b.classList.add("newly");
+      b.addEventListener("click", function(){ openLetter(D.n, b); });
+    }
+    envsEl.appendChild(b);
+  });
+  var fresh = envsEl.querySelectorAll(".env.newly");
+  if (fresh.length) setTimeout(function(){ [].forEach.call(fresh, function(e){ burstAt(e, 26, { speed:90, life:.9 }); }); }, 450);
+  prevUpto = upto;
+  document.getElementById("envHint").textContent = upto < 1 ? "Your first letter arrives when you finish chapter one." : (getOpened().length ? "Broken seals stay broken. Tap any letter to read it again." : "Tap a wax seal to break it.");
+  if (openN && openN > upto){ openN = null; tomeEl.classList.remove("show"); tomeEl.innerHTML = ""; }
+}
+
+function openLetter(n, btn){
+  var first = getOpened().indexOf(n) < 0;
+  [].forEach.call(envsEl.querySelectorAll(".env"), function(e){ e.classList.remove("active"); });
+  btn.classList.add("active");
+  if (first){
+    var s = btn.querySelector(".sealwax"); burstAt(s, 40, { speed:120, life:1, size:1.8 }); burstAt(s, 14, { speed:60, life:.7, pal:"ember" });
+    btn.classList.add("opened"); addOpened(n);
+  } else burstAt(btn, 14, { speed:60, life:.6 });
+  openN = n; tabNow = "recap";
+  setTimeout(function(){ buildTome(n); }, first && !REDUCED ? 520 : 60);
+}
+
+function buildTome(n){
+  var D = DEEP[n - 1];
+  HOOKS.length = 0;
+  tomeEl.classList.remove("show"); void tomeEl.offsetWidth;
+  tomeEl.innerHTML = "";
+  var stage = document.createElement("div"); stage.className = "stage " + ({ glass:"zoo", letters:"room", storm:"sea" }[D.fx] || "");
+  stage.innerHTML = STAGES[D.fx]();
+  var again = document.createElement("button"); again.className = "again"; again.type = "button"; again.innerHTML = "&#10022; Cast it again";
+  stage.appendChild(again);
+  var head = document.createElement("div"); head.className = "thead";
+  head.innerHTML = '<div class="cn">Chapter ' + WORDS[n - 1] + '</div><h3></h3><div class="addr2"></div>';
+  head.querySelector("h3").textContent = D.title; head.querySelector(".addr2").textContent = D.addr;
+  var tabs = document.createElement("div"); tabs.className = "ttabs"; tabs.setAttribute("role", "tablist");
+  [["recap","The Recap"],["breakdown","Breakdown"],["secrets","Secrets"],["film","Book vs Film"],["history","History"]].forEach(function(t){
+    var b = document.createElement("button"); b.type = "button"; b.className = "ttab" + (t[0] === tabNow ? " on" : ""); b.textContent = t[1]; b.setAttribute("role", "tab"); b.setAttribute("data-t", t[0]);
+    b.addEventListener("click", function(){
+      if (tabNow === t[0]) return; tabNow = t[0];
+      [].forEach.call(tabs.children, function(x){ x.classList.toggle("on", x === b); });
+      burstAt(b, 12, { speed:55, life:.6, g:20 });
+      fillBody(body, D);
+    });
+    tabs.appendChild(b);
+  });
+  var body = document.createElement("div"); body.className = "tbody";
+  tomeEl.appendChild(stage); tomeEl.appendChild(head); tomeEl.appendChild(tabs); tomeEl.appendChild(body);
+  fillBody(body, D);
+  tomeEl.classList.add("show");
+  var busy = false;
+  function cast(){ if (busy) return; busy = true; again.disabled = true; SPELLS[D.fx](stage, function(){ busy = false; again.disabled = false; }); }
+  again.addEventListener("click", cast);
+  var r = tomeEl.getBoundingClientRect(), barH = document.querySelector(".bar").getBoundingClientRect().height + 12;
+  if (Math.abs(r.top - barH) > 40) window.scrollTo({ top: scrollY + r.top - barH, behavior: REDUCED ? "auto" : "smooth" });
+  setTimeout(cast, REDUCED ? 0 : 750);
+}
+
+function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function inked(node, i){ node.classList.add("ink"); node.style.animationDelay = (i * 0.09).toFixed(2) + "s"; return node; }
+function items(list, cls){ var f = document.createDocumentFragment(); list.forEach(function(it, i){ var d = inked(el("div", "item" + (cls ? " " + cls : "")), i); d.appendChild(el("h5", null, it.h)); d.appendChild(el("p", null, it.p)); f.appendChild(d); }); return f; }
+
+function fillBody(body, D){
+  body.innerHTML = "";
+  if (tabNow === "recap"){
+    D.recap.forEach(function(t, i){ body.appendChild(inked(el("p", i === 0 ? "dropcap" : null, t), i * 2)); });
+  } else if (tabNow === "breakdown"){
+    body.appendChild(items(D.breakdown));
+  } else if (tabNow === "secrets"){
+    body.appendChild(items(D.secrets, "secret"));
+    var box = inked(el("div", "seal2"), D.secrets.length);
+    box.appendChild(el("div", "lab", "A second seal"));
+    box.appendChild(el("p", null, "Secrets from later in the series: what these details turn into across books two to seven. Nothing here spoils the rest of book one, but it does spoil the books after it."));
+    var btn = el("button", null, "Break the second seal"); btn.type = "button";
+    var inner = el("div"); inner.hidden = true;
+    btn.addEventListener("click", function(){
+      if (!btn.classList.contains("sure")){ btn.classList.add("sure"); btn.textContent = "Sure? Tap again to reveal"; burstAt(btn, 10, { speed:40, life:.5, pal:"ember" }); return; }
+      burstAt(btn, 50, { speed:130, life:1.1, size:1.8 });
+      btn.remove(); inner.hidden = false; inner.appendChild(items(D.series));
+    });
+    box.appendChild(btn); box.appendChild(inner); body.appendChild(box);
+  } else if (tabNow === "film"){
+    var vs = inked(el("div", "vs"), 0);
+    var hd = el("div", "row hd"); hd.appendChild(el("div", null, "On the page")); hd.appendChild(el("div", null, "On screen (2001)")); vs.appendChild(hd);
+    D.film.rows.forEach(function(r){ var row = el("div", "row"); row.appendChild(el("div", null, r[0])); row.appendChild(el("div", null, r[1])); vs.appendChild(row); });
+    body.appendChild(vs);
+    var cam = inked(el("div", "camera"), 3); cam.appendChild(el("h6", null, "Behind the camera"));
+    var ul = el("ul"); D.film.notes.forEach(function(t){ ul.appendChild(el("li", null, t)); }); cam.appendChild(ul); body.appendChild(cam);
+  } else if (tabNow === "history"){
+    body.appendChild(items(D.history));
+  }
+}
+
+/* what's on now: HBO's series */
+(function(){
+  var now = Date.now(), prem = Date.parse("2026-12-25T00:00:00-08:00"), fin = Date.parse("2027-02-08T00:00:00-08:00"), t = null;
+  if (now < prem) t = "<b>Perfect timing.</b> HBO's new series, <em>Harry Potter and the Philosopher's Stone</em>, premieres Christmas Day with two episodes, at midnight Pacific on HBO and HBO Max, then weekly on Sundays through 7 February. It's a fresh adaptation, so you'll be able to compare page, film and show.";
+  else if (now < fin) t = "<b>Now airing.</b> HBO's new <em>Philosopher's Stone</em> series has new episodes Sundays at 8 p.m. through the finale on 7 February. Read ahead, then watch what they keep.";
+  if (t){ document.getElementById("newsText").innerHTML = t; document.getElementById("news").hidden = false; }
+})();
+
+PROMPTS = PROMPTS.concat(PROMPTS_DEEP).sort(function(a, b){ return a.unlock - b.unlock; });
+document.querySelectorAll(".lens-btn").forEach(function(b){ b.addEventListener("click", function(){ burstAt(b, 16, { speed:60, life:.6, g:20 }); }); });
+
 /* ===================== BUILD ===================== */
 var lens = "happens";
-var upto = getUpto();
+var upto = Math.max(getUpto(), BASE_UPTO);
+if (upto > getUpto()) setUpto(upto);
 
 var sel = document.getElementById("upto");
 var o0 = document.createElement("option"); o0.value = 0; o0.textContent = "Not started"; sel.appendChild(o0);
@@ -456,6 +1191,7 @@ function render(){
     b.addEventListener("click", function(){ var on = a.classList.toggle("shown"); b.textContent = on ? "Hide it" : "One way to read it"; });
     c.appendChild(b); c.appendChild(a); pr.appendChild(c);
   });
+  renderDeep();
 }
 render();
 
